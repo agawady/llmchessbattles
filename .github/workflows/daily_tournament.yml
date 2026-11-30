@@ -14,6 +14,11 @@ on:
         options:
           - openrouter
           - mock
+      reset_season:
+        description: "Reset tournament state and start fresh Season 1"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -48,7 +53,11 @@ jobs:
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
           GOOGLE_SHEETS_SPREADSHEET_ID: ${{ secrets.GOOGLE_SHEETS_SPREADSHEET_ID }}
         run: |
-          python scripts/run_daily.py --mode "$LLM_MODE" --publish-google
+          RESET_FLAG=""
+          if [ "${{ github.event.inputs.reset_season }}" = "true" ]; then
+            RESET_FLAG="--reset"
+          fi
+          python scripts/run_daily.py --mode "$LLM_MODE" --publish-google $RESET_FLAG
 
       - name: Commit updated standings, games, and viewer data
         run: |

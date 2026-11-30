@@ -170,6 +170,7 @@ def main() -> int:
             daily_summary=last_result["daily_summary"],
             leagues=manager.leagues,
             viewer_data_dir=viewer_data_dir,
+            mode=args.mode,
         )
 
         if args.publish_google:

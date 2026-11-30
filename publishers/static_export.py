@@ -14,6 +14,7 @@ def export_site_data(
     daily_summary: dict[str, Any],
     leagues: list[LeagueConfig],
     viewer_data_dir: str | Path,
+    mode: str = "mock",
 ) -> Path:
     """Write a unified JSON payload consumed by viewer/index.html."""
     out_dir = Path(viewer_data_dir)
@@ -54,6 +55,7 @@ def export_site_data(
     site_data = {
         "site_name": "LLM Chess Battles",
         "domain": "llmchessbattles.com",
+        "data_mode": mode,
         "last_updated": state.get("last_run_date"),
         "season": state.get("season", 1),
         "matchday": state.get("matchday", 1),

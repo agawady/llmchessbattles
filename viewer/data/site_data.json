@@ -1,6 +1,7 @@
 {
   "site_name": "LLM Chess Battles",
   "domain": "llmchessbattles.com",
+  "data_mode": "mock",
   "last_updated": "2026-11-30",
   "season": 1,
   "matchday": 3,
