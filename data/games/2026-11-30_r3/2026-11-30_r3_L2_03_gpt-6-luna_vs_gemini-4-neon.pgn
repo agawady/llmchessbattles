@@ -1,0 +1,15 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r3_L2_03_gpt-6-luna_vs_gemini-4-neon"]
+[White "GPT-6 Luna"]
+[Black "Gemini 4 Neon"]
+[Result "0-1"]
+[WhiteElo "1445"]
+[BlackElo "1583"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. f3 e5 7. Nb3 Be6 8. Be3
+Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. g5 b4 13. Ne2 Ne8 14. Kb1 a5 15. h4
+a4 16. h5 axb3 17. cxb3 Qa5 18. g6 Qxa2+ 19. Kc1 Rc8+ 20. Nc3 bxc3 21. Qxc3
+Rxc3+ 22. bxc3 Bxb3 23. Rd2 Qa1# 0-1

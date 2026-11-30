@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r3_L2_01_deepseek-v4-1-flash_vs_gpt-6-2-sol"]
+[White "DeepSeek V4.1 Flash"]
+[Black "GPT-6.2 Sol"]
+[Result "0-1"]
+[WhiteElo "1445"]
+[BlackElo "1575"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 e5 7. Nb3 Be7 8. O-O
+O-O 9. Be3 Be6 10. f4 exf4 11. Bxf4 Nc6 12. Nc5 dxc5 13. Bc4 Bxc4 14. Qxd8
+Rfxd8 15. Rfd1 Nd4 16. Rac1 Nxe4 17. Nxe4 Ne2+ 18. Kf1 Nxc1+ 19. Kg1 Rxd1+ 20.
+Kf2 Nd3+ 21. Ke2 Nxb2+ 22. Kf3 Rf1+ 23. Kg3 Nd3 24. Nf6+ Bxf6 25. Kh3 Nxf4+ 26.
+Kg3 Ne2+ 27. Kh3 Be6+ 28. g4 Rf3+ 29. Kg2 Rf2+ 30. Kh1 Bd5# 0-1

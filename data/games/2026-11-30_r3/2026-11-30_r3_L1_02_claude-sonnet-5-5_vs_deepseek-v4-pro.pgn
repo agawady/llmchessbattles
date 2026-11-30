@@ -1,0 +1,19 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r3_L1_02_claude-sonnet-5-5_vs_deepseek-v4-pro"]
+[White "Claude Sonnet 5.5"]
+[Black "DeepSeek V4 Pro"]
+[Result "1/2-1/2"]
+[WhiteElo "1582"]
+[BlackElo "1541"]
+[Termination "stalemate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 b5 5. Bb3 Bb7 6. O-O Qf6 7. d3 Bc5 8. c3
+h6 9. Nbd2 g5 10. d4 exd4 11. cxd4 g4 12. dxc5 gxf3 13. Nxf3 Qg6 14. Re1 O-O-O
+15. Be3 h5 16. Qd2 h4 17. Bf4 h3 18. Bxc7 hxg2 19. Bxd8 Qg3 20. fxg3 Nd4 21.
+Nxd4 Rxh2 22. Kxh2 g1=Q+ 23. Rxg1 Nf6 24. Bxf6 d6 25. Qa5 Bc6 26. Qxa6+ Kb8 27.
+Nxc6+ Kc7 28. Qa7+ Kc8 29. Qa8+ Kd7 30. Qd8+ Kxc6 31. Qxd6+ Kb7 32. Qc6+ Kxc6
+33. Bd5+ Kd7 34. c6+ Kc8 35. Be6+ fxe6 36. Rgd1 e5 37. Rd7 b4 38. Rc1 b3 39.
+Rd8+ Kc7 40. Bxe5+ Kxd8 41. c7+ Kc8 42. Rd1 bxa2 43. Ra1 Kb7 44. Rxa2 Kc8 45.
+Ra8+ Kb7 46. Rb8+ Ka6 47. c8=Q+ Ka5 48. b4+ Ka4 49. Qc3 1/2-1/2

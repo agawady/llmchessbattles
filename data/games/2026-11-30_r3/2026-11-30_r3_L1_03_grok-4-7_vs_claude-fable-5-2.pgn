@@ -1,0 +1,18 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r3_L1_03_grok-4-7_vs_claude-fable-5-2"]
+[White "xAI Grok 4.7"]
+[Black "Claude Fable 5.2"]
+[Result "0-1"]
+[WhiteElo "1522"]
+[BlackElo "1584"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. c3
+d6 9. d4 Bg4 10. h3 Bxf3 11. Qxf3 exd4 12. cxd4 Nxd4 13. Qd1 Nxb3 14. axb3 Nd7
+15. Nc3 Bf6 16. Nd5 Be5 17. Be3 Bxb2 18. Rb1 Be5 19. Rc1 c5 20. f4 Bb2 21. Qd2
+Bxc1 22. Qxc1 Re8 23. Qc2 Nf6 24. e5 Nxd5 25. Qd3 Nxe3 26. Rxe3 dxe5 27. fxe5
+Qxd3 28. Rxd3 Rxe5 29. Rd7 Re1+ 30. Kf2 Re6 31. Rc7 Rc6 32. Rxc6 c4 33. bxc4
+bxc4 34. Rxc4 a5 35. Rc8+ Rxc8 36. Ke3 a4 37. Kd4 a3 38. Kd5 a2 39. Kd6 a1=Q
+40. Ke7 Qe5+ 41. Kd7 Rc7+ 42. Kd8 Qe7# 0-1

@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r3_L3_02_claude-haiku-5-5_vs_mistral-large-4"]
+[White "Claude Haiku 5.5"]
+[Black "Mistral Large"]
+[Result "1/2-1/2"]
+[WhiteElo "1423"]
+[BlackElo "1476"]
+[Termination "move_limit"]
+
+1. e4 c5 2. Nf3 Nf6 3. d4 cxd4 4. Nxd4 e5 5. Nb5 d6 6. Nc7+ Qxc7 7. Qxd6 a6 8.
+Qxf6 gxf6 9. Bxa6 b6 10. Nc3 Qc6 11. Nb5 Qb7 12. Bxb7 Na6 13. Bxa6 Kd7 14. O-O
+Ke7 15. Re1 Kd7 16. Re3 Ke7 17. Nc7 Kd8 18. Re1 Kxc7 19. Bc4 Kd7 20. Bxf7 Ke7
+21. Bg8 Rxg8 22. Bf4 h5 23. Bxe5 Kd8 24. Bd6 b5 25. Bb4 h4 26. Ba5+ Ke7 27.
+Bb4+ Kd8 28. Bxf8 Rg5 29. e5 b4 30. exf6 b3 31. f7 bxa2 32. Rxa2 Re5 33. Be7+
+Kc7 34. f8=Q Kd7 35. Qxc8+ Kxc8 36. Rxe5 Rb8 37. Ra8 Rxa8 38. Kf1 Rb8 39. f3
+Kb7 40. Ke2 Kc7 41. Kd3 h3 42. Ke2 hxg2 43. Rg5 g1=Q 44. Rxg1 Kb6 45. Rg6+ Kc7
+46. Bd6+ Kd7 47. Rg7+ Kc6 48. Rg6 Kb7 49. Rg7+ Ka6 50. Ra7+ Kb6 51. Rg7 Ra8 52.
+Rb7+ Kc6 53. Rb8 Ra7 54. Rb6+ Kd7 55. Rb7+ Kxd6 56. Rxa7 Kc5 57. Ra5+ Kd4 58.
+Ra4+ Ke5 59. Ra5+ Kf4 60. Ra4+ Ke5 1/2-1/2

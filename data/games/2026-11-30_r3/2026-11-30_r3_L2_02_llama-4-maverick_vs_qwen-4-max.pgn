@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r3_L2_02_llama-4-maverick_vs_qwen-4-max"]
+[White "Llama 4 Maverick"]
+[Black "Qwen 4 Max"]
+[Result "1-0"]
+[WhiteElo "1491"]
+[BlackElo "1510"]
+[Termination "forfeit_api_error"]
+
+1. e4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. d4 exd4 5. Bc4 Bb4 6. a3 Bxc3+ 7. bxc3 d5 8.
+O-O dxc4 9. Qxd4 Qxd4 10. Re1 Be6 11. cxd4 O-O-O 12. c3 Rd7 13. Be3 Rdd8 14.
+Nd2 Rd7 15. f4 Ng4 16. h3 Nxe3 17. Nf3 Nxg2 18. Kxg2 Na5 19. Red1 f6 20. Rdb1
+Bf7 21. Rxb7 Kxb7 22. a4 Rxd4 23. f5 Rd2+ 24. Kf1 Rc2 25. Nh4 Rxc3 26. Kg2 Rc2+
+27. Kf1 1-0
