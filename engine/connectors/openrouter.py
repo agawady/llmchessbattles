@@ -31,15 +31,17 @@ SAN_PATTERN = re.compile(
     r"\b(O-O-O|O-O|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?)\b"
 )
 
-# Strict reasoning-suppression cascade (ordered cheapest -> minimal -> low).
-# We NEVER omit reasoning on a mandatory-reasoning model to prevent runaway token bills.
+# Uniform medium-reasoning cascade for fair head-to-head competition across all reasoning models.
+# Non-reasoning endpoints automatically fall through to None.
 REASONING_CASCADE: list[Optional[dict[str, Any]]] = [
-    {"enabled": False},
-    {"effort": "minimal", "exclude": True},
+    {"effort": "medium", "exclude": True},
     {"effort": "low", "exclude": True},
-    {"max_tokens": 32, "exclude": True},
-    None,  # Only reached if the endpoint rejects the 'reasoning' field itself (non-reasoning models)
+    {"max_tokens": 512, "exclude": True},
+    None,
 ]
+
+TRANSIENT_HTTP_CODES = {408, 429, 500, 502, 503, 504}
+TRANSIENT_BACKOFF_SECONDS = (3.0, 8.0, 15.0)
 
 
 def extract_move_and_comment(raw_text: str) -> tuple[str, str]:
@@ -85,8 +87,8 @@ class OpenRouterConnector(BaseLLMConnector):
         self,
         api_key: Optional[str] = None,
         base_url: str = "https://openrouter.ai/api/v1/chat/completions",
-        timeout_seconds: int = 45,
-        max_output_tokens: int = 600,
+        timeout_seconds: int = 60,
+        max_output_tokens: int = 2048,
         temperature: float = 0.2,
         site_url: Optional[str] = None,
         site_name: Optional[str] = None,
@@ -166,29 +168,46 @@ class OpenRouterConnector(BaseLLMConnector):
                     headers=headers,
                     method="POST",
                 )
-                try:
-                    with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:
-                        result = json.loads(resp.read().decode("utf-8"))
-                    with self._cache_lock:
-                        self._reasoning_idx_cache[model_id] = idx
-                        self._json_mode_cache[model_id] = jmode
-                    return result
-                except urllib.error.HTTPError as exc:
-                    err_body = exc.read().decode("utf-8", errors="replace")
-                    last_err = RuntimeError(f"OpenRouter HTTP {exc.code}: {err_body[:300]}")
-                    err_lower = err_body.lower()
-                    if exc.code == 400:
-                        # If the error specifically rejects response_format, break inner loop to retry without json_object
-                        if jmode and ("response_format" in err_lower or "json_object" in err_lower):
-                            break
-                        if idx + 1 < len(REASONING_CASCADE):
-                            next_is_none = REASONING_CASCADE[idx + 1] is None
-                            if next_is_none and "mandatory" in err_lower:
-                                break
+                # Retry transient provider errors (429/5xx/timeouts) with exponential backoff
+                action = "raise"
+                for net_attempt in range(len(TRANSIENT_BACKOFF_SECONDS) + 1):
+                    try:
+                        with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:
+                            result = json.loads(resp.read().decode("utf-8"))
+                        with self._cache_lock:
+                            self._reasoning_idx_cache[model_id] = idx
+                            self._json_mode_cache[model_id] = jmode
+                        return result
+                    except urllib.error.HTTPError as exc:
+                        err_body = exc.read().decode("utf-8", errors="replace")
+                        last_err = RuntimeError(f"OpenRouter HTTP {exc.code}: {err_body[:300]}")
+                        if exc.code in TRANSIENT_HTTP_CODES and net_attempt < len(TRANSIENT_BACKOFF_SECONDS):
+                            time.sleep(TRANSIENT_BACKOFF_SECONDS[net_attempt])
                             continue
-                    raise last_err from exc
-                except urllib.error.URLError as exc:
-                    raise RuntimeError(f"OpenRouter network error: {exc.reason}") from exc
+                        if exc.code == 400:
+                            err_lower = err_body.lower()
+                            if jmode and ("response_format" in err_lower or "json_object" in err_lower):
+                                action = "disable_json_mode"
+                                break
+                            if idx + 1 < len(REASONING_CASCADE):
+                                next_is_none = REASONING_CASCADE[idx + 1] is None
+                                if next_is_none and "mandatory" in err_lower:
+                                    raise last_err from exc
+                                action = "next_reasoning"
+                                break
+                        raise last_err from exc
+                    except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+                        last_err = RuntimeError(f"OpenRouter network/timeout error: {exc}")
+                        if net_attempt < len(TRANSIENT_BACKOFF_SECONDS):
+                            time.sleep(TRANSIENT_BACKOFF_SECONDS[net_attempt])
+                            continue
+                        raise last_err from exc
+
+                if action == "disable_json_mode":
+                    break
+                if action == "next_reasoning":
+                    continue
+                raise last_err or RuntimeError("OpenRouter request failed")
 
         raise last_err or RuntimeError("OpenRouter request failed")
 

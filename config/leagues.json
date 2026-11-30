@@ -51,7 +51,7 @@
   },
   "budget": {
     "max_daily_budget_usd": 5.0,
-    "max_match_cost_usd": 0.80
+    "max_match_cost_usd": 1.00
   },
   "stockfish": {
     "enabled": true,

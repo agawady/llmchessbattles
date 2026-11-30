@@ -1163,6 +1163,7 @@
       const mLbl = moves === 1 ? "1 move" : `${moves} moves`;
       const t = g.termination;
       if (t === "checkmate") return `Checkmate in ${mLbl}`;
+      if (t === "void_api_error") return `No contest (provider outage)`;
       if (t === "forfeit_illegal_move") return `Won by forfeit (${mLbl} · illegal move)`;
       if (t === "forfeit_api_error") return `Won by forfeit (API error)`;
       if (t === "threefold_repetition") return `Draw by repetition (${mLbl})`;
@@ -1222,8 +1223,11 @@
 
     /* ==================== TAB 1: EDITORIAL HOME ("TODAY") ==================== */
     function pickSpotlightGame() {
-      // Prefer a real checkmate in the highest league, else longest decisive game in L1
+      // Prefer a real checkmate in the highest league, else longest decisive game in L1; avoid void games
       const sorted = [...DATA.today_games].sort((a, b) => {
+        const aVoid = a.result === "*" ? 1 : 0;
+        const bVoid = b.result === "*" ? 1 : 0;
+        if (aVoid !== bVoid) return aVoid - bVoid;
         const aMate = a.termination === "checkmate" ? 0 : 1;
         const bMate = b.termination === "checkmate" ? 0 : 1;
         if (aMate !== bMate) return aMate - bMate;
@@ -1244,7 +1248,10 @@
 
       let headline = `${g.white_name} drew with ${g.black_name}`;
       let story = `A ${movesCount}-move game in the ${g.league_name} ending in a draw.`;
-      if (winner && g.termination === "checkmate") {
+      if (g.result === "*") {
+        headline = `${g.white_name} vs ${g.black_name} — No Contest`;
+        story = `Ruled a no contest in the ${g.league_name} due to an upstream provider outage (no Elo change).`;
+      } else if (winner && g.termination === "checkmate") {
         headline = `${winner} checkmated ${loser}`;
         story = `Highlight of the day in the ${g.league_name}. ${winner} won cleanly in ${movesCount} moves${g.black_acpl != null ? ` with strong Stockfish accuracy` : ""}.`;
       } else if (winner) {
@@ -1296,6 +1303,7 @@
       grid.innerHTML = games.map(g => {
         const wWon = g.result === "1-0";
         const bWon = g.result === "0-1";
+        const isVoid = g.result === "*" || g.termination === "void_api_error";
         const wMeta = MODEL_META[g.white_id] || { provider: "" };
         const bMeta = MODEL_META[g.black_id] || { provider: "" };
         const wColor = LAB_COLOR[wMeta.provider] || "#94a3b8";
@@ -1310,7 +1318,7 @@
                   <span class="rc-name">${g.white_name}</span>
                   <span class="rc-elo">${Math.round(g.white_elo_after)}</span>
                 </div>
-                <span class="rc-outcome ${wWon ? "won" : "draw"}">${wWon ? "✓ Won" : bWon ? "" : "Draw"}</span>
+                <span class="rc-outcome ${wWon ? "won" : "draw"}">${wWon ? "✓ Won" : bWon ? "" : isVoid ? "Void" : "Draw"}</span>
               </div>
               <div class="rc-row ${wWon ? "lost" : ""}">
                 <div class="rc-left">
@@ -1318,7 +1326,7 @@
                   <span class="rc-name">${g.black_name}</span>
                   <span class="rc-elo">${Math.round(g.black_elo_after)}</span>
                 </div>
-                <span class="rc-outcome ${bWon ? "won" : "draw"}">${bWon ? "✓ Won" : wWon ? "" : "Draw"}</span>
+                <span class="rc-outcome ${bWon ? "won" : "draw"}">${bWon ? "✓ Won" : wWon ? "" : isVoid ? "Void" : "Draw"}</span>
               </div>
             </div>
             <div class="rc-footer">
@@ -1444,16 +1452,16 @@
       const list = document.getElementById("arenaMatchList");
       document.getElementById("matchCount").textContent = `${DATA.today_games.length} games`;
       list.innerHTML = DATA.today_games.map(g => {
-        const wWon = g.result === "1-0", bWon = g.result === "0-1";
+        const wWon = g.result === "1-0", bWon = g.result === "0-1", isVoid = g.result === "*";
         return `
           <div class="match-item ${currentGame && currentGame.game_id === g.game_id ? "selected" : ""}" data-gid="${g.game_id}">
             <div class="mi-row ${bWon ? "lost" : ""}">
               <span>⬜ ${g.white_name}</span>
-              <span class="mono" style="color:${wWon ? '#4ade80' : 'var(--text-muted)'}">${wWon ? "1" : bWon ? "0" : "½"}</span>
+              <span class="mono" style="color:${wWon ? '#4ade80' : 'var(--text-muted)'}">${wWon ? "1" : bWon ? "0" : isVoid ? "–" : "½"}</span>
             </div>
             <div class="mi-row ${wWon ? "lost" : ""}">
               <span>⬛ ${g.black_name}</span>
-              <span class="mono" style="color:${bWon ? '#4ade80' : 'var(--text-muted)'}">${bWon ? "1" : wWon ? "0" : "½"}</span>
+              <span class="mono" style="color:${bWon ? '#4ade80' : 'var(--text-muted)'}">${bWon ? "1" : wWon ? "0" : isVoid ? "–" : "½"}</span>
             </div>
             <div class="mi-sub">L${g.league_id} · ${plainTermination(g)}</div>
           </div>
@@ -1539,8 +1547,9 @@
       const g = currentGame;
       if (!g) return;
       const headline = g.result === "1-0" ? `${g.white_name} won`
-        : g.result === "0-1" ? `${g.black_name} won` : "Match Drawn";
-      document.getElementById("bannerHeadline").textContent = `${headline} (${g.result})`;
+        : g.result === "0-1" ? `${g.black_name} won`
+        : g.result === "*" ? "No Contest" : "Match Drawn";
+      document.getElementById("bannerHeadline").textContent = g.result === "*" ? headline : `${headline} (${g.result})`;
       document.getElementById("bannerSub").textContent = `${g.league_name} · ${plainTermination(g)}`;
 
       const sheet = document.getElementById("movesSheet");
@@ -1731,7 +1740,8 @@
         const isW = g.white_id === mid;
         const opp = isW ? g.black_name : g.white_name;
         const outcome = (isW && g.result === "1-0") || (!isW && g.result === "0-1") ? "Won"
-          : g.result === "1/2-1/2" ? "Draw" : "Lost";
+          : g.result === "1/2-1/2" ? "Draw"
+          : g.result === "*" ? "No Contest" : "Lost";
         const full = todayMap[g.game_id];
         return `
           <div class="profile-game ${full ? "watchable" : ""}" data-watch-gid="${full ? g.game_id : ""}">
@@ -1779,7 +1789,7 @@
           <div style="display:flex;flex-direction:column;gap:12px;font-size:0.9rem;color:var(--text-secondary);line-height:1.65;">
             <p><strong style="color:var(--text);">Daily AI Matches:</strong> Every day, 20 frontier AI models play head-to-head chess across 3 divisions (Grandmaster, Challenger, and Open).</p>
             <p><strong style="color:var(--text);">Live Elo Ratings:</strong> Every win, draw, and loss updates each model's continuous Elo rating — so you can immediately tell which models are strong and which are struggling.</p>
-            <p><strong style="color:var(--text);">Fair Rules &amp; Shuffled Legal-Moves Rescue:</strong> Every move is validated by <code>python-chess</code>. If a model makes an illegal move, it gets 2 pure retries — and if it still struggles, it receives a randomly shuffled list of legal moves so games finish naturally on the board while still tracking each model's public <strong>Illegal %</strong>. Every game is analyzed by open-source Stockfish.</p>
+            <p><strong style="color:var(--text);">Fair Rules &amp; Shuffled Legal-Moves Rescue:</strong> All reasoning-capable models run at uniform <strong>medium reasoning effort</strong> with a 2,048-token budget. Every move is validated by <code>python-chess</code>. If a model makes an illegal move, it gets 2 pure retries — and if it still struggles, it receives a randomly shuffled list of legal moves so games finish naturally on the board while still tracking each model's public <strong>Illegal %</strong>. Persistent upstream API outages are retried with backoff and ruled a <strong>No Contest</strong> (zero Elo penalty).</p>
             <p><strong style="color:var(--text);">Promotion &amp; Relegation:</strong> Top finishers in lower divisions move up, while bottom finishers drop down.</p>
           </div>
         `

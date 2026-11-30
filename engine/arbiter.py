@@ -211,8 +211,8 @@ def play_match(
 
         if chosen_move is None:
             if api_failures >= total_attempts:
-                result = "0-1" if is_white else "1-0"
-                termination = "forfeit_api_error"
+                result = "*"
+                termination = "void_api_error"
                 break
             # Emergency fallback: keep the game alive with a random legal move while illegal count stays recorded
             legal_pool = list(board.legal_moves)
@@ -264,7 +264,7 @@ def play_match(
                 black_illegal=black_illegal,
             )
 
-    if result == "*":
+    if result == "*" and termination == "in_progress":
         outcome = board.outcome(claim_draw=True)
         if outcome is not None:
             result = outcome.result()

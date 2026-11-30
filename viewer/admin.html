@@ -448,7 +448,8 @@
       const wall = document.getElementById("wallGrid");
       wall.innerHTML = (LIVE.games || []).map(g => {
         const stCls = g.status === "playing" ? "pill-playing" : g.status === "done" ? "pill-done" : "pill-queued";
-        const stTxt = g.status === "playing" ? "● LIVE" : g.status === "done" ? `${g.result} ${g.termination}` : "Queued";
+        const isVoid = g.result === "*" || g.termination === "void_api_error";
+        const stTxt = g.status === "playing" ? "● LIVE" : g.status === "done" ? (isVoid ? "Void (API outage)" : `${g.result} ${g.termination}`) : "Queued";
         const costWarn = g.cost_usd >= (LIVE.max_match_cost_usd || 0.4) * 0.7 ? "color:#fbbf24;font-weight:700;" : "";
         return `
           <div class="board-card ${g.status}" data-gid="${g.game_id}">

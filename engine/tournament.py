@@ -157,7 +157,12 @@ class TournamentManager:
                 for k, v in raw.items()
                 if k not in ("illegal_rate_pct", "cost_per_100_moves_usd")
             }
-            out[mid] = ModelStanding(**cleaned)
+            st = ModelStanding(**cleaned)
+            cfg = self.models_by_id[mid]
+            st.name = cfg.name
+            st.provider = cfg.provider
+            st.openrouter_id = cfg.openrouter_id
+            out[mid] = st
         for m in self.model_configs:
             if m.id not in out:
                 out[m.id] = ModelStanding(
@@ -357,16 +362,21 @@ class TournamentManager:
             white_st = standings_map[game.white_id]
             black_st = standings_map[game.black_id]
 
-            new_w_elo, new_b_elo = calculate_elo(
-                white_st.elo, black_st.elo, game.result, k_factor=k_factor
-            )
-            game.white_elo_after = new_w_elo
-            game.black_elo_after = new_b_elo
-            white_st.elo = new_w_elo
-            black_st.elo = new_b_elo
+            if game.termination == "void_api_error" or game.result == "*":
+                # Upstream API outage: mark as No-Contest with zero Elo/W-D-L penalty
+                game.white_elo_after = white_st.elo
+                game.black_elo_after = black_st.elo
+            else:
+                new_w_elo, new_b_elo = calculate_elo(
+                    white_st.elo, black_st.elo, game.result, k_factor=k_factor
+                )
+                game.white_elo_after = new_w_elo
+                game.black_elo_after = new_b_elo
+                white_st.elo = new_w_elo
+                black_st.elo = new_b_elo
 
-            self._apply_game_to_standings(white_st, black_st, game, scoring)
-            new_recent_pairs.append(sorted([white_st.id, black_st.id]))
+                self._apply_game_to_standings(white_st, black_st, game, scoring)
+                new_recent_pairs.append(sorted([white_st.id, black_st.id]))
 
             (day_games_dir / f"{game.game_id}.pgn").write_text(game.pgn + "\n", encoding="utf-8")
             (day_games_dir / f"{game.game_id}.json").write_text(
@@ -389,7 +399,8 @@ class TournamentManager:
         should_promote = (promo_mode == "daily") or (
             promo_mode == "cycle" and matchday % cycle_days == 0
         )
-        if should_promote and not budget_halted and len(daily_games) == len(scheduled):
+        completed_non_void = sum(1 for g in daily_games if g.result != "*" and g.termination != "void_api_error")
+        if should_promote and not budget_halted and len(daily_games) == len(scheduled) and completed_non_void > 0:
             promotions_today = self._apply_promotions(
                 standings_map=standings_map,
                 date_str=date_str,
