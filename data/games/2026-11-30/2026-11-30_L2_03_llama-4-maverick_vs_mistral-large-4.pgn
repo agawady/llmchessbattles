@@ -4,18 +4,9 @@
 [Round "2026-11-30_L2_03_llama-4-maverick_vs_mistral-large-4"]
 [White "Llama 4 Maverick"]
 [Black "Mistral Large 4"]
-[Result "1/2-1/2"]
+[Result "1-0"]
 [WhiteElo "1490"]
 [BlackElo "1495"]
-[Termination "move_limit"]
+[Termination "forfeit_illegal_move"]
 
-1. e4 Nf6 2. e5 Nh5 3. Nh3 d5 4. Qxh5 Bxh3 5. gxh3 d4 6. Bb5+ c6 7. Qg5 cxb5 8.
-Qh5 Qd5 9. Qe2 Qxh1+ 10. Qf1 Qxf1+ 11. Kxf1 Kd8 12. Ke2 d3+ 13. Kf1 dxc2 14. d4
-cxb1=Q 15. d5 Qxa1 16. Kg2 Rg8 17. Kg3 Kc7 18. f4 Qxc1 19. Kh4 Qe1+ 20. Kh5
-Qe2+ 21. Kg5 Qh5+ 22. Kxh5 g6+ 23. Kg4 f5+ 24. exf6 Rg7 25. a4 b6 26. fxg7 bxa4
-27. gxf8=N h5+ 28. Kf3 e5 29. fxe5 Kd8 30. b3 h4 31. bxa4 Ke7 32. Ke2 Na6 33.
-Nh7 Rh8 34. d6+ Ke8 35. Nf6+ Kf7 36. Ne4 Rg8 37. Ng5+ Kf8 38. Nh7+ Ke8 39. Nf6+
-Kf8 40. Nxg8 Ke8 41. Nf6+ Kf8 42. Kd2 Kg7 43. Ne8+ Kh8 44. Nf6 Kg7 45. Ne8+ Kh8
-46. Kd3 Nc5+ 47. Ke3 Kg8 48. Nf6+ Kf7 49. e6+ Nxe6 50. Nd5 Kf8 51. Ke2 Kg8 52.
-Nf6+ Kh8 53. Nd5 Kg8 54. Ne7+ Kf8 55. Nxg6+ Ke8 56. Nxh4 Nf4+ 57. Ke3 Nd5+ 58.
-Ke4 Nf6+ 59. Kf4 Nd5+ 60. Ke5 Kd8 1/2-1/2
+1. e4 1-0

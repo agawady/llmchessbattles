@@ -4,18 +4,9 @@
 [Round "2026-11-30_L3_04_gemma-4-31b_vs_command-a-plus"]
 [White "Gemma 4 31B"]
 [Black "Command A Plus"]
-[Result "1/2-1/2"]
+[Result "1-0"]
 [WhiteElo "1400"]
 [BlackElo "1395"]
-[Termination "move_limit"]
+[Termination "forfeit_illegal_move"]
 
-1. e4 e5 2. Ne2 Qh4 3. b3 Qxh2 4. f4 Qxh1 5. fxe5 a5 6. d4 Qxf1+ 7. Kd2 Qxd1+
-8. Ke3 Qxc1+ 9. Nxc1 Bd6 10. exd6 cxd6 11. d5 Nf6 12. Kd4 Nc6+ 13. dxc6 Rg8 14.
-c7 Rh8 15. Ke3 Nd5+ 16. exd5 Rg8 17. Ke4 f5+ 18. Kd4 Rh8 19. Kc4 b6 20. Kd4 h6
-21. Kc4 Rg8 22. Kd4 Rh8 23. g3 Kf7 24. b4 b5 25. bxa5 Rf8 26. Ne2 Rxa5 27. Ke3
-Re8+ 28. Kd4 Re4+ 29. Kc3 Rxe2 30. Kd4 b4 31. Kc4 Rxc2+ 32. Kd4 Rxd5+ 33. Kxd5
-Bb7+ 34. Kd4 Rc4+ 35. Kd3 f4 36. c8=R fxg3 37. Rxc4 Be4+ 38. Rxe4 d5 39. Rh4
-Kg6 40. Rxh6+ Kg5 41. Rg6+ Kh5 42. Rh6+ Kg5 43. Nd2 g2 44. Rd1 g1=R 45. Re1
-gxh6 46. Ra1 b3 47. Rxg1+ Kh5 48. Rg5+ hxg5 49. Kd4 bxa2 50. Ke5 Kg4 51. Kd4
-a1=Q+ 52. Ke3 Qc3+ 53. Ke2 Qc4+ 54. Nxc4 d4 55. Ne5+ Kh5 56. Nxd7 g4 57. Nf6+
-Kh6 58. Nxg4+ Kg6 59. Ne3 dxe3 60. Kf1 e2+ 1/2-1/2
+1. e4 e5 2. Nf3 d5 3. exd5 c5 4. d4 1-0
