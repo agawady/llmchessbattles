@@ -47,7 +47,7 @@ jobs:
         env:
           LLM_MODE: ${{ github.event.inputs.mode || 'openrouter' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          MAX_DAILY_BUDGET_USD: "3.00"
+          MAX_DAILY_BUDGET_USD: "1.00"
           STOCKFISH_PATH: "/usr/games/stockfish"
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}

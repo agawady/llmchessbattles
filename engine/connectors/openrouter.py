@@ -123,6 +123,40 @@ class OpenRouterConnector(BaseLLMConnector):
             lines.append(f"ERROR: {retry_error}. Return a valid legal move in UCI JSON.")
         return "\n".join(lines)
 
+    def _post_chat(self, payload: dict[str, Any]) -> dict[str, Any]:
+        headers = {
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json",
+            "HTTP-Referer": self.site_url,
+            "X-Title": self.site_name,
+        }
+        attempts = [payload]
+        if "reasoning" in payload:
+            fallback = {k: v for k, v in payload.items() if k != "reasoning"}
+            attempts.append(fallback)
+
+        last_err: Optional[Exception] = None
+        for idx, body_dict in enumerate(attempts):
+            req = urllib.request.Request(
+                self.base_url,
+                data=json.dumps(body_dict).encode("utf-8"),
+                headers=headers,
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:
+                    return json.loads(resp.read().decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                err_body = exc.read().decode("utf-8", errors="replace")
+                last_err = RuntimeError(f"OpenRouter HTTP {exc.code}: {err_body[:300]}")
+                # Retry without reasoning parameter if a provider rejects effort="none"
+                if exc.code == 400 and idx == 0 and len(attempts) > 1:
+                    continue
+                raise last_err from exc
+            except urllib.error.URLError as exc:
+                raise RuntimeError(f"OpenRouter network error: {exc.reason}") from exc
+        raise last_err or RuntimeError("OpenRouter request failed")
+
     def request_move(
         self,
         model: ModelConfig,
@@ -152,37 +186,19 @@ class OpenRouterConnector(BaseLLMConnector):
             ],
             "temperature": self.temperature,
             "max_tokens": self.max_output_tokens,
+            # Prevent expensive runaway thinking/reasoning token spikes
+            "reasoning": {"effort": "none", "exclude": True},
         }
 
-        body = json.dumps(payload).encode("utf-8")
-        req = urllib.request.Request(
-            self.base_url,
-            data=body,
-            headers={
-                "Authorization": f"Bearer {self.api_key}",
-                "Content-Type": "application/json",
-                "HTTP-Referer": self.site_url,
-                "X-Title": self.site_name,
-            },
-            method="POST",
-        )
-
         t0 = time.perf_counter()
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:
-                raw_json = json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            err_body = exc.read().decode("utf-8", errors="replace")
-            raise RuntimeError(f"OpenRouter HTTP {exc.code}: {err_body[:300]}") from exc
-        except urllib.error.URLError as exc:
-            raise RuntimeError(f"OpenRouter network error: {exc.reason}") from exc
+        raw_json = self._post_chat(payload)
         latency_ms = int((time.perf_counter() - t0) * 1000)
 
         choices = raw_json.get("choices", [])
         raw_text = ""
         if choices:
-            message = choices[0].get("message", {})
-            raw_text = str(message.get("content") or "").strip()
+            message = choices[0].get("message", {}) or {}
+            raw_text = str(message.get("content") or message.get("reasoning") or "").strip()
 
         usage = raw_json.get("usage", {}) or {}
         prompt_tokens = int(usage.get("prompt_tokens", 0) or 0)
