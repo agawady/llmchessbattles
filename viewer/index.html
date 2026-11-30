@@ -6,13 +6,13 @@
   <title>LLM Chess Battles — Daily AI Chess Arena</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0a0e14;
-      --bg-elevated: #111620;
-      --bg-card: #161c28;
-      --bg-hover: #1d2535;
+      --bg: #090d13;
+      --bg-elevated: #101620;
+      --bg-card: #151c28;
+      --bg-hover: #1c2535;
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
       --text: #f1f5f9;
@@ -24,9 +24,12 @@
       --gold-soft: rgba(245, 158, 11, 0.14);
       --danger: #ef4444;
       --danger-soft: rgba(239, 68, 68, 0.14);
-      --info: #38bdf8;
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
+      --violet: #a855f7;
+      --violet-soft: rgba(168, 85, 247, 0.15);
 
-      /* Default board theme: Classic Tournament Green (Chess.com style) */
+      /* Default board theme: Classic Tournament Green */
       --sq-light: #eeeed2;
       --sq-dark: #769656;
       --sq-hl-light: #f6f669;
@@ -55,29 +58,39 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* Sleek custom scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.24); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.42); }
+
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top center, #121a29 0%, var(--bg) 48%);
+      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16, 185, 129, 0.08), transparent 60%),
+                  radial-gradient(circle at top center, #121a28 0%, var(--bg) 52%);
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Navigation Bar */
+    button { font-family: inherit; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+
+    /* ==================== TOP NAVIGATION ==================== */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(10, 14, 20, 0.86);
-      backdrop-filter: blur(14px);
+      background: rgba(9, 13, 19, 0.88);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
-      max-width: 1380px;
+      max-width: 1400px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 10px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -88,7 +101,8 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
+      cursor: pointer;
     }
 
     .brand-logo {
@@ -99,28 +113,23 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.32);
       flex-shrink: 0;
     }
-    .brand-logo svg { width: 24px; height: 24px; }
+    .brand-logo svg { width: 23px; height: 23px; }
 
     .brand-title {
-      font-size: 1.08rem;
+      font-size: 1.04rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       display: flex;
       align-items: center;
       gap: 8px;
     }
-
-    .brand-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
+    .brand-sub { font-size: 0.74rem; color: var(--text-muted); font-weight: 500; }
 
     .mode-badge {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -129,6 +138,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
     }
     .mode-badge.demo {
       background: var(--gold-soft);
@@ -140,19 +150,14 @@
       color: #34d399;
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
-    .mode-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
+    .mode-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
     .nav-tabs {
       display: inline-flex;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       padding: 4px;
-      border-radius: 10px;
+      border-radius: 11px;
       gap: 4px;
     }
 
@@ -160,26 +165,29 @@
       background: transparent;
       color: var(--text-secondary);
       border: none;
-      padding: 7px 14px;
-      border-radius: 7px;
+      padding: 7px 15px;
+      border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.84rem;
-      font-family: inherit;
+      font-size: 0.83rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       transition: all 0.15s ease;
     }
+    .tab-btn svg { width: 15px; height: 15px; opacity: 0.75; }
     .tab-btn:hover { color: var(--text); }
     .tab-btn.active {
       background: var(--bg-card);
       color: var(--text);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), inset 0 0 0 1px var(--border-strong);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.38), inset 0 0 0 1px var(--border-strong);
     }
+    .tab-btn.active svg { opacity: 1; color: var(--accent); }
 
-    .top-stats {
+    .top-right {
       display: flex;
       align-items: center;
       gap: 14px;
-      font-size: 0.8rem;
     }
     .top-stat {
       display: flex;
@@ -187,85 +195,110 @@
       align-items: flex-end;
     }
     .top-stat .k {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
     }
     .top-stat .v {
+      font-size: 0.8rem;
       font-weight: 700;
       font-family: "JetBrains Mono", monospace;
-      color: var(--text);
     }
 
-    /* Main Container */
+    .help-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .help-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--bg-hover); }
+
+    /* ==================== MAIN CONTAINER & SUMMARY STRIP ==================== */
     .container {
-      max-width: 1380px;
+      max-width: 1400px;
       margin: 0 auto;
-      padding: 20px 24px 40px;
+      padding: 16px 24px 40px;
     }
 
-    .panel { display: none; }
+    .panel { display: none; animation: fadeIn 0.18s ease; }
     .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 
-    /* Promotion ticker */
-    .ticker {
+    .pulse-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 980px) { .pulse-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { .pulse-strip { grid-template-columns: 1fr; } }
+
+    .pulse-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 16px;
-      margin-bottom: 18px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.82rem;
+      transition: border-color 0.15s, background 0.15s;
     }
-    .ticker-label {
-      color: var(--text-muted);
-      font-weight: 700;
+    .pulse-card.clickable { cursor: pointer; }
+    .pulse-card.clickable:hover { border-color: var(--border-strong); background: var(--bg-card); }
+    .pulse-k {
+      font-size: 0.68rem;
       text-transform: uppercase;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .pulse-v {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pulse-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 1px;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
+      gap: 4px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.71rem;
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
     }
     .pill-up { background: var(--accent-soft); color: #34d399; }
     .pill-down { background: var(--danger-soft); color: #f87171; }
-    .pill-league-1 { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
-    .pill-league-2 { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
-    .pill-league-3 { background: rgba(168, 85, 247, 0.16); color: #c084fc; }
+    .pill-neutral { background: rgba(148, 163, 184, 0.14); color: var(--text-secondary); }
+    .pill-league-1 { background: var(--gold-soft); color: #fbbf24; }
+    .pill-league-2 { background: var(--sky-soft); color: #38bdf8; }
+    .pill-league-3 { background: var(--violet-soft); color: #c084fc; }
 
-    /* Arena 3-Column Layout */
-    .arena-layout {
-      display: grid;
-      grid-template-columns: 310px minmax(340px, 560px) minmax(290px, 1fr);
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 1180px) {
-      .arena-layout {
-        grid-template-columns: 270px minmax(320px, 1fr);
-      }
-      .ledger-col { grid-column: 1 / -1; }
-    }
-    @media (max-width: 820px) {
-      .arena-layout { grid-template-columns: 1fr; }
-      .topbar-inner { padding: 12px 16px; }
-      .container { padding: 14px 14px 32px; }
-    }
-
+    /* ==================== SHARED CARDS ==================== */
     .card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
@@ -274,34 +307,76 @@
     }
 
     .card-header {
-      padding: 13px 16px;
+      padding: 12px 15px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
+    .card-title { font-size: 0.87rem; font-weight: 700; letter-spacing: -0.01em; }
+    .card-sub { font-size: 0.74rem; color: var(--text-muted); font-family: "JetBrains Mono", monospace; }
 
-    .card-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+    /* ==================== TAB 1: ARENA 3-COLUMN LAYOUT ==================== */
+    .arena-layout {
+      display: grid;
+      grid-template-columns: 300px minmax(340px, 560px) minmax(300px, 1fr);
+      gap: 18px;
+      align-items: start;
     }
 
-    .card-sub {
-      font-size: 0.76rem;
+    @media (max-width: 1180px) {
+      .arena-layout { grid-template-columns: 270px minmax(320px, 1fr); }
+      .ledger-col { grid-column: 1 / -1; }
+    }
+    @media (max-width: 860px) {
+      .arena-layout { grid-template-columns: 1fr; }
+      .board-stage { order: -1; }
+      .topbar-inner { padding: 10px 14px; }
+      .container { padding: 12px 14px 32px; }
+      .top-stat.hide-sm { display: none; }
+    }
+
+    /* Left Sidebar: Search + Filters + Match List */
+    .sidebar-controls {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      width: 14px;
+      height: 14px;
       color: var(--text-muted);
-      font-family: "JetBrains Mono", monospace;
+      pointer-events: none;
     }
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px 7px 31px;
+      color: var(--text);
+      font-size: 0.8rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus { border-color: var(--accent); }
 
-    .card-body { padding: 14px; }
-
-    /* Match List Sidebar */
     .filter-bar {
       display: flex;
-      gap: 6px;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
+      gap: 5px;
       flex-wrap: wrap;
     }
 
@@ -309,47 +384,43 @@
       background: var(--bg-card);
       color: var(--text-secondary);
       border: 1px solid var(--border);
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 7px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      font-family: inherit;
-      transition: all 0.15s;
+      transition: all 0.14s;
     }
     .filter-chip:hover { color: var(--text); border-color: var(--border-strong); }
     .filter-chip.active {
       background: var(--text);
-      color: #0a0e14;
+      color: #090d13;
       border-color: var(--text);
     }
 
     .match-list {
-      max-height: 610px;
+      max-height: 590px;
       overflow-y: auto;
       padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .match-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
-    .match-card:hover {
-      background: var(--bg-hover);
-      border-color: var(--border-strong);
-    }
+    .match-card:hover { background: var(--bg-hover); border-color: var(--border-strong); transform: translateY(-1px); }
     .match-card.selected {
       background: rgba(16, 185, 129, 0.08);
       border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.32);
     }
 
     .match-card-top {
@@ -357,25 +428,28 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
-      font-size: 0.72rem;
+      margin-bottom: 7px;
+      font-size: 0.7rem;
       color: var(--text-muted);
     }
-    .match-card-top .mono {
+    .match-term-tag {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       min-width: 0;
+      text-transform: capitalize;
     }
+    .match-term-tag.decisive { color: #34d399; font-weight: 600; }
 
     .match-player-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       padding: 2px 0;
     }
+    .match-player-row.loser { opacity: 0.58; }
 
     .player-name-wrap {
       display: flex;
@@ -401,36 +475,40 @@
 
     .score-chip {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       color: var(--text-secondary);
+      min-width: 18px;
+      text-align: right;
     }
     .score-chip.win { color: #34d399; }
 
-    /* Center Chessboard Column */
+    /* Center Column: Board + Player Plates + Scrubber + Controls */
     .board-stage {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .player-plate {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 10px 14px;
+      padding: 9px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .player-plate:hover { border-color: var(--border-strong); background: var(--bg-card); }
+    .player-plate.active-turn {
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: inset 3px 0 0 var(--accent);
     }
 
-    .plate-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .plate-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .provider-avatar {
       width: 32px;
@@ -440,33 +518,29 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: #fff;
       flex-shrink: 0;
-      letter-spacing: -0.02em;
     }
 
     .plate-name {
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      flex-wrap: wrap;
     }
     .plate-meta {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-secondary);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       margin-top: 1px;
     }
 
-    .elo-delta {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.74rem;
-      font-weight: 600;
-    }
+    .elo-delta { font-family: "JetBrains Mono", monospace; font-size: 0.73rem; font-weight: 600; }
     .elo-delta.pos { color: #34d399; }
     .elo-delta.neg { color: #f87171; }
     .elo-delta.flat { color: var(--text-muted); }
@@ -474,10 +548,8 @@
     .captured-row {
       display: flex;
       align-items: center;
-      gap: 2px;
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      font-family: "JetBrains Mono", monospace;
+      gap: 1px;
+      flex-shrink: 0;
     }
     .captured-mini {
       width: 16px;
@@ -488,10 +560,15 @@
     }
     .captured-mini svg { width: 100%; height: 100%; }
     .mat-adv {
-      margin-left: 6px;
+      margin-left: 7px;
+      font-family: "JetBrains Mono", monospace;
       font-weight: 700;
       color: var(--text);
       font-size: 0.74rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
     }
 
     .board-and-eval {
@@ -500,11 +577,11 @@
       align-items: stretch;
     }
 
-    /* Pro Eval Bar */
+    /* Eval Bar */
     .eval-bar {
       width: 32px;
       border-radius: 8px;
-      background: #232834;
+      background: #232936;
       border: 1px solid var(--border-strong);
       overflow: hidden;
       position: relative;
@@ -519,7 +596,7 @@
       background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
       width: 100%;
       height: 50%;
-      transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .eval-score {
@@ -536,11 +613,8 @@
     .eval-score.top { top: 2px; color: #f8fafc; }
     .eval-score.bottom { bottom: 2px; color: #0f172a; }
 
-    /* PERFECT 8x8 CHESSBOARD GRID — Guaranteed identical square sizes */
-    .board-frame {
-      flex: 1;
-      min-width: 0;
-    }
+    /* Perfect Uniform 8x8 Chessboard (User Loves This!) */
+    .board-frame { flex: 1; min-width: 0; }
 
     .chessboard {
       display: grid;
@@ -585,133 +659,165 @@
       line-height: 1;
       pointer-events: none;
       z-index: 1;
-      font-family: "Inter", sans-serif;
     }
     .sq.light .coord { color: var(--coord-on-light); }
     .sq.dark .coord { color: var(--coord-on-dark); }
     .coord-rank { top: 3px; left: 4px; }
     .coord-file { bottom: 3px; right: 4px; }
 
-    /* Controls Toolbar */
-    .controls-bar {
+    /* Timeline Scrubber + Playback Controls */
+    .controls-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 8px 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .move-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      min-width: 92px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    input[type="range"].ply-slider {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      background: #242e3f;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].ply-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #090d13;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+      cursor: pointer;
+    }
+
+    .controls-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
     }
-
-    .ctrl-group {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .ctrl-group { display: flex; align-items: center; gap: 5px; }
 
     .icon-btn {
       background: var(--bg-card);
       color: var(--text-secondary);
       border: 1px solid var(--border);
-      height: 34px;
-      min-width: 36px;
-      padding: 0 10px;
+      height: 32px;
+      min-width: 34px;
+      padding: 0 9px;
       border-radius: 8px;
       cursor: pointer;
-      font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
-    .icon-btn:hover {
-      background: var(--bg-hover);
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
+    .icon-btn:hover { background: var(--bg-hover); color: var(--text); border-color: var(--border-strong); }
     .icon-btn.primary {
       background: var(--accent);
       color: #052e16;
       border-color: var(--accent);
       font-weight: 700;
-      padding: 0 14px;
+      padding: 0 13px;
     }
-    .icon-btn.primary:hover {
-      background: #34d399;
-      border-color: #34d399;
-      color: #052e16;
-    }
+    .icon-btn.primary:hover { background: #34d399; border-color: #34d399; color: #052e16; }
 
-    .theme-dots {
-      display: inline-flex;
-      gap: 6px;
-      align-items: center;
-      padding: 0 4px;
-    }
+    .theme-dots { display: inline-flex; gap: 6px; align-items: center; padding: 0 4px; }
     .theme-dot {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
       cursor: pointer;
       border: 2px solid transparent;
-      transition: transform 0.15s;
+      transition: transform 0.14s;
     }
-    .theme-dot:hover { transform: scale(1.12); }
+    .theme-dot:hover { transform: scale(1.14); }
     .theme-dot.active { border-color: #fff; }
     .theme-dot.green { background: linear-gradient(135deg, #eeeed2 50%, #769656 50%); }
     .theme-dot.walnut { background: linear-gradient(135deg, #f0d9b5 50%, #b58863 50%); }
     .theme-dot.slate { background: linear-gradient(135deg, #dee3e6 50%, #788a9a 50%); }
 
-    /* Right Move Ledger Column */
+    /* Right Column: Move Ledger + Head-to-Head Stats */
     .result-banner {
-      padding: 12px 16px;
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.06));
+      padding: 13px 15px;
+      background: linear-gradient(100deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.05));
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .result-headline { font-size: 0.92rem; font-weight: 700; line-height: 1.3; }
+    .result-sub { font-size: 0.74rem; color: var(--text-secondary); margin-top: 2px; text-transform: capitalize; }
+    .result-score-box {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .moves-header {
+      padding: 8px 14px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-    }
-    .result-score {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .result-term {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      text-transform: capitalize;
+      font-size: 0.73rem;
+      color: var(--text-muted);
     }
 
     .moves-sheet {
-      max-height: 360px;
+      height: 338px;
       overflow-y: auto;
-      padding: 8px;
+      padding: 6px 8px;
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
     }
 
     .move-row {
       display: grid;
-      grid-template-columns: 38px 1fr 1fr;
+      grid-template-columns: 36px 1fr 1fr;
       gap: 4px;
-      padding: 2px 4px;
+      padding: 2px 3px;
       border-radius: 6px;
     }
     .move-row:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
-
-    .move-num {
-      color: var(--text-muted);
-      text-align: right;
-      padding: 4px 6px 4px 0;
-      font-size: 0.76rem;
-    }
+    .move-num { color: var(--text-muted); text-align: right; padding: 4px 5px 4px 0; font-size: 0.74rem; }
 
     .move-cell {
       padding: 4px 8px;
@@ -724,43 +830,49 @@
       align-items: center;
     }
     .move-cell:hover { background: var(--bg-hover); }
-    .move-cell.active {
-      background: var(--accent);
-      color: #052e16;
+    .move-cell.active { background: var(--accent); color: #052e16; font-weight: 700; }
+    .move-eval { font-size: 0.67rem; opacity: 0.65; }
+
+    /* Head-to-Head Telemetry Table */
+    .h2h-wrap {
+      border-top: 1px solid var(--border);
+      padding: 12px 14px 14px;
+    }
+    .h2h-table { width: 100%; border-collapse: collapse; font-size: 0.77rem; }
+    .h2h-table th {
+      color: var(--text-muted);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 6px 7px;
+      border-bottom: 1px solid var(--border);
       font-weight: 700;
     }
-    .move-eval {
-      font-size: 0.68rem;
-      opacity: 0.65;
+    .h2h-table td {
+      padding: 6px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      font-family: "JetBrains Mono", monospace;
     }
+    .h2h-table td:first-child {
+      font-family: "Inter", sans-serif;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .h2h-table td:not(:first-child), .h2h-table th:not(:first-child) { text-align: right; }
 
-    .telemetry-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .ledger-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 8px;
-      padding: 12px 14px 14px;
+      margin-top: 10px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
-    }
-    .tele-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 10px;
-    }
-    .tele-item .k {
-      font-size: 0.69rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
-    .tele-item .v {
-      font-size: 0.85rem;
-      font-weight: 700;
-      font-family: "JetBrains Mono", monospace;
-      margin-top: 2px;
-    }
 
-    /* Leagues & Standings */
+    /* ==================== TAB 2: LEAGUES & STANDINGS ==================== */
     .leagues-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
@@ -768,31 +880,37 @@
       margin-bottom: 22px;
     }
 
+    .league-card-1 { border-top: 2px solid var(--gold); }
+    .league-card-2 { border-top: 2px solid var(--sky); }
+    .league-card-3 { border-top: 2px solid var(--violet); }
+
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-    th, td {
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    table.data-table th, table.data-table td {
       padding: 9px 10px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
-    th {
+    table.data-table th {
       color: var(--text-muted);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       background: rgba(255, 255, 255, 0.015);
+      white-space: nowrap;
     }
-    tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+    table.data-table th.sortable { cursor: pointer; user-select: none; }
+    table.data-table th.sortable:hover { color: var(--text); }
+    table.data-table tbody tr { cursor: pointer; transition: background 0.12s; }
+    table.data-table tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
     tr.zone-promote td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
     tr.zone-relegate td:first-child { box-shadow: inset 3px 0 0 var(--danger); }
 
-    .mono { font-family: "JetBrains Mono", monospace; }
-
     .wdl-bar {
       display: flex;
-      height: 6px;
-      width: 72px;
+      height: 5px;
+      width: 68px;
       border-radius: 999px;
       overflow: hidden;
       background: #1e293b;
@@ -802,51 +920,159 @@
     .wdl-d { background: #64748b; }
     .wdl-l { background: #ef4444; }
 
-    /* Elo Chart */
+    .toolbar-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ==================== TAB 3: ELO ANALYTICS ==================== */
     .chart-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px 20px;
       margin-bottom: 20px;
+      position: relative;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.76rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      display: none;
+      z-index: 20;
+      min-width: 190px;
+    }
+    .chart-tooltip-date {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+    .chart-tooltip-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 2px 0;
     }
 
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 16px;
+      gap: 8px 12px;
       margin-top: 14px;
       padding-top: 12px;
       border-top: 1px solid var(--border);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
     }
     .legend-item {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       color: var(--text-secondary);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s;
     }
-    .legend-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-    }
+    .legend-item:hover { border-color: var(--border-strong); color: var(--text); }
+    .legend-item.dimmed { opacity: 0.32; }
+    .legend-item.focused { border-color: var(--text); color: var(--text); }
+    .legend-dot { width: 9px; height: 9px; border-radius: 3px; }
 
-    .zone-legend {
-      display: flex;
-      gap: 14px;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      padding: 10px 14px;
-      border-top: 1px solid var(--border);
+    /* ==================== MODAL (Model Profile & How It Works) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 12, 0.74);
+      backdrop-filter: blur(6px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
-    .zone-key { display: inline-flex; align-items: center; gap: 6px; }
-    .zone-swatch { width: 10px; height: 10px; border-radius: 2px; }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-body { padding: 18px 20px; }
+    .modal-close {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .modal-close:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    @media (max-width: 500px) { .profile-stats { grid-template-columns: repeat(2, 1fr); } }
+    .pstat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .pstat .k { font-size: 0.68rem; text-transform: uppercase; color: var(--text-muted); }
+    .pstat .v { font-size: 1rem; font-weight: 800; font-family: "JetBrains Mono", monospace; margin-top: 2px; }
+
+    .profile-game-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 7px;
+      font-size: 0.82rem;
+    }
+    .profile-game-item.watchable { cursor: pointer; }
+    .profile-game-item.watchable:hover { border-color: var(--accent); background: var(--bg-hover); }
 
     footer {
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       margin-top: 32px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
@@ -856,7 +1082,7 @@
 <body data-theme="green">
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
+      <div class="brand" id="brandHome" title="Return to Arena">
         <div class="brand-logo" aria-hidden="true">
           <svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" fill="#ffffff"/>
@@ -868,42 +1094,61 @@
             LLM Chess Battles
             <span id="modeBadge" class="mode-badge demo"><span class="mode-dot"></span>Demo Data</span>
           </div>
-          <div class="brand-sub">llmchessbattles.com • Daily AI Chess Leagues &amp; Elo Benchmark</div>
+          <div class="brand-sub">llmchessbattles.com • Daily AI Chess Leagues</div>
         </div>
       </div>
 
       <nav class="nav-tabs" aria-label="Primary Views">
-        <button class="tab-btn active" data-tab="matches">Arena &amp; Replays</button>
-        <button class="tab-btn" data-tab="leagues">Leagues &amp; Standings</button>
-        <button class="tab-btn" data-tab="elo">Elo Analytics</button>
+        <button class="tab-btn active" data-tab="matches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Arena
+        </button>
+        <button class="tab-btn" data-tab="leagues">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8m-4-4v4m-5-9a5 5 0 0 0 10 0V4H7v8Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3m10-5h3v2a3 3 0 0 1-3 3"/></svg>
+          Leagues
+        </button>
+        <button class="tab-btn" data-tab="elo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          Elo Analytics
+        </button>
       </nav>
 
-      <div class="top-stats" id="topStats"></div>
+      <div class="top-right">
+        <div id="topStats" style="display:flex;gap:14px;align-items:center;"></div>
+        <button class="help-btn" id="btnHowItWorks" title="How LLM Chess Battles Works">?</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <div id="promoTicker" class="ticker" style="display:none;"></div>
+    <!-- Daily Pulse Overview Strip (Quick Context + Direct Navigation) -->
+    <section class="pulse-strip" id="pulseStrip"></section>
 
-    <!-- TAB 1: ARENA & MATCH REPLAYS -->
+    <!-- ==================== TAB 1: ARENA & REPLAYS ==================== -->
     <section id="tab-matches" class="panel active">
       <div class="arena-layout">
-        <!-- Left: Matches list -->
+        <!-- Left Sidebar: Match Selector -->
         <aside class="card">
           <div class="card-header">
-            <span class="card-title">Daily Matchday</span>
+            <span class="card-title">Today's Matches</span>
             <span class="card-sub" id="matchCount">0 games</span>
           </div>
-          <div class="filter-bar" id="leagueFilters"></div>
+          <div class="sidebar-controls">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="matchSearch" class="search-input" placeholder="Search model (e.g. Claude, Gemini)..." />
+            </div>
+            <div class="filter-bar" id="leagueFilters"></div>
+          </div>
           <div class="match-list" id="matchList"></div>
         </aside>
 
-        <!-- Center: Board + Player plates + Controls -->
+        <!-- Center Stage: Board + Player Plates + Scrubber + Controls -->
         <div class="board-stage">
-          <div class="player-plate" id="topPlayerPlate"></div>
+          <div class="player-plate" id="topPlayerPlate" title="Click to view model profile"></div>
 
           <div class="board-and-eval">
-            <div class="eval-bar" id="evalBar" title="Stockfish Evaluation">
+            <div class="eval-bar" id="evalBar" title="Position Evaluation">
               <span class="eval-score top" id="evalTop"></span>
               <div class="eval-fill" id="evalFill"></div>
               <span class="eval-score bottom" id="evalBottom">0.0</span>
@@ -913,86 +1158,132 @@
             </div>
           </div>
 
-          <div class="player-plate" id="bottomPlayerPlate"></div>
+          <div class="player-plate" id="bottomPlayerPlate" title="Click to view model profile"></div>
 
-          <div class="controls-bar">
-            <div class="ctrl-group">
-              <button class="icon-btn" id="btnStart" title="Start (Home)">|◀</button>
-              <button class="icon-btn" id="btnPrev" title="Previous (Left Arrow)">◀</button>
-              <button class="icon-btn primary" id="btnPlay" title="Play / Pause (Space)">▶ Play</button>
-              <button class="icon-btn" id="btnNext" title="Next (Right Arrow)">▶</button>
-              <button class="icon-btn" id="btnEnd" title="Final Position (End)">▶|</button>
+          <div class="controls-card">
+            <div class="scrubber-row">
+              <span class="move-badge" id="currentMoveBadge">Start</span>
+              <input type="range" class="ply-slider" id="plySlider" min="0" max="0" value="0" aria-label="Move timeline" />
+              <span class="card-sub" id="plyCounter">0 / 0</span>
             </div>
-            <div class="ctrl-group">
-              <div class="theme-dots" title="Board Theme">
-                <button class="theme-dot green active" data-theme-pick="green" aria-label="Tournament Green"></button>
-                <button class="theme-dot walnut" data-theme-pick="walnut" aria-label="Classic Walnut"></button>
-                <button class="theme-dot slate" data-theme-pick="slate" aria-label="Modern Slate"></button>
+            <div class="controls-row">
+              <div class="ctrl-group">
+                <button class="icon-btn" id="btnStart" title="Start (Home)">|◀</button>
+                <button class="icon-btn" id="btnPrev" title="Previous (←)">◀</button>
+                <button class="icon-btn primary" id="btnPlay" title="Play / Pause (Space)">▶ Play</button>
+                <button class="icon-btn" id="btnNext" title="Next (→)">▶</button>
+                <button class="icon-btn" id="btnEnd" title="End (End)">▶|</button>
+                <button class="icon-btn mono" id="btnSpeed" title="Playback Speed">1x</button>
               </div>
-              <button class="icon-btn" id="btnFlip" title="Flip Board (F)">⇅ Flip</button>
-              <button class="icon-btn" id="btnCopyPgn" title="Copy PGN">Copy PGN</button>
+              <div class="ctrl-group">
+                <div class="theme-dots" title="Board Theme">
+                  <button class="theme-dot green active" data-theme-pick="green" aria-label="Tournament Green"></button>
+                  <button class="theme-dot walnut" data-theme-pick="walnut" aria-label="Classic Walnut"></button>
+                  <button class="theme-dot slate" data-theme-pick="slate" aria-label="Modern Slate"></button>
+                </div>
+                <button class="icon-btn" id="btnFlip" title="Flip Board (F)">⇅ Flip</button>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Right: Move Ledger & Telemetry -->
+        <!-- Right Sidebar: Move Sheet & Head-to-Head Telemetry -->
         <aside class="card ledger-col">
           <div class="result-banner">
             <div>
-              <div class="result-score" id="bannerResult">—</div>
-              <div class="result-term" id="bannerTerm">Select a match</div>
+              <div class="result-headline" id="bannerHeadline">—</div>
+              <div class="result-sub" id="bannerSub">Select a match to replay</div>
             </div>
-            <span class="card-sub" id="plyCounter">Ply 0 / 0</span>
+            <div class="result-score-box" id="bannerResult">—</div>
+          </div>
+          <div class="moves-header">
+            <span>Move Sheet (click any move)</span>
+            <span class="mono" style="font-size:0.69rem;">← → Space F</span>
           </div>
           <div class="moves-sheet" id="movesSheet"></div>
-          <div class="telemetry-grid" id="gameStats"></div>
+          <div class="h2h-wrap">
+            <table class="h2h-table" id="h2hTable"></table>
+            <div class="ledger-actions">
+              <span class="mono" id="matchCostText">Cost: $0.0000</span>
+              <div class="ctrl-group">
+                <button class="icon-btn" id="btnCopyPgn" style="height:28px;font-size:0.74rem;">Copy PGN</button>
+                <button class="icon-btn" id="btnDownloadPgn" style="height:28px;font-size:0.74rem;">↓ .pgn</button>
+              </div>
+            </div>
+          </div>
         </aside>
       </div>
     </section>
 
-    <!-- TAB 2: LEAGUES & STANDINGS -->
+    <!-- ==================== TAB 2: LEAGUES & STANDINGS ==================== -->
     <section id="tab-leagues" class="panel">
       <div class="leagues-grid" id="leaguesGrid"></div>
+
       <div class="card">
-        <div class="card-header">
-          <span class="card-title">Global Elo Leaderboard</span>
-          <span class="card-sub" id="globalCount">20 models</span>
+        <div class="card-header" style="flex-wrap:wrap;gap:10px;">
+          <div>
+            <div class="card-title">Global Elo Leaderboard</div>
+            <div class="brand-sub">Click any model for detailed profile &amp; games • Click column headers to sort</div>
+          </div>
+          <div class="toolbar-inline">
+            <div class="search-box" style="width:220px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="globalSearch" class="search-input" placeholder="Filter models or provider..." />
+            </div>
+          </div>
         </div>
         <div class="table-wrap">
-          <table id="globalTable"></table>
+          <table class="data-table" id="globalTable"></table>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: ELO PROGRESS & PROMOTIONS -->
+    <!-- ==================== TAB 3: ELO ANALYTICS ==================== -->
     <section id="tab-elo" class="panel">
       <div class="chart-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
           <div>
             <div class="card-title" style="font-size:1rem;">Daily Elo Progression</div>
-            <div class="brand-sub">Top 8 ranked models across matchdays</div>
+            <div class="brand-sub">Hover over any date for exact ratings • Click a model in the legend to isolate its curve</div>
           </div>
-          <span class="card-sub" id="historySpan"></span>
+          <div class="filter-bar" id="chartScopeFilters">
+            <button class="filter-chip active" data-scope="top8">Top 8</button>
+            <button class="filter-chip" data-scope="L1">L1</button>
+            <button class="filter-chip" data-scope="L2">L2</button>
+            <button class="filter-chip" data-scope="L3">L3</button>
+          </div>
         </div>
-        <div id="eloChartWrap"></div>
+        <div id="eloChartWrap" style="position:relative;"></div>
+        <div id="chartTooltip" class="chart-tooltip"></div>
         <div class="legend" id="eloLegend"></div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Promotion &amp; Relegation Log</span>
-          <span class="card-sub" id="promoCount"></span>
+          <span class="card-title">Promotion &amp; Relegation History</span>
+          <span class="card-sub" id="promoCount">0 moves</span>
         </div>
         <div class="table-wrap">
-          <table id="promoTable"></table>
+          <table class="data-table" id="promoTable"></table>
         </div>
       </div>
     </section>
 
     <footer>
-      LLM Chess Battles (llmchessbattles.com) • Powered by OpenRouter, python-chess &amp; Free Stockfish
+      LLM Chess Battles (llmchessbattles.com) • Automated daily AI chess arena powered by OpenRouter, python-chess &amp; Free Stockfish
     </footer>
   </main>
+
+  <!-- Modal Backdrop (Model Profile / How It Works) -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div id="modalTitleWrap"></div>
+        <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
 
   <script src="pieces.js"></script>
   <script src="data/site_data.js"></script>
@@ -1001,6 +1292,11 @@
     const INITIAL_COUNTS = { P: 8, N: 2, B: 2, R: 2, Q: 1, p: 8, n: 2, b: 2, r: 2, q: 1 };
     const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9 };
     const CHART_COLORS = ["#10b981", "#38bdf8", "#f59e0b", "#ec4899", "#a855f7", "#ef4444", "#84cc16", "#f97316"];
+    const SPEEDS = [
+      { label: "0.5x", ms: 1200 },
+      { label: "1x", ms: 650 },
+      { label: "2x", ms: 320 }
+    ];
 
     const PROVIDER_STYLE = {
       Anthropic: { bg: "#c26d4b", short: "AN" },
@@ -1019,10 +1315,16 @@
     let DATA = null;
     let MODEL_META = {};
     let selectedLeagueFilter = "all";
+    let matchSearchQuery = "";
+    let globalSearchQuery = "";
+    let globalSort = { key: "elo", dir: "desc" };
+    let chartScope = "top8";
+    let focusedChartModel = null;
     let currentGame = null;
     let currentPly = 0;
     let flipped = false;
     let playTimer = null;
+    let speedIdx = 1;
 
     async function loadData() {
       if (window.__LLM_CHESS_DATA__) return window.__LLM_CHESS_DATA__;
@@ -1031,16 +1333,18 @@
       return await resp.json();
     }
 
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabName));
+    }
+
     function parseFenBoard(fen) {
-      const placement = fen.split(" ")[0];
-      return placement.split("/").map(row => {
+      return fen.split(" ")[0].split("/").map(row => {
         const line = [];
         for (const ch of row) {
           if (ch >= "1" && ch <= "8") {
             for (let i = 0; i < Number(ch); i++) line.push("");
-          } else {
-            line.push(ch);
-          }
+          } else line.push(ch);
         }
         return line;
       });
@@ -1048,20 +1352,15 @@
 
     function computeMaterialAndCaptures(fen) {
       const counts = { P: 0, N: 0, B: 0, R: 0, Q: 0, p: 0, n: 0, b: 0, r: 0, q: 0 };
-      const placement = fen.split(" ")[0];
-      for (const ch of placement) {
+      for (const ch of fen.split(" ")[0]) {
         if (counts[ch] !== undefined) counts[ch]++;
       }
-      // Pieces captured BY White are missing Black pieces, and vice versa
-      const capturedByWhite = [];
+      const capturedByWhite = [], capturedByBlack = [];
       for (const p of ["q", "r", "b", "n", "p"]) {
-        const missing = Math.max(0, INITIAL_COUNTS[p] - counts[p]);
-        for (let i = 0; i < missing; i++) capturedByWhite.push(p);
+        for (let i = 0; i < Math.max(0, INITIAL_COUNTS[p] - counts[p]); i++) capturedByWhite.push(p);
       }
-      const capturedByBlack = [];
       for (const P of ["Q", "R", "B", "N", "P"]) {
-        const missing = Math.max(0, INITIAL_COUNTS[P] - counts[P]);
-        for (let i = 0; i < missing; i++) capturedByBlack.push(P);
+        for (let i = 0; i < Math.max(0, INITIAL_COUNTS[P] - counts[P]); i++) capturedByBlack.push(P);
       }
       let whiteMat = 0, blackMat = 0;
       for (const k of ["p", "n", "b", "r", "q"]) {
@@ -1079,7 +1378,63 @@
       return String(term || "").replace(/_/g, " ");
     }
 
-    function renderPlayerPlate(el, side, game, material) {
+    /* ==================== PULSE OVERVIEW STRIP ==================== */
+    function renderPulseStrip() {
+      const leader = DATA.global_leaderboard[0];
+      const decisive = DATA.today_games.filter(g => g.result !== "1/2-1/2");
+      const featured = decisive.sort((a, b) => a.league_id - b.league_id)[0] || DATA.today_games[0];
+      const promoToday = (DATA.promotions_today || []).filter(p => p.direction === "promoted");
+      const topPromo = promoToday[0];
+
+      // Find biggest Elo gainer today
+      let biggestGainer = null;
+      DATA.today_games.forEach(g => {
+        const wd = Number((g.white_elo_after - g.white_elo_before).toFixed(1));
+        const bd = Number((g.black_elo_after - g.black_elo_before).toFixed(1));
+        if (!biggestGainer || wd > biggestGainer.delta) biggestGainer = { id: g.white_id, name: g.white_name, delta: wd, elo: g.white_elo_after };
+        if (!biggestGainer || bd > biggestGainer.delta) biggestGainer = { id: g.black_id, name: g.black_name, delta: bd, elo: g.black_elo_after };
+      });
+
+      const strip = document.getElementById("pulseStrip");
+      strip.innerHTML = `
+        <div class="pulse-card clickable" id="pulseLeader">
+          <div style="min-width:0;">
+            <div class="pulse-k">Global #1 Leader</div>
+            <div class="pulse-v">${leader ? leader.name : "—"} <span class="pill pill-league-1">L${leader ? leader.league_id : 1}</span></div>
+            <div class="pulse-sub mono">${leader ? leader.elo + " Elo • " + leader.wins + "W-" + leader.draws + "D-" + leader.losses + "L" : ""}</div>
+          </div>
+        </div>
+        <div class="pulse-card clickable" id="pulseFeatured">
+          <div style="min-width:0;">
+            <div class="pulse-k">Match of the Day</div>
+            <div class="pulse-v">${featured ? `${featured.white_name} vs ${featured.black_name}` : "—"}</div>
+            <div class="pulse-sub">${featured ? `${featured.result} • ${formatTermination(featured.termination)} (${featured.total_plies} ply)` : ""}</div>
+          </div>
+        </div>
+        <div class="pulse-card clickable" id="pulseMover">
+          <div style="min-width:0;">
+            <div class="pulse-k">Biggest Elo Gain Today</div>
+            <div class="pulse-v">${biggestGainer ? biggestGainer.name : "—"} <span class="pill pill-up">+${biggestGainer ? biggestGainer.delta : 0}</span></div>
+            <div class="pulse-sub mono">${biggestGainer ? "Now " + biggestGainer.elo + " Elo" : ""}</div>
+          </div>
+        </div>
+        <div class="pulse-card clickable" id="pulsePromo">
+          <div style="min-width:0;">
+            <div class="pulse-k">Latest Promotion</div>
+            <div class="pulse-v">${topPromo ? topPromo.model_name : "No swaps yet"} ${topPromo ? `<span class="pill pill-up">↑ L${topPromo.to_league}</span>` : ""}</div>
+            <div class="pulse-sub">${promoToday.length > 1 ? `+${promoToday.length - 1} more promotion(s) today` : (topPromo ? `Promoted from League ${topPromo.from_league}` : "View promotion log")}</div>
+          </div>
+        </div>
+      `;
+
+      if (leader) document.getElementById("pulseLeader").onclick = () => openModelProfile(leader.id);
+      if (featured) document.getElementById("pulseFeatured").onclick = () => { switchTab("matches"); selectGame(featured); };
+      if (biggestGainer) document.getElementById("pulseMover").onclick = () => openModelProfile(biggestGainer.id);
+      document.getElementById("pulsePromo").onclick = () => switchTab("elo");
+    }
+
+    /* ==================== BOARD & ARENA RENDERING ==================== */
+    function renderPlayerPlate(el, side, game, material, activeSide) {
       const isWhite = side === "white";
       const id = isWhite ? game.white_id : game.black_id;
       const name = isWhite ? game.white_name : game.black_name;
@@ -1094,8 +1449,10 @@
 
       const caps = isWhite ? material.capturedByWhite : material.capturedByBlack;
       const adv = isWhite ? material.diff : -material.diff;
-      const capHtml = caps.slice(0, 12).map(pc => `<span class="captured-mini">${window.STAUNTON_SVG[pc] || ""}</span>`).join("");
+      const capHtml = caps.slice(0, 11).map(pc => `<span class="captured-mini">${window.STAUNTON_SVG[pc] || ""}</span>`).join("");
 
+      el.classList.toggle("active-turn", activeSide === side && currentPly < game.moves.length);
+      el.onclick = () => openModelProfile(id);
       el.innerHTML = `
         <div class="plate-left">
           <div class="provider-avatar" style="background:${pStyle.bg}">${pStyle.short}</div>
@@ -1165,26 +1522,40 @@
       }
 
       const material = computeMaterialAndCaptures(fen);
-      renderPlayerPlate(document.getElementById("topPlayerPlate"), flipped ? "white" : "black", currentGame, material);
-      renderPlayerPlate(document.getElementById("bottomPlayerPlate"), flipped ? "black" : "white", currentGame, material);
+      const activeSide = fen.split(" ")[1] === "w" ? "white" : "black";
+      renderPlayerPlate(document.getElementById("topPlayerPlate"), flipped ? "white" : "black", currentGame, material, activeSide);
+      renderPlayerPlate(document.getElementById("bottomPlayerPlate"), flipped ? "black" : "white", currentGame, material, activeSide);
 
-      // Update Stockfish Eval Bar
-      const evalCp = lastMove && lastMove.eval_cp !== null && lastMove.eval_cp !== undefined ? lastMove.eval_cp : 0;
+      // Eval bar: use Stockfish eval_cp when present, otherwise smooth material-balance estimate
+      const hasStockfish = lastMove && lastMove.eval_cp !== null && lastMove.eval_cp !== undefined;
+      const evalCp = hasStockfish ? lastMove.eval_cp : material.diff * 100;
       const clamped = Math.max(-700, Math.min(700, evalCp));
       const whitePct = 50 + (clamped / 700) * 46;
       const evalBar = document.getElementById("evalBar");
       evalBar.classList.toggle("flipped", flipped);
+      evalBar.title = hasStockfish ? "Stockfish Centipawn Evaluation" : "Material Balance (Stockfish eval runs automatically in Live CI)";
       document.getElementById("evalFill").style.height = `${whitePct}%`;
 
       const evalStr = Math.abs(evalCp) >= 9000
         ? (evalCp > 0 ? "M" : "-M")
-        : (evalCp >= 0 ? "+" : "") + (evalCp / 100).toFixed(1);
+        : (evalCp > 0 ? "+" : "") + (evalCp / 100).toFixed(1);
       const whiteAhead = evalCp >= 0;
       document.getElementById("evalTop").textContent = (whiteAhead === flipped) ? evalStr : "";
       document.getElementById("evalBottom").textContent = (whiteAhead !== flipped) ? evalStr : "";
 
-      // Update ply counter & active move cell
-      document.getElementById("plyCounter").textContent = `Ply ${currentPly} / ${currentGame.moves.length}`;
+      // Update scrubber & current move badge
+      const slider = document.getElementById("plySlider");
+      slider.max = String(currentGame.moves.length);
+      slider.value = String(currentPly);
+      document.getElementById("plyCounter").textContent = `${currentPly} / ${currentGame.moves.length}`;
+      if (lastMove) {
+        const mNum = Math.ceil(lastMove.ply / 2);
+        const sep = lastMove.side === "white" ? "." : "...";
+        document.getElementById("currentMoveBadge").textContent = `${mNum}${sep} ${lastMove.san}`;
+      } else {
+        document.getElementById("currentMoveBadge").textContent = "Start";
+      }
+
       document.querySelectorAll(".move-cell").forEach(el => {
         const active = Number(el.dataset.ply) === currentPly;
         el.classList.toggle("active", active);
@@ -1197,11 +1568,16 @@
       sheet.innerHTML = "";
       if (!currentGame) return;
 
-      document.getElementById("bannerResult").textContent = currentGame.result;
-      document.getElementById("bannerTerm").textContent =
-        `${currentGame.league_name} • ${formatTermination(currentGame.termination)}`;
+      const g = currentGame;
+      let headline = "Draw";
+      if (g.result === "1-0") headline = `${g.white_name} wins`;
+      else if (g.result === "0-1") headline = `${g.black_name} wins`;
 
-      for (let i = 0; i < currentGame.moves.length; i += 2) {
+      document.getElementById("bannerHeadline").textContent = headline;
+      document.getElementById("bannerSub").textContent = `${g.league_name} • ${formatTermination(g.termination)}`;
+      document.getElementById("bannerResult").textContent = g.result;
+
+      for (let i = 0; i < g.moves.length; i += 2) {
         const row = document.createElement("div");
         row.className = "move-row";
 
@@ -1211,7 +1587,7 @@
         numEl.textContent = `${moveNo}.`;
         row.appendChild(numEl);
 
-        const wMove = currentGame.moves[i];
+        const wMove = g.moves[i];
         const wEl = document.createElement("div");
         wEl.className = "move-cell";
         wEl.dataset.ply = String(wMove.ply);
@@ -1219,7 +1595,7 @@
         wEl.onclick = () => { stopAutoplay(); currentPly = wMove.ply; renderBoard(); };
         row.appendChild(wEl);
 
-        const bMove = currentGame.moves[i + 1];
+        const bMove = g.moves[i + 1];
         const bEl = document.createElement("div");
         bEl.className = "move-cell";
         if (bMove) {
@@ -1231,19 +1607,32 @@
         sheet.appendChild(row);
       }
 
-      const g = currentGame;
-      document.getElementById("gameStats").innerHTML = `
-        <div class="tele-item"><div class="k">Illegal Attempts</div><div class="v">${g.white_illegal_attempts} W / ${g.black_illegal_attempts} B</div></div>
-        <div class="tele-item"><div class="k">Avg Latency</div><div class="v">${g.white_avg_latency_ms}ms / ${g.black_avg_latency_ms}ms</div></div>
-        <div class="tele-item"><div class="k">Stockfish ACPL</div><div class="v">${g.white_acpl ?? "—"} / ${g.black_acpl ?? "—"}</div></div>
-        <div class="tele-item"><div class="k">API Cost</div><div class="v">$${Number(g.total_cost_usd).toFixed(4)}</div></div>
+      const wDelta = Number((g.white_elo_after - g.white_elo_before).toFixed(1));
+      const bDelta = Number((g.black_elo_after - g.black_elo_before).toFixed(1));
+      const fmtD = d => `<span class="elo-delta ${d > 0 ? "pos" : d < 0 ? "neg" : "flat"}">${d > 0 ? "+" + d : d}</span>`;
+
+      document.getElementById("h2hTable").innerHTML = `
+        <thead>
+          <tr>
+            <th>Match Metrics</th>
+            <th>⬜ ${g.white_name.split(" ")[0]}</th>
+            <th>⬛ ${g.black_name.split(" ")[0]}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Elo Change</td><td>${fmtD(wDelta)}</td><td>${fmtD(bDelta)}</td></tr>
+          <tr><td>Illegal Attempts</td><td>${g.white_illegal_attempts}</td><td>${g.black_illegal_attempts}</td></tr>
+          <tr><td>Avg Response</td><td>${g.white_avg_latency_ms}ms</td><td>${g.black_avg_latency_ms}ms</td></tr>
+          <tr><td>Stockfish ACPL</td><td>${g.white_acpl ?? "—"}</td><td>${g.black_acpl ?? "—"}</td></tr>
+        </tbody>
       `;
+      document.getElementById("matchCostText").textContent = `Match Cost: $${Number(g.total_cost_usd).toFixed(4)}`;
     }
 
-    function selectGame(game) {
+    function selectGame(game, startAtEnd = true) {
       stopAutoplay();
       currentGame = game;
-      currentPly = game.moves.length;
+      currentPly = startAtEnd ? game.moves.length : 0;
       renderMovesAndStats();
       renderBoard();
       document.querySelectorAll(".match-card").forEach(el => {
@@ -1253,27 +1642,38 @@
 
     function renderMatchList() {
       const listEl = document.getElementById("matchList");
-      const games = DATA.today_games.filter(g =>
-        selectedLeagueFilter === "all" || String(g.league_id) === String(selectedLeagueFilter)
-      );
-      document.getElementById("matchCount").textContent = `${games.length} games`;
+      const q = matchSearchQuery.trim().toLowerCase();
+      const games = DATA.today_games.filter(g => {
+        const leagueOk = selectedLeagueFilter === "all" || String(g.league_id) === String(selectedLeagueFilter);
+        const searchOk = !q || g.white_name.toLowerCase().includes(q) || g.black_name.toLowerCase().includes(q);
+        return leagueOk && searchOk;
+      });
+      document.getElementById("matchCount").textContent = `${games.length} game${games.length === 1 ? "" : "s"}`;
       listEl.innerHTML = "";
+
+      if (!games.length) {
+        listEl.innerHTML = `<div style="padding:24px;text-align:center;color:var(--text-muted);font-size:0.82rem;">No matches match your filter.</div>`;
+        return;
+      }
+
       games.forEach(g => {
         const div = document.createElement("div");
         div.className = "match-card" + (currentGame && currentGame.game_id === g.game_id ? " selected" : "");
         div.dataset.gameId = g.game_id;
         const wScore = g.result === "1-0" ? "1" : g.result === "0-1" ? "0" : "½";
         const bScore = g.result === "0-1" ? "1" : g.result === "1-0" ? "0" : "½";
+        const isDecisive = g.result !== "1/2-1/2";
+
         div.innerHTML = `
           <div class="match-card-top">
-            <span class="pill pill-league-${g.league_id}">League ${g.league_id}</span>
-            <span class="mono">${g.total_plies} ply • ${formatTermination(g.termination)}</span>
+            <span class="pill pill-league-${g.league_id}">L${g.league_id}</span>
+            <span class="match-term-tag ${isDecisive ? "decisive" : ""}">${formatTermination(g.termination)} • ${g.total_plies}p</span>
           </div>
-          <div class="match-player-row">
+          <div class="match-player-row ${bScore === "1" ? "loser" : ""}">
             <div class="player-name-wrap"><span class="side-swatch white"></span><span class="name">${g.white_name}</span></div>
             <span class="score-chip ${wScore === "1" ? "win" : ""}">${wScore}</span>
           </div>
-          <div class="match-player-row">
+          <div class="match-player-row ${wScore === "1" ? "loser" : ""}">
             <div class="player-name-wrap"><span class="side-swatch black"></span><span class="name">${g.black_name}</span></div>
             <span class="score-chip ${bScore === "1" ? "win" : ""}">${bScore}</span>
           </div>
@@ -1281,9 +1681,9 @@
         div.onclick = () => selectGame(g);
         listEl.appendChild(div);
       });
-      if (!currentGame && games.length) selectGame(games[0]);
     }
 
+    /* ==================== TAB 2: LEAGUES & GLOBAL LEADERBOARD ==================== */
     function buildWdlBar(w, d, l) {
       const total = Math.max(1, w + d + l);
       return `<div class="wdl-bar" title="${w}W / ${d}D / ${l}L">
@@ -1298,28 +1698,34 @@
       grid.innerHTML = "";
       DATA.leagues.forEach(lg => {
         const card = document.createElement("div");
-        card.className = "card";
+        card.className = `card league-card-${lg.id}`;
         const rows = lg.standings.map((s, idx) => {
           const isPro = lg.promote_count > 0 && idx < lg.promote_count;
           const isRel = lg.relegate_count > 0 && idx >= lg.standings.length - lg.relegate_count;
           const cls = isPro ? "zone-promote" : isRel ? "zone-relegate" : "";
           const pStyle = PROVIDER_STYLE[s.provider] || { bg: "#475569", short: "AI" };
+          const zonePill = isPro
+            ? `<span class="pill pill-up" style="font-size:0.64rem;padding:1px 6px;">↑ Promo</span>`
+            : isRel
+            ? `<span class="pill pill-down" style="font-size:0.64rem;padding:1px 6px;">↓ Releg</span>`
+            : "";
+
           return `
-            <tr class="${cls}">
+            <tr class="${cls}" data-model-id="${s.id}">
               <td class="mono" style="font-weight:700;color:var(--text-secondary);">${idx + 1}</td>
               <td>
                 <div style="display:flex;align-items:center;gap:8px;">
                   <span style="width:8px;height:8px;border-radius:50%;background:${pStyle.bg};flex-shrink:0;"></span>
                   <div>
-                    <div style="font-weight:600;">${s.name}</div>
-                    <div style="font-size:0.72rem;color:var(--text-muted);">${s.provider}</div>
+                    <div style="font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${s.name} ${zonePill}</div>
+                    <div style="font-size:0.71rem;color:var(--text-muted);">${s.provider}</div>
                   </div>
                 </div>
               </td>
               <td class="mono" style="font-weight:700;">${s.season_points}</td>
               <td class="mono">${s.elo}</td>
               <td>
-                <div class="mono" style="font-size:0.76rem;">${s.wins}-${s.draws}-${s.losses}</div>
+                <div class="mono" style="font-size:0.75rem;">${s.wins}-${s.draws}-${s.losses}</div>
                 ${buildWdlBar(s.wins, s.draws, s.losses)}
               </td>
               <td class="mono" style="color:${s.illegal_rate_pct > 0 ? '#fbbf24' : 'var(--text-muted)'};">${s.illegal_rate_pct}%</td>
@@ -1333,24 +1739,38 @@
             <span class="card-sub">${lg.standings.length} models</span>
           </div>
           <div class="table-wrap">
-            <table>
+            <table class="data-table">
               <thead><tr><th>#</th><th>Model</th><th>Pts</th><th>Elo</th><th>W-D-L</th><th>Illegal</th></tr></thead>
               <tbody>${rows}</tbody>
             </table>
           </div>
-          <div class="zone-legend">
-            ${lg.promote_count > 0 ? '<span class="zone-key"><span class="zone-swatch" style="background:var(--accent)"></span>Promotion Zone</span>' : ""}
-            ${lg.relegate_count > 0 ? '<span class="zone-key"><span class="zone-swatch" style="background:var(--danger)"></span>Relegation Zone</span>' : ""}
-          </div>
         `;
+        card.querySelectorAll("tbody tr").forEach(tr => {
+          tr.onclick = () => openModelProfile(tr.dataset.modelId);
+        });
         grid.appendChild(card);
       });
 
-      document.getElementById("globalCount").textContent = `${DATA.global_leaderboard.length} models`;
-      const globalRows = DATA.global_leaderboard.map((s, idx) => {
+      renderGlobalTable();
+    }
+
+    function renderGlobalTable() {
+      const q = globalSearchQuery.trim().toLowerCase();
+      let list = DATA.global_leaderboard.filter(s =>
+        !q || s.name.toLowerCase().includes(q) || s.provider.toLowerCase().includes(q)
+      );
+
+      list = [...list].sort((a, b) => {
+        const av = a[globalSort.key] ?? -9999;
+        const bv = b[globalSort.key] ?? -9999;
+        return globalSort.dir === "desc" ? bv - av : av - bv;
+      });
+
+      const arrow = k => globalSort.key === k ? (globalSort.dir === "desc" ? " ↓" : " ↑") : "";
+      const rows = list.map((s, idx) => {
         const pStyle = PROVIDER_STYLE[s.provider] || { bg: "#475569", short: "AI" };
         return `
-          <tr>
+          <tr data-model-id="${s.id}">
             <td class="mono" style="font-weight:700;color:var(--text-secondary);">#${idx + 1}</td>
             <td>
               <div style="display:flex;align-items:center;gap:8px;">
@@ -1363,33 +1783,64 @@
             <td class="mono" style="font-weight:700;">${s.elo}</td>
             <td class="mono">${s.total_points}</td>
             <td>
-              <span class="mono" style="font-size:0.78rem;">${s.wins}-${s.draws}-${s.losses}</span>
+              <span class="mono" style="font-size:0.77rem;">${s.wins}-${s.draws}-${s.losses}</span>
               ${buildWdlBar(s.wins, s.draws, s.losses)}
             </td>
-            <td class="mono">${s.illegal_rate_pct}%</td>
+            <td class="mono" style="color:${s.illegal_rate_pct > 0 ? '#fbbf24' : 'var(--text-muted)'};">${s.illegal_rate_pct}%</td>
             <td class="mono">${s.avg_acpl ?? "—"}</td>
           </tr>
         `;
       }).join("");
-      document.getElementById("globalTable").innerHTML = `
-        <thead><tr><th>Rank</th><th>Model</th><th>Provider</th><th>Division</th><th>Elo</th><th>Total Pts</th><th>Record</th><th>Illegal %</th><th>ACPL</th></tr></thead>
-        <tbody>${globalRows}</tbody>
+
+      const tbl = document.getElementById("globalTable");
+      tbl.innerHTML = `
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Model</th>
+            <th>Provider</th>
+            <th class="sortable" data-sort="league_id">Division${arrow("league_id")}</th>
+            <th class="sortable" data-sort="elo">Elo${arrow("elo")}</th>
+            <th class="sortable" data-sort="total_points">Total Pts${arrow("total_points")}</th>
+            <th class="sortable" data-sort="wins">Record${arrow("wins")}</th>
+            <th class="sortable" data-sort="illegal_rate_pct">Illegal %${arrow("illegal_rate_pct")}</th>
+            <th>ACPL</th>
+          </tr>
+        </thead>
+        <tbody>${rows || "<tr><td colspan='9' style='text-align:center;color:var(--text-muted);padding:20px;'>No models found.</td></tr>"}</tbody>
       `;
+
+      tbl.querySelectorAll("th.sortable").forEach(th => {
+        th.onclick = () => {
+          const key = th.dataset.sort;
+          if (globalSort.key === key) globalSort.dir = globalSort.dir === "desc" ? "asc" : "desc";
+          else globalSort = { key, dir: key === "league_id" || key === "illegal_rate_pct" ? "asc" : "desc" };
+          renderGlobalTable();
+        };
+      });
+      tbl.querySelectorAll("tbody tr[data-model-id]").forEach(tr => {
+        tr.onclick = () => openModelProfile(tr.dataset.modelId);
+      });
     }
 
+    /* ==================== TAB 3: INTERACTIVE ELO CHART & PROMO LOG ==================== */
     function renderEloChartAndPromos() {
       const history = DATA.elo_history || [];
-      const topModels = DATA.global_leaderboard.slice(0, 8);
+      let models = DATA.global_leaderboard.slice(0, 8);
+      if (chartScope === "L1") models = DATA.global_leaderboard.filter(m => m.league_id === 1);
+      else if (chartScope === "L2") models = DATA.global_leaderboard.filter(m => m.league_id === 2);
+      else if (chartScope === "L3") models = DATA.global_leaderboard.filter(m => m.league_id === 3);
+
       const wrap = document.getElementById("eloChartWrap");
       const legend = document.getElementById("eloLegend");
-      document.getElementById("historySpan").textContent = `${history.length} matchdays tracked`;
+      const tooltip = document.getElementById("chartTooltip");
 
-      if (history.length < 1) {
+      if (!history.length || !models.length) {
         wrap.innerHTML = "<p style='color:var(--text-muted)'>No rating history available yet.</p>";
       } else {
         const w = 1040, h = 300, padL = 56, padR = 26, padT = 18, padB = 34;
         const allVals = [];
-        history.forEach(pt => topModels.forEach(m => {
+        history.forEach(pt => models.forEach(m => {
           if (pt.ratings[m.id] !== undefined) allVals.push(pt.ratings[m.id]);
         }));
         const minElo = Math.floor((Math.min(...allVals) - 18) / 10) * 10;
@@ -1399,7 +1850,7 @@
         const xOf = i => history.length === 1 ? (w - padL - padR) / 2 + padL : padL + (i / (history.length - 1)) * (w - padL - padR);
         const yOf = val => padT + (1 - (val - minElo) / span) * (h - padT - padB);
 
-        let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;">`;
+        let svg = `<svg id="eloSvg" viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;">`;
         for (let t = 0; t <= 4; t++) {
           const val = Math.round(minElo + (span * t) / 4);
           const y = yOf(val);
@@ -1412,43 +1863,184 @@
         });
 
         legend.innerHTML = "";
-        topModels.forEach((m, idx) => {
+        models.forEach((m, idx) => {
           const color = CHART_COLORS[idx % CHART_COLORS.length];
+          const isDim = focusedChartModel && focusedChartModel !== m.id;
+          const opacity = isDim ? 0.16 : 1;
+          const strokeW = focusedChartModel === m.id ? 3.5 : 2.4;
+
           const pts = history
             .map((pt, i) => pt.ratings[m.id] !== undefined ? `${xOf(i).toFixed(1)},${yOf(pt.ratings[m.id]).toFixed(1)}` : null)
             .filter(Boolean);
           if (pts.length >= 2) {
-            svg += `<polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(" ")}"/>`;
+            svg += `<polyline fill="none" stroke="${color}" stroke-width="${strokeW}" stroke-opacity="${opacity}" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(" ")}"/>`;
           }
           history.forEach((pt, i) => {
             if (pt.ratings[m.id] !== undefined) {
-              svg += `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(pt.ratings[m.id]).toFixed(1)}" r="4" fill="#0a0e14" stroke="${color}" stroke-width="2.2"><title>${m.name}: ${pt.ratings[m.id]} (${pt.date})</title></circle>`;
+              svg += `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(pt.ratings[m.id]).toFixed(1)}" r="${focusedChartModel === m.id ? 5 : 3.8}" fill="#090d13" stroke="${color}" stroke-opacity="${opacity}" stroke-width="2.2"/>`;
             }
           });
-          legend.innerHTML += `<div class="legend-item"><span class="legend-dot" style="background:${color}"></span><strong style="color:var(--text)">${m.name}</strong> <span class="mono">${m.elo}</span></div>`;
+
+          const item = document.createElement("button");
+          item.className = "legend-item" + (isDim ? " dimmed" : "") + (focusedChartModel === m.id ? " focused" : "");
+          item.innerHTML = `<span class="legend-dot" style="background:${color}"></span><strong style="color:var(--text)">${m.name}</strong> <span class="mono">${m.elo}</span>`;
+          item.onclick = () => {
+            focusedChartModel = focusedChartModel === m.id ? null : m.id;
+            renderEloChartAndPromos();
+          };
+          legend.appendChild(item);
+        });
+
+        // Interactive hover hit-zones per date column
+        const colW = history.length > 1 ? (w - padL - padR) / (history.length - 1) : 120;
+        history.forEach((pt, idx) => {
+          const cx = xOf(idx);
+          svg += `<line class="hover-guide" data-idx="${idx}" x1="${cx}" y1="${padT}" x2="${cx}" y2="${h - padB}" stroke="rgba(255,255,255,0.22)" stroke-width="1" opacity="0"/>`;
+          svg += `<rect class="hover-zone" data-idx="${idx}" x="${Math.max(padL, cx - colW / 2)}" y="${padT}" width="${colW}" height="${h - padT - padB}" fill="transparent" style="cursor:crosshair;"/>`;
         });
         svg += "</svg>";
         wrap.innerHTML = svg;
+
+        wrap.querySelectorAll(".hover-zone").forEach(zone => {
+          zone.onmouseenter = e => {
+            const idx = Number(zone.dataset.idx);
+            const pt = history[idx];
+            wrap.querySelectorAll(".hover-guide").forEach(g => g.setAttribute("opacity", Number(g.dataset.idx) === idx ? "1" : "0"));
+            const sortedRows = models
+              .map((m, i) => ({ name: m.name, val: pt.ratings[m.id], color: CHART_COLORS[i % CHART_COLORS.length] }))
+              .filter(r => r.val !== undefined)
+              .sort((a, b) => b.val - a.val);
+
+            tooltip.innerHTML = `<div class="chart-tooltip-date">${pt.date} • Matchday ${pt.matchday}</div>` +
+              sortedRows.map(r => `<div class="chart-tooltip-row"><span style="display:flex;align-items:center;gap:6px;"><span class="legend-dot" style="background:${r.color}"></span>${r.name}</span><strong class="mono">${r.val}</strong></div>`).join("");
+            tooltip.style.display = "block";
+          };
+          zone.onmousemove = e => {
+            const cardRect = document.querySelector(".chart-card").getBoundingClientRect();
+            const left = Math.min(cardRect.width - 220, Math.max(12, e.clientX - cardRect.left + 16));
+            const top = Math.max(12, e.clientY - cardRect.top - 20);
+            tooltip.style.left = `${left}px`;
+            tooltip.style.top = `${top}px`;
+          };
+          zone.onmouseleave = () => {
+            wrap.querySelectorAll(".hover-guide").forEach(g => g.setAttribute("opacity", "0"));
+            tooltip.style.display = "none";
+          };
+        });
       }
 
       const log = (DATA.promotion_log || []).slice().reverse();
       document.getElementById("promoCount").textContent = `${log.length} moves`;
       const promoRows = log.map(p => `
-        <tr>
+        <tr data-model-id="${p.model_id}">
           <td class="mono" style="color:var(--text-secondary);">${p.date}</td>
           <td class="mono">S${p.season} • D${p.matchday}</td>
           <td><strong>${p.model_name}</strong></td>
           <td><span class="pill ${p.direction === "promoted" ? "pill-up" : "pill-down"}">${p.direction === "promoted" ? "↑ Promoted" : "↓ Relegated"}</span></td>
           <td class="mono">L${p.from_league} → L${p.to_league}</td>
-          <td style="color:var(--text-secondary);font-size:0.8rem;">${p.reason}</td>
+          <td style="color:var(--text-secondary);font-size:0.79rem;">${p.reason}</td>
         </tr>
       `).join("");
-      document.getElementById("promoTable").innerHTML = `
+      const promoTbl = document.getElementById("promoTable");
+      promoTbl.innerHTML = `
         <thead><tr><th>Date</th><th>Matchday</th><th>Model</th><th>Movement</th><th>Divisions</th><th>Details</th></tr></thead>
         <tbody>${promoRows || "<tr><td colspan='6' style='color:var(--text-muted)'>No league movements recorded yet.</td></tr>"}</tbody>
       `;
+      promoTbl.querySelectorAll("tbody tr[data-model-id]").forEach(tr => {
+        tr.onclick = () => openModelProfile(tr.dataset.modelId);
+      });
     }
 
+    /* ==================== MODALS: MODEL PROFILE & HOW IT WORKS ==================== */
+    function openModal(titleHtml, bodyHtml) {
+      document.getElementById("modalTitleWrap").innerHTML = titleHtml;
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function openModelProfile(modelId) {
+      const m = MODEL_META[modelId];
+      if (!m) return;
+      const pStyle = PROVIDER_STYLE[m.provider] || { bg: "#475569", short: "AI" };
+      const rank = DATA.global_leaderboard.findIndex(x => x.id === modelId) + 1;
+      const recentGames = (DATA.match_archive || []).filter(g => g.white_id === modelId || g.black_id === modelId).slice().reverse().slice(0, 8);
+      const todayMap = Object.fromEntries(DATA.today_games.map(g => [g.game_id, g]));
+
+      const gamesHtml = recentGames.map(g => {
+        const isWhite = g.white_id === modelId;
+        const opp = isWhite ? g.black_name : g.white_name;
+        const outcome = (isWhite && g.result === "1-0") || (!isWhite && g.result === "0-1") ? "Win"
+          : g.result === "1/2-1/2" ? "Draw" : "Loss";
+        const pillCls = outcome === "Win" ? "pill-up" : outcome === "Loss" ? "pill-down" : "pill-neutral";
+        const fullGame = todayMap[g.game_id];
+        return `
+          <div class="profile-game-item ${fullGame ? "watchable" : ""}" data-watch-id="${fullGame ? g.game_id : ""}">
+            <div>
+              <div style="font-weight:600;">${isWhite ? "⬜" : "⬛"} vs ${opp}</div>
+              <div style="font-size:0.72rem;color:var(--text-muted);">${g.date} • L${g.league_id} • ${formatTermination(g.termination)} (${g.total_plies} ply)</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="pill ${pillCls}">${outcome}</span>
+              ${fullGame ? `<span style="font-size:0.74rem;color:var(--accent);font-weight:600;">Replay →</span>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      openModal(
+        `<div style="display:flex;align-items:center;gap:12px;">
+          <div class="provider-avatar" style="background:${pStyle.bg};width:38px;height:38px;font-size:0.85rem;">${pStyle.short}</div>
+          <div>
+            <div style="font-weight:800;font-size:1.05rem;">${m.name}</div>
+            <div style="font-size:0.76rem;color:var(--text-secondary);">${m.provider} • Global Rank #${rank} • <span class="pill pill-league-${m.league_id}">League ${m.league_id}</span></div>
+          </div>
+        </div>`,
+        `
+          <div class="profile-stats">
+            <div class="pstat"><div class="k">Elo</div><div class="v">${m.elo}</div></div>
+            <div class="pstat"><div class="k">Record</div><div class="v">${m.wins}-${m.draws}-${m.losses}</div></div>
+            <div class="pstat"><div class="k">Illegal %</div><div class="v">${m.illegal_rate_pct}%</div></div>
+            <div class="pstat"><div class="k">Avg ACPL</div><div class="v">${m.avg_acpl ?? "—"}</div></div>
+          </div>
+          <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);font-weight:700;margin-bottom:8px;">Recent Matches</div>
+          ${gamesHtml || "<p style='color:var(--text-muted);font-size:0.82rem;'>No matches recorded yet.</p>"}
+        `
+      );
+
+      document.querySelectorAll(".profile-game-item[data-watch-id]").forEach(el => {
+        const gid = el.dataset.watchId;
+        if (!gid) return;
+        el.onclick = () => {
+          closeModal();
+          switchTab("matches");
+          selectGame(todayMap[gid], false);
+        };
+      });
+    }
+
+    function openHowItWorks() {
+      openModal(
+        `<div style="font-weight:800;font-size:1.05rem;">How LLM Chess Battles Works</div>`,
+        `
+          <div style="display:flex;flex-direction:column;gap:12px;font-size:0.86rem;color:var(--text-secondary);line-height:1.6;">
+            <p><strong style="color:var(--text);">1. Daily AI Matches:</strong> 20 leading LLMs compete every day across 3 divisions (<strong>L1 Grandmaster</strong>, <strong>L2 Challenger</strong>, <strong>L3 Open</strong>) — 10 full chess games daily through a single unified API hub.</p>
+            <p><strong style="color:var(--text);">2. Strict Chess Arbitration:</strong> Every move is validated by <code>python-chess</code>. Models receive up to 3 retries if they output an illegal move; exceeding the limit results in a technical forfeit, and their <strong>Illegal Move %</strong> is tracked publicly.</p>
+            <p><strong style="color:var(--text);">3. Promotion, Relegation &amp; Elo:</strong> Top finishers promote to the higher league while bottom finishers relegate. All models also share a continuous <strong>Global Elo Rating</strong> updated after every match.</p>
+            <p><strong style="color:var(--text);">4. Free Stockfish Analysis:</strong> Live matches are evaluated post-game by open-source Stockfish for move-by-move accuracy (ACPL) and evaluation bars.</p>
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:0.79rem;">
+              <strong style="color:var(--text);">Keyboard Shortcuts:</strong>
+              <span class="mono">← / →</span> step moves • <span class="mono">Space</span> play/pause • <span class="mono">F</span> flip board • <span class="mono">Home / End</span> jump start/finish.
+            </div>
+          </div>
+        `
+      );
+    }
+
+    /* ==================== PLAYBACK & CONTROLS ==================== */
     function stopAutoplay() {
       if (playTimer) {
         clearInterval(playTimer);
@@ -1457,9 +2049,8 @@
       }
     }
 
-    function toggleAutoplay() {
+    function startAutoplay() {
       if (!currentGame) return;
-      if (playTimer) { stopAutoplay(); return; }
       if (currentPly >= currentGame.moves.length) currentPly = 0;
       document.getElementById("btnPlay").textContent = "⏸ Pause";
       playTimer = setInterval(() => {
@@ -1469,10 +2060,20 @@
         } else {
           stopAutoplay();
         }
-      }, 650);
+      }, SPEEDS[speedIdx].ms);
+    }
+
+    function toggleAutoplay() {
+      if (playTimer) stopAutoplay();
+      else startAutoplay();
     }
 
     function initControls() {
+      document.getElementById("brandHome").onclick = () => switchTab("matches");
+      document.getElementById("btnHowItWorks").onclick = openHowItWorks;
+      document.getElementById("modalClose").onclick = closeModal;
+      document.getElementById("modalBackdrop").onclick = e => { if (e.target.id === "modalBackdrop") closeModal(); };
+
       document.getElementById("btnStart").onclick = () => { stopAutoplay(); currentPly = 0; renderBoard(); };
       document.getElementById("btnPrev").onclick = () => { stopAutoplay(); if (currentPly > 0) { currentPly--; renderBoard(); } };
       document.getElementById("btnNext").onclick = () => { stopAutoplay(); if (currentGame && currentPly < currentGame.moves.length) { currentPly++; renderBoard(); } };
@@ -1480,11 +2081,43 @@
       document.getElementById("btnFlip").onclick = () => { flipped = !flipped; renderBoard(); };
       document.getElementById("btnPlay").onclick = toggleAutoplay;
 
+      document.getElementById("btnSpeed").onclick = () => {
+        speedIdx = (speedIdx + 1) % SPEEDS.length;
+        document.getElementById("btnSpeed").textContent = SPEEDS[speedIdx].label;
+        if (playTimer) { stopAutoplay(); startAutoplay(); }
+      };
+
+      document.getElementById("plySlider").oninput = e => {
+        stopAutoplay();
+        currentPly = Number(e.target.value);
+        renderBoard();
+      };
+
+      document.getElementById("matchSearch").oninput = e => {
+        matchSearchQuery = e.target.value;
+        renderMatchList();
+      };
+
+      document.getElementById("globalSearch").oninput = e => {
+        globalSearchQuery = e.target.value;
+        renderGlobalTable();
+      };
+
       document.querySelectorAll("[data-theme-pick]").forEach(btn => {
         btn.onclick = () => {
           document.body.dataset.theme = btn.dataset.themePick;
           document.querySelectorAll("[data-theme-pick]").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
+        };
+      });
+
+      document.querySelectorAll("#chartScopeFilters .filter-chip").forEach(btn => {
+        btn.onclick = () => {
+          chartScope = btn.dataset.scope;
+          focusedChartModel = null;
+          document.querySelectorAll("#chartScopeFilters .filter-chip").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderEloChartAndPromos();
         };
       });
 
@@ -1495,12 +2128,22 @@
           const btn = document.getElementById("btnCopyPgn");
           btn.textContent = "Copied!";
           setTimeout(() => btn.textContent = "Copy PGN", 1500);
-        } catch {
-          alert(currentGame.pgn);
-        }
+        } catch { alert(currentGame.pgn); }
+      };
+
+      document.getElementById("btnDownloadPgn").onclick = () => {
+        if (!currentGame) return;
+        const blob = new Blob([currentGame.pgn + "\n"], { type: "application/x-chess-pgn" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${currentGame.game_id}.pgn`;
+        a.click();
+        URL.revokeObjectURL(url);
       };
 
       window.addEventListener("keydown", e => {
+        if (e.key === "Escape") { closeModal(); return; }
         if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
         if (e.key === "ArrowLeft") document.getElementById("btnPrev").click();
         else if (e.key === "ArrowRight") document.getElementById("btnNext").click();
@@ -1511,12 +2154,7 @@
       });
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.onclick = () => {
-          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-          document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-          btn.classList.add("active");
-          document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-        };
+        btn.onclick = () => switchTab(btn.dataset.tab);
       });
     }
 
@@ -1524,25 +2162,16 @@
       DATA = await loadData();
       DATA.global_leaderboard.forEach(m => { MODEL_META[m.id] = m; });
 
-      // Update Live vs Demo badge
       const modeBadge = document.getElementById("modeBadge");
       const isLive = DATA.data_mode === "openrouter";
       modeBadge.className = "mode-badge " + (isLive ? "live" : "demo");
       modeBadge.innerHTML = `<span class="mode-dot"></span>${isLive ? "Live API" : "Demo Data"}`;
 
       document.getElementById("topStats").innerHTML = `
-        <div class="top-stat"><span class="k">Season / Day</span><span class="v">S${DATA.season} • D${DATA.matchday}</span></div>
-        <div class="top-stat"><span class="k">Updated</span><span class="v">${DATA.last_updated || "—"}</span></div>
-        <div class="top-stat"><span class="k">Daily Cost</span><span class="v">$${Number(DATA.daily_cost_usd).toFixed(4)}</span></div>
+        <div class="top-stat"><span class="k">Season</span><span class="v">S${DATA.season} • D${DATA.matchday}</span></div>
+        <div class="top-stat hide-sm"><span class="k">Updated</span><span class="v">${DATA.last_updated || "—"}</span></div>
+        <div class="top-stat hide-sm"><span class="k">Daily Cost</span><span class="v">$${Number(DATA.daily_cost_usd).toFixed(4)}</span></div>
       `;
-
-      if (DATA.promotions_today && DATA.promotions_today.length) {
-        const ticker = document.getElementById("promoTicker");
-        ticker.style.display = "flex";
-        ticker.innerHTML = `<span class="ticker-label">League Moves</span>` + DATA.promotions_today.map(p =>
-          `<span class="pill ${p.direction === "promoted" ? "pill-up" : "pill-down"}">${p.direction === "promoted" ? "↑" : "↓"} ${p.model_name} (L${p.from_league}→L${p.to_league})</span>`
-        ).join("");
-      }
 
       const filtersEl = document.getElementById("leagueFilters");
       const chips = [{ id: "all", label: `All (${DATA.today_games.length})` }].concat(
@@ -1554,7 +2183,7 @@
         b.textContent = c.label;
         b.onclick = () => {
           selectedLeagueFilter = c.id;
-          document.querySelectorAll(".filter-chip").forEach(x => x.classList.remove("active"));
+          document.querySelectorAll("#leagueFilters .filter-chip").forEach(x => x.classList.remove("active"));
           b.classList.add("active");
           renderMatchList();
         };
@@ -1562,6 +2191,12 @@
       });
 
       initControls();
+      renderPulseStrip();
+
+      // Default to the highest-league decisive match (e.g., checkmate) for an exciting first impression!
+      const bestGame = DATA.today_games.find(g => g.result !== "1/2-1/2") || DATA.today_games[0];
+      if (bestGame) selectGame(bestGame, true);
+
       renderMatchList();
       renderLeagues();
       renderEloChartAndPromos();
