@@ -14,11 +14,37 @@ if str(ROOT) not in sys.path:
 
 import chess
 
-from engine.arbiter import parse_move
+from engine.arbiter import parse_move, play_match
+from engine.connectors.base import BaseLLMConnector
 from engine.connectors.mock import MockChessConnector
 from engine.connectors.openrouter import extract_move_and_comment
+from engine.models import ModelConfig, MoveResponse
 from engine.tournament import TournamentManager, calculate_elo
 from publishers.static_export import export_site_data
+
+
+class FlakyThenRescuedConnector(BaseLLMConnector):
+    """Fails twice with illegal moves, then picks from the shuffled legal moves list."""
+
+    def __init__(self) -> None:
+        self.calls = 0
+        self.saw_legal_list = False
+
+    def request_move(
+        self,
+        model,
+        fen,
+        side_to_move,
+        move_history_san,
+        legal_moves_uci=None,
+        retry_error=None,
+        request_comment=False,
+    ) -> MoveResponse:
+        self.calls += 1
+        if legal_moves_uci is None:
+            return MoveResponse(raw_text='{"move":"a1h8"}', move_str="a1h8")
+        self.saw_legal_list = True
+        return MoveResponse(raw_text=f'{{"move":"{legal_moves_uci[0]}"}}', move_str=legal_moves_uci[0])
 
 
 class TestLLMChessBattles(unittest.TestCase):
@@ -42,6 +68,33 @@ class TestLLMChessBattles(unittest.TestCase):
         self.assertEqual((w, b), (1516.0, 1484.0))
         w2, b2 = calculate_elo(1500.0, 1500.0, "1/2-1/2", k_factor=32.0)
         self.assertEqual((w2, b2), (1500.0, 1500.0))
+
+    def test_shuffled_legal_moves_rescue_prevents_early_forfeit(self) -> None:
+        conn = FlakyThenRescuedConnector()
+        m1 = ModelConfig(id="w", name="White", provider="Test", openrouter_id="test/w", initial_league=1)
+        m2 = ModelConfig(id="b", name="Black", provider="Test", openrouter_id="test/b", initial_league=1)
+        game = play_match(
+            game_id="test_rescue",
+            date_str="2026-11-30",
+            season=1,
+            matchday=2,
+            league_id=1,
+            league_name="Grandmaster League",
+            white_model=m1,
+            black_model=m2,
+            white_elo=1500.0,
+            black_elo=1500.0,
+            connector=conn,
+            max_plies=4,
+            max_illegal_retries=2,
+            max_assisted_retries=2,
+        )
+        self.assertTrue(conn.saw_legal_list)
+        self.assertEqual(game.total_plies, 4)
+        self.assertNotEqual(game.termination, "forfeit_illegal_move")
+        # White made 2 moves * 3 pure attempts failed before rescue = 6 illegal attempts counted
+        self.assertEqual(game.white_illegal_attempts, 6)
+        self.assertEqual(game.black_illegal_attempts, 6)
 
     def test_full_three_day_tournament_and_export(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

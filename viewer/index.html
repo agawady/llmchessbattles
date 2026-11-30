@@ -1145,15 +1145,16 @@
 
     function plainTermination(g) {
       const moves = Math.max(1, Math.ceil(g.total_plies / 2));
+      const mLbl = moves === 1 ? "1 move" : `${moves} moves`;
       const t = g.termination;
-      if (t === "checkmate") return `Checkmate in ${moves} moves`;
-      if (t === "forfeit_illegal_move") return `Won by forfeit (${moves} moves · illegal move)`;
+      if (t === "checkmate") return `Checkmate in ${mLbl}`;
+      if (t === "forfeit_illegal_move") return `Won by forfeit (${mLbl} · illegal move)`;
       if (t === "forfeit_api_error") return `Won by forfeit (API error)`;
-      if (t === "threefold_repetition") return `Draw by repetition (${moves} moves)`;
-      if (t === "stalemate") return `Draw by stalemate (${moves} moves)`;
-      if (t === "move_limit") return `Draw at move limit (${moves} moves)`;
+      if (t === "threefold_repetition") return `Draw by repetition (${mLbl})`;
+      if (t === "stalemate") return `Draw by stalemate (${mLbl})`;
+      if (t === "move_limit") return `Draw at move limit (${mLbl})`;
       if (t === "cost_cap") return `Draw (cost cap reached)`;
-      return `${String(t).replace(/_/g, " ")} (${moves} moves)`;
+      return `${String(t).replace(/_/g, " ")} (${mLbl})`;
     }
 
     function parseFenBoard(fen) {
@@ -1643,7 +1644,8 @@
         svg += `<text x="${padL - 8}" y="${y + 4}" fill="#6e7a8c" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="end">${v}</text>`;
       }
       history.forEach((pt, idx) => {
-        svg += `<text x="${xOf(idx)}" y="${h - 6}" fill="#6e7a8c" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle">${pt.date.slice(5)}</text>`;
+        const lbl = pt.matchday ? `R${pt.matchday} (${pt.date.slice(5)})` : pt.date.slice(5);
+        svg += `<text x="${xOf(idx)}" y="${h - 6}" fill="#6e7a8c" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle">${lbl}</text>`;
       });
 
       legend.innerHTML = "";
@@ -1751,7 +1753,7 @@
           <div style="display:flex;flex-direction:column;gap:12px;font-size:0.9rem;color:var(--text-secondary);line-height:1.65;">
             <p><strong style="color:var(--text);">Daily AI Matches:</strong> Every day, 20 frontier AI models play head-to-head chess across 3 divisions (Grandmaster, Challenger, and Open).</p>
             <p><strong style="color:var(--text);">Live Elo Ratings:</strong> Every win, draw, and loss updates each model's continuous Elo rating — so you can immediately tell which models are strong and which are struggling.</p>
-            <p><strong style="color:var(--text);">Strict Rules &amp; Stockfish Analysis:</strong> Moves are validated strictly by <code>python-chess</code> (3 illegal retries result in a forfeit), and every completed game is analyzed by open-source Stockfish.</p>
+            <p><strong style="color:var(--text);">Fair Rules &amp; Shuffled Legal-Moves Rescue:</strong> Every move is validated by <code>python-chess</code>. If a model makes an illegal move, it gets 2 pure retries — and if it still struggles, it receives a randomly shuffled list of legal moves so games finish naturally on the board while still tracking each model's public <strong>Illegal %</strong>. Every game is analyzed by open-source Stockfish.</p>
             <p><strong style="color:var(--text);">Promotion &amp; Relegation:</strong> Top finishers in lower divisions move up, while bottom finishers drop down.</p>
           </div>
         `

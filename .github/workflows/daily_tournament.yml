@@ -48,7 +48,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
           LLM_MODE: ${{ github.event.inputs.mode || 'openrouter' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          MAX_DAILY_BUDGET_USD: "3.00"
+          MAX_DAILY_BUDGET_USD: "5.00"
           LIVE_SYNC_BRANCH: "live-state"
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           STOCKFISH_PATH: "/usr/games/stockfish"

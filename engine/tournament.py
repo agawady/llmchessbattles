@@ -207,6 +207,10 @@ class TournamentManager:
         )
 
         day_games_dir = self.data_dir / "games" / date_str
+        round_tag = date_str
+        if (day_games_dir / "daily_summary.json").exists():
+            round_tag = f"{date_str}_r{matchday}"
+            day_games_dir = self.data_dir / "games" / round_tag
         day_games_dir.mkdir(parents=True, exist_ok=True)
 
         # Build scheduled match list across all leagues first
@@ -215,7 +219,7 @@ class TournamentManager:
             members = [s for s in standings_map.values() if s.league_id == league.id]
             pairings = pair_league_models(members, recent_pairs, self.rng)
             for idx, (white_st, black_st) in enumerate(pairings, start=1):
-                game_id = f"{date_str}_L{league.id}_{idx:02d}_{white_st.id}_vs_{black_st.id}"
+                game_id = f"{round_tag}_L{league.id}_{idx:02d}_{white_st.id}_vs_{black_st.id}"
                 scheduled.append(
                     {
                         "order": len(scheduled),
@@ -284,7 +288,8 @@ class TournamentManager:
                     black_elo=black_st.elo,
                     connector=self.connector,
                     max_plies=int(match_rules.get("max_plies", 120)),
-                    max_illegal_retries=int(match_rules.get("max_illegal_retries", 3)),
+                    max_illegal_retries=int(match_rules.get("max_illegal_retries", 2)),
+                    max_assisted_retries=int(match_rules.get("max_assisted_retries", 2)),
                     include_legal_moves_hint=bool(
                         match_rules.get("include_legal_moves_hint", False)
                     ),
@@ -399,7 +404,11 @@ class TournamentManager:
             "ratings": {mid: st.elo for mid, st in standings_map.items()},
         }
         elo_history = state.get("elo_history", [])
-        elo_history = [row for row in elo_history if row["date"] != date_str]
+        elo_history = [
+            row
+            for row in elo_history
+            if not (row["date"] == date_str and int(row.get("matchday", 0)) == matchday)
+        ]
         elo_history.append(elo_snapshot)
 
         promotion_log = state.get("promotion_log", [])

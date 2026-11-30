@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import random
 from typing import Callable, Optional
 
 import chess
@@ -89,16 +90,26 @@ def play_match(
     black_elo: float,
     connector: BaseLLMConnector,
     max_plies: int = 120,
-    max_illegal_retries: int = 3,
+    max_illegal_retries: int = 2,
+    max_assisted_retries: int = 2,
     include_legal_moves_hint: bool = False,
     request_short_comment: bool = False,
     remaining_budget_usd: Optional[float] = None,
-    max_match_cost_usd: Optional[float] = 0.40,
+    max_match_cost_usd: Optional[float] = 0.80,
     spend_checker: Optional[Callable[[float], bool]] = None,
     on_move: Optional[Callable[..., None]] = None,
 ) -> GameRecord:
-    """Run a full chess game between two LLM models and return a structured GameRecord."""
+    """Run a full chess game between two LLM models and return a structured GameRecord.
+
+    Illegal move handling:
+    - Attempts 0..max_illegal_retries: Pure chess mode (no legal-move list unless configured).
+    - Next max_assisted_retries attempts: Sends a randomly shuffled list of ALL legal UCI moves
+      so the model can recover and keep the game exciting, while still counting every illegal attempt.
+    - Final safety net: If all assisted retries still fail (and not a hard API outage), picks a
+      random legal move so games never die prematurely on move 4.
+    """
     board = chess.Board()
+    rng = random.Random(game_id)
     move_records: list[MoveRecord] = []
     san_history: list[str] = []
     uci_history: list[str] = []
@@ -113,6 +124,7 @@ def play_match(
 
     result = "*"
     termination = "in_progress"
+    total_attempts = 1 + max(0, max_illegal_retries) + max(0, max_assisted_retries)
 
     while not board.is_game_over(claim_draw=True) and len(move_records) < max_plies:
         # Per-match cost cap protects the daily budget from any single expensive game
@@ -129,7 +141,6 @@ def play_match(
         is_white = board.turn == chess.WHITE
         side = "white" if is_white else "black"
         active_model = white_model if is_white else black_model
-        legal_uci = [m.uci() for m in board.legal_moves] if include_legal_moves_hint else None
 
         chosen_move: Optional[chess.Move] = None
         retry_error: Optional[str] = None
@@ -139,11 +150,18 @@ def play_match(
         move_completion_tokens = 0
         move_cost = 0.0
         move_comment = ""
-        api_failed = False
+        api_failures = 0
 
-        for attempt in range(max_illegal_retries + 1):
+        for attempt in range(total_attempts):
             if spend_checker is not None and not spend_checker(0.0):
                 raise BudgetExceededError("Shared daily budget cap reached.")
+
+            # Provide shuffled legal moves after pure retries are exhausted (or if always enabled)
+            use_legal_list = include_legal_moves_hint or (attempt > max_illegal_retries)
+            legal_uci: Optional[list[str]] = None
+            if use_legal_list:
+                legal_uci = [m.uci() for m in board.legal_moves]
+                rng.shuffle(legal_uci)
 
             try:
                 resp = connector.request_move(
@@ -158,8 +176,7 @@ def play_match(
             except Exception as exc:
                 retry_error = f"API error: {exc}"
                 retries_used += 1
-                if attempt == max_illegal_retries:
-                    api_failed = True
+                api_failures += 1
                 continue
 
             move_latency += resp.latency_ms
@@ -184,12 +201,25 @@ def play_match(
                 white_illegal += 1
             else:
                 black_illegal += 1
-            retry_error = f"Illegal or unparseable move '{resp.move_str}'"
+            if attempt >= max_illegal_retries:
+                retry_error = (
+                    f"Illegal or unparseable move '{resp.move_str}'. "
+                    "Pick ONE exact move from the shuffled legal moves list."
+                )
+            else:
+                retry_error = f"Illegal move '{resp.move_str}' for {side}. Try a different legal UCI move."
 
         if chosen_move is None:
-            result = "0-1" if is_white else "1-0"
-            termination = "forfeit_api_error" if api_failed else "forfeit_illegal_move"
-            break
+            if api_failures >= total_attempts:
+                result = "0-1" if is_white else "1-0"
+                termination = "forfeit_api_error"
+                break
+            # Emergency fallback: keep the game alive with a random legal move while illegal count stays recorded
+            legal_pool = list(board.legal_moves)
+            if not legal_pool:
+                break
+            chosen_move = rng.choice(legal_pool)
+            move_comment = "fallback_random_legal_move"
 
         san = board.san(chosen_move)
         uci = chosen_move.uci()

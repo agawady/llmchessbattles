@@ -126,7 +126,9 @@ class OpenRouterConnector(BaseLLMConnector):
             f"Recent moves (SAN): {history_str}",
         ]
         if legal_moves_uci is not None:
-            lines.append(f"Legal moves (UCI): {' '.join(legal_moves_uci)}")
+            lines.append(
+                f"You MUST choose ONE exact move from this shuffled list of legal UCI moves: {' '.join(legal_moves_uci)}"
+            )
         if retry_error:
             lines.append(f"ERROR: {retry_error}. Return a valid legal move in UCI JSON.")
         return "\n".join(lines)
