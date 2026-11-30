@@ -15,14 +15,14 @@ from engine.connectors.base import BaseLLMConnector
 from engine.models import ModelConfig, MoveResponse
 
 SYSTEM_PROMPT_CONCISE = (
-    "You are playing a serious chess game. "
-    "Respond ONLY with valid JSON: {\"move\":\"<UCI>\"}. "
-    "Use standard UCI notation (e.g. e2e4, g1f3, e1g1, e7e8q). No extra text."
+    "You are a chess engine playing a serious game. "
+    "Output ONLY raw JSON {\"move\":\"<UCI>\"} (e.g. {\"move\":\"e2e4\"}). "
+    "Zero analysis, zero commentary, zero markdown, zero extra text."
 )
 
 SYSTEM_PROMPT_WITH_COMMENT = (
-    "You are playing a serious chess game. "
-    "Respond ONLY with valid JSON: {\"move\":\"<UCI>\",\"comment\":\"<max 10 words>\"}. "
+    "You are a chess engine playing a serious game. "
+    "Output ONLY raw JSON: {\"move\":\"<UCI>\",\"comment\":\"<max 10 words>\"}. "
     "Use standard UCI notation (e.g. e2e4, g1f3, e1g1, e7e8q)."
 )
 
@@ -86,7 +86,7 @@ class OpenRouterConnector(BaseLLMConnector):
         api_key: Optional[str] = None,
         base_url: str = "https://openrouter.ai/api/v1/chat/completions",
         timeout_seconds: int = 45,
-        max_output_tokens: int = 96,
+        max_output_tokens: int = 600,
         temperature: float = 0.2,
         site_url: Optional[str] = None,
         site_name: Optional[str] = None,
@@ -107,8 +107,9 @@ class OpenRouterConnector(BaseLLMConnector):
             "OPENROUTER_SITE_NAME", "LLM Chess Battles"
         )
         self._cache_lock = threading.Lock()
-        # Caches the cheapest working reasoning config index per OpenRouter model slug
+        # Caches the cheapest working reasoning config index & json_mode flag per model slug
         self._reasoning_idx_cache: dict[str, int] = {}
+        self._json_mode_cache: dict[str, bool] = {}
 
     def _build_user_prompt(
         self,
@@ -145,38 +146,49 @@ class OpenRouterConnector(BaseLLMConnector):
 
         with self._cache_lock:
             start_idx = self._reasoning_idx_cache.get(model_id, 0)
+            use_json_mode = self._json_mode_cache.get(model_id, True)
 
+        json_modes = [True, False] if use_json_mode else [False]
         last_err: Optional[Exception] = None
-        for idx in range(start_idx, len(REASONING_CASCADE)):
-            rcfg = REASONING_CASCADE[idx]
-            body_dict = dict(base_payload)
-            if rcfg is not None:
-                body_dict["reasoning"] = rcfg
 
-            req = urllib.request.Request(
-                self.base_url,
-                data=json.dumps(body_dict).encode("utf-8"),
-                headers=headers,
-                method="POST",
-            )
-            try:
-                with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:
-                    result = json.loads(resp.read().decode("utf-8"))
-                with self._cache_lock:
-                    self._reasoning_idx_cache[model_id] = idx
-                return result
-            except urllib.error.HTTPError as exc:
-                err_body = exc.read().decode("utf-8", errors="replace")
-                last_err = RuntimeError(f"OpenRouter HTTP {exc.code}: {err_body[:300]}")
-                if exc.code == 400 and idx + 1 < len(REASONING_CASCADE):
-                    # If reasoning is mandatory, never advance all the way to None (uncapped)
-                    next_is_none = REASONING_CASCADE[idx + 1] is None
-                    if next_is_none and "mandatory" in err_body.lower():
-                        raise last_err from exc
-                    continue
-                raise last_err from exc
-            except urllib.error.URLError as exc:
-                raise RuntimeError(f"OpenRouter network error: {exc.reason}") from exc
+        for jmode in json_modes:
+            for idx in range(start_idx, len(REASONING_CASCADE)):
+                rcfg = REASONING_CASCADE[idx]
+                body_dict = dict(base_payload)
+                if jmode:
+                    body_dict["response_format"] = {"type": "json_object"}
+                if rcfg is not None:
+                    body_dict["reasoning"] = rcfg
+
+                req = urllib.request.Request(
+                    self.base_url,
+                    data=json.dumps(body_dict).encode("utf-8"),
+                    headers=headers,
+                    method="POST",
+                )
+                try:
+                    with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:
+                        result = json.loads(resp.read().decode("utf-8"))
+                    with self._cache_lock:
+                        self._reasoning_idx_cache[model_id] = idx
+                        self._json_mode_cache[model_id] = jmode
+                    return result
+                except urllib.error.HTTPError as exc:
+                    err_body = exc.read().decode("utf-8", errors="replace")
+                    last_err = RuntimeError(f"OpenRouter HTTP {exc.code}: {err_body[:300]}")
+                    err_lower = err_body.lower()
+                    if exc.code == 400:
+                        # If the error specifically rejects response_format, break inner loop to retry without json_object
+                        if jmode and ("response_format" in err_lower or "json_object" in err_lower):
+                            break
+                        if idx + 1 < len(REASONING_CASCADE):
+                            next_is_none = REASONING_CASCADE[idx + 1] is None
+                            if next_is_none and "mandatory" in err_lower:
+                                break
+                            continue
+                    raise last_err from exc
+                except urllib.error.URLError as exc:
+                    raise RuntimeError(f"OpenRouter network error: {exc.reason}") from exc
 
         raise last_err or RuntimeError("OpenRouter request failed")
 
