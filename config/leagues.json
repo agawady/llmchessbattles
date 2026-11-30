@@ -50,8 +50,8 @@
     "comment": "Set mode to 'daily' to swap top/bottom daily, or 'cycle' to promote/relegate every N days while updating rankings daily."
   },
   "budget": {
-    "max_daily_budget_usd": 5.0,
-    "max_match_cost_usd": 1.00
+    "max_daily_budget_usd": 10.0,
+    "max_match_cost_usd": 2.00
   },
   "stockfish": {
     "enabled": true,
