@@ -448,7 +448,7 @@
 
     .rank-row {
       display: grid;
-      grid-template-columns: 52px minmax(180px, 1.4fr) minmax(200px, 1.5fr) 170px;
+      grid-template-columns: 48px minmax(170px, 1.35fr) minmax(180px, 1.35fr) 128px 155px;
       align-items: center;
       gap: 16px;
       padding: 15px 22px;
@@ -467,14 +467,28 @@
     }
     .rank-row:not(.head):hover { background: var(--surface-soft); }
 
-    @media (max-width: 760px) {
+    @media (max-width: 820px) {
       .rank-row {
-        grid-template-columns: 38px 1fr auto;
+        grid-template-columns: 36px 1fr 110px auto;
         padding: 13px 16px;
         gap: 10px;
       }
       .rank-col-record { display: none; }
     }
+    @media (max-width: 560px) {
+      .rank-row { grid-template-columns: 34px 1fr auto; }
+      .rank-col-cost { display: none; }
+    }
+
+    .cost-cell {
+      text-align: right;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .cost-cell.cheap { color: #4ade80; }
+    .cost-cell.pricey { color: #fbbf24; }
 
     .rank-num {
       font-family: "JetBrains Mono", monospace;
@@ -949,6 +963,7 @@
             <div>#</div>
             <div>Model</div>
             <div>Elo Rating &amp; Strength</div>
+            <div class="rank-col-cost" style="text-align:right;">Cost / 100 Moves</div>
             <div class="rank-col-record" style="text-align:right;">Record</div>
           </div>
           <div id="rankingsBody"></div>
@@ -1323,6 +1338,14 @@
       });
     }
 
+    function formatCostPer100(val) {
+      if (val === null || val === undefined) return { text: "—", cls: "" };
+      const num = Number(val);
+      const text = num < 0.01 ? `$${num.toFixed(3)}` : `$${num.toFixed(2)}`;
+      const cls = num <= 0.05 ? "cheap" : num >= 0.50 ? "pricey" : "";
+      return { text, cls };
+    }
+
     function renderHomeRankings() {
       const body = document.getElementById("rankingsBody");
       let list = [...DATA.global_leaderboard];
@@ -1342,6 +1365,7 @@
         const st = getStrength(m.elo);
         const pct = Math.max(12, Math.min(100, ((m.elo - ELO_BOUNDS.min) / span) * 86 + 14));
         const dotColor = LAB_COLOR[m.provider] || "#94a3b8";
+        const costInfo = formatCostPer100(m.cost_per_100_moves_usd);
 
         const recText = `${m.wins}W – ${m.losses}L` + (m.draws ? ` – ${m.draws}D` : "");
         const hasToday = Boolean(TODAY_GAME_BY_MODEL[m.id]);
@@ -1363,6 +1387,7 @@
               </div>
               <div class="strength-track"><div class="strength-bar ${st.cls}" style="width:${pct.toFixed(1)}%"></div></div>
             </div>
+            <div class="cost-cell rank-col-cost ${costInfo.cls}" title="Actual API cost per 100 moves (including retries)">${costInfo.text}</div>
             <div class="rank-record-cell rank-col-record">
               <span class="mono" style="font-size:0.8rem;">${recText}</span>
               ${hasToday ? `<button class="help-link" data-watch="${m.id}" style="padding:4px 9px;font-size:0.74rem;">Watch</button>` : ""}
@@ -1731,9 +1756,10 @@
           <div class="profile-stats">
             <div class="pstat"><div class="k">Elo</div><div class="v">${Math.round(m.elo)}</div></div>
             <div class="pstat"><div class="k">Record</div><div class="v">${m.wins}-${m.draws}-${m.losses}</div></div>
+            <div class="pstat"><div class="k">Cost / 100 Moves</div><div class="v">${formatCostPer100(m.cost_per_100_moves_usd).text}</div></div>
             <div class="pstat"><div class="k">Accuracy (ACPL)</div><div class="v">${m.avg_acpl ?? "—"}</div></div>
-            <div class="pstat"><div class="k">Illegal %</div><div class="v">${m.illegal_rate_pct}%</div></div>
           </div>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin:-10px 0 16px;">Illegal move retry rate: <strong class="mono" style="color:var(--text-secondary);">${m.illegal_rate_pct}%</strong> (${m.illegal_attempts} retries across ${m.total_moves} moves)</div>
           <div style="font-size:0.8rem;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">Recent Matches</div>
           ${gamesHtml || "<p style='color:var(--text-muted);font-size:0.85rem;'>No games recorded yet.</p>"}
         `

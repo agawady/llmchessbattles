@@ -35,7 +35,9 @@
           "avg_acpl": 18.7,
           "last_color": "black",
           "trend": "same",
-          "illegal_rate_pct": 0.0
+          "illegal_rate_pct": 0.0,
+          "total_cost_usd": 0.076272,
+          "cost_per_100_moves_usd": 0.1956
         },
         {
           "id": "gemini-4-carbon",
@@ -56,7 +58,9 @@
           "avg_acpl": 38.9,
           "last_color": "white",
           "trend": "up",
-          "illegal_rate_pct": 20.0
+          "illegal_rate_pct": 20.0,
+          "total_cost_usd": 0.046652,
+          "cost_per_100_moves_usd": 0.0848
         },
         {
           "id": "deepseek-v4-pro",
@@ -77,7 +81,9 @@
           "avg_acpl": 127.5,
           "last_color": "white",
           "trend": "promoted",
-          "illegal_rate_pct": 48.94
+          "illegal_rate_pct": 48.94,
+          "total_cost_usd": 0.010698,
+          "cost_per_100_moves_usd": 0.0228
         },
         {
           "id": "claude-sonnet-5-5",
@@ -98,7 +104,9 @@
           "avg_acpl": 58.9,
           "last_color": "white",
           "trend": "down",
-          "illegal_rate_pct": 143.48
+          "illegal_rate_pct": 143.48,
+          "total_cost_usd": 0.075832,
+          "cost_per_100_moves_usd": 0.3297
         },
         {
           "id": "grok-4-7",
@@ -119,7 +127,9 @@
           "avg_acpl": 44.5,
           "last_color": "black",
           "trend": "down",
-          "illegal_rate_pct": 5.0
+          "illegal_rate_pct": 5.0,
+          "total_cost_usd": 0.28071,
+          "cost_per_100_moves_usd": 0.7018
         },
         {
           "id": "claude-fable-5-2",
@@ -140,7 +150,9 @@
           "avg_acpl": 92.3,
           "last_color": "white",
           "trend": "up",
-          "illegal_rate_pct": 160.87
+          "illegal_rate_pct": 160.87,
+          "total_cost_usd": 0.576824,
+          "cost_per_100_moves_usd": 1.254
         }
       ]
     },
@@ -171,7 +183,9 @@
           "avg_acpl": 176.0,
           "last_color": "white",
           "trend": "promoted",
-          "illegal_rate_pct": 40.0
+          "illegal_rate_pct": 40.0,
+          "total_cost_usd": 0.002996,
+          "cost_per_100_moves_usd": 0.0046
         },
         {
           "id": "gpt-6-2-sol",
@@ -192,7 +206,9 @@
           "avg_acpl": 81.1,
           "last_color": "white",
           "trend": "same",
-          "illegal_rate_pct": 66.13
+          "illegal_rate_pct": 66.13,
+          "total_cost_usd": 0.104708,
+          "cost_per_100_moves_usd": 0.1689
         },
         {
           "id": "qwen-4-max",
@@ -213,7 +229,9 @@
           "avg_acpl": 44.5,
           "last_color": "white",
           "trend": "up",
-          "illegal_rate_pct": 20.0
+          "illegal_rate_pct": 20.0,
+          "total_cost_usd": 0.005617,
+          "cost_per_100_moves_usd": 0.0281
         },
         {
           "id": "llama-4-maverick",
@@ -234,7 +252,9 @@
           "avg_acpl": 136.1,
           "last_color": "black",
           "trend": "down",
-          "illegal_rate_pct": 100.0
+          "illegal_rate_pct": 100.0,
+          "total_cost_usd": 0.005536,
+          "cost_per_100_moves_usd": 0.0132
         },
         {
           "id": "gpt-6-luna",
@@ -255,7 +275,9 @@
           "avg_acpl": 43.6,
           "last_color": "black",
           "trend": "same",
-          "illegal_rate_pct": 50.0
+          "illegal_rate_pct": 50.0,
+          "total_cost_usd": 0.001489,
+          "cost_per_100_moves_usd": 0.0037
         },
         {
           "id": "gemini-4-neon",
@@ -276,7 +298,9 @@
           "avg_acpl": 122.9,
           "last_color": "black",
           "trend": "relegated",
-          "illegal_rate_pct": 412.9
+          "illegal_rate_pct": 412.9,
+          "total_cost_usd": 0.283161,
+          "cost_per_100_moves_usd": 0.9134
         }
       ]
     },
@@ -307,7 +331,9 @@
           "avg_acpl": 213.7,
           "last_color": "black",
           "trend": "same",
-          "illegal_rate_pct": 206.25
+          "illegal_rate_pct": 206.25,
+          "total_cost_usd": 0.005592,
+          "cost_per_100_moves_usd": 0.0087
         },
         {
           "id": "gemma-4-31b",
@@ -328,7 +354,9 @@
           "avg_acpl": 145.8,
           "last_color": "black",
           "trend": "same",
-          "illegal_rate_pct": 67.19
+          "illegal_rate_pct": 67.19,
+          "total_cost_usd": 0.003072,
+          "cost_per_100_moves_usd": 0.0048
         },
         {
           "id": "mistral-large-4",
@@ -349,7 +377,9 @@
           "avg_acpl": 254.9,
           "last_color": "white",
           "trend": "up",
-          "illegal_rate_pct": 505.0
+          "illegal_rate_pct": 505.0,
+          "total_cost_usd": 0.115015,
+          "cost_per_100_moves_usd": 0.1917
         },
         {
           "id": "claude-haiku-5-5",
@@ -370,7 +400,9 @@
           "avg_acpl": 142.6,
           "last_color": "white",
           "trend": "same",
-          "illegal_rate_pct": 315.22
+          "illegal_rate_pct": 315.22,
+          "total_cost_usd": 0.014059,
+          "cost_per_100_moves_usd": 0.0306
         },
         {
           "id": "qwen-3-7-flash",
@@ -391,7 +423,9 @@
           "avg_acpl": 184.5,
           "last_color": "black",
           "trend": "same",
-          "illegal_rate_pct": 124.44
+          "illegal_rate_pct": 124.44,
+          "total_cost_usd": 0.00077,
+          "cost_per_100_moves_usd": 0.0017
         },
         {
           "id": "ministral-14b",
@@ -412,7 +446,9 @@
           "avg_acpl": 169.2,
           "last_color": "white",
           "trend": "same",
-          "illegal_rate_pct": 174.6
+          "illegal_rate_pct": 174.6,
+          "total_cost_usd": 0.00619,
+          "cost_per_100_moves_usd": 0.0098
         },
         {
           "id": "command-a-plus",
@@ -433,7 +469,9 @@
           "avg_acpl": 188.7,
           "last_color": "black",
           "trend": "same",
-          "illegal_rate_pct": 206.35
+          "illegal_rate_pct": 206.35,
+          "total_cost_usd": 0.023916,
+          "cost_per_100_moves_usd": 0.038
         },
         {
           "id": "gemini-3-8-flash",
@@ -454,7 +492,9 @@
           "avg_acpl": 21.3,
           "last_color": "black",
           "trend": "relegated",
-          "illegal_rate_pct": 161.54
+          "illegal_rate_pct": 161.54,
+          "total_cost_usd": 0.012471,
+          "cost_per_100_moves_usd": 0.0959
         }
       ]
     }
@@ -479,7 +519,9 @@
       "avg_acpl": 18.7,
       "last_color": "black",
       "trend": "same",
-      "illegal_rate_pct": 0.0
+      "illegal_rate_pct": 0.0,
+      "total_cost_usd": 0.076272,
+      "cost_per_100_moves_usd": 0.1956
     },
     {
       "id": "gemini-4-carbon",
@@ -500,7 +542,9 @@
       "avg_acpl": 38.9,
       "last_color": "white",
       "trend": "up",
-      "illegal_rate_pct": 20.0
+      "illegal_rate_pct": 20.0,
+      "total_cost_usd": 0.046652,
+      "cost_per_100_moves_usd": 0.0848
     },
     {
       "id": "claude-fable-5-2",
@@ -521,7 +565,9 @@
       "avg_acpl": 92.3,
       "last_color": "white",
       "trend": "up",
-      "illegal_rate_pct": 160.87
+      "illegal_rate_pct": 160.87,
+      "total_cost_usd": 0.576824,
+      "cost_per_100_moves_usd": 1.254
     },
     {
       "id": "gemini-4-neon",
@@ -542,7 +588,9 @@
       "avg_acpl": 122.9,
       "last_color": "black",
       "trend": "relegated",
-      "illegal_rate_pct": 412.9
+      "illegal_rate_pct": 412.9,
+      "total_cost_usd": 0.283161,
+      "cost_per_100_moves_usd": 0.9134
     },
     {
       "id": "claude-sonnet-5-5",
@@ -563,7 +611,9 @@
       "avg_acpl": 58.9,
       "last_color": "white",
       "trend": "down",
-      "illegal_rate_pct": 143.48
+      "illegal_rate_pct": 143.48,
+      "total_cost_usd": 0.075832,
+      "cost_per_100_moves_usd": 0.3297
     },
     {
       "id": "gpt-6-2-sol",
@@ -584,7 +634,9 @@
       "avg_acpl": 81.1,
       "last_color": "white",
       "trend": "same",
-      "illegal_rate_pct": 66.13
+      "illegal_rate_pct": 66.13,
+      "total_cost_usd": 0.104708,
+      "cost_per_100_moves_usd": 0.1689
     },
     {
       "id": "deepseek-v4-pro",
@@ -605,7 +657,9 @@
       "avg_acpl": 127.5,
       "last_color": "white",
       "trend": "promoted",
-      "illegal_rate_pct": 48.94
+      "illegal_rate_pct": 48.94,
+      "total_cost_usd": 0.010698,
+      "cost_per_100_moves_usd": 0.0228
     },
     {
       "id": "grok-4-7",
@@ -626,7 +680,9 @@
       "avg_acpl": 44.5,
       "last_color": "black",
       "trend": "down",
-      "illegal_rate_pct": 5.0
+      "illegal_rate_pct": 5.0,
+      "total_cost_usd": 0.28071,
+      "cost_per_100_moves_usd": 0.7018
     },
     {
       "id": "qwen-4-max",
@@ -647,7 +703,9 @@
       "avg_acpl": 44.5,
       "last_color": "white",
       "trend": "up",
-      "illegal_rate_pct": 20.0
+      "illegal_rate_pct": 20.0,
+      "total_cost_usd": 0.005617,
+      "cost_per_100_moves_usd": 0.0281
     },
     {
       "id": "llama-4-maverick",
@@ -668,7 +726,9 @@
       "avg_acpl": 136.1,
       "last_color": "black",
       "trend": "down",
-      "illegal_rate_pct": 100.0
+      "illegal_rate_pct": 100.0,
+      "total_cost_usd": 0.005536,
+      "cost_per_100_moves_usd": 0.0132
     },
     {
       "id": "mistral-large-4",
@@ -689,7 +749,9 @@
       "avg_acpl": 254.9,
       "last_color": "white",
       "trend": "up",
-      "illegal_rate_pct": 505.0
+      "illegal_rate_pct": 505.0,
+      "total_cost_usd": 0.115015,
+      "cost_per_100_moves_usd": 0.1917
     },
     {
       "id": "gemini-3-8-flash",
@@ -710,7 +772,9 @@
       "avg_acpl": 21.3,
       "last_color": "black",
       "trend": "relegated",
-      "illegal_rate_pct": 161.54
+      "illegal_rate_pct": 161.54,
+      "total_cost_usd": 0.012471,
+      "cost_per_100_moves_usd": 0.0959
     },
     {
       "id": "gpt-6-luna",
@@ -731,7 +795,9 @@
       "avg_acpl": 43.6,
       "last_color": "black",
       "trend": "same",
-      "illegal_rate_pct": 50.0
+      "illegal_rate_pct": 50.0,
+      "total_cost_usd": 0.001489,
+      "cost_per_100_moves_usd": 0.0037
     },
     {
       "id": "deepseek-v4-1-flash",
@@ -752,7 +818,9 @@
       "avg_acpl": 176.0,
       "last_color": "white",
       "trend": "promoted",
-      "illegal_rate_pct": 40.0
+      "illegal_rate_pct": 40.0,
+      "total_cost_usd": 0.002996,
+      "cost_per_100_moves_usd": 0.0046
     },
     {
       "id": "llama-4-scout",
@@ -773,7 +841,9 @@
       "avg_acpl": 213.7,
       "last_color": "black",
       "trend": "same",
-      "illegal_rate_pct": 206.25
+      "illegal_rate_pct": 206.25,
+      "total_cost_usd": 0.005592,
+      "cost_per_100_moves_usd": 0.0087
     },
     {
       "id": "claude-haiku-5-5",
@@ -794,7 +864,9 @@
       "avg_acpl": 142.6,
       "last_color": "white",
       "trend": "same",
-      "illegal_rate_pct": 315.22
+      "illegal_rate_pct": 315.22,
+      "total_cost_usd": 0.014059,
+      "cost_per_100_moves_usd": 0.0306
     },
     {
       "id": "gemma-4-31b",
@@ -815,7 +887,9 @@
       "avg_acpl": 145.8,
       "last_color": "black",
       "trend": "same",
-      "illegal_rate_pct": 67.19
+      "illegal_rate_pct": 67.19,
+      "total_cost_usd": 0.003072,
+      "cost_per_100_moves_usd": 0.0048
     },
     {
       "id": "qwen-3-7-flash",
@@ -836,7 +910,9 @@
       "avg_acpl": 184.5,
       "last_color": "black",
       "trend": "same",
-      "illegal_rate_pct": 124.44
+      "illegal_rate_pct": 124.44,
+      "total_cost_usd": 0.00077,
+      "cost_per_100_moves_usd": 0.0017
     },
     {
       "id": "ministral-14b",
@@ -857,7 +933,9 @@
       "avg_acpl": 169.2,
       "last_color": "white",
       "trend": "same",
-      "illegal_rate_pct": 174.6
+      "illegal_rate_pct": 174.6,
+      "total_cost_usd": 0.00619,
+      "cost_per_100_moves_usd": 0.0098
     },
     {
       "id": "command-a-plus",
@@ -878,7 +956,9 @@
       "avg_acpl": 188.7,
       "last_color": "black",
       "trend": "same",
-      "illegal_rate_pct": 206.35
+      "illegal_rate_pct": 206.35,
+      "total_cost_usd": 0.023916,
+      "cost_per_100_moves_usd": 0.038
     }
   ],
   "today_games": [

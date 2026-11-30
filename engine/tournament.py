@@ -152,7 +152,11 @@ class TournamentManager:
         for mid, raw in state["standings"].items():
             if mid not in self.models_by_id:
                 continue
-            cleaned = {k: v for k, v in raw.items() if k != "illegal_rate_pct"}
+            cleaned = {
+                k: v
+                for k, v in raw.items()
+                if k not in ("illegal_rate_pct", "cost_per_100_moves_usd")
+            }
             out[mid] = ModelStanding(**cleaned)
         for m in self.model_configs:
             if m.id not in out:
@@ -491,8 +495,12 @@ class TournamentManager:
 
         white_moves = sum(1 for m in game.moves if m.side == "white")
         black_moves = sum(1 for m in game.moves if m.side == "black")
+        white_cost = sum(m.cost_usd for m in game.moves if m.side == "white")
+        black_cost = sum(m.cost_usd for m in game.moves if m.side == "black")
         white_st.total_moves += white_moves
         black_st.total_moves += black_moves
+        white_st.total_cost_usd = round(white_st.total_cost_usd + white_cost, 6)
+        black_st.total_cost_usd = round(black_st.total_cost_usd + black_cost, 6)
         white_st.illegal_attempts += game.white_illegal_attempts
         black_st.illegal_attempts += game.black_illegal_attempts
 
