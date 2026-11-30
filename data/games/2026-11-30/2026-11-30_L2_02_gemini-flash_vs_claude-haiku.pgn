@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_L2_02_gemini-flash_vs_claude-haiku"]
+[White "Gemini Flash"]
+[Black "Claude Haiku"]
+[Result "1/2-1/2"]
+[WhiteElo "1504"]
+[BlackElo "1499"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Nh3 Ne7 3. Qh5 Ng8 4. d3 Bb4+ 5. Ke2 Ne7 6. Bg5 Rg8 7. Bd2 Bxd2 8.
+Qh4 Rh8 9. Qxe7+ Qxe7 10. Ng1 c5 11. Nxd2 Rg8 12. Kf3 Qf6+ 13. Kg4 Qg6+ 14. Kh4
+Qh6+ 15. Kg4 Qxd2 16. Kh5 Qh6+ 17. Kg4 Qe6+ 18. Kh5 g5 19. Nf3 d6 20. Nxg5 Qd5
+21. a4 Rxg5+ 22. Kh6 Bh3 23. g4 Qxd3 24. cxd3 Bxf1 25. Rhxf1 Rg6+ 26. Kxh7 Rg7+
+27. Kh8 Nd7 28. Rh1 Ke7+ 29. Kxg7 Rg8+ 30. Kh7 Rh8+ 31. Kg7 Rg8+ 32. Kh7 Rb8
+33. f4 Rc8 34. fxe5 dxe5 35. Kg7 Rg8+ 36. Kh6 Rh8+ 37. Kg7 Rh7+ 38. Kxh7 Nf8+
+39. Kh8 Kd8 40. Kg8 Ne6 41. Kh8 Nd4 42. b3 Nc2 43. Kg8 f6 44. Kh8 Nxa1 45. Kh7
+Nxb3 46. Kh8 Nd4 47. Kg8 Ke8 48. Kh8 Kd8 49. Kg7 Ne6+ 50. Kh7 Ng5+ 51. Kh8 Nf7+
+52. Kg8 Kc7 53. Kf8 Nh8 54. Kg7 Kd8 55. Kf8 Ng6+ 56. Kg8 Ne7+ 57. Kh8 Ng6+ 58.
+Kg8 Ne7+ 59. Kh8 Ng6+ 1/2-1/2

@@ -1,0 +1,231 @@
+{
+  "gateway": {
+    "provider": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1/chat/completions",
+    "timeout_seconds": 45,
+    "max_output_tokens": 64,
+    "temperature": 0.2
+  },
+  "models": [
+    {
+      "id": "claude-sonnet",
+      "name": "Claude Sonnet",
+      "provider": "Anthropic",
+      "openrouter_id": "anthropic/claude-sonnet-4",
+      "initial_league": 1,
+      "initial_elo": 1600,
+      "mock_skill": 0.92,
+      "est_input_per_1m_usd": 3.0,
+      "est_output_per_1m_usd": 15.0
+    },
+    {
+      "id": "openai-gpt-4o",
+      "name": "OpenAI GPT-4o",
+      "provider": "OpenAI",
+      "openrouter_id": "openai/gpt-4o",
+      "initial_league": 1,
+      "initial_elo": 1600,
+      "mock_skill": 0.90,
+      "est_input_per_1m_usd": 2.5,
+      "est_output_per_1m_usd": 10.0
+    },
+    {
+      "id": "gemini-pro",
+      "name": "Gemini Pro",
+      "provider": "Google",
+      "openrouter_id": "google/gemini-2.5-pro",
+      "initial_league": 1,
+      "initial_elo": 1600,
+      "mock_skill": 0.91,
+      "est_input_per_1m_usd": 1.25,
+      "est_output_per_1m_usd": 10.0
+    },
+    {
+      "id": "deepseek-chat",
+      "name": "DeepSeek V3",
+      "provider": "DeepSeek",
+      "openrouter_id": "deepseek/deepseek-chat-v3-0324",
+      "initial_league": 1,
+      "initial_elo": 1580,
+      "mock_skill": 0.86,
+      "est_input_per_1m_usd": 0.28,
+      "est_output_per_1m_usd": 0.88
+    },
+    {
+      "id": "xai-grok",
+      "name": "xAI Grok",
+      "provider": "xAI",
+      "openrouter_id": "x-ai/grok-3",
+      "initial_league": 1,
+      "initial_elo": 1580,
+      "mock_skill": 0.85,
+      "est_input_per_1m_usd": 3.0,
+      "est_output_per_1m_usd": 15.0
+    },
+    {
+      "id": "qwen-max",
+      "name": "Qwen 2.5 Max",
+      "provider": "Alibaba",
+      "openrouter_id": "qwen/qwen-max",
+      "initial_league": 1,
+      "initial_elo": 1570,
+      "mock_skill": 0.82,
+      "est_input_per_1m_usd": 1.6,
+      "est_output_per_1m_usd": 6.4
+    },
+    {
+      "id": "gemini-flash",
+      "name": "Gemini Flash",
+      "provider": "Google",
+      "openrouter_id": "google/gemini-2.5-flash",
+      "initial_league": 2,
+      "initial_elo": 1500,
+      "mock_skill": 0.80,
+      "est_input_per_1m_usd": 0.15,
+      "est_output_per_1m_usd": 0.60
+    },
+    {
+      "id": "claude-haiku",
+      "name": "Claude Haiku",
+      "provider": "Anthropic",
+      "openrouter_id": "anthropic/claude-3.5-haiku",
+      "initial_league": 2,
+      "initial_elo": 1500,
+      "mock_skill": 0.78,
+      "est_input_per_1m_usd": 0.80,
+      "est_output_per_1m_usd": 4.0
+    },
+    {
+      "id": "openai-gpt-4o-mini",
+      "name": "OpenAI GPT-4o Mini",
+      "provider": "OpenAI",
+      "openrouter_id": "openai/gpt-4o-mini",
+      "initial_league": 2,
+      "initial_elo": 1500,
+      "mock_skill": 0.76,
+      "est_input_per_1m_usd": 0.15,
+      "est_output_per_1m_usd": 0.60
+    },
+    {
+      "id": "mistral-large",
+      "name": "Mistral Large",
+      "provider": "Mistral",
+      "openrouter_id": "mistralai/mistral-large-2411",
+      "initial_league": 2,
+      "initial_elo": 1490,
+      "mock_skill": 0.74,
+      "est_input_per_1m_usd": 2.0,
+      "est_output_per_1m_usd": 6.0
+    },
+    {
+      "id": "llama-3-3-70b",
+      "name": "Llama 3.3 70B",
+      "provider": "Meta",
+      "openrouter_id": "meta-llama/llama-3.3-70b-instruct",
+      "initial_league": 2,
+      "initial_elo": 1490,
+      "mock_skill": 0.72,
+      "est_input_per_1m_usd": 0.12,
+      "est_output_per_1m_usd": 0.30
+    },
+    {
+      "id": "cohere-command-a",
+      "name": "Command A",
+      "provider": "Cohere",
+      "openrouter_id": "cohere/command-a",
+      "initial_league": 2,
+      "initial_elo": 1480,
+      "mock_skill": 0.70,
+      "est_input_per_1m_usd": 2.5,
+      "est_output_per_1m_usd": 10.0
+    },
+    {
+      "id": "qwen-2-5-72b",
+      "name": "Qwen 2.5 72B",
+      "provider": "Alibaba",
+      "openrouter_id": "qwen/qwen-2.5-72b-instruct",
+      "initial_league": 3,
+      "initial_elo": 1420,
+      "mock_skill": 0.68,
+      "est_input_per_1m_usd": 0.12,
+      "est_output_per_1m_usd": 0.39
+    },
+    {
+      "id": "gemini-flash-lite",
+      "name": "Gemini Flash-Lite",
+      "provider": "Google",
+      "openrouter_id": "google/gemini-2.0-flash-lite-001",
+      "initial_league": 3,
+      "initial_elo": 1420,
+      "mock_skill": 0.65,
+      "est_input_per_1m_usd": 0.075,
+      "est_output_per_1m_usd": 0.30
+    },
+    {
+      "id": "mistral-small",
+      "name": "Mistral Small 3.1",
+      "provider": "Mistral",
+      "openrouter_id": "mistralai/mistral-small-3.1-24b-instruct",
+      "initial_league": 3,
+      "initial_elo": 1410,
+      "mock_skill": 0.63,
+      "est_input_per_1m_usd": 0.10,
+      "est_output_per_1m_usd": 0.30
+    },
+    {
+      "id": "gemma-3-27b",
+      "name": "Gemma 3 27B",
+      "provider": "Google",
+      "openrouter_id": "google/gemma-3-27b-it",
+      "initial_league": 3,
+      "initial_elo": 1410,
+      "mock_skill": 0.60,
+      "est_input_per_1m_usd": 0.10,
+      "est_output_per_1m_usd": 0.20
+    },
+    {
+      "id": "llama-4-scout",
+      "name": "Llama 4 Scout",
+      "provider": "Meta",
+      "openrouter_id": "meta-llama/llama-4-scout",
+      "initial_league": 3,
+      "initial_elo": 1400,
+      "mock_skill": 0.62,
+      "est_input_per_1m_usd": 0.08,
+      "est_output_per_1m_usd": 0.30
+    },
+    {
+      "id": "amazon-nova-pro",
+      "name": "Amazon Nova Pro",
+      "provider": "Amazon",
+      "openrouter_id": "amazon/nova-pro-v1",
+      "initial_league": 3,
+      "initial_elo": 1400,
+      "mock_skill": 0.58,
+      "est_input_per_1m_usd": 0.80,
+      "est_output_per_1m_usd": 3.20
+    },
+    {
+      "id": "phi-4",
+      "name": "Microsoft Phi-4",
+      "provider": "Microsoft",
+      "openrouter_id": "microsoft/phi-4",
+      "initial_league": 3,
+      "initial_elo": 1390,
+      "mock_skill": 0.55,
+      "est_input_per_1m_usd": 0.07,
+      "est_output_per_1m_usd": 0.14
+    },
+    {
+      "id": "nemo-12b",
+      "name": "Mistral Nemo 12B",
+      "provider": "Mistral",
+      "openrouter_id": "mistralai/mistral-nemo",
+      "initial_league": 3,
+      "initial_elo": 1380,
+      "mock_skill": 0.50,
+      "est_input_per_1m_usd": 0.03,
+      "est_output_per_1m_usd": 0.08
+    }
+  ]
+}

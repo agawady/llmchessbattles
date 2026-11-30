@@ -1,0 +1,20 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.29"]
+[Round "2026-11-29_L2_02_claude-sonnet_vs_gemini-flash"]
+[White "Claude Sonnet"]
+[Black "Gemini Flash"]
+[Result "1/2-1/2"]
+[WhiteElo "1584"]
+[BlackElo "1500"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Ne2 Ne7 3. Ng1 g5 4. Nh3 Bg7 5. Nxg5 Rg8 6. Nxh7 Rh8 7. Nf6+ Bxf6
+8. Rg1 Rf8 9. Rh1 b6 10. Rg1 Rh8 11. Bc4 Rxh2 12. Bxf7+ Kf8 13. Bc4 Ke8 14. Bb5
+Bb7 15. Qe2 Nc8 16. Bxd7+ Kxd7 17. Qd3+ Ke8 18. Qxd8+ Kf7 19. Qxf6+ Kg8 20.
+Qd8+ Kh7 21. Qh8+ Kg6 22. Qxh2 Bxe4 23. Qh7+ Kf6 24. Qxe4 Ne7 25. Qc6+ Nbxc6
+26. Rh1 Rf8 27. Rh6+ Kg7 28. Rh7+ Kg6 29. Rh4 Nd5 30. Rh6+ Kf5 31. f3 Rg8 32.
+Rxc6 Rxg2 33. Rf6+ Nxf6 34. Kf1 Rf2+ 35. Ke1 Re2+ 36. Kf1 Rf2+ 37. Kg1 Kf4 38.
+Kh1 Rxd2 39. Bxd2+ Kf5 40. Bb4 Nd5 41. Bf8 Kg6 42. Nc3 Nxc3 43. bxc3 c5 44. Bd6
+Kf7 45. Bxe5 c4 46. Bd4 Kg8 47. Rg1+ Kf8 48. Kh2 Ke7 49. Bf6+ Kf8 50. Bg7+ Kg8
+51. Be5+ Kf8 52. Bg7+ Kf7 53. Be5 Kf8 1/2-1/2

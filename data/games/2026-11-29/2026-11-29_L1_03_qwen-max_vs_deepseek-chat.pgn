@@ -1,0 +1,14 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.29"]
+[Round "2026-11-29_L1_03_qwen-max_vs_deepseek-chat"]
+[White "Qwen 2.5 Max"]
+[Black "DeepSeek V3"]
+[Result "1/2-1/2"]
+[WhiteElo "1570"]
+[BlackElo "1581"]
+[Termination "threefold_repetition"]
+
+1. c4 f6 2. e4 e5 3. Qh5+ g6 4. Kd1 gxh5 5. Nh3 Ne7 6. Ng1 Bh6 7. Nh3 Rg8 8. g3
+Na6 9. Ng1 Nb4 10. Nh3 Rh8 11. Ng1 Rg8 12. Nh3 Rh8 13. Bg2 Kf8 14. Ng1 Rg8 15.
+Bh3 Rh8 16. Bg2 Rg8 17. Bh3 Rh8 1/2-1/2

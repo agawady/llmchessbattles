@@ -1,0 +1,19 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.29"]
+[Round "2026-11-29_L3_01_amazon-nova-pro_vs_qwen-2-5-72b"]
+[White "Amazon Nova Pro"]
+[Black "Qwen 2.5 72B"]
+[Result "1/2-1/2"]
+[WhiteElo "1416"]
+[BlackElo "1420"]
+[Termination "stalemate"]
+
+1. Nh3 e5 2. a3 e4 3. f3 Qh4+ 4. g3 exf3 5. gxh4 Ke7 6. exf3 d5 7. Qe2+ Kd8 8.
+Qe8+ Kxe8 9. Bc4 dxc4 10. Ng1 Ne7 11. d4 cxd3 12. cxd3 Nd5 13. Nc3 Nxc3 14.
+bxc3 Be6 15. d4 Bd5 16. Rb1 Na6 17. Rb5 Rg8 18. Rxd5 b6 19. Re5+ Be7 20. Bh6
+gxh6 21. Rc5 Rg5 22. hxg5 bxc5 23. gxh6 cxd4 24. Kd2 dxc3+ 25. Kd3 Bxa3 26. Ke4
+Nc5+ 27. Ke5 Nd7+ 28. Kd4 c5+ 29. Kxc3 Ne5 30. h4 Bb2+ 31. Kb3 Rb8+ 32. Kc2 Bd4
+33. Rh2 Bxg1 34. Kd1 Bxh2 35. Ke2 Rb2+ 36. Ke3 Ng4+ 37. Ke4 Nf6+ 38. Ke3 Nd5+
+39. Ke4 Nf6+ 40. Kf5 Nd5 41. f4 Ne7+ 42. Ke5 Bxf4+ 43. Ke4 Bxh6 44. Ke5 Ng6+
+45. Kd5 Nxh4 46. Kxc5 Bf8+ 47. Kc6 Rb6+ 48. Kc7 Bd6+ 49. Kc8 f5 1/2-1/2

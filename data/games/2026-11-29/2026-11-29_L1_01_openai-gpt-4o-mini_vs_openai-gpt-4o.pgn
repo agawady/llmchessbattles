@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.29"]
+[Round "2026-11-29_L1_01_openai-gpt-4o-mini_vs_openai-gpt-4o"]
+[White "OpenAI GPT-4o Mini"]
+[Black "OpenAI GPT-4o"]
+[Result "1/2-1/2"]
+[WhiteElo "1516"]
+[BlackElo "1616"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Qg4 Ne7 3. Qxd7+ Nxd7 4. b3 Rg8 5. Bb5 Rh8 6. Bxd7+ Bxd7 7. Nf3 Rg8
+8. Nxe5 Qb8 9. Nxd7 Qd8 10. f4 Rh8 11. Nxf8 Rxf8 12. e5 Qd6 13. Rg1 Nd5 14. Kf2
+Nxf4 15. Kg3 Qg6+ 16. Kh4 Nxg2+ 17. Rxg2 Qxg2 18. d4 Qg5+ 19. Kh3 Qxc1 20. d5
+Qe3+ 21. Kh4 Qe4+ 22. Kg5 Qg6+ 23. Kh4 Qe4+ 24. Kh3 Qf5+ 25. Kg3 Qg5+ 26. Kh3
+Qh6+ 27. Kg4 Qg6+ 28. Kh4 1/2-1/2

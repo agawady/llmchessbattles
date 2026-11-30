@@ -1,0 +1,13 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.28"]
+[Round "2026-11-28_L3_03_llama-4-scout_vs_amazon-nova-pro"]
+[White "Llama 4 Scout"]
+[Black "Amazon Nova Pro"]
+[Result "0-1"]
+[WhiteElo "1400"]
+[BlackElo "1400"]
+[Termination "checkmate"]
+
+1. Nh3 h5 2. f4 d5 3. Ng1 Qd7 4. d4 c6 5. Nf3 e5 6. fxe5 Bb4+ 7. Kf2 Be1+ 8.
+Kg1 Bf2+ 9. Kxf2 g6 10. Ng5 Qf5+ 11. Kg3 h4# 0-1

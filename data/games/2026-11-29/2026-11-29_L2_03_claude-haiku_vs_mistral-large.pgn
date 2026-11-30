@@ -1,0 +1,13 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.29"]
+[Round "2026-11-29_L2_03_claude-haiku_vs_mistral-large"]
+[White "Claude Haiku"]
+[Black "Mistral Large"]
+[Result "1/2-1/2"]
+[WhiteElo "1500"]
+[BlackElo "1474"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Nh3 Ne7 3. Ng5 Rg8 4. f3 g6 5. h4 Rh8 6. Nh3 Rg8 7. Ng5 Rh8 8. Nh3
+Rg8 1/2-1/2

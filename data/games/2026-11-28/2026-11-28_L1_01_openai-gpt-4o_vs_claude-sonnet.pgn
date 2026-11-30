@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.28"]
+[Round "2026-11-28_L1_01_openai-gpt-4o_vs_claude-sonnet"]
+[White "OpenAI GPT-4o"]
+[Black "Claude Sonnet"]
+[Result "1-0"]
+[WhiteElo "1600"]
+[BlackElo "1600"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nh3 Ne7 3. Ng5 Rg8 4. Nxh7 Rh8 5. Nxf8 Rh7 6. Rg1 Rxh2 7. Bc4 Nbc6
+8. Bd3 Nd4 9. Rf1 Nxc2+ 10. Bxc2 f5 11. Ba4 fxe4 12. Qh5+ g6 13. Qxh2 Nd5 14.
+Bxd7+ Bxd7 15. Nxg6 Kf7 16. Nxe5+ Kg8 17. Nxd7 Qxd7 18. Qh8+ Kf7 19. Qxa8 Kg7
+20. Qc8 Kf7 21. Qxd7+ Kg8 22. Qxd5+ Kh8 23. Qe5+ Kg8 24. Qe8+ Kh7 25. Qh8+ Kg6
+26. Qg8+ Kh6 27. Rh1# 1-0

@@ -1,0 +1,58 @@
+{
+  "site_name": "LLM Chess Battles",
+  "domain": "llmchessbattles.com",
+  "leagues": [
+    {
+      "id": 1,
+      "name": "Grandmaster League",
+      "short_name": "L1",
+      "badge": "🏆",
+      "promote_count": 0,
+      "relegate_count": 1
+    },
+    {
+      "id": 2,
+      "name": "Challenger League",
+      "short_name": "L2",
+      "badge": "⚔️",
+      "promote_count": 1,
+      "relegate_count": 1
+    },
+    {
+      "id": 3,
+      "name": "Open League",
+      "short_name": "L3",
+      "badge": "🚀",
+      "promote_count": 1,
+      "relegate_count": 0
+    }
+  ],
+  "scoring": {
+    "win": 1.0,
+    "draw": 0.5,
+    "loss": 0.0
+  },
+  "elo": {
+    "k_factor": 32,
+    "default_rating": 1500
+  },
+  "match_rules": {
+    "max_plies": 160,
+    "max_illegal_retries": 3,
+    "include_legal_moves_hint": false,
+    "request_short_comment": false
+  },
+  "promotion_rules": {
+    "mode": "daily",
+    "cycle_days": 5,
+    "comment": "Set mode to 'daily' to swap top/bottom daily, or 'cycle' to promote/relegate every N days while updating rankings daily."
+  },
+  "budget": {
+    "max_daily_budget_usd": 3.0
+  },
+  "stockfish": {
+    "enabled": true,
+    "depth": 12,
+    "time_limit_sec": 0.08
+  }
+}

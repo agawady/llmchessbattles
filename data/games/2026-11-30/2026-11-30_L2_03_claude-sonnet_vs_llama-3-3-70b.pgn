@@ -1,0 +1,23 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_L2_03_claude-sonnet_vs_llama-3-3-70b"]
+[White "Claude Sonnet"]
+[Black "Llama 3.3 70B"]
+[Result "1/2-1/2"]
+[WhiteElo "1580"]
+[BlackElo "1486"]
+[Termination "threefold_repetition"]
+
+1. e4 Nh6 2. e5 d5 3. Bb5+ c6 4. Bxc6+ bxc6 5. d4 Qa5+ 6. Nd2 Qxd2+ 7. Kxd2 Kd8
+8. Ke3 Nf5+ 9. Kf4 g5+ 10. Kg4 Nxd4+ 11. Kh5 Bg7 12. Qxd4 e6 13. Qxd5+ exd5 14.
+f3 f5 15. Bxg5+ Kd7 16. e6+ Ke8 17. Kh4 Bd4 18. Bh6 Bxg1 19. Rhxg1 Rg8 20. Bf4
+Bxe6 21. Bxb8 Rxb8 22. b4 Rxb4+ 23. Kh3 Rf8 24. Kg3 f4+ 25. Kh4 Rd4 26. Kh5
+Bf7+ 27. Kg4 Ra4 28. Kg5 h6+ 29. Kh4 Ra3 30. Rge1+ Kd8 31. Re8+ Bxe8 32. Kg4
+Ke7 33. Re1+ Re3 34. Kh4 Rxe1 35. Kg4 Rg8+ 36. Kf5 Re5+ 37. Kxe5 Rg5+ 38. Kd4
+c5+ 39. Kxc5 d4+ 40. Kc4 Bf7+ 41. Kb4 Kd8 42. Ka4 Bxa2 43. Kb4 Bc4 44. h3 Rb5+
+45. Ka4 Rd5 46. Kb4 Rb5+ 47. Ka4 Ra5+ 48. Kxa5 Bd5 49. Ka6 Bb7+ 50. Kb5 Bc6+
+51. Ka6 d3 52. cxd3 Bb7+ 53. Kb5 Ke8 54. Kc5 Kf8 55. Kd4 Kg8 56. Ke5 Kh8 57.
+Kd4 a6 58. Kc5 Kg8 59. h4 Kh8 60. Kd4 Kg8 61. Ke5 Kf8 62. Kd4 Kg8 63. Ke5 Kh8
+64. d4 Kg8 65. Kf6 Bd5 66. Ke5 Bxf3 67. gxf3 Kh8 68. Kd5 Kh7 69. Ke5 h5 70. Kd5
+Kh8 71. Ke5 Kg7 72. Kd5 Kh8 73. Ke5 Kg8 74. Kd5 1/2-1/2

@@ -1,0 +1,24 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_L3_04_llama-4-scout_vs_gemma-3-27b"]
+[White "Llama 4 Scout"]
+[Black "Gemma 3 27B"]
+[Result "1/2-1/2"]
+[WhiteElo "1384"]
+[BlackElo "1394"]
+[Termination "move_limit"]
+
+1. e4 e5 2. a3 Ne7 3. Qg4 Nbc6 4. Qxd7+ Bxd7 5. d3 Bf5 6. Nc3 Qd4 7. exf5 Qxc3+
+8. bxc3 Nd5 9. Bh6 Na5 10. Kd2 Nb3+ 11. cxb3 b5 12. b4 g5 13. Bxf8 Rxf8 14. Ke2
+Nxc3+ 15. Kf3 e4+ 16. dxe4 Rb8 17. e5 g4+ 18. Kf4 Ne2+ 19. Bxe2 Kd8 20. Bxg4
+Rh8 21. Rd1+ Ke8 22. Rd7 Rg8 23. h4 Rxg4+ 24. Kf3 Rg3+ 25. Ke4 Rg4+ 26. Ke3
+Re4+ 27. Kd2 Rd4+ 28. Ke3 Rxd7 29. Ke2 Rb6 30. Kf3 Rd4 31. Ne2 Re4 32. a4 Rg6
+33. Rh3 bxa4 34. fxg6 a5 35. gxf7+ Kf8 36. bxa5 Rxe5 37. g4 Rf5+ 38. Ke3 Re5+
+39. Kf4 Rxe2 40. Kg5 h6+ 41. Kg6 Re6+ 42. Kh5 Re5+ 43. Kg6 Re6+ 44. Kh5 Re5+
+45. Kxh6 Rh5+ 46. gxh5 Ke7 47. f8=Q+ Ke6 48. Re3+ Kd5 49. Re5+ Kc4 50. Re4+ Kc3
+51. Qh8+ Kc2 52. Rc4+ Kb1 53. Qb8+ Ka2 54. Re4 Ka3 55. Qc8 Ka2 56. Qe6+ Ka3 57.
+Rxa4+ Kb2 58. Qe5+ Kb3 59. Qd5+ Kc3 60. Qe5+ Kd3 61. Qd5+ Kc2 62. Qe4+ Kd2 63.
+f3 Kc3 64. Qe5+ Kb3 65. Kh7 Kc2 66. Qe4+ Kc3 67. Qe5+ Kd3 68. Ra1 c6 69. Qe6
+Kd4 70. Qe4+ Kc3 71. Rf1 Kd2 72. Qd5+ cxd5 73. Rf2+ Kd3 74. f4 Ke4 75. Re2+ Kd4
+76. Ra2 Kc5 77. Rc2+ Kd4 78. Rc4+ dxc4 79. Kh8 Kd5 80. Kg8 Kc5 1/2-1/2

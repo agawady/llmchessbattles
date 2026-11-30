@@ -1,0 +1,15 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.29"]
+[Round "2026-11-29_L2_01_llama-3-3-70b_vs_mistral-small"]
+[White "Llama 3.3 70B"]
+[Black "Mistral Small 3.1"]
+[Result "0-1"]
+[WhiteElo "1506"]
+[BlackElo "1426"]
+[Termination "checkmate"]
+
+1. Nh3 d5 2. g3 Bd7 3. d4 h6 4. e4 e5 5. exd5 Bxh3 6. Bxh3 exd4 7. Bd7+ Ke7 8.
+Qe2+ Kf6 9. Bc8 Qxc8 10. Qe5+ Kg6 11. Qe4+ Kh5 12. Bxh6 a5 13. Qe5+ Kxh6 14. c3
+dxc3 15. Nxc3 Rh7 16. Qf6+ Nxf6 17. Rc1 Ne4 18. Nxe4 Bb4+ 19. Ke2 Qg4+ 20. Ke3
+f5 21. Kd4 b6 22. Rc6+ Nxc6+ 23. dxc6 Kg6 24. Ke5 Bd6+ 25. Kd5 Qxe4# 0-1

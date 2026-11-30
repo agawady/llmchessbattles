@@ -1,0 +1,24 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_L3_02_phi-4_vs_nemo-12b"]
+[White "Microsoft Phi-4"]
+[Black "Mistral Nemo 12B"]
+[Result "1/2-1/2"]
+[WhiteElo "1391"]
+[BlackElo "1384"]
+[Termination "move_limit"]
+
+1. c4 e5 2. e4 Na6 3. f4 exf4 4. e5 Bd6 5. Qf3 Bxe5 6. Qd5 Bxb2 7. Bxb2 Qe7+ 8.
+Kf2 Qc5+ 9. Qxc5 Nxc5 10. Nc3 Ne4+ 11. Nxe4 Nh6 12. Bxg7 Ng4+ 13. Kf3 Nxh2+ 14.
+Kf2 Nxf1 15. Nf6+ Ke7 16. Ke2 Rb8 17. Rh4 Ng3+ 18. Ke1 Rd8 19. Nxd7 Ne4 20.
+Nxb8 Rg8 21. Nc6+ Kd6 22. Be5+ Kxc6 23. Bxf4 Nf2 24. Be3 b5 25. Rd4 bxc4 26.
+Kxf2 h5 27. Rf4 Rd8 28. Re1 f6 29. g3 Rxd2+ 30. Ne2 Rd7 31. Ng1 Kb7 32. Rb1+
+Ka6 33. Bd4 Rd6 34. Re1 c5 35. Bxc5 Rd2+ 36. Re2 Rxe2+ 37. Kxe2 Bg4+ 38. Rf3
+Kb5 39. Bd6 Ka5 40. Be7 Kb6 41. Bxf6 Bxf3+ 42. Nxf3 a5 43. Bd4+ Kb5 44. Bf6 c3
+45. Nd4+ Kb6 46. Bd8+ Ka6 47. Be7 Kb7 48. Bf8 h4 49. gxh4 Ka6 50. Bg7 c2 51.
+Bh8 c1=Q 52. Be5 Qc4+ 53. Kf3 Qd5+ 54. Kf2 Qxd4+ 55. Ke2 Qxe5+ 56. Kf3 Qd5+ 57.
+Kg4 Kb7 58. h5 Ka8 59. Kh4 Qd4+ 60. Kg5 Qg4+ 61. Kh6 Qg7+ 62. Kxg7 Kb7 63. Kh8
+Kc8 64. Kg8 Kd8 65. Kh8 Kd7 66. Kg8 Ke8 67. Kg7 Ke7 68. Kg8 Ke8 69. Kh8 Kd7 70.
+Kg7 Ke8 71. Kh7 Kf8 72. Kg6 Kg8 73. Kh6 Kh8 74. Kg6 Kg8 75. a3 Kh8 76. Kf7 Kh7
+77. Kf8 a4 78. Ke8 Kg8 79. Kd8 Kf7 80. Kd7 Kg8 1/2-1/2

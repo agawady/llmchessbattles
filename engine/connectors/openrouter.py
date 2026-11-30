@@ -1,0 +1,209 @@
+"""Single central LLM gateway connector powered by OpenRouter."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import time
+import urllib.error
+import urllib.request
+from typing import Any, Optional
+
+from engine.connectors.base import BaseLLMConnector
+from engine.models import ModelConfig, MoveResponse
+
+SYSTEM_PROMPT_CONCISE = (
+    "You are playing a serious chess game. "
+    "Respond ONLY with valid JSON: {\"move\":\"<UCI>\"}. "
+    "Use standard UCI notation (e.g. e2e4, g1f3, e1g1, e7e8q). No extra text."
+)
+
+SYSTEM_PROMPT_WITH_COMMENT = (
+    "You are playing a serious chess game. "
+    "Respond ONLY with valid JSON: {\"move\":\"<UCI>\",\"comment\":\"<max 10 words>\"}. "
+    "Use standard UCI notation (e.g. e2e4, g1f3, e1g1, e7e8q)."
+)
+
+UCI_PATTERN = re.compile(r"\b([a-h][1-8][a-h][1-8][qrbn]?)\b", re.IGNORECASE)
+SAN_PATTERN = re.compile(
+    r"\b(O-O-O|O-O|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?)\b"
+)
+
+
+def extract_move_and_comment(raw_text: str) -> tuple[str, str]:
+    """Robustly extract a move string and optional comment from LLM output."""
+    text = raw_text.strip()
+
+    # Strip markdown code fences if present
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.IGNORECASE)
+        text = re.sub(r"\s*```$", "", text)
+        text = text.strip()
+
+    # 1. Try direct JSON parsing
+    try:
+        obj = json.loads(text)
+        if isinstance(obj, dict) and "move" in obj:
+            return str(obj["move"]).strip(), str(obj.get("comment", "")).strip()
+    except json.JSONDecodeError:
+        pass
+
+    # 2. Try finding an embedded JSON object
+    brace_match = re.search(r"\{[^{}]*\"move\"[^{}]*\}", text, flags=re.DOTALL)
+    if brace_match:
+        try:
+            obj = json.loads(brace_match.group(0))
+            if isinstance(obj, dict) and "move" in obj:
+                return str(obj["move"]).strip(), str(obj.get("comment", "")).strip()
+        except json.JSONDecodeError:
+            pass
+
+    # 3. Fallback to regex for UCI move
+    uci_match = UCI_PATTERN.search(text)
+    if uci_match:
+        return uci_match.group(1).lower(), ""
+
+    # 4. Fallback to SAN move
+    san_match = SAN_PATTERN.search(text)
+    if san_match:
+        return san_match.group(1), ""
+
+    return text.split()[0] if text else "", ""
+
+
+class OpenRouterConnector(BaseLLMConnector):
+    """Connects to 200+ LLMs through a single OpenRouter API key."""
+
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        base_url: str = "https://openrouter.ai/api/v1/chat/completions",
+        timeout_seconds: int = 45,
+        max_output_tokens: int = 64,
+        temperature: float = 0.2,
+        site_url: Optional[str] = None,
+        site_name: Optional[str] = None,
+    ) -> None:
+        self.api_key = api_key or os.getenv("OPENROUTER_API_KEY", "")
+        if not self.api_key:
+            raise ValueError(
+                "OPENROUTER_API_KEY is required when running in 'openrouter' mode."
+            )
+        self.base_url = base_url
+        self.timeout_seconds = timeout_seconds
+        self.max_output_tokens = max_output_tokens
+        self.temperature = temperature
+        self.site_url = site_url or os.getenv(
+            "OPENROUTER_SITE_URL", "https://llmchessbattles.com"
+        )
+        self.site_name = site_name or os.getenv(
+            "OPENROUTER_SITE_NAME", "LLM Chess Battles"
+        )
+
+    def _build_user_prompt(
+        self,
+        fen: str,
+        side_to_move: str,
+        move_history_san: list[str],
+        legal_moves_uci: Optional[list[str]],
+        retry_error: Optional[str],
+    ) -> str:
+        # Keep history compact to minimize input tokens (last 24 plies + full FEN)
+        recent = move_history_san[-24:]
+        history_str = " ".join(recent) if recent else "(start position)"
+        lines = [
+            f"Side to move: {side_to_move}",
+            f"FEN: {fen}",
+            f"Recent moves (SAN): {history_str}",
+        ]
+        if legal_moves_uci is not None:
+            lines.append(f"Legal moves (UCI): {' '.join(legal_moves_uci)}")
+        if retry_error:
+            lines.append(f"ERROR: {retry_error}. Return a valid legal move in UCI JSON.")
+        return "\n".join(lines)
+
+    def request_move(
+        self,
+        model: ModelConfig,
+        fen: str,
+        side_to_move: str,
+        move_history_san: list[str],
+        legal_moves_uci: Optional[list[str]] = None,
+        retry_error: Optional[str] = None,
+        request_comment: bool = False,
+    ) -> MoveResponse:
+        system_prompt = (
+            SYSTEM_PROMPT_WITH_COMMENT if request_comment else SYSTEM_PROMPT_CONCISE
+        )
+        user_prompt = self._build_user_prompt(
+            fen=fen,
+            side_to_move=side_to_move,
+            move_history_san=move_history_san,
+            legal_moves_uci=legal_moves_uci,
+            retry_error=retry_error,
+        )
+
+        payload: dict[str, Any] = {
+            "model": model.openrouter_id,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": self.temperature,
+            "max_tokens": self.max_output_tokens,
+        }
+
+        body = json.dumps(payload).encode("utf-8")
+        req = urllib.request.Request(
+            self.base_url,
+            data=body,
+            headers={
+                "Authorization": f"Bearer {self.api_key}",
+                "Content-Type": "application/json",
+                "HTTP-Referer": self.site_url,
+                "X-Title": self.site_name,
+            },
+            method="POST",
+        )
+
+        t0 = time.perf_counter()
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:
+                raw_json = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="replace")
+            raise RuntimeError(f"OpenRouter HTTP {exc.code}: {err_body[:300]}") from exc
+        except urllib.error.URLError as exc:
+            raise RuntimeError(f"OpenRouter network error: {exc.reason}") from exc
+        latency_ms = int((time.perf_counter() - t0) * 1000)
+
+        choices = raw_json.get("choices", [])
+        raw_text = ""
+        if choices:
+            message = choices[0].get("message", {})
+            raw_text = str(message.get("content") or "").strip()
+
+        usage = raw_json.get("usage", {}) or {}
+        prompt_tokens = int(usage.get("prompt_tokens", 0) or 0)
+        completion_tokens = int(usage.get("completion_tokens", 0) or 0)
+
+        # OpenRouter often returns exact USD cost in usage.cost; otherwise estimate
+        if "cost" in usage and usage["cost"] is not None:
+            cost_usd = float(usage["cost"])
+        else:
+            cost_usd = (
+                (prompt_tokens / 1_000_000.0) * model.est_input_per_1m_usd
+                + (completion_tokens / 1_000_000.0) * model.est_output_per_1m_usd
+            )
+
+        move_str, comment = extract_move_and_comment(raw_text)
+        return MoveResponse(
+            raw_text=raw_text,
+            move_str=move_str,
+            comment=comment,
+            latency_ms=latency_ms,
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+            cost_usd=round(cost_usd, 6),
+        )

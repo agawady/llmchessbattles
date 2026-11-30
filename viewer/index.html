@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Chess Battles — Daily AI Chess Arena</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1f2630;
+      --border: #2c3543;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #f59e0b;
+      --green: #22c55e;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --sq-light: #e8dcc8;
+      --sq-dark: #8c6a4a;
+      --sq-highlight: rgba(245, 158, 11, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .container { max-width: 1260px; margin: 0 auto; padding: 20px; }
+
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .brand h1 { font-size: 1.65rem; display: flex; align-items: center; gap: 10px; }
+    .brand p { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+    .kpis { display: flex; flex-wrap: wrap; gap: 10px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 14px; min-width: 115px;
+    }
+    .kpi .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 9px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.92rem;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active { background: var(--accent); color: #111; border-color: var(--accent); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Promo banner */
+    .promo-banner {
+      background: linear-gradient(90deg, rgba(34,197,94,0.12), rgba(245,158,11,0.10));
+      border: 1px solid rgba(245,158,11,0.35);
+      border-radius: 10px; padding: 10px 14px; margin-bottom: 18px; font-size: 0.88rem;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px;
+      border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+    }
+    .pill-up { background: rgba(34,197,94,0.18); color: #4ade80; }
+    .pill-down { background: rgba(239,68,68,0.18); color: #f87171; }
+    .pill-league { background: rgba(59,130,246,0.18); color: #60a5fa; }
+
+    /* Matches workspace */
+    .arena-grid {
+      display: grid; grid-template-columns: 300px minmax(320px, 470px) 1fr; gap: 18px; align-items: start;
+    }
+    @media (max-width: 1020px) {
+      .arena-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .card h2 { font-size: 1rem; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+
+    .filter-row { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    .filter-chip {
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; cursor: pointer;
+    }
+    .filter-chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .match-list { display: flex; flex-direction: column; gap: 8px; max-height: 560px; overflow-y: auto; }
+    .match-item {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px;
+      padding: 10px; cursor: pointer; transition: border-color 0.15s;
+    }
+    .match-item:hover { border-color: var(--accent); }
+    .match-item.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .match-top { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .match-players { font-weight: 600; font-size: 0.88rem; }
+    .match-meta { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+    .res-badge { font-weight: 700; color: var(--accent); }
+
+    /* Chessboard + Eval Bar */
+    .board-wrap { display: flex; gap: 10px; align-items: stretch; }
+    .eval-bar {
+      width: 22px; background: #1e2228; border-radius: 6px; overflow: hidden;
+      border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: flex-end;
+      position: relative; flex-shrink: 0;
+    }
+    .eval-fill { background: #f3f4f6; width: 100%; height: 50%; transition: height 0.25s ease; }
+    .eval-label {
+      position: absolute; top: 4px; left: 0; right: 0; text-align: center;
+      font-size: 0.62rem; font-weight: 700; color: var(--accent); text-shadow: 0 1px 2px #000;
+    }
+    .board-container { flex: 1; }
+    .player-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 8px; background: var(--surface-2); border-radius: 7px; font-size: 0.86rem;
+    }
+    .player-bar.top { margin-bottom: 8px; }
+    .player-bar.bottom { margin-top: 8px; }
+    .elo-tag { color: var(--muted); font-size: 0.78rem; margin-left: 6px; }
+
+    .chessboard {
+      display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1 / 1;
+      border: 2px solid var(--border); border-radius: 6px; overflow: hidden; user-select: none;
+    }
+    .sq {
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(22px, 3.6vw, 38px); position: relative; line-height: 1;
+    }
+    .sq.light { background: var(--sq-light); }
+    .sq.dark { background: var(--sq-dark); }
+    .sq.last-move::after {
+      content: ""; position: absolute; inset: 0; background: var(--sq-highlight); pointer-events: none;
+    }
+    .piece-w { color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.85), 0 0 1px #000; z-index: 1; }
+    .piece-b { color: #111827; text-shadow: 0 1px 1px rgba(255,255,255,0.35); z-index: 1; }
+    .coord {
+      position: absolute; font-size: 9px; font-weight: 700; opacity: 0.72; pointer-events: none;
+    }
+    .coord-rank { top: 2px; left: 3px; color: #3a2a1d; }
+    .coord-file { bottom: 1px; right: 3px; color: #3a2a1d; }
+
+    .controls { display: flex; gap: 6px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+    .ctrl-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    .ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .ctrl-btn.primary { background: var(--accent); color: #111; border-color: var(--accent); }
+
+    /* Move list & details */
+    .moves-grid {
+      display: grid; grid-template-columns: 36px 1fr 1fr; gap: 3px 6px;
+      max-height: 330px; overflow-y: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem; padding: 6px; background: var(--surface-2); border-radius: 8px;
+    }
+    .move-num { color: var(--muted); text-align: right; padding: 3px 4px; }
+    .move-cell {
+      padding: 3px 6px; border-radius: 5px; cursor: pointer;
+    }
+    .move-cell:hover { background: rgba(255,255,255,0.08); }
+    .move-cell.active { background: var(--accent); color: #111; font-weight: 700; }
+
+    .stats-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; font-size: 0.82rem;
+    }
+    .stat-box { background: var(--surface-2); padding: 8px 10px; border-radius: 8px; }
+    .stat-box .k { color: var(--muted); font-size: 0.74rem; }
+    .stat-box .v { font-weight: 700; margin-top: 2px; }
+
+    /* Tables */
+    .leagues-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 8px 8px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr.zone-promote td:first-child { border-left: 3px solid var(--green); }
+    tr.zone-relegate td:first-child { border-left: 3px solid var(--red); }
+
+    .chart-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 18px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 0.82rem; }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>♟️ LLM Chess Battles</h1>
+        <p>Daily AI Chess Leagues, Live Elo Ratings &amp; Interactive Match Replays • <strong>llmchessbattles.com</strong></p>
+      </div>
+      <div class="kpis" id="kpiBar"></div>
+    </header>
+
+    <div id="promoBanner" class="promo-banner" style="display:none;"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="matches">⚔️ Today's Matches &amp; Board</button>
+      <button class="tab-btn" data-tab="leagues">🏆 Leagues &amp; Standings</button>
+      <button class="tab-btn" data-tab="elo">📈 Elo Progress &amp; Promotions</button>
+    </div>
+
+    <!-- TAB 1: MATCHES & REPLAY BOARD -->
+    <section id="tab-matches" class="panel active">
+      <div class="arena-grid">
+        <div class="card">
+          <h2>Today's Games <span id="matchCount" style="color:var(--muted);font-size:0.8rem;"></span></h2>
+          <div class="filter-row" id="leagueFilters"></div>
+          <div class="match-list" id="matchList"></div>
+        </div>
+
+        <div class="card">
+          <div class="board-wrap">
+            <div class="eval-bar" title="Stockfish Evaluation (White advantage rises)">
+              <div class="eval-label" id="evalLabel">0.0</div>
+              <div class="eval-fill" id="evalFill"></div>
+            </div>
+            <div class="board-container">
+              <div class="player-bar top" id="topPlayer"></div>
+              <div class="chessboard" id="board"></div>
+              <div class="player-bar bottom" id="bottomPlayer"></div>
+              <div class="controls">
+                <button class="ctrl-btn" id="btnStart" title="Start">|&lt;</button>
+                <button class="ctrl-btn" id="btnPrev" title="Previous (Left Arrow)">&lt;</button>
+                <button class="ctrl-btn primary" id="btnPlay" title="Play/Pause">▶ Play</button>
+                <button class="ctrl-btn" id="btnNext" title="Next (Right Arrow)">&gt;</button>
+                <button class="ctrl-btn" id="btnEnd" title="End">&gt;|</button>
+                <button class="ctrl-btn" id="btnFlip" title="Flip Board">⇅ Flip</button>
+                <button class="ctrl-btn" id="btnCopyPgn" title="Copy PGN">📋 PGN</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Move History <span id="plyCounter" style="color:var(--muted);font-size:0.8rem;"></span></h2>
+          <div class="moves-grid" id="movesGrid"></div>
+          <div class="stats-grid" id="gameStats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LEAGUES & STANDINGS -->
+    <section id="tab-leagues" class="panel">
+      <div class="leagues-grid" id="leaguesGrid"></div>
+      <div class="card">
+        <h2>🌍 Global Elo Leaderboard (All 20 Models)</h2>
+        <div style="overflow-x:auto;">
+          <table id="globalTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ELO PROGRESS & PROMOTION LOG -->
+    <section id="tab-elo" class="panel">
+      <div class="chart-box">
+        <h2 style="margin-bottom:10px;">📈 Daily Elo Progression (Top 8 Models)</h2>
+        <div id="eloChartWrap"></div>
+        <div class="legend" id="eloLegend"></div>
+      </div>
+      <div class="card">
+        <h2>🔄 Promotion &amp; Relegation History</h2>
+        <div style="overflow-x:auto;">
+          <table id="promoTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Powered by OpenRouter Central Gateway + python-chess + Free Stockfish • Designed for llmchessbattles.com
+    </footer>
+  </div>
+
+  <!-- Optional local JS bundle for file:// viewing -->
+  <script src="data/site_data.js"></script>
+  <script>
+    const START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+    const UNICODE_PIECES = {
+      K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙",
+      k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟"
+    };
+    const CHART_COLORS = ["#f59e0b", "#3b82f6", "#22c55e", "#ec4899", "#a855f7", "#06b6d4", "#ef4444", "#84cc16"];
+
+    let DATA = null;
+    let selectedLeagueFilter = "all";
+    let currentGame = null;
+    let currentPly = 0; // 0 = starting position, 1..N = after move N
+    let flipped = false;
+    let playTimer = null;
+
+    async function loadData() {
+      if (window.__LLM_CHESS_DATA__) {
+        return window.__LLM_CHESS_DATA__;
+      }
+      const resp = await fetch("data/site_data.json");
+      if (!resp.ok) throw new Error("Run scripts/run_daily.py first to generate viewer/data/site_data.json");
+      return await resp.json();
+    }
+
+    function parseFenBoard(fen) {
+      const placement = fen.split(" ")[0];
+      const rows = placement.split("/");
+      const grid = [];
+      for (const row of rows) {
+        const line = [];
+        for (const ch of row) {
+          if (ch >= "1" && ch <= "8") {
+            for (let i = 0; i < Number(ch); i++) line.push("");
+          } else {
+            line.push(ch);
+          }
+        }
+        grid.push(line);
+      }
+      return grid;
+    }
+
+    function uciToCoords(sqName) {
+      const file = sqName.charCodeAt(0) - 97; // 0..7
+      const rank = 8 - Number(sqName[1]);     // 0..7 from top
+      return { r: rank, c: file };
+    }
+
+    function renderBoard() {
+      const boardEl = document.getElementById("board");
+      boardEl.innerHTML = "";
+      if (!currentGame) return;
+
+      const fen = currentPly === 0 ? START_FEN : currentGame.moves[currentPly - 1].fen_after;
+      const grid = parseFenBoard(fen);
+      const lastMove = currentPly > 0 ? currentGame.moves[currentPly - 1] : null;
+      const hlFrom = lastMove ? uciToCoords(lastMove.uci.slice(0, 2)) : null;
+      const hlTo = lastMove ? uciToCoords(lastMove.uci.slice(2, 4)) : null;
+
+      for (let displayR = 0; displayR < 8; displayR++) {
+        for (let displayC = 0; displayC < 8; displayC++) {
+          const r = flipped ? 7 - displayR : displayR;
+          const c = flipped ? 7 - displayC : displayC;
+          const isLight = (r + c) % 2 === 0;
+          const sq = document.createElement("div");
+          sq.className = "sq " + (isLight ? "light" : "dark");
+
+          if ((hlFrom && hlFrom.r === r && hlFrom.c === c) || (hlTo && hlTo.r === r && hlTo.c === c)) {
+            sq.classList.add("last-move");
+          }
+
+          if (displayC === 0) {
+            const rankLbl = document.createElement("span");
+            rankLbl.className = "coord coord-rank";
+            rankLbl.textContent = String(8 - r);
+            sq.appendChild(rankLbl);
+          }
+          if (displayR === 7) {
+            const fileLbl = document.createElement("span");
+            fileLbl.className = "coord coord-file";
+            fileLbl.textContent = String.fromCharCode(97 + c);
+            sq.appendChild(fileLbl);
+          }
+
+          const piece = grid[r][c];
+          if (piece) {
+            const span = document.createElement("span");
+            span.className = piece === piece.toUpperCase() ? "piece-w" : "piece-b";
+            span.textContent = UNICODE_PIECES[piece] || piece;
+            sq.appendChild(span);
+          }
+          boardEl.appendChild(sq);
+        }
+      }
+
+      // Update player bars
+      const whiteHtml = `<span>⬜ <strong>${currentGame.white_name}</strong><span class="elo-tag">${currentGame.white_elo_before} → ${currentGame.white_elo_after}</span></span><span>${currentGame.result === "1-0" ? "🏆 Win" : currentGame.result === "1/2-1/2" ? "🤝 Draw" : ""}</span>`;
+      const blackHtml = `<span>⬛ <strong>${currentGame.black_name}</strong><span class="elo-tag">${currentGame.black_elo_before} → ${currentGame.black_elo_after}</span></span><span>${currentGame.result === "0-1" ? "🏆 Win" : currentGame.result === "1/2-1/2" ? "🤝 Draw" : ""}</span>`;
+      document.getElementById("topPlayer").innerHTML = flipped ? whiteHtml : blackHtml;
+      document.getElementById("bottomPlayer").innerHTML = flipped ? blackHtml : whiteHtml;
+
+      // Update Stockfish eval bar
+      const evalCp = lastMove && lastMove.eval_cp !== null && lastMove.eval_cp !== undefined ? lastMove.eval_cp : 0;
+      const clamped = Math.max(-800, Math.min(800, evalCp));
+      const whitePct = 50 + (clamped / 800) * 46;
+      document.getElementById("evalFill").style.height = `${whitePct}%`;
+      document.getElementById("evalLabel").textContent =
+        Math.abs(evalCp) >= 9000 ? (evalCp > 0 ? "+M" : "-M") : (evalCp >= 0 ? "+" : "") + (evalCp / 100).toFixed(1);
+
+      // Update ply counter & active move highlight
+      document.getElementById("plyCounter").textContent = `Ply ${currentPly} / ${currentGame.moves.length}`;
+      document.querySelectorAll(".move-cell").forEach(el => {
+        el.classList.toggle("active", Number(el.dataset.ply) === currentPly);
+      });
+    }
+
+    function renderMovesAndStats() {
+      const grid = document.getElementById("movesGrid");
+      grid.innerHTML = "";
+      if (!currentGame) return;
+
+      for (let i = 0; i < currentGame.moves.length; i += 2) {
+        const moveNo = Math.floor(i / 2) + 1;
+        const numEl = document.createElement("div");
+        numEl.className = "move-num";
+        numEl.textContent = `${moveNo}.`;
+        grid.appendChild(numEl);
+
+        const wMove = currentGame.moves[i];
+        const wEl = document.createElement("div");
+        wEl.className = "move-cell";
+        wEl.dataset.ply = String(wMove.ply);
+        wEl.textContent = wMove.san;
+        wEl.onclick = () => { stopAutoplay(); currentPly = wMove.ply; renderBoard(); };
+        grid.appendChild(wEl);
+
+        const bMove = currentGame.moves[i + 1];
+        const bEl = document.createElement("div");
+        bEl.className = "move-cell";
+        if (bMove) {
+          bEl.dataset.ply = String(bMove.ply);
+          bEl.textContent = bMove.san;
+          bEl.onclick = () => { stopAutoplay(); currentPly = bMove.ply; renderBoard(); };
+        }
+        grid.appendChild(bEl);
+      }
+
+      const g = currentGame;
+      document.getElementById("gameStats").innerHTML = `
+        <div class="stat-box"><div class="k">Result / Termination</div><div class="v">${g.result} (${g.termination})</div></div>
+        <div class="stat-box"><div class="k">League / Plies</div><div class="v">${g.league_name} • ${g.total_plies}</div></div>
+        <div class="stat-box"><div class="k">Illegal Attempts (W / B)</div><div class="v">${g.white_illegal_attempts} / ${g.black_illegal_attempts}</div></div>
+        <div class="stat-box"><div class="k">Avg Latency (W / B)</div><div class="v">${g.white_avg_latency_ms}ms / ${g.black_avg_latency_ms}ms</div></div>
+        <div class="stat-box"><div class="k">Stockfish ACPL (W / B)</div><div class="v">${g.white_acpl ?? "—"} / ${g.black_acpl ?? "—"}</div></div>
+        <div class="stat-box"><div class="k">Match API Cost</div><div class="v">$${Number(g.total_cost_usd).toFixed(4)}</div></div>
+      `;
+    }
+
+    function selectGame(game) {
+      stopAutoplay();
+      currentGame = game;
+      currentPly = game.moves.length; // Show final position initially
+      renderMovesAndStats();
+      renderBoard();
+      document.querySelectorAll(".match-item").forEach(el => {
+        el.classList.toggle("selected", el.dataset.gameId === game.game_id);
+      });
+    }
+
+    function renderMatchList() {
+      const listEl = document.getElementById("matchList");
+      const games = DATA.today_games.filter(g =>
+        selectedLeagueFilter === "all" || String(g.league_id) === String(selectedLeagueFilter)
+      );
+      document.getElementById("matchCount").textContent = `${games.length} games`;
+      listEl.innerHTML = "";
+      games.forEach(g => {
+        const div = document.createElement("div");
+        div.className = "match-item" + (currentGame && currentGame.game_id === g.game_id ? " selected" : "");
+        div.dataset.gameId = g.game_id;
+        div.innerHTML = `
+          <div class="match-top">
+            <span class="pill pill-league">L${g.league_id}</span>
+            <span>${g.total_plies} plies • ${g.termination}</span>
+          </div>
+          <div class="match-players">⬜ ${g.white_name} vs ⬛ ${g.black_name}</div>
+          <div class="match-meta">
+            <span class="res-badge">${g.result}</span>
+            <span>Cost: $${Number(g.total_cost_usd).toFixed(4)}</span>
+          </div>
+        `;
+        div.onclick = () => selectGame(g);
+        listEl.appendChild(div);
+      });
+      if (!currentGame && games.length) selectGame(games[0]);
+    }
+
+    function renderLeagues() {
+      const grid = document.getElementById("leaguesGrid");
+      grid.innerHTML = "";
+      DATA.leagues.forEach(lg => {
+        const card = document.createElement("div");
+        card.className = "card";
+        const rows = lg.standings.map((s, idx) => {
+          const isPro = lg.promote_count > 0 && idx < lg.promote_count;
+          const isRel = lg.relegate_count > 0 && idx >= lg.standings.length - lg.relegate_count;
+          const cls = isPro ? "zone-promote" : isRel ? "zone-relegate" : "";
+          const badge = s.trend === "promoted" ? "⬆️" : s.trend === "relegated" ? "⬇️" : s.trend === "up" ? "▲" : s.trend === "down" ? "▼" : "•";
+          return `
+            <tr class="${cls}">
+              <td><strong>#${idx + 1}</strong> ${badge}</td>
+              <td><strong>${s.name}</strong><br><span style="color:var(--muted);font-size:0.74rem;">${s.provider}</span></td>
+              <td><strong>${s.season_points}</strong></td>
+              <td>${s.elo}</td>
+              <td>${s.wins}-${s.draws}-${s.losses}</td>
+              <td>${s.illegal_rate_pct}%</td>
+            </tr>
+          `;
+        }).join("");
+        card.innerHTML = `
+          <h2>${lg.badge} ${lg.name} <span style="color:var(--muted);font-size:0.78rem;">${lg.standings.length} models</span></h2>
+          <table>
+            <thead><tr><th>#</th><th>Model</th><th>Pts</th><th>Elo</th><th>W-D-L</th><th>Illegal</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+        grid.appendChild(card);
+      });
+
+      const globalRows = DATA.global_leaderboard.map((s, idx) => `
+        <tr>
+          <td><strong>#${idx + 1}</strong></td>
+          <td><strong>${s.name}</strong></td>
+          <td>${s.provider}</td>
+          <td><span class="pill pill-league">L${s.league_id}</span></td>
+          <td><strong>${s.elo}</strong></td>
+          <td>${s.total_points}</td>
+          <td>${s.wins}-${s.draws}-${s.losses}</td>
+          <td>${s.illegal_rate_pct}%</td>
+          <td>${s.avg_acpl ?? "—"}</td>
+        </tr>
+      `).join("");
+      document.getElementById("globalTable").innerHTML = `
+        <thead><tr><th>Rank</th><th>Model</th><th>Provider</th><th>League</th><th>Elo</th><th>Total Pts</th><th>W-D-L</th><th>Illegal %</th><th>Avg ACPL</th></tr></thead>
+        <tbody>${globalRows}</tbody>
+      `;
+    }
+
+    function renderEloChartAndPromos() {
+      const history = DATA.elo_history || [];
+      const topModels = DATA.global_leaderboard.slice(0, 8);
+      const wrap = document.getElementById("eloChartWrap");
+      const legend = document.getElementById("eloLegend");
+
+      if (history.length < 1) {
+        wrap.innerHTML = "<p style='color:var(--muted)'>Not enough daily history yet.</p>";
+      } else {
+        const w = 960, h = 290, padL = 52, padR = 24, padT = 20, padB = 34;
+        const allVals = [];
+        history.forEach(pt => topModels.forEach(m => {
+          if (pt.ratings[m.id] !== undefined) allVals.push(pt.ratings[m.id]);
+        }));
+        const minElo = Math.floor((Math.min(...allVals) - 20) / 10) * 10;
+        const maxElo = Math.ceil((Math.max(...allVals) + 20) / 10) * 10;
+        const span = Math.max(40, maxElo - minElo);
+
+        const xOf = i => history.length === 1 ? (w - padL - padR) / 2 + padL : padL + (i / (history.length - 1)) * (w - padL - padR);
+        const yOf = val => padT + (1 - (val - minElo) / span) * (h - padT - padB);
+
+        let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;">`;
+        // Grid lines
+        for (let t = 0; t <= 4; t++) {
+          const val = Math.round(minElo + (span * t) / 4);
+          const y = yOf(val);
+          svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#2c3543" stroke-dasharray="4 4"/>`;
+          svg += `<text x="${padL - 8}" y="${y + 4}" fill="#8b949e" font-size="11" text-anchor="end">${val}</text>`;
+        }
+        // X-axis dates
+        history.forEach((pt, idx) => {
+          const x = xOf(idx);
+          svg += `<text x="${x}" y="${h - 8}" fill="#8b949e" font-size="11" text-anchor="middle">${pt.date.slice(5)}</text>`;
+        });
+
+        legend.innerHTML = "";
+        topModels.forEach((m, idx) => {
+          const color = CHART_COLORS[idx % CHART_COLORS.length];
+          const pts = history
+            .map((pt, i) => pt.ratings[m.id] !== undefined ? `${xOf(i).toFixed(1)},${yOf(pt.ratings[m.id]).toFixed(1)}` : null)
+            .filter(Boolean);
+          if (pts.length >= 2) {
+            svg += `<polyline fill="none" stroke="${color}" stroke-width="2.6" points="${pts.join(" ")}"/>`;
+          }
+          history.forEach((pt, i) => {
+            if (pt.ratings[m.id] !== undefined) {
+              svg += `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(pt.ratings[m.id]).toFixed(1)}" r="4" fill="${color}"/>`;
+            }
+          });
+          legend.innerHTML += `<div class="legend-item"><span class="swatch" style="background:${color}"></span>${m.name} (${m.elo})</div>`;
+        });
+        svg += "</svg>";
+        wrap.innerHTML = svg;
+      }
+
+      const promoRows = (DATA.promotion_log || []).slice().reverse().map(p => `
+        <tr>
+          <td>${p.date}</td>
+          <td>S${p.season} / Day ${p.matchday}</td>
+          <td><strong>${p.model_name}</strong></td>
+          <td><span class="pill ${p.direction === "promoted" ? "pill-up" : "pill-down"}">${p.direction === "promoted" ? "⬆️ Promoted" : "⬇️ Relegated"}</span></td>
+          <td>L${p.from_league} → L${p.to_league}</td>
+          <td style="color:var(--muted)">${p.reason}</td>
+        </tr>
+      `).join("");
+      document.getElementById("promoTable").innerHTML = `
+        <thead><tr><th>Date</th><th>Cycle</th><th>Model</th><th>Move</th><th>Leagues</th><th>Reason</th></tr></thead>
+        <tbody>${promoRows || "<tr><td colspan='6' style='color:var(--muted)'>No promotions recorded yet.</td></tr>"}</tbody>
+      `;
+    }
+
+    function stopAutoplay() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+        document.getElementById("btnPlay").textContent = "▶ Play";
+      }
+    }
+
+    function toggleAutoplay() {
+      if (!currentGame) return;
+      if (playTimer) {
+        stopAutoplay();
+        return;
+      }
+      if (currentPly >= currentGame.moves.length) currentPly = 0;
+      document.getElementById("btnPlay").textContent = "⏸ Pause";
+      playTimer = setInterval(() => {
+        if (currentPly < currentGame.moves.length) {
+          currentPly++;
+          renderBoard();
+        } else {
+          stopAutoplay();
+        }
+      }, 650);
+    }
+
+    function initControls() {
+      document.getElementById("btnStart").onclick = () => { stopAutoplay(); currentPly = 0; renderBoard(); };
+      document.getElementById("btnPrev").onclick = () => { stopAutoplay(); if (currentPly > 0) { currentPly--; renderBoard(); } };
+      document.getElementById("btnNext").onclick = () => { stopAutoplay(); if (currentGame && currentPly < currentGame.moves.length) { currentPly++; renderBoard(); } };
+      document.getElementById("btnEnd").onclick = () => { stopAutoplay(); if (currentGame) { currentPly = currentGame.moves.length; renderBoard(); } };
+      document.getElementById("btnFlip").onclick = () => { flipped = !flipped; renderBoard(); };
+      document.getElementById("btnPlay").onclick = toggleAutoplay;
+      document.getElementById("btnCopyPgn").onclick = async () => {
+        if (!currentGame) return;
+        try {
+          await navigator.clipboard.writeText(currentGame.pgn);
+          document.getElementById("btnCopyPgn").textContent = "✅ Copied!";
+          setTimeout(() => document.getElementById("btnCopyPgn").textContent = "📋 PGN", 1500);
+        } catch {
+          alert(currentGame.pgn);
+        }
+      };
+
+      window.addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft") document.getElementById("btnPrev").click();
+        if (e.key === "ArrowRight") document.getElementById("btnNext").click();
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        };
+      });
+    }
+
+    async function boot() {
+      DATA = await loadData();
+      document.getElementById("kpiBar").innerHTML = `
+        <div class="kpi"><div class="label">Last Updated</div><div class="val">${DATA.last_updated || "—"}</div></div>
+        <div class="kpi"><div class="label">Season / Day</div><div class="val">S${DATA.season} • Day ${DATA.matchday}</div></div>
+        <div class="kpi"><div class="label">Models / Games</div><div class="val">${DATA.global_leaderboard.length} / ${DATA.matches_played_today}</div></div>
+        <div class="kpi"><div class="label">Daily Cost</div><div class="val">$${Number(DATA.daily_cost_usd).toFixed(4)}</div></div>
+      `;
+
+      if (DATA.promotions_today && DATA.promotions_today.length) {
+        const banner = document.getElementById("promoBanner");
+        banner.style.display = "flex";
+        banner.innerHTML = "<strong>Today's League Moves:</strong> " + DATA.promotions_today.map(p =>
+          `<span class="pill ${p.direction === "promoted" ? "pill-up" : "pill-down"}">${p.direction === "promoted" ? "⬆️" : "⬇️"} ${p.model_name} (L${p.from_league}→L${p.to_league})</span>`
+        ).join("");
+      }
+
+      const filtersEl = document.getElementById("leagueFilters");
+      const chips = [{ id: "all", label: "All Leagues" }].concat(
+        DATA.leagues.map(l => ({ id: String(l.id), label: `${l.badge} ${l.short_name}` }))
+      );
+      chips.forEach(c => {
+        const b = document.createElement("button");
+        b.className = "filter-chip" + (c.id === "all" ? " active" : "");
+        b.textContent = c.label;
+        b.onclick = () => {
+          selectedLeagueFilter = c.id;
+          document.querySelectorAll(".filter-chip").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          renderMatchList();
+        };
+        filtersEl.appendChild(b);
+      });
+
+      initControls();
+      renderMatchList();
+      renderLeagues();
+      renderEloChartAndPromos();
+    }
+
+    boot().catch(err => {
+      document.body.innerHTML = `<div style="padding:40px;color:#f87171;font-family:sans-serif;"><h2>Failed to load tournament data</h2><p>${err.message}</p></div>`;
+    });
+  </script>
+</body>
+</html>

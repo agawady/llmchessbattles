@@ -1,0 +1,13 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_L1_03_deepseek-chat_vs_xai-grok"]
+[White "DeepSeek V3"]
+[Black "xAI Grok"]
+[Result "1/2-1/2"]
+[WhiteElo "1580"]
+[BlackElo "1580"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Nh3 Nh6 3. Ng1 Rg8 4. Nh3 Be7 5. Ng1 Rh8 6. Nh3 c5 7. Rg1 b6 8. Rh1
+Rg8 9. Rg1 Rh8 10. Rh1 Nc6 11. Rg1 1/2-1/2

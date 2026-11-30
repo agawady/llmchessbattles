@@ -1,0 +1,24 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.29"]
+[Round "2026-11-29_L3_02_gemini-flash-lite_vs_phi-4"]
+[White "Gemini Flash-Lite"]
+[Black "Microsoft Phi-4"]
+[Result "1/2-1/2"]
+[WhiteElo "1420"]
+[BlackElo "1390"]
+[Termination "move_limit"]
+
+1. e4 d5 2. exd5 e5 3. b3 e4 4. Na3 Nh6 5. Bb5+ Ke7 6. Bd7 Nxd7 7. d6+ Ke8 8.
+dxc7 Bxa3 9. cxd8=Q+ Kxd8 10. Bxa3 Nf8 11. Qc1 a5 12. Bxf8 Kd7 13. a3 g6 14. f4
+Rxf8 15. h4 Ke8 16. Qb1 Rh8 17. d4 exd3 18. Kd1 Bd7 19. f5 dxc2+ 20. Kc1 Bc6
+21. fxg6 Rd8 22. Qxc2 Kf8 23. g4 Nxg4 24. gxf7 Bxh1 25. Qf5 Rc8+ 26. Kb2 Rc2+
+27. Kxc2 Be4+ 28. Kc1 Bxf5 29. Nh3 Be4 30. Ra2 Ne5 31. Ng5 Nd3+ 32. Kd2 Ne5 33.
+Kc3 Bd5 34. a4 Kg7 35. f8=Q+ Kxf8 36. Nxh7+ Kg8 37. Nf6+ Kf8 38. Nxd5 Rh6 39.
+Nc7 Re6 40. Nd5 Ng6 41. Kd4 Re4+ 42. Kc3 Nxh4 43. Rf2+ Kg8 44. Ne7+ Kh8 45. Rb2
+Nf3 46. Rh2+ Nxh2 47. Nd5 Rc4+ 48. Kd3 Nf3 49. Ne7 Rf4 50. Nd5 Rd4+ 51. Kc3
+Rxd5 52. Kc4 Rd4+ 53. Kc5 Rd8 54. Kb6 Rd6+ 55. Kc5 Rd5+ 56. Kxd5 Kg7 57. Ke4
+Ne5 58. Kd5 Kh8 59. Ke4 Nf3 60. Ke3 b6 61. Kf4 b5 62. axb5 Kg7 63. Ke4 Nh4 64.
+Ke5 Kh8 65. Kd5 Kg8 66. Ke5 Ng6+ 67. Ke4 Kh8 68. b4 axb4 69. Kf5 Nh4+ 70. Kf6
+b3 71. b6 Kg8 72. Kg5 Kf7 73. Kh6 Nf5+ 74. Kh7 Ng7 75. Kh8 Ne8 76. Kh7 Nf6+ 77.
+Kh8 Nd5 78. Kh7 b2 79. Kh6 b1=Q 80. Kh5 Qh7+ 1/2-1/2

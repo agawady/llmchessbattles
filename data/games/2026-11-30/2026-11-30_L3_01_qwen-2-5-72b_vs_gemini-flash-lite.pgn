@@ -1,0 +1,24 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_L3_01_qwen-2-5-72b_vs_gemini-flash-lite"]
+[White "Qwen 2.5 72B"]
+[Black "Gemini Flash-Lite"]
+[Result "1/2-1/2"]
+[WhiteElo "1420"]
+[BlackElo "1419"]
+[Termination "move_limit"]
+
+1. e4 Nh6 2. Bb5 Ng8 3. Bxd7+ Nxd7 4. c3 Nh6 5. d4 c6 6. Bxh6 gxh6 7. Nh3 Qc7
+8. Ng1 Rg8 9. Nh3 Rxg2 10. Ke2 Bg7 11. Kf3 Qf4+ 12. Nxf4 Bh8 13. Nxg2 Ne5+ 14.
+Kf4 Ng6+ 15. Kf3 a5 16. h3 Ne5+ 17. dxe5 Bxe5 18. Qd8+ Kxd8 19. Rh2 f6 20. Rh1
+Bg4+ 21. hxg4 Ke8 22. Rh5 Kf8 23. Rxh6 Kg8 24. Rh2 Kf7 25. Ne1 Bxh2 26. Ke3
+Bf4+ 27. Kd4 Ra7 28. Nc2 Ke8 29. Kc5 Bd6+ 30. Kc4 b5+ 31. Kb3 Be5 32. Ka3 Bd6+
+33. b4 axb4+ 34. Kb3 Bc5 35. cxb4 Bxf2 36. Kc3 Bd4+ 37. Nxd4 h5 38. gxh5 Ra3+
+39. Kc2 e5 40. Kc1 exd4 41. Nxa3 Kf8 42. Nc4 bxc4 43. a4 Kg8 44. Kd2 c5 45.
+bxc5 c3+ 46. Kd3 Kh7 47. Kc2 Kh8 48. h6 d3+ 49. Kb3 Kg8 50. Kc4 Kh8 51. Kb4 Kg8
+52. Rg1+ Kh8 53. Rg8+ Kh7 54. Rh8+ Kxh8 55. Kc4 Kh7 56. Kd5 Kg8 57. h7+ Kh8 58.
+Kd4 d2 59. Kd5 d1=Q+ 60. Ke6 Qd5+ 61. Ke7 Qe5+ 62. Kd7 Qd5+ 63. exd5 Kg7 64.
+h8=B+ Kg8 65. Bxf6 Kf8 66. Kc8 Kg8 67. Be7 Kf7 68. Kd8 Kg8 69. Bh4 Kg7 70. Bf6+
+Kg8 71. Be5 Kf8 72. Bf4 Kg8 73. Be5 Kf8 74. a5 Kg8 75. Bxc3 Kf8 76. Bg7+ Kg8
+77. Bf8 Kxf8 78. a6 Kg7 79. d6 Kg6 80. Ke8 Kh7 1/2-1/2

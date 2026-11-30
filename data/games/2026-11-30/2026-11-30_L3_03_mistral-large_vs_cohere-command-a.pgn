@@ -1,0 +1,24 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_L3_03_mistral-large_vs_cohere-command-a"]
+[White "Mistral Large"]
+[Black "Command A"]
+[Result "1/2-1/2"]
+[WhiteElo "1476"]
+[BlackElo "1461"]
+[Termination "move_limit"]
+
+1. e4 Nc6 2. d3 Ne5 3. d4 a6 4. dxe5 Rb8 5. Qd5 b6 6. Qd4 Bb7 7. Nf3 Qc8 8. Ke2
+Ra8 9. g3 Rb8 10. Qxd7+ Qxd7 11. Ng5 Ba8 12. Nf3 Bxe4 13. Ng5 Bxh1 14. Ke3 Qd4+
+15. Kxd4 Rd8+ 16. Kc4 Rd4+ 17. Kxd4 c5+ 18. Kc4 Bd5+ 19. Kd3 Bc4+ 20. Ke4 Bxf1
+21. Kd5 Nf6+ 22. exf6 gxf6 23. Nf3 Bc4+ 24. Kxc4 Bg7 25. Kd5 e6+ 26. Kc6 h5 27.
+Kc7 O-O 28. Kd7 Rd8+ 29. Ke7 Re8+ 30. Kd7 Ra8 31. Ke7 Ra7+ 32. Ke8 Bh6 33. Bxh6
+Kh8 34. Bg5 fxg5 35. a3 h4 36. Nxg5 Ra8+ 37. Ke7 Rd8 38. Nxf7+ Kh7 39. Nxd8
+hxg3 40. b4 cxb4 41. axb4 gxh2 42. Nxe6 h1=Q 43. Nf8+ Kh8 44. Kf7 Qd5+ 45. Ke8
+Qc6+ 46. Nd7 Qxd7+ 47. Kf8 Qc8+ 48. Kf7 Qg8+ 49. Kf6 Qb8 50. Ke7 Qe5+ 51. Kf7
+Qxa1 52. Kf8 Kh7 53. f4 Kh6 54. c3 Qxb1 55. Kg8 Qh7+ 56. Kf8 Qh8+ 57. Kf7 Qg8+
+58. Ke7 Qf8+ 59. Kd7 Kg6 60. f5+ Qxf5+ 61. Kd8 Qd5+ 62. Kc8 Qe6+ 63. Kc7 Qc8+
+64. Kd6 Qf8+ 65. Ke5 Qh8+ 66. Ke6 Qe5+ 67. Kd7 Qd5+ 68. Ke8 Qe5+ 69. Kf8 Qa5
+70. Kg8 Qd5+ 71. Kh8 Qe5+ 72. Kg8 Qe1 73. Kf8 Qe8+ 74. Kxe8 Kh6 75. Kf8 Kh7 76.
+b5 axb5 77. Ke8 Kg8 78. Kd8 Kh8 79. Kc7 Kg8 80. Kd8 Kf7 1/2-1/2

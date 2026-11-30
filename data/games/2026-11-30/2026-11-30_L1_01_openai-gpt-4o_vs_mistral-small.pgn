@@ -1,0 +1,24 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_L1_01_openai-gpt-4o_vs_mistral-small"]
+[White "OpenAI GPT-4o"]
+[Black "Mistral Small 3.1"]
+[Result "1/2-1/2"]
+[WhiteElo "1612"]
+[BlackElo "1446"]
+[Termination "move_limit"]
+
+1. Nh3 b6 2. e4 e5 3. Bb5 Ne7 4. f4 Bb7 5. fxe5 Bxe4 6. a3 Bxg2 7. Bxd7+ Qxd7
+8. Ng5 Qf5 9. d4 Bxh1 10. Ke2 Qxg5 11. Bxg5 Bf3+ 12. Ke3 Bxd1 13. Bxe7 Bxe7 14.
+Ke4 Bxc2+ 15. Kf3 Be4+ 16. Ke3 Bxb1 17. Kf4 Bg5+ 18. Kg4 h5+ 19. Kf3 Nc6 20.
+Rxb1 Ne7 21. Ke4 f5+ 22. exf6 gxf6 23. Rh1 Rg8 24. Kd3 f5 25. Kc3 Bh4 26. Kc4
+Kd8 27. Kd3 Rg3+ 28. hxg3 Bxg3 29. Rxh5 Nd5 30. Rh7 Bf2 31. Rh8+ Kd7 32. Rxa8
+Nf4+ 33. Kc4 c6 34. Rxa7+ Kd8 35. Ra8+ Kd7 36. Rd8+ Kc7 37. Rc8+ Kd7 38. Rd8+
+Ke7 39. Re8+ Kf7 40. Rf8+ Ke6 41. d5+ cxd5+ 42. Kb5 Ke5 43. Rxf5+ Ke4 44. Rxf4+
+Ke5 45. Rxf2 Ke4 46. Rf4+ Kd3 47. Rd4+ Ke3 48. Rd3+ Ke4 49. Rd4+ Ke3 50. Re4+
+dxe4 51. Kc6 Kf4 52. Kd5 Kg5 53. Ke5 Kg4 54. Kf6 Kh4 55. Ke5 Kh5 56. Kd5 Kh6
+57. Ke5 Kh7 58. Kd5 Kg8 59. Kd4 Kf8 60. Ke5 Ke7 61. Kd5 Kd8 62. Ke5 Kd7 63. Kf6
+Kc8 64. Ke5 Kd8 65. Kd4 Ke8 66. Ke5 Kf8 67. Kd5 Kg7 68. Ke5 Kh8 69. Kd5 e3 70.
+b3 Kg8 71. Ke5 Kh8 72. Kd5 Kh7 73. Ke5 e2 74. Kd4 e1=Q 75. Kd5 Qe5+ 76. Kc4
+Qd5+ 77. Kb4 Qe4+ 78. Kb5 Qd5+ 79. Kb4 Qd4+ 80. Kb5 Qe5+ 1/2-1/2

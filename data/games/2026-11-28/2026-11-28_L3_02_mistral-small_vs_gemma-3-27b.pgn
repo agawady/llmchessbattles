@@ -1,0 +1,17 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.28"]
+[Round "2026-11-28_L3_02_mistral-small_vs_gemma-3-27b"]
+[White "Mistral Small 3.1"]
+[Black "Gemma 3 27B"]
+[Result "1-0"]
+[WhiteElo "1410"]
+[BlackElo "1410"]
+[Termination "checkmate"]
+
+1. e4 d6 2. Na3 Nd7 3. Nc4 Nh6 4. Ne5 dxe5 5. f3 b5 6. b4 Rg8 7. Bxb5 Nf5 8.
+Bc6 Nh6 9. Bxa8 f6 10. b5 Kf7 11. f4 Bb7 12. Bxb7 c5 13. bxc6 exf4 14. cxd7 e5
+15. a4 Rh8 16. Ra2 Rg8 17. Bd5+ Ke7 18. c4 Rh8 19. Ba3+ Kxd7 20. Bc1 Qe7 21.
+Kf1 Kc7 22. Ba8 Rg8 23. Qg4 Rh8 24. Qf3 Kb8 25. Qb3+ Qb7 26. g4 fxg3 27. Qb6
+Ng4 28. Qe6 Qxa8 29. Qxg4 f5 30. exf5 Qg2+ 31. Kxg2 gxh2 32. Rb2+ Ka8 33. Qe4#
+1-0

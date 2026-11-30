@@ -1,0 +1,59 @@
+name: Daily LLM Chess Tournament
+
+on:
+  schedule:
+    # Runs daily at 01:30 UTC (DeepSeek off-peak window + fresh morning results)
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Execution mode (openrouter or mock)"
+        required: true
+        default: "openrouter"
+        type: choice
+        options:
+          - openrouter
+          - mock
+
+permissions:
+  contents: write
+
+jobs:
+  run-tournament:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install free Stockfish engine
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y stockfish
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run daily tournament
+        env:
+          LLM_MODE: ${{ github.event.inputs.mode || 'openrouter' }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MAX_DAILY_BUDGET_USD: "3.00"
+          STOCKFISH_PATH: "/usr/games/stockfish"
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          GOOGLE_SHEETS_SPREADSHEET_ID: ${{ secrets.GOOGLE_SHEETS_SPREADSHEET_ID }}
+        run: |
+          python scripts/run_daily.py --mode "$LLM_MODE" --publish-google
+
+      - name: Commit updated standings, games, and viewer data
+        run: |
+          git config user.name "LLM Chess Bot"
+          git config user.email "bot@llmchessbattles.com"
+          git add data/ viewer/data/
+          git diff --staged --quiet || git commit -m "Daily tournament results ($(date -u +%F))"
+          git push

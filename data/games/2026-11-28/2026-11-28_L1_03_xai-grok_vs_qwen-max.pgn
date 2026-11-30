@@ -1,0 +1,13 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.28"]
+[Round "2026-11-28_L1_03_xai-grok_vs_qwen-max"]
+[White "xAI Grok"]
+[Black "Qwen 2.5 Max"]
+[Result "1/2-1/2"]
+[WhiteElo "1580"]
+[BlackElo "1570"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Nh3 Ne7 3. d3 Rg8 4. Rg1 Rh8 5. Ng5 Rg8 6. Nxh7 Rh8 7. Nxf8 Rxf8 8.
+Rh1 Rh8 9. Rg1 Rf8 10. Rh1 Ng8 11. Rg1 1/2-1/2

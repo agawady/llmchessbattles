@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.28"]
+[Round "2026-11-28_L1_02_gemini-pro_vs_deepseek-chat"]
+[White "Gemini Pro"]
+[Black "DeepSeek V3"]
+[Result "1/2-1/2"]
+[WhiteElo "1600"]
+[BlackElo "1580"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Nh3 Ke7 3. Ng5 Nh6 4. Nh3 Rg8 5. Ng1 Qe8 6. Nh3 Rh8 7. Ng5 Rg8 8.
+Nf3 Na6 9. Bxa6 f6 10. Bb5 Rh8 11. Bc4 f5 12. Nxe5 fxe4 13. Ng6+ hxg6 14. Bd5
+Rh7 15. Bc4 Qd8 16. Bd5 Rh8 17. Ke2 Rh7 18. Bxe4 Qe8 19. Bd5 Kd8+ 20. Kf3 Qe4+
+21. Bxe4 Ke8 22. Bxg6+ Kd8 23. Bxh7 Bd6 24. Be4 Bc5 25. Bd5 Bd4 26. Be4 a6 27.
+Bd5 Be5 28. Be4 c5 29. Bd5 Ke7 30. Be4 Rb8 31. Bd5 Bd4 32. Qe2+ Be5 33. Be4 Kf8
+34. Bd5 Ke8 35. Qxe5+ Kd8 36. Qxb8 Ke8 37. Qxc8+ Ke7 38. Bxb7 Ke6 39. Ke3 Kf6
+40. Bxa6 Nf5+ 41. Ke4 Kf7 42. Qg8+ Ke7 43. Qf8+ Ke6 44. Qxf5+ Ke7 45. Qe5+ Kf8
+46. Qe8+ Kxe8 47. Ke5 d6+ 48. Kd5 Kf8 49. Ke4 d5+ 50. Ke5 Kf7 51. Bc8 Kg8 52.
+Be6+ Kh8 53. Bxd5 Kh7 54. Be4+ Kh8 55. Kd5 Kg8 56. Bh7+ Kh8 57. Be4 Kg8 58.
+Bh7+ Kh8 1/2-1/2
