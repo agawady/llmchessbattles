@@ -19,6 +19,10 @@ from engine.connectors.base import BaseLLMConnector
 from engine.connectors.mock import MockChessConnector
 from engine.connectors.openrouter import extract_move_and_comment
 from engine.models import ModelConfig, MoveResponse
+from engine.performance import (
+    estimate_performance_rating,
+    run_incremental_stockfish_performance,
+)
 from engine.tournament import TournamentManager, calculate_elo
 from publishers.static_export import export_site_data
 
@@ -199,6 +203,144 @@ class TestLLMChessBattles(unittest.TestCase):
             self.assertEqual(len(payload["global_leaderboard"]), 20)
             self.assertEqual(len(payload["today_games"]), 10)
             self.assertTrue((tmp_path / "viewer_data" / "site_data.js").exists())
+
+    def test_incremental_stockfish_performance_matches_full_recompute(self) -> None:
+        # Sanity-check rating monotonicity
+        self.assertGreater(
+            estimate_performance_rating(92.0, 25.0),
+            estimate_performance_rating(72.0, 85.0),
+        )
+        self.assertGreater(
+            estimate_performance_rating(72.0, 85.0),
+            estimate_performance_rating(45.0, 220.0),
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            data_dir = tmp_path / "data"
+            (data_dir / "games" / "2026-12-01").mkdir(parents=True)
+            (data_dir / "games" / "2026-12-02").mkdir(parents=True)
+
+            def make_game(gid: str, md: int, evals: list[int], w_id: str, b_id: str) -> dict:
+                moves = []
+                for idx, cp in enumerate(evals, start=1):
+                    moves.append(
+                        {
+                            "ply": idx,
+                            "side": "white" if idx % 2 == 1 else "black",
+                            "uci": "e2e4",
+                            "san": "e4",
+                            "fen_after": "",
+                            "eval_cp": cp,
+                        }
+                    )
+                return {
+                    "game_id": gid,
+                    "date": f"2026-12-0{md}",
+                    "season": 1,
+                    "matchday": md,
+                    "league_id": 1,
+                    "white_id": w_id,
+                    "white_name": w_id,
+                    "black_id": b_id,
+                    "black_name": b_id,
+                    "result": "1-0",
+                    "termination": "checkmate",
+                    "total_plies": len(moves),
+                    "moves": moves,
+                }
+
+            g1 = make_game(
+                "r1_g1",
+                1,
+                [35, 30, 40, 20, 45, 10, 50, 0],
+                "gpt-6-2-astra",
+                "claude-fable-5-2",
+            )
+            g_void = make_game("r1_void", 1, [], "gemini-4-neon", "claude-sonnet-5-5")
+            g_void["result"] = "*"
+            g_void["termination"] = "void_api_error"
+
+            (data_dir / "games" / "2026-12-01" / "daily_summary.json").write_text(
+                json.dumps({"matchday": 1, "games": [g1, g_void]}), encoding="utf-8"
+            )
+            (data_dir / "state.json").write_text(
+                json.dumps({"match_archive": [{"game_id": "r1_g1"}, {"game_id": "r1_void"}]}),
+                encoding="utf-8",
+            )
+
+            out_inc = data_dir / "perf_inc.json"
+            res1 = run_incremental_stockfish_performance(
+                data_dir=data_dir,
+                models_config_path=ROOT / "config" / "models.json",
+                output_path=out_inc,
+                allow_cached_evals=True,
+                stockfish_path="/nonexistent/sf",
+            )
+            self.assertEqual(res1["newly_processed"], 2)
+            self.assertEqual(res1["already_processed"], 0)
+            self.assertEqual(res1["store"]["models"]["gpt-6-2-astra"]["games_analyzed"], 1)
+            # Void game must NOT count toward games_analyzed
+            self.assertEqual(res1["store"]["models"]["gemini-4-neon"]["games_analyzed"], 0)
+
+            # Now add Round 2 game (including previously 0-game gemini-4-neon!)
+            g2 = make_game(
+                "r2_g1",
+                2,
+                [30, 35, 20, 180, -100, 150, -300, 100],
+                "gpt-6-2-astra",
+                "gemini-4-neon",
+            )
+            (data_dir / "games" / "2026-12-02" / "daily_summary.json").write_text(
+                json.dumps({"matchday": 2, "games": [g2]}), encoding="utf-8"
+            )
+            (data_dir / "state.json").write_text(
+                json.dumps(
+                    {
+                        "match_archive": [
+                            {"game_id": "r1_g1"},
+                            {"game_id": "r1_void"},
+                            {"game_id": "r2_g1"},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            # Incremental run: must skip the 2 Round 1 games and ONLY process r2_g1!
+            res2 = run_incremental_stockfish_performance(
+                data_dir=data_dir,
+                models_config_path=ROOT / "config" / "models.json",
+                output_path=out_inc,
+                allow_cached_evals=True,
+                stockfish_path="/nonexistent/sf",
+            )
+            self.assertEqual(res2["already_processed"], 2)
+            self.assertEqual(res2["newly_processed"], 1)
+            self.assertEqual(res2["last_processed_matchday"], 2)
+            self.assertEqual(res2["store"]["models"]["gpt-6-2-astra"]["games_analyzed"], 2)
+            self.assertEqual(res2["store"]["models"]["gemini-4-neon"]["games_analyzed"], 1)
+
+            # Compare against fresh full recompute from scratch
+            out_full = data_dir / "perf_full.json"
+            res_full = run_incremental_stockfish_performance(
+                data_dir=data_dir,
+                models_config_path=ROOT / "config" / "models.json",
+                output_path=out_full,
+                allow_cached_evals=True,
+                stockfish_path="/nonexistent/sf",
+                reset=True,
+            )
+            for mid in ("gpt-6-2-astra", "claude-fable-5-2", "gemini-4-neon"):
+                self.assertAlmostEqual(
+                    res2["store"]["models"][mid]["avg_performance_rating"],
+                    res_full["store"]["models"][mid]["avg_performance_rating"],
+                    places=1,
+                )
+                self.assertEqual(
+                    res2["store"]["models"][mid]["games_analyzed"],
+                    res_full["store"]["models"][mid]["games_analyzed"],
+                )
 
 
 if __name__ == "__main__":

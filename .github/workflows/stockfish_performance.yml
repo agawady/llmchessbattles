@@ -1,0 +1,69 @@
+name: Stockfish Performance Ratings (Free)
+
+on:
+  workflow_dispatch:
+    inputs:
+      depth:
+        description: "Stockfish depth per ply"
+        required: false
+        default: "14"
+        type: string
+      time_limit:
+        description: "Max seconds per ply"
+        required: false
+        default: "0.10"
+        type: string
+      reset:
+        description: "Recompute all games from scratch (false = incremental only)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  stockfish-performance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install free Stockfish engine
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y stockfish
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run incremental Stockfish performance analyzer ($0)
+        env:
+          PYTHONUNBUFFERED: "1"
+          STOCKFISH_PATH: "/usr/games/stockfish"
+        run: |
+          RESET_FLAG=""
+          if [ "${{ github.event.inputs.reset }}" = "true" ]; then
+            RESET_FLAG="--reset"
+          fi
+          python -u scripts/run_stockfish_performance.py \
+            --depth "${{ github.event.inputs.depth || '14' }}" \
+            --time-limit "${{ github.event.inputs.time_limit || '0.10' }}" \
+            --workers 2 \
+            $RESET_FLAG
+
+      - name: Commit updated Stockfish performance ratings
+        run: |
+          git config user.name "LLM Chess Bot"
+          git config user.email "bot@llmchessbattles.com"
+          git add data/stockfish_performance.json
+          if ! git diff --staged --quiet; then
+            git commit -m "Update Stockfish performance ratings (incremental)"
+            git pull --rebase --autostash origin main
+            git push
+          fi
