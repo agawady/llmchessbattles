@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_L3_02_deepseek-v4-1-flash_vs_qwen-3-7-flash"]
+[White "DeepSeek V4.1 Flash"]
+[Black "Qwen 3.7 Flash"]
+[Result "1/2-1/2"]
+[WhiteElo "1430"]
+[BlackElo "1420"]
+[Termination "move_limit"]
+
+1. Na3 e5 2. f4 Bxa3 3. Nh3 Qh4+ 4. g3 Bb4 5. gxh4 Bxd2+ 6. Kxd2 exf4 7. Nxf4
+Nh6 8. Nh5 b5 9. Nf4 a6 10. Nd5 Ng4 11. Nxc7+ Kd8 12. Kc3 b4+ 13. Kd4 Bb7 14.
+Nxa8 g5 15. h3 Bxh1 16. Bf4 gxf4 17. h5 Ne3 18. Ke5 Bc6 19. Kd4 Nf5+ 20. Ke5
+d6+ 21. Kxf5 Bxa8 22. Qd4 Be4+ 23. Kg5 Nc6 24. Qxh8+ Kd7 25. Qe8+ Kc7 26. Qxe4
+h6+ 27. Kf6 Kd8 28. Qe8+ Kxe8 29. e4 fxe3 30. Kg7 Ne7 31. Bxa6 Nd5 32. Bb5+ Kd8
+33. Kh8 Nf6 34. h4 Ne4 35. Kg7 b3 36. Ba6 bxc2 37. Kh8 c1=Q 38. Rxc1 d5 39.
+Rc8+ Kd7 40. Rd8+ Ke7 41. Bc4 dxc4 42. Re8+ Kd7 43. Rxe4 e2 44. Kh7 Kc8 45.
+Rxc4+ Kd8 46. Rd4+ Ke8 47. Rf4 e1=Q 48. Re4+ Qxe4+ 49. Kh8 Qd4+ 50. Kh7 Qe4+
+51. Kh8 Ke7 52. a3 Qe5+ 53. Kg8 Qh8+ 54. Kxh8 f6 55. Kg8 f5 56. Kh8 Kf8 57. b4
+Ke8 58. Kg8 Ke7 59. a4 Kd7 60. Kh8 Ke7 1/2-1/2

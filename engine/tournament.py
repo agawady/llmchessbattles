@@ -1,10 +1,11 @@
-"""Daily tournament scheduler, Elo rating engine, and promotion/relegation manager."""
+"""Daily tournament scheduler with parallel match execution, live broadcasting, Elo, and promotions."""
 
 from __future__ import annotations
 
 import json
 import math
 import random
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 from pathlib import Path
 from typing import Any, Optional
@@ -13,6 +14,7 @@ from engine.analyzer import analyze_game_with_stockfish
 from engine.arbiter import BudgetExceededError, play_match
 from engine.config_loader import load_leagues_config, load_models_config
 from engine.connectors.base import BaseLLMConnector
+from engine.live_broadcaster import LiveTournamentBroadcaster
 from engine.models import (
     GameRecord,
     LeagueConfig,
@@ -45,7 +47,7 @@ def calculate_elo(
 
 
 def sort_standings(standings: list[ModelStanding]) -> list[ModelStanding]:
-    """Rank models by season points, total points, Elo, wins, and lower illegal rate."""
+    """Rank models by season points, Elo, wins, and lower illegal rate."""
     return sorted(
         standings,
         key=lambda s: (
@@ -71,7 +73,6 @@ def pair_league_models(
 
     while len(pool) >= 2:
         p1 = pool.pop(0)
-        # Prefer an opponent not played recently, closest in standings (Swiss-style)
         chosen_idx = 0
         for idx, candidate in enumerate(pool):
             key = tuple(sorted((p1.id, candidate.id)))
@@ -80,7 +81,6 @@ def pair_league_models(
                 break
         p2 = pool.pop(chosen_idx)
 
-        # Assign colors fairly based on last_color
         if p1.last_color == "white" and p2.last_color != "white":
             white, black = p2, p1
         elif p2.last_color == "white" and p1.last_color != "white":
@@ -96,7 +96,7 @@ def pair_league_models(
 
 
 class TournamentManager:
-    """Orchestrates a daily tournament day, updates standings/Elo, and saves outputs."""
+    """Orchestrates a parallel daily matchday, live broadcasts moves, updates standings/Elo, and saves outputs."""
 
     def __init__(
         self,
@@ -105,6 +105,8 @@ class TournamentManager:
         data_dir: str | Path,
         connector: BaseLLMConnector,
         seed: Optional[int] = None,
+        viewer_data_dir: Optional[str | Path] = None,
+        mode: str = "mock",
     ) -> None:
         self.gateway_cfg, self.model_configs = load_models_config(models_config_path)
         self.leagues_cfg, self.leagues = load_leagues_config(leagues_config_path)
@@ -112,8 +114,10 @@ class TournamentManager:
         self.leagues_by_id: dict[int, LeagueConfig] = {l.id: l for l in self.leagues}
         self.data_dir = Path(data_dir)
         self.data_dir.mkdir(parents=True, exist_ok=True)
+        self.viewer_data_dir = Path(viewer_data_dir) if viewer_data_dir else (self.data_dir / "live")
         self.connector = connector
         self.rng = random.Random(seed)
+        self.mode = mode
         self.state_path = self.data_dir / "state.json"
 
     def load_or_init_state(self) -> dict[str, Any]:
@@ -146,7 +150,8 @@ class TournamentManager:
     def _standings_from_state(self, state: dict[str, Any]) -> dict[str, ModelStanding]:
         out: dict[str, ModelStanding] = {}
         for mid, raw in state["standings"].items():
-            # Ensure any newly added models in config are picked up gracefully
+            if mid not in self.models_by_id:
+                continue
             cleaned = {k: v for k, v in raw.items() if k != "illegal_rate_pct"}
             out[mid] = ModelStanding(**cleaned)
         for m in self.model_configs:
@@ -166,13 +171,13 @@ class TournamentManager:
         run_date: Optional[str] = None,
         max_budget_usd: Optional[float] = None,
         enable_stockfish: Optional[bool] = None,
+        parallel_workers: Optional[int] = None,
     ) -> dict[str, Any]:
-        """Execute one full daily matchday across all leagues."""
+        """Execute one full daily matchday in parallel across all leagues."""
         date_str = run_date or date.today().isoformat()
         state = self.load_or_init_state()
         standings_map = self._standings_from_state(state)
 
-        # Reset trend indicators before today's matches
         prev_ranks = self._compute_global_ranks(list(standings_map.values()))
         for st in standings_map.values():
             st.trend = "same"
@@ -184,10 +189,17 @@ class TournamentManager:
         match_rules = self.leagues_cfg.get("match_rules", {})
         scoring = self.leagues_cfg.get("scoring", {"win": 1.0, "draw": 0.5, "loss": 0.0})
         k_factor = float(self.leagues_cfg.get("elo", {}).get("k_factor", 32.0))
+        budget_cfg = self.leagues_cfg.get("budget", {})
         budget_cap = (
             max_budget_usd
             if max_budget_usd is not None
-            else float(self.leagues_cfg.get("budget", {}).get("max_daily_budget_usd", 3.0))
+            else float(budget_cfg.get("max_daily_budget_usd", 3.0))
+        )
+        max_match_cost = float(budget_cfg.get("max_match_cost_usd", 0.40))
+        workers = (
+            parallel_workers
+            if parallel_workers is not None
+            else int(match_rules.get("parallel_workers", 5))
         )
         sf_cfg = self.leagues_cfg.get("stockfish", {})
         use_stockfish = (
@@ -197,80 +209,162 @@ class TournamentManager:
         day_games_dir = self.data_dir / "games" / date_str
         day_games_dir.mkdir(parents=True, exist_ok=True)
 
-        daily_games: list[GameRecord] = []
-        new_recent_pairs: list[list[str]] = []
-        spent_today = 0.0
-        budget_halted = False
-
+        # Build scheduled match list across all leagues first
+        scheduled: list[dict[str, Any]] = []
         for league in sorted(self.leagues, key=lambda l: l.id):
             members = [s for s in standings_map.values() if s.league_id == league.id]
             pairings = pair_league_models(members, recent_pairs, self.rng)
-
             for idx, (white_st, black_st) in enumerate(pairings, start=1):
-                remaining = max(0.0, budget_cap - spent_today)
                 game_id = f"{date_str}_L{league.id}_{idx:02d}_{white_st.id}_vs_{black_st.id}"
-
-                try:
-                    game = play_match(
-                        game_id=game_id,
-                        date_str=date_str,
-                        season=season,
-                        matchday=matchday,
-                        league_id=league.id,
-                        league_name=league.name,
-                        white_model=self.models_by_id[white_st.id],
-                        black_model=self.models_by_id[black_st.id],
-                        white_elo=white_st.elo,
-                        black_elo=black_st.elo,
-                        connector=self.connector,
-                        max_plies=int(match_rules.get("max_plies", 160)),
-                        max_illegal_retries=int(match_rules.get("max_illegal_retries", 3)),
-                        include_legal_moves_hint=bool(
-                            match_rules.get("include_legal_moves_hint", False)
-                        ),
-                        request_short_comment=bool(
-                            match_rules.get("request_short_comment", False)
-                        ),
-                        remaining_budget_usd=remaining,
-                    )
-                except BudgetExceededError:
-                    budget_halted = True
-                    break
-
-                if use_stockfish:
-                    game = analyze_game_with_stockfish(
-                        game,
-                        depth=int(sf_cfg.get("depth", 12)),
-                        time_limit_sec=float(sf_cfg.get("time_limit_sec", 0.08)),
-                    )
-
-                spent_today += game.total_cost_usd
-
-                # Update Elo
-                new_w_elo, new_b_elo = calculate_elo(
-                    white_st.elo, black_st.elo, game.result, k_factor=k_factor
-                )
-                game.white_elo_after = new_w_elo
-                game.black_elo_after = new_b_elo
-                white_st.elo = new_w_elo
-                black_st.elo = new_b_elo
-
-                # Update match stats
-                self._apply_game_to_standings(white_st, black_st, game, scoring)
-                new_recent_pairs.append(sorted([white_st.id, black_st.id]))
-                daily_games.append(game)
-
-                # Persist individual PGN and JSON files
-                (day_games_dir / f"{game_id}.pgn").write_text(game.pgn + "\n", encoding="utf-8")
-                (day_games_dir / f"{game_id}.json").write_text(
-                    json.dumps(game.to_dict(), indent=2, ensure_ascii=False),
-                    encoding="utf-8",
+                scheduled.append(
+                    {
+                        "order": len(scheduled),
+                        "game_id": game_id,
+                        "league": league,
+                        "white_st": white_st,
+                        "black_st": black_st,
+                    }
                 )
 
-            if budget_halted:
-                break
+        broadcaster = LiveTournamentBroadcaster(
+            viewer_data_dir=self.viewer_data_dir,
+            date_str=date_str,
+            season=season,
+            matchday=matchday,
+            mode=self.mode,
+            daily_budget_usd=budget_cap,
+            max_match_cost_usd=max_match_cost,
+        )
+        for item in scheduled:
+            broadcaster.register_match(
+                game_id=item["game_id"],
+                league_id=item["league"].id,
+                league_name=item["league"].name,
+                white_id=item["white_st"].id,
+                white_name=item["white_st"].name,
+                black_id=item["black_st"].id,
+                black_name=item["black_st"].name,
+                white_elo=item["white_st"].elo,
+                black_elo=item["black_st"].elo,
+            )
 
-        # Update rank movement trends
+        print(
+            f"\n🚀 Launching {len(scheduled)} matches in parallel (workers={workers}, "
+            f"daily_cap=${budget_cap:.2f}, match_cap=${max_match_cost:.2f})...",
+            flush=True,
+        )
+        broadcaster.start_background_sync()
+
+        def _run_one(item: dict[str, Any]) -> tuple[int, Optional[GameRecord]]:
+            gid = item["game_id"]
+            league = item["league"]
+            white_st = item["white_st"]
+            black_st = item["black_st"]
+
+            if broadcaster.is_budget_halted():
+                return item["order"], None
+
+            broadcaster.mark_started(gid)
+            print(
+                f"  ▶ [L{league.id}] Starting: {white_st.name} vs {black_st.name}",
+                flush=True,
+            )
+
+            try:
+                game = play_match(
+                    game_id=gid,
+                    date_str=date_str,
+                    season=season,
+                    matchday=matchday,
+                    league_id=league.id,
+                    league_name=league.name,
+                    white_model=self.models_by_id[white_st.id],
+                    black_model=self.models_by_id[black_st.id],
+                    white_elo=white_st.elo,
+                    black_elo=black_st.elo,
+                    connector=self.connector,
+                    max_plies=int(match_rules.get("max_plies", 120)),
+                    max_illegal_retries=int(match_rules.get("max_illegal_retries", 3)),
+                    include_legal_moves_hint=bool(
+                        match_rules.get("include_legal_moves_hint", False)
+                    ),
+                    request_short_comment=bool(
+                        match_rules.get("request_short_comment", False)
+                    ),
+                    max_match_cost_usd=max_match_cost,
+                    spend_checker=broadcaster.record_spend_and_check,
+                    on_move=broadcaster.update_move,
+                )
+            except BudgetExceededError:
+                print(
+                    f"  ⛔ [L{league.id}] Budget cap reached during {white_st.name} vs {black_st.name}",
+                    flush=True,
+                )
+                return item["order"], None
+
+            if use_stockfish:
+                game = analyze_game_with_stockfish(
+                    game,
+                    depth=int(sf_cfg.get("depth", 12)),
+                    time_limit_sec=float(sf_cfg.get("time_limit_sec", 0.08)),
+                )
+
+            broadcaster.mark_finished(
+                game_id=gid,
+                result=game.result,
+                termination=game.termination,
+                game_cost_usd=game.total_cost_usd,
+                white_acpl=game.white_acpl,
+                black_acpl=game.black_acpl,
+            )
+            print(
+                f"  ✓ [L{league.id}] {game.white_name} vs {game.black_name} => "
+                f"{game.result} ({game.termination}, {game.total_plies} ply, "
+                f"cost=${game.total_cost_usd:.4f} | total=${broadcaster.total_cost_usd():.4f})",
+                flush=True,
+            )
+            return item["order"], game
+
+        completed_pairs: list[tuple[int, GameRecord]] = []
+        try:
+            with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+                futures = [pool.submit(_run_one, item) for item in scheduled]
+                for fut in as_completed(futures):
+                    order_idx, game = fut.result()
+                    if game is not None:
+                        completed_pairs.append((order_idx, game))
+        finally:
+            broadcaster.mark_all_finished()
+            broadcaster.stop_background_sync()
+
+        completed_pairs.sort(key=lambda x: x[0])
+        daily_games: list[GameRecord] = [g for _, g in completed_pairs]
+        budget_halted = broadcaster.is_budget_halted()
+        spent_today = broadcaster.total_cost_usd()
+        new_recent_pairs: list[list[str]] = []
+
+        # Apply all completed games deterministically to standings & persist files
+        for game in daily_games:
+            white_st = standings_map[game.white_id]
+            black_st = standings_map[game.black_id]
+
+            new_w_elo, new_b_elo = calculate_elo(
+                white_st.elo, black_st.elo, game.result, k_factor=k_factor
+            )
+            game.white_elo_after = new_w_elo
+            game.black_elo_after = new_b_elo
+            white_st.elo = new_w_elo
+            black_st.elo = new_b_elo
+
+            self._apply_game_to_standings(white_st, black_st, game, scoring)
+            new_recent_pairs.append(sorted([white_st.id, black_st.id]))
+
+            (day_games_dir / f"{game.game_id}.pgn").write_text(game.pgn + "\n", encoding="utf-8")
+            (day_games_dir / f"{game.game_id}.json").write_text(
+                json.dumps(game.to_dict(), indent=2, ensure_ascii=False),
+                encoding="utf-8",
+            )
+
         new_ranks = self._compute_global_ranks(list(standings_map.values()))
         for mid, st in standings_map.items():
             if new_ranks[mid] < prev_ranks[mid]:
@@ -278,7 +372,6 @@ class TournamentManager:
             elif new_ranks[mid] > prev_ranks[mid]:
                 st.trend = "down"
 
-        # Promotion & Relegation check
         promo_cfg = self.leagues_cfg.get("promotion_rules", {})
         promo_mode = promo_cfg.get("mode", "daily")
         cycle_days = int(promo_cfg.get("cycle_days", 5))
@@ -287,7 +380,7 @@ class TournamentManager:
         should_promote = (promo_mode == "daily") or (
             promo_mode == "cycle" and matchday % cycle_days == 0
         )
-        if should_promote and not budget_halted:
+        if should_promote and not budget_halted and len(daily_games) == len(scheduled):
             promotions_today = self._apply_promotions(
                 standings_map=standings_map,
                 date_str=date_str,
@@ -299,7 +392,6 @@ class TournamentManager:
                 for st in standings_map.values():
                     st.season_points = 0.0
 
-        # Record Elo history snapshot for today
         elo_snapshot = {
             "date": date_str,
             "season": season,
@@ -313,7 +405,6 @@ class TournamentManager:
         promotion_log = state.get("promotion_log", [])
         promotion_log.extend([p.to_dict() for p in promotions_today])
 
-        # Keep rolling archive of match summaries (latest 100 games)
         archive = state.get("match_archive", [])
         for g in daily_games:
             archive.append(
@@ -334,7 +425,6 @@ class TournamentManager:
             )
         archive = archive[-200:]
 
-        # Save updated persistent state
         new_state = {
             "season": season,
             "matchday": matchday,
@@ -349,7 +439,6 @@ class TournamentManager:
             json.dumps(new_state, indent=2, ensure_ascii=False), encoding="utf-8"
         )
 
-        # Save daily summary JSON
         daily_summary = {
             "date": date_str,
             "season": season,
@@ -402,13 +491,21 @@ class TournamentManager:
             white_st.avg_acpl = (
                 game.white_acpl
                 if white_st.avg_acpl is None
-                else round((white_st.avg_acpl * (white_st.games_played - 1) + game.white_acpl) / white_st.games_played, 1)
+                else round(
+                    (white_st.avg_acpl * (white_st.games_played - 1) + game.white_acpl)
+                    / white_st.games_played,
+                    1,
+                )
             )
         if game.black_acpl is not None:
             black_st.avg_acpl = (
                 game.black_acpl
                 if black_st.avg_acpl is None
-                else round((black_st.avg_acpl * (black_st.games_played - 1) + game.black_acpl) / black_st.games_played, 1)
+                else round(
+                    (black_st.avg_acpl * (black_st.games_played - 1) + game.black_acpl)
+                    / black_st.games_played,
+                    1,
+                )
             )
 
         if game.result == "1-0":
@@ -447,7 +544,6 @@ class TournamentManager:
         events: list[PromotionEvent] = []
         sorted_leagues = sorted(self.leagues, key=lambda l: l.id)
 
-        # Pair adjacent leagues: (L1, L2), (L2, L3), ...
         swaps: list[tuple[ModelStanding, int, ModelStanding, int]] = []
         for idx in range(len(sorted_leagues) - 1):
             upper = sorted_leagues[idx]

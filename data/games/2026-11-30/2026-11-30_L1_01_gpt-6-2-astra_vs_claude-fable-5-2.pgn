@@ -1,0 +1,13 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_L1_01_gpt-6-2-astra_vs_claude-fable-5-2"]
+[White "GPT-6.2 Astra"]
+[Black "Claude Fable 5.2"]
+[Result "1/2-1/2"]
+[WhiteElo "1600"]
+[BlackElo "1600"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Nh3 Nh6 3. Ng1 Bd6 4. Nh3 Rg8 5. Ng1 Rh8 6. Nh3 Rg8 7. Ng1 Rh8 8.
+Nh3 1/2-1/2

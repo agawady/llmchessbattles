@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_L2_02_gemini-3-8-flash_vs_deepseek-v4-pro"]
+[White "Gemini 3.8 Flash"]
+[Black "DeepSeek V4 Pro"]
+[Result "1/2-1/2"]
+[WhiteElo "1500"]
+[BlackElo "1510"]
+[Termination "move_limit"]
+
+1. e4 e5 2. Bc4 Ne7 3. Bxf7+ Kxf7 4. Nc3 Rg8 5. Qh5+ Kf6 6. Qh6+ gxh6 7. Nb5
+Rxg2 8. Ne2 Rg1+ 9. Nxg1 Bg7 10. Nf3 Qh8 11. h4 Qg8 12. Nc3 Kg6 13. Nxe5+ Kh5
+14. d4 Bxe5 15. dxe5 Qg1+ 16. Kd2 Qxh1 17. Ke3 Qxc1+ 18. Rxc1 Nbc6 19. Kf4 Nd5+
+20. exd5 Nb8 21. Ke4 Kg6 22. h5+ Kg7 23. Rg1+ Kf8 24. Rg8+ Ke7 25. Rg7+ Kd8 26.
+Rxd7+ Bxd7 27. Kd4 Nc6+ 28. dxc6 bxc6 29. Ke4 Bf5+ 30. Kd4 Ke8 31. Kc5 Bxc2 32.
+Nb1 Bxb1 33. Kd4 Bxa2 34. Ke4 Bf7 35. Kd4 Bxh5 36. Ke4 Bg6+ 37. Ke3 Kf8 38. Kd4
+Rd8+ 39. Kc5 Rd5+ 40. Kb4 Rd4+ 41. Kc5 Rd5+ 42. Kxc6 Rxe5 43. Kd7 Rd5+ 44. Kc8
+Bf5+ 45. Kb8 Rd8+ 46. Kb7 Be4+ 47. Ka6 Ke7 48. b3 Rd6+ 49. Ka5 Rg6 50. Kb5 Rb6+
+51. Kc4 Bd5+ 52. Kc3 Rxb3+ 53. Kd2 Rd3+ 54. Ke2 Bc4 55. f4 Rd5+ 56. Kf3 Rd3+
+57. Ke4 Bd5+ 58. Kf5 Be4+ 59. Ke5 Rh3 60. Kd4 Rd3+ 1/2-1/2

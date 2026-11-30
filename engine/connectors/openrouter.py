@@ -1,10 +1,11 @@
-"""Single central LLM gateway connector powered by OpenRouter."""
+"""Single central LLM gateway connector powered by OpenRouter with strict reasoning caps."""
 
 from __future__ import annotations
 
 import json
 import os
 import re
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -30,18 +31,26 @@ SAN_PATTERN = re.compile(
     r"\b(O-O-O|O-O|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?)\b"
 )
 
+# Strict reasoning-suppression cascade (ordered cheapest -> minimal -> low).
+# We NEVER omit reasoning on a mandatory-reasoning model to prevent runaway token bills.
+REASONING_CASCADE: list[Optional[dict[str, Any]]] = [
+    {"enabled": False},
+    {"effort": "minimal", "exclude": True},
+    {"effort": "low", "exclude": True},
+    {"max_tokens": 32, "exclude": True},
+    None,  # Only reached if the endpoint rejects the 'reasoning' field itself (non-reasoning models)
+]
+
 
 def extract_move_and_comment(raw_text: str) -> tuple[str, str]:
     """Robustly extract a move string and optional comment from LLM output."""
     text = raw_text.strip()
 
-    # Strip markdown code fences if present
     if text.startswith("```"):
         text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.IGNORECASE)
         text = re.sub(r"\s*```$", "", text)
         text = text.strip()
 
-    # 1. Try direct JSON parsing
     try:
         obj = json.loads(text)
         if isinstance(obj, dict) and "move" in obj:
@@ -49,7 +58,6 @@ def extract_move_and_comment(raw_text: str) -> tuple[str, str]:
     except json.JSONDecodeError:
         pass
 
-    # 2. Try finding an embedded JSON object
     brace_match = re.search(r"\{[^{}]*\"move\"[^{}]*\}", text, flags=re.DOTALL)
     if brace_match:
         try:
@@ -59,12 +67,10 @@ def extract_move_and_comment(raw_text: str) -> tuple[str, str]:
         except json.JSONDecodeError:
             pass
 
-    # 3. Fallback to regex for UCI move
     uci_match = UCI_PATTERN.search(text)
     if uci_match:
         return uci_match.group(1).lower(), ""
 
-    # 4. Fallback to SAN move
     san_match = SAN_PATTERN.search(text)
     if san_match:
         return san_match.group(1), ""
@@ -73,14 +79,14 @@ def extract_move_and_comment(raw_text: str) -> tuple[str, str]:
 
 
 class OpenRouterConnector(BaseLLMConnector):
-    """Connects to 200+ LLMs through a single OpenRouter API key."""
+    """Connects to 200+ LLMs through a single OpenRouter API key with strict cost & reasoning locks."""
 
     def __init__(
         self,
         api_key: Optional[str] = None,
         base_url: str = "https://openrouter.ai/api/v1/chat/completions",
         timeout_seconds: int = 45,
-        max_output_tokens: int = 64,
+        max_output_tokens: int = 96,
         temperature: float = 0.2,
         site_url: Optional[str] = None,
         site_name: Optional[str] = None,
@@ -100,6 +106,9 @@ class OpenRouterConnector(BaseLLMConnector):
         self.site_name = site_name or os.getenv(
             "OPENROUTER_SITE_NAME", "LLM Chess Battles"
         )
+        self._cache_lock = threading.Lock()
+        # Caches the cheapest working reasoning config index per OpenRouter model slug
+        self._reasoning_idx_cache: dict[str, int] = {}
 
     def _build_user_prompt(
         self,
@@ -109,7 +118,6 @@ class OpenRouterConnector(BaseLLMConnector):
         legal_moves_uci: Optional[list[str]],
         retry_error: Optional[str],
     ) -> str:
-        # Keep history compact to minimize input tokens (last 24 plies + full FEN)
         recent = move_history_san[-24:]
         history_str = " ".join(recent) if recent else "(start position)"
         lines = [
@@ -123,20 +131,26 @@ class OpenRouterConnector(BaseLLMConnector):
             lines.append(f"ERROR: {retry_error}. Return a valid legal move in UCI JSON.")
         return "\n".join(lines)
 
-    def _post_chat(self, payload: dict[str, Any]) -> dict[str, Any]:
+    def _post_chat_with_reasoning_lock(
+        self, model_id: str, base_payload: dict[str, Any]
+    ) -> dict[str, Any]:
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",
             "HTTP-Referer": self.site_url,
             "X-Title": self.site_name,
         }
-        attempts = [payload]
-        if "reasoning" in payload:
-            fallback = {k: v for k, v in payload.items() if k != "reasoning"}
-            attempts.append(fallback)
+
+        with self._cache_lock:
+            start_idx = self._reasoning_idx_cache.get(model_id, 0)
 
         last_err: Optional[Exception] = None
-        for idx, body_dict in enumerate(attempts):
+        for idx in range(start_idx, len(REASONING_CASCADE)):
+            rcfg = REASONING_CASCADE[idx]
+            body_dict = dict(base_payload)
+            if rcfg is not None:
+                body_dict["reasoning"] = rcfg
+
             req = urllib.request.Request(
                 self.base_url,
                 data=json.dumps(body_dict).encode("utf-8"),
@@ -145,16 +159,23 @@ class OpenRouterConnector(BaseLLMConnector):
             )
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:
-                    return json.loads(resp.read().decode("utf-8"))
+                    result = json.loads(resp.read().decode("utf-8"))
+                with self._cache_lock:
+                    self._reasoning_idx_cache[model_id] = idx
+                return result
             except urllib.error.HTTPError as exc:
                 err_body = exc.read().decode("utf-8", errors="replace")
                 last_err = RuntimeError(f"OpenRouter HTTP {exc.code}: {err_body[:300]}")
-                # Retry without reasoning parameter if a provider rejects effort="none"
-                if exc.code == 400 and idx == 0 and len(attempts) > 1:
+                if exc.code == 400 and idx + 1 < len(REASONING_CASCADE):
+                    # If reasoning is mandatory, never advance all the way to None (uncapped)
+                    next_is_none = REASONING_CASCADE[idx + 1] is None
+                    if next_is_none and "mandatory" in err_body.lower():
+                        raise last_err from exc
                     continue
                 raise last_err from exc
             except urllib.error.URLError as exc:
                 raise RuntimeError(f"OpenRouter network error: {exc.reason}") from exc
+
         raise last_err or RuntimeError("OpenRouter request failed")
 
     def request_move(
@@ -178,7 +199,7 @@ class OpenRouterConnector(BaseLLMConnector):
             retry_error=retry_error,
         )
 
-        payload: dict[str, Any] = {
+        base_payload: dict[str, Any] = {
             "model": model.openrouter_id,
             "messages": [
                 {"role": "system", "content": system_prompt},
@@ -186,12 +207,10 @@ class OpenRouterConnector(BaseLLMConnector):
             ],
             "temperature": self.temperature,
             "max_tokens": self.max_output_tokens,
-            # Prevent expensive runaway thinking/reasoning token spikes
-            "reasoning": {"effort": "none", "exclude": True},
         }
 
         t0 = time.perf_counter()
-        raw_json = self._post_chat(payload)
+        raw_json = self._post_chat_with_reasoning_lock(model.openrouter_id, base_payload)
         latency_ms = int((time.perf_counter() - t0) * 1000)
 
         choices = raw_json.get("choices", [])
@@ -204,7 +223,6 @@ class OpenRouterConnector(BaseLLMConnector):
         prompt_tokens = int(usage.get("prompt_tokens", 0) or 0)
         completion_tokens = int(usage.get("completion_tokens", 0) or 0)
 
-        # OpenRouter often returns exact USD cost in usage.cost; otherwise estimate
         if "cost" in usage and usage["cost"] is not None:
             cost_usd = float(usage["cost"])
         else:

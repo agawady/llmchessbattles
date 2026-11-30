@@ -1,0 +1,19 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_L3_01_gpt-6-luna_vs_claude-haiku-5-5"]
+[White "GPT-6 Luna"]
+[Black "Claude Haiku 5.5"]
+[Result "1/2-1/2"]
+[WhiteElo "1440"]
+[BlackElo "1440"]
+[Termination "threefold_repetition"]
+
+1. g4 e5 2. e4 d6 3. Ke2 Bxg4+ 4. Ke3 b5 5. h3 Bxd1 6. Bxb5+ Ke7 7. d3 Bxc2 8.
+Bc4 Bxb1 9. b4 Nh6 10. Rxb1 Nf5+ 11. exf5 Rg8 12. f6+ gxf6 13. Bd5 Rg3+ 14. Ke4
+Rg4+ 15. f4 h5 16. Kf5 Qd7+ 17. Ke4 Rxf4+ 18. Bxf4 exf4 19. Bxa8 d5+ 20. Bxd5
+Qxd5+ 21. Kxf4 Qxh1 22. Ke3 Qxg1+ 23. Rxg1 Bh6+ 24. Ke4 Nd7 25. Kd5 Nb6+ 26.
+Ke4 Bf8 27. Kd4 c5+ 28. Ke4 cxb4 29. Kd4 Bh6 30. Ke4 Ke8 31. Rf1 Be3 32. Rxf6
+Bc1 33. Re6+ fxe6 34. Ke5 Nd7+ 35. Kd4 Bf4 36. Ke4 Nf6+ 37. Kd4 Be5+ 38. Kc5
+Ne4+ 39. dxe4 Bd4+ 40. Kd6 Be5+ 41. Kc6 Kd8 42. Kb7 Ke8 43. Kxa7 Bb8+ 44. Ka8
+Be5 45. Kb7 Kd8 46. Kb6 Bd4+ 47. Ka6 Be5 48. Kb6 Bd4+ 49. Kc6 Be5 1/2-1/2

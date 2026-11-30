@@ -45,9 +45,12 @@ jobs:
 
       - name: Run daily tournament
         env:
+          PYTHONUNBUFFERED: "1"
           LLM_MODE: ${{ github.event.inputs.mode || 'openrouter' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          MAX_DAILY_BUDGET_USD: "1.00"
+          MAX_DAILY_BUDGET_USD: "3.00"
+          LIVE_SYNC_BRANCH: "live-state"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           STOCKFISH_PATH: "/usr/games/stockfish"
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
@@ -57,7 +60,7 @@ jobs:
           if [ "${{ github.event.inputs.reset_season }}" = "true" ]; then
             RESET_FLAG="--reset"
           fi
-          python scripts/run_daily.py --mode "$LLM_MODE" --publish-google $RESET_FLAG
+          python -u scripts/run_daily.py --mode "$LLM_MODE" --publish-google $RESET_FLAG
 
       - name: Commit updated standings, games, and viewer data
         run: |

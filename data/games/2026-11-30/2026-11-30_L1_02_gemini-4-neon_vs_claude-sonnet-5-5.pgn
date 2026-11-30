@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_L1_02_gemini-4-neon_vs_claude-sonnet-5-5"]
+[White "Gemini 4 Neon"]
+[Black "Claude Sonnet 5.5"]
+[Result "1/2-1/2"]
+[WhiteElo "1600"]
+[BlackElo "1580"]
+[Termination "move_limit"]
+
+1. e4 Nh6 2. e5 a5 3. d4 d5 4. exd6 Rg8 5. Bxh6 gxh6 6. Bb5+ c6 7. Bxc6+ bxc6
+8. Ke2 exd6 9. Kf3 Bg4+ 10. Ke4 Bxd1 11. Kf5 Qc8+ 12. Ke4 Qg4+ 13. Ke3 Qe4+ 14.
+Kd2 Qf4+ 15. Ke1 Qe5+ 16. dxe5 dxe5 17. Nh3 Bxc2 18. Rf1 Bxb1 19. Rxb1 Bb4+ 20.
+Ke2 Rxg2 21. Kf3 Rxf2+ 22. Rxf2 e4+ 23. Kg4 f5+ 24. Kxf5 Kf8 25. Ke5+ Kg8 26.
+Rf8+ Kg7 27. Rg8+ Kf7 28. Ng5+ hxg5 29. Rf8+ Bxf8 30. Kf5 Bg7 31. Kg4 h5+ 32.
+Kf5 Bd4 33. Rh1 Bxb2 34. Rg1 Bd4 35. Rg3 Bg1 36. Rxg1 Nd7 37. Rg2 Rh8 38. Rxg5
+Rf8 39. Rg7+ Ke8+ 40. Kg5 Rf5+ 41. Kh6 Rf6+ 42. Kh7 Nf8+ 43. Kh8 Ng6+ 44. Kh7
+Nf8+ 45. Kh8 Ng6+ 46. Kg8 Ne7+ 47. Rxe7+ Kd8 48. Re8+ Kd7 49. Rxe4 Rf8+ 50.
+Kxf8 Kd8 51. Rd4+ Kc7 52. Rd7+ Kb8 53. Rd8+ Kc7 54. Rd7+ Kb8 55. Rb7+ Kc8 56.
+Rb2 Kd8 57. Rb8+ Kd7 58. Kg8 Kc7 59. Rc8+ Kd7 60. Rd8+ Ke7 1/2-1/2

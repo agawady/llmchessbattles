@@ -37,10 +37,11 @@
     "default_rating": 1500
   },
   "match_rules": {
-    "max_plies": 160,
+    "max_plies": 120,
     "max_illegal_retries": 3,
     "include_legal_moves_hint": false,
-    "request_short_comment": false
+    "request_short_comment": false,
+    "parallel_workers": 5
   },
   "promotion_rules": {
     "mode": "daily",
@@ -48,7 +49,8 @@
     "comment": "Set mode to 'daily' to swap top/bottom daily, or 'cycle' to promote/relegate every N days while updating rankings daily."
   },
   "budget": {
-    "max_daily_budget_usd": 1.0
+    "max_daily_budget_usd": 3.0,
+    "max_match_cost_usd": 0.40
   },
   "stockfish": {
     "enabled": true,

@@ -147,6 +147,8 @@ def main() -> int:
         data_dir=data_dir,
         connector=connector,
         seed=args.seed,
+        viewer_data_dir=viewer_data_dir,
+        mode=args.mode,
     )
 
     start_date = (

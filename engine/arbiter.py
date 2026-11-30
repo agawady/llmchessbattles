@@ -1,9 +1,8 @@
-"""Chess match arbiter handling move validation, retries, PGN export, and telemetry."""
+"""Chess match arbiter handling move validation, retries, cost caps, live hooks, and PGN export."""
 
 from __future__ import annotations
 
-import io
-from typing import Optional
+from typing import Callable, Optional
 
 import chess
 import chess.pgn
@@ -22,7 +21,6 @@ def parse_move(board: chess.Board, move_str: str) -> Optional[chess.Move]:
     if not cleaned:
         return None
 
-    # 1. Try UCI
     try:
         mv = chess.Move.from_uci(cleaned.lower())
         if mv in board.legal_moves:
@@ -30,7 +28,6 @@ def parse_move(board: chess.Board, move_str: str) -> Optional[chess.Move]:
     except ValueError:
         pass
 
-    # 2. Try SAN (normalize castling zeros to uppercase O)
     san_candidate = cleaned.replace("0-0-0", "O-O-O").replace("0-0", "O-O")
     try:
         mv = board.parse_san(san_candidate)
@@ -91,11 +88,14 @@ def play_match(
     white_elo: float,
     black_elo: float,
     connector: BaseLLMConnector,
-    max_plies: int = 160,
+    max_plies: int = 120,
     max_illegal_retries: int = 3,
     include_legal_moves_hint: bool = False,
     request_short_comment: bool = False,
     remaining_budget_usd: Optional[float] = None,
+    max_match_cost_usd: Optional[float] = 0.40,
+    spend_checker: Optional[Callable[[float], bool]] = None,
+    on_move: Optional[Callable[..., None]] = None,
 ) -> GameRecord:
     """Run a full chess game between two LLM models and return a structured GameRecord."""
     board = chess.Board()
@@ -115,6 +115,17 @@ def play_match(
     termination = "in_progress"
 
     while not board.is_game_over(claim_draw=True) and len(move_records) < max_plies:
+        # Per-match cost cap protects the daily budget from any single expensive game
+        if max_match_cost_usd is not None and total_cost >= max_match_cost_usd:
+            result = "1/2-1/2"
+            termination = "cost_cap"
+            break
+
+        if remaining_budget_usd is not None and total_cost >= remaining_budget_usd:
+            raise BudgetExceededError(
+                f"Daily budget cap reached (${total_cost:.4f} >= ${remaining_budget_usd:.4f})."
+            )
+
         is_white = board.turn == chess.WHITE
         side = "white" if is_white else "black"
         active_model = white_model if is_white else black_model
@@ -131,10 +142,8 @@ def play_match(
         api_failed = False
 
         for attempt in range(max_illegal_retries + 1):
-            if remaining_budget_usd is not None and total_cost >= remaining_budget_usd:
-                raise BudgetExceededError(
-                    f"Daily budget cap reached (${total_cost:.4f} >= ${remaining_budget_usd:.4f})."
-                )
+            if spend_checker is not None and not spend_checker(0.0):
+                raise BudgetExceededError("Shared daily budget cap reached.")
 
             try:
                 resp = connector.request_move(
@@ -160,6 +169,9 @@ def play_match(
             total_prompt_tokens += resp.prompt_tokens
             total_completion_tokens += resp.completion_tokens
             total_cost += resp.cost_usd
+
+            if spend_checker is not None and not spend_checker(resp.cost_usd):
+                raise BudgetExceededError("Shared daily budget cap reached.")
 
             parsed = parse_move(board, resp.move_str)
             if parsed is not None:
@@ -190,13 +202,15 @@ def play_match(
         else:
             black_latencies.append(move_latency)
 
+        ply_num = len(move_records) + 1
+        fen_after = board.fen()
         move_records.append(
             MoveRecord(
-                ply=len(move_records) + 1,
+                ply=ply_num,
                 side=side,
                 uci=uci,
                 san=san,
-                fen_after=board.fen(),
+                fen_after=fen_after,
                 latency_ms=move_latency,
                 retries=retries_used,
                 prompt_tokens=move_prompt_tokens,
@@ -206,7 +220,20 @@ def play_match(
             )
         )
 
-    # Determine standard chess termination if not forfeited
+        if on_move is not None:
+            on_move(
+                game_id=game_id,
+                ply=ply_num,
+                side=side,
+                uci=uci,
+                san=san,
+                fen_after=fen_after,
+                latency_ms=move_latency,
+                game_cost_usd=total_cost,
+                white_illegal=white_illegal,
+                black_illegal=black_illegal,
+            )
+
     if result == "*":
         outcome = board.outcome(claim_draw=True)
         if outcome is not None:
@@ -246,7 +273,7 @@ def play_match(
         black_name=black_model.name,
         white_elo_before=round(white_elo, 1),
         black_elo_before=round(black_elo, 1),
-        white_elo_after=round(white_elo, 1),  # Updated by tournament engine
+        white_elo_after=round(white_elo, 1),
         black_elo_after=round(black_elo, 1),
         result=result,
         termination=termination,
