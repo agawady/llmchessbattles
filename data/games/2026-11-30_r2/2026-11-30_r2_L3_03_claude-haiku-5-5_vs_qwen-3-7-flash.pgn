@@ -1,0 +1,18 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r2_L3_03_claude-haiku-5-5_vs_qwen-3-7-flash"]
+[White "Claude Haiku 5.5"]
+[Black "Qwen 3.7 Flash"]
+[Result "1/2-1/2"]
+[WhiteElo "1424"]
+[BlackElo "1404"]
+[Termination "threefold_repetition"]
+
+1. e4 c5 2. Nf3 c4 3. d4 cxd3 4. cxd3 Nf6 5. Bg5 h6 6. Bxf6 Rg8 7. Bxg7 Rxg7 8.
+h4 Rg6 9. h5 d5 10. hxg6 dxe4 11. gxf7+ Kxf7 12. Rg1 Qd7 13. d4 Qa4 14. Qd2 Qb5
+15. Qb4 Qd7 16. Be2 Qg4 17. Bd1 Qh3 18. Qd2 Qxg2 19. Qg5 h5 20. Qxg2 h4 21.
+Qg7+ Bxg7 22. Rxg7+ Ke6 23. Rxe7+ Kf5 24. Rxe4 Kxe4 25. Na3 Kd3 26. Ne5+ Ke4
+27. Kd2 Bf5 28. d5 Be6 29. d6 Bd7 30. Nxd7 h3 31. Ne5 h2 32. Bf3+ Kf5 33. Nc6
+Ke6 34. b3 h1=Q 35. Rc1 Qe1+ 36. Kxe1 Kd7 37. Be4 Kc8 38. Nd8+ Kd7 39. Nf7 Ke6
+40. Nd8+ Kd7 41. Nf7 Ke8 42. Nd8 1/2-1/2

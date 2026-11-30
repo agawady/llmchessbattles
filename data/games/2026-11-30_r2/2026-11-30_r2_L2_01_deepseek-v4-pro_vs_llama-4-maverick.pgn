@@ -1,0 +1,18 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r2_L2_01_deepseek-v4-pro_vs_llama-4-maverick"]
+[White "DeepSeek V4 Pro"]
+[Black "Llama 4 Maverick"]
+[Result "1-0"]
+[WhiteElo "1526"]
+[BlackElo "1506"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nc3 Ne5 6. f4 Nc4 7. e5 Qe7 8.
+Bxc4 Nd5 9. e6 Nb4 10. Nf5 Qc5 11. exd7+ Kd8 12. dxc8=Q+ Kxc8 13. Be3 Nxc2+ 14.
+Kf1 Qxf5 15. Qf3 Nxe3+ 16. Kg1 Ng4 17. g3 Ne3 18. Kf2 Ng4+ 19. Ke1 Qe6+ 20. Kd1
+Qe2+ 21. Qxe2 Ne3+ 22. Kd2 Ng2 23. Rhg1 Nxf4 24. Rgf1 Nd3 25. Kc2 b5 26. Bxd3
+c5 27. Be4 f6 28. Bc6 f5 29. a4 c4 30. axb5 g5 31. b6 g4 32. b7+ Kd8 33.
+bxa8=Q+ Kc7 34. Be4 fxe4 35. Rxa7+ Kd6 36. Qxc4 Rg8 37. Nxe4+ Ke5 38. Nc3 Rg7
+39. Qc5+ Ke6 40. Qd8 Rxa7 41. Qde7+ Bxe7 42. Qd5# 1-0

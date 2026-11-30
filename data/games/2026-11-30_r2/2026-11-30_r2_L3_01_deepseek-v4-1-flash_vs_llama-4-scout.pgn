@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r2_L3_01_deepseek-v4-1-flash_vs_llama-4-scout"]
+[White "DeepSeek V4.1 Flash"]
+[Black "Llama 4 Scout"]
+[Result "1/2-1/2"]
+[WhiteElo "1446"]
+[BlackElo "1426"]
+[Termination "move_limit"]
+
+1. e4 e5 2. Nf3 c5 3. d4 Nc6 4. d5 Nb8 5. c4 f5 6. Nc3 Bd6 7. exf5 Nf6 8. Ng5
+Qe7 9. Ne6 Ng4 10. Nxg7+ Kf7 11. Nh5 Rf8 12. Ng7 Re8 13. Nh5 Qf6 14. Ng7 Re7
+15. Nh5 Qg6 16. Ng7 Qf6 17. Nh5 Qg6 18. Nf6 e4 19. Nxd7 Re5 20. f6 Qxf6 21.
+Nxf6 Re7 22. Nh5 Re5 23. Nf6 Kxf6 24. Nb5 Kf5 25. Qd4 Re7 26. Qf6+ Nxf6 27.
+Nd4+ Ke5 28. Nf3+ Kf5 29. Ne5 Nc6 30. dxc6 b5 31. Ng4 b4 32. Ne5 Rxe5 33. Bf4
+Be6 34. Bxe5 a6 35. c7 Kg4 36. c8=Q Nd7 37. Qxd7 Rd8 38. Qxd8 a5 39. Qxd6 Bd5
+40. Qe7 h5 41. Qd6 Be6 42. Qe7 Bd5 43. Qd6 Be6 44. Qxe6+ Kg5 45. Qf5+ Kh6 46.
+Qg5+ Kxg5 47. Kd2 h4 48. Ke2 Kf5 49. Ke3 h3 50. Bd6 Kg4 51. f4 Kh4 52. Kf2 Kg4
+53. Ke3 Kh5 54. Rd1 Kh4 55. Rd5 b3 56. Be5 bxa2 57. Bd6 a1=Q 58. Be5 Qd1 59.
+Bd6 Qxd5 60. cxd5 Kg4 1/2-1/2

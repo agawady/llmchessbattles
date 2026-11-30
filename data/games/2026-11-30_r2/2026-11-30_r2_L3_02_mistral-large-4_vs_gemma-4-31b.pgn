@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r2_L3_02_mistral-large-4_vs_gemma-4-31b"]
+[White "Mistral Large 4"]
+[Black "Gemma 4 31B"]
+[Result "1/2-1/2"]
+[WhiteElo "1479"]
+[BlackElo "1416"]
+[Termination "move_limit"]
+
+1. g4 d5 2. c3 d4 3. b4 dxc3 4. Qc2 cxd2+ 5. Bxd2 Nc6 6. Qg6 e5 7. Bc1 h6 8.
+Bb2 Nf6 9. Qxf7+ Kxf7 10. e3 Nxg4 11. Ne2 Nxe3 12. Nf4 exf4 13. Nc3 Nd1 14. Ne4
+Nxf2 15. Nf6 gxf6 16. Kxf2 Qd2+ 17. Kf3 Qd3+ 18. Kg2 Qb1 19. Kg1 Qxb2 20. Rb1
+Qxb1 21. a4 Qb2 22. Bc4+ Kg7 23. Bb3 f3 24. Ba2 f2+ 25. Kf1 Qb1+ 26. Kg2 f1=Q+
+27. Rxf1 Qxf1+ 28. Kg3 Qd3+ 29. Kg2 Qd2+ 30. Kh1 Qf2 31. Bb3 Qg2+ 32. Kxg2 Bf5
+33. Bc4 Bc2 34. Ba6 bxa6 35. Kf3 Bb1 36. a5 Nd4+ 37. Kf2 Nf5 38. Ke2 Ba2 39.
+Kd3 Ne3 40. Kd2 Bb1 41. Kc1 Ba2 42. Kd2 Nc4+ 43. Ke1 Nd2 44. Ke2 Nc4 45. Kf2
+Nd2 46. h3 Nb3 47. h4 Na1 48. Kg1 Nb3 49. Kf1 Nd2+ 50. Kg2 Nf3 51. Kf1 Ne1 52.
+Ke2 Nf3 53. Kd1 Ne1 54. Ke2 Nc2 55. Kd3 Nxb4+ 56. Ke2 Nd3 57. Kxd3 Be6 58. Ke2
+Bb4 59. Kd3 Rhd8+ 60. Ke4 Rd4+ 1/2-1/2

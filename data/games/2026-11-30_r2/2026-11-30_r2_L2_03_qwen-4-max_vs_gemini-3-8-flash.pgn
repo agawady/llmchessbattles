@@ -1,0 +1,13 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r2_L2_03_qwen-4-max_vs_gemini-3-8-flash"]
+[White "Qwen 4 Max"]
+[Black "Gemini 3.8 Flash"]
+[Result "1-0"]
+[WhiteElo "1494"]
+[BlackElo "1484"]
+[Termination "forfeit_api_error"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 e5 7. Nb3 Nfd7 8.
+Nd5 h6 9. c4 1-0

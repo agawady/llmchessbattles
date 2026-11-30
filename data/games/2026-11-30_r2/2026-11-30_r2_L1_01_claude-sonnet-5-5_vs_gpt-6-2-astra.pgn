@@ -1,0 +1,14 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r2_L1_01_claude-sonnet-5-5_vs_gpt-6-2-astra"]
+[White "Claude Sonnet 5.5"]
+[Black "GPT-6.2 Astra"]
+[Result "0-1"]
+[WhiteElo "1597"]
+[BlackElo "1616"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. f4 Be7 8. Qf3
+Qc7 9. O-O-O Nbd7 10. g4 b5 11. b4 Bb7 12. Bxf6 Nxf6 13. g5 Nd7 14. Bg2 Rc8 15.
+e5 Bxf3 16. Bxf3 Qxc3 17. Bh5 Qa1+ 18. Kd2 Qxd4+ 19. Ke1 Qe4+ 20. Kd2 Rxc2# 0-1
