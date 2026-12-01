@@ -31,11 +31,11 @@ SAN_PATTERN = re.compile(
     r"\b(O-O-O|O-O|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?)\b"
 )
 
-# Uniform medium-reasoning cascade for fair head-to-head competition across all reasoning models.
+# Uniform low-reasoning cascade for fair head-to-head competition at sustainable daily cost.
 # Non-reasoning endpoints automatically fall through to None.
 REASONING_CASCADE: list[Optional[dict[str, Any]]] = [
-    {"effort": "medium", "exclude": True},
     {"effort": "low", "exclude": True},
+    {"effort": "minimal", "exclude": True},
     {"max_tokens": 512, "exclude": True},
     None,
 ]
