@@ -24,13 +24,27 @@ from engine.models import (
 )
 
 
+def effective_k_factor(
+    games_played: int,
+    k_initial: float = 200.0,
+    k_min: float = 20.0,
+    k_decay_rate: float = 0.25,
+) -> float:
+    """Provisional K-factor that starts high (like Chess.com placement games) and decays smoothly."""
+    n = max(0, int(games_played))
+    k = k_min + (k_initial - k_min) * math.exp(-k_decay_rate * n)
+    return round(max(k_min, k), 2)
+
+
 def calculate_elo(
     white_elo: float,
     black_elo: float,
     result: str,
     k_factor: float = 32.0,
+    white_k: Optional[float] = None,
+    black_k: Optional[float] = None,
 ) -> tuple[float, float]:
-    """Compute updated Elo ratings after a chess match."""
+    """Compute updated Elo ratings after a chess match (supporting per-player provisional K)."""
     expected_white = 1.0 / (1.0 + math.pow(10.0, (black_elo - white_elo) / 400.0))
     expected_black = 1.0 - expected_white
 
@@ -41,8 +55,10 @@ def calculate_elo(
     else:
         score_w, score_b = 0.5, 0.5
 
-    new_w = round(white_elo + k_factor * (score_w - expected_white), 1)
-    new_b = round(black_elo + k_factor * (score_b - expected_black), 1)
+    kw = k_factor if white_k is None else white_k
+    kb = k_factor if black_k is None else black_k
+    new_w = round(white_elo + kw * (score_w - expected_white), 1)
+    new_b = round(black_elo + kb * (score_b - expected_black), 1)
     return new_w, new_b
 
 
@@ -197,7 +213,10 @@ class TournamentManager:
 
         match_rules = self.leagues_cfg.get("match_rules", {})
         scoring = self.leagues_cfg.get("scoring", {"win": 1.0, "draw": 0.5, "loss": 0.0})
-        k_factor = float(self.leagues_cfg.get("elo", {}).get("k_factor", 32.0))
+        elo_cfg = self.leagues_cfg.get("elo", {})
+        k_initial = float(elo_cfg.get("k_initial", 200.0))
+        k_min = float(elo_cfg.get("k_min", elo_cfg.get("k_factor", 20.0)))
+        k_decay_rate = float(elo_cfg.get("k_decay_rate", 0.25))
         budget_cfg = self.leagues_cfg.get("budget", {})
         budget_cap = (
             max_budget_usd
@@ -374,8 +393,10 @@ class TournamentManager:
                 game.white_elo_after = white_st.elo
                 game.black_elo_after = black_st.elo
             else:
+                w_k = effective_k_factor(white_st.games_played, k_initial, k_min, k_decay_rate)
+                b_k = effective_k_factor(black_st.games_played, k_initial, k_min, k_decay_rate)
                 new_w_elo, new_b_elo = calculate_elo(
-                    white_st.elo, black_st.elo, game.result, k_factor=k_factor
+                    white_st.elo, black_st.elo, game.result, white_k=w_k, black_k=b_k
                 )
                 game.white_elo_after = new_w_elo
                 game.black_elo_after = new_b_elo

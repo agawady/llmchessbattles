@@ -24,7 +24,7 @@ from engine.performance import (
     estimate_performance_rating,
     run_incremental_stockfish_performance,
 )
-from engine.tournament import TournamentManager, calculate_elo
+from engine.tournament import TournamentManager, calculate_elo, effective_k_factor
 from publishers.static_export import export_site_data
 
 
@@ -89,6 +89,17 @@ class TestLLMChessBattles(unittest.TestCase):
         self.assertEqual((w, b), (1516.0, 1484.0))
         w2, b2 = calculate_elo(1500.0, 1500.0, "1/2-1/2", k_factor=32.0)
         self.assertEqual((w2, b2), (1500.0, 1500.0))
+
+        # Provisional K-factor starts at K=200 (+100/-100 on equal win/loss) and decays toward K=20
+        k0 = effective_k_factor(0, k_initial=200.0, k_min=20.0, k_decay_rate=0.25)
+        k4 = effective_k_factor(4, k_initial=200.0, k_min=20.0, k_decay_rate=0.25)
+        k25 = effective_k_factor(25, k_initial=200.0, k_min=20.0, k_decay_rate=0.25)
+        self.assertEqual(k0, 200.0)
+        self.assertGreater(k0, k4)
+        self.assertGreater(k4, k25)
+        self.assertLess(k25, 22.0)
+        w3, b3 = calculate_elo(1750.0, 1750.0, "1-0", white_k=k0, black_k=k0)
+        self.assertEqual((w3, b3), (1850.0, 1650.0))
 
     def test_shuffled_legal_moves_rescue_prevents_early_forfeit(self) -> None:
         conn = FlakyThenRescuedConnector()

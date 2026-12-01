@@ -33,8 +33,11 @@
     "loss": 0.0
   },
   "elo": {
-    "k_factor": 32,
-    "default_rating": 1500
+    "default_rating": 1750,
+    "k_factor": 20,
+    "k_initial": 200,
+    "k_min": 20,
+    "k_decay_rate": 0.25
   },
   "match_rules": {
     "max_plies": 160,
