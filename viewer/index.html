@@ -755,7 +755,7 @@
       background: var(--surface-soft); color: var(--text-secondary); border: 1px solid var(--border);
       height: 33px; min-width: 34px; padding: 0 10px; border-radius: 8px; cursor: pointer;
       font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      transition: all 0.14s;
+      transition: all 0.14s; touch-action: manipulation;
     }
     .icon-btn:hover { background: var(--surface-hover); color: var(--text); }
     .icon-btn.primary { background: #22c55e; color: #052e16; border-color: #22c55e; font-weight: 700; padding: 0 14px; }
@@ -1556,11 +1556,29 @@
         document.getElementById("currentMoveBadge").textContent = "Start";
       }
 
+      const sheet = document.getElementById("movesSheet");
+      let activeEl = null;
       document.querySelectorAll(".move-cell").forEach(el => {
         const active = Number(el.dataset.ply) === currentPly;
         el.classList.toggle("active", active);
-        if (active) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        if (active) activeEl = el;
       });
+      if (sheet) {
+        if (!activeEl) {
+          sheet.scrollTop = 0;
+        } else {
+          // Scroll only inside #movesSheet — never scroll the page window (prevents mobile board jump)
+          const sheetRect = sheet.getBoundingClientRect();
+          const elRect = activeEl.getBoundingClientRect();
+          const relTop = (elRect.top - sheetRect.top) + sheet.scrollTop;
+          const relBottom = relTop + activeEl.offsetHeight;
+          if (relTop < sheet.scrollTop) {
+            sheet.scrollTop = Math.max(0, relTop - 8);
+          } else if (relBottom > sheet.scrollTop + sheet.clientHeight) {
+            sheet.scrollTop = relBottom - sheet.clientHeight + 8;
+          }
+        }
+      }
     }
 
     function renderMovesAndDetails() {
