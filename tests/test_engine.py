@@ -14,6 +14,7 @@ if str(ROOT) not in sys.path:
 
 import chess
 
+from engine.analyzer import adjudicate_move_limit_game
 from engine.arbiter import parse_move, play_match
 from engine.connectors.base import BaseLLMConnector
 from engine.connectors.mock import MockChessConnector
@@ -342,6 +343,52 @@ class TestLLMChessBattles(unittest.TestCase):
                     res2["store"]["models"][mid]["games_analyzed"],
                     res_full["store"]["models"][mid]["games_analyzed"],
                 )
+
+    def test_move_limit_is_80_moves_and_stockfish_adjudicates_at_200cp(self) -> None:
+        leagues_cfg = json.loads((ROOT / "config" / "leagues.json").read_text(encoding="utf-8"))
+        self.assertEqual(leagues_cfg["match_rules"]["max_plies"], 160)
+        self.assertEqual(leagues_cfg["match_rules"]["move_limit_adjudication_cp"], 200)
+
+        m1 = ModelConfig(id="w", name="White", provider="Test", openrouter_id="test/w", initial_league=1)
+        m2 = ModelConfig(id="b", name="Black", provider="Test", openrouter_id="test/b", initial_league=1)
+        conn = MockChessConnector(seed=42)
+
+        # Generate a clean move_limit game (short max_plies=6 so it hits move_limit fast)
+        base_game = play_match(
+            game_id="test_adj_w",
+            date_str="2026-12-01",
+            season=1,
+            matchday=5,
+            league_id=1,
+            league_name="Grandmaster League",
+            white_model=m1,
+            black_model=m2,
+            white_elo=1600.0,
+            black_elo=1600.0,
+            connector=conn,
+            max_plies=6,
+        )
+        self.assertEqual(base_game.termination, "move_limit")
+        self.assertEqual(base_game.result, "1/2-1/2")
+
+        # +250 cp -> White wins by Stockfish adjudication
+        import copy
+        g_white = adjudicate_move_limit_game(copy.deepcopy(base_game), threshold_cp=200, eval_cp_override=250)
+        self.assertEqual(g_white.result, "1-0")
+        self.assertEqual(g_white.termination, "adjudicated_stockfish")
+        self.assertIn('[Result "1-0"]', g_white.pgn)
+        self.assertIn('[Termination "adjudicated_stockfish"]', g_white.pgn)
+
+        # -200 cp (exact boundary for Black >= +2.0) -> Black wins
+        g_black = adjudicate_move_limit_game(copy.deepcopy(base_game), threshold_cp=200, eval_cp_override=-200)
+        self.assertEqual(g_black.result, "0-1")
+        self.assertEqual(g_black.termination, "adjudicated_stockfish")
+        self.assertIn('[Result "0-1"]', g_black.pgn)
+
+        # +199 cp -> stays draw at move_limit
+        g_draw = adjudicate_move_limit_game(copy.deepcopy(base_game), threshold_cp=200, eval_cp_override=199)
+        self.assertEqual(g_draw.result, "1/2-1/2")
+        self.assertEqual(g_draw.termination, "move_limit")
 
 
 if __name__ == "__main__":

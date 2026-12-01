@@ -10,7 +10,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Optional
 
-from engine.analyzer import analyze_game_with_stockfish
+from engine.analyzer import adjudicate_move_limit_game, analyze_game_with_stockfish
 from engine.arbiter import BudgetExceededError, play_match
 from engine.config_loader import load_leagues_config, load_models_config
 from engine.connectors.base import BaseLLMConnector
@@ -296,7 +296,7 @@ class TournamentManager:
                     white_elo=white_st.elo,
                     black_elo=black_st.elo,
                     connector=self.connector,
-                    max_plies=int(match_rules.get("max_plies", 120)),
+                    max_plies=int(match_rules.get("max_plies", 160)),
                     max_illegal_retries=int(match_rules.get("max_illegal_retries", 2)),
                     max_assisted_retries=int(match_rules.get("max_assisted_retries", 2)),
                     include_legal_moves_hint=bool(
@@ -322,6 +322,13 @@ class TournamentManager:
                     depth=int(sf_cfg.get("depth", 12)),
                     time_limit_sec=float(sf_cfg.get("time_limit_sec", 0.08)),
                 )
+                if game.termination == "move_limit":
+                    game = adjudicate_move_limit_game(
+                        game,
+                        threshold_cp=int(match_rules.get("move_limit_adjudication_cp", 200)),
+                        depth=max(16, int(sf_cfg.get("depth", 12))),
+                        time_limit_sec=0.25,
+                    )
 
             broadcaster.mark_finished(
                 game_id=gid,

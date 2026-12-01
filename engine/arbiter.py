@@ -89,7 +89,7 @@ def play_match(
     white_elo: float,
     black_elo: float,
     connector: BaseLLMConnector,
-    max_plies: int = 120,
+    max_plies: int = 160,
     max_illegal_retries: int = 2,
     max_assisted_retries: int = 2,
     include_legal_moves_hint: bool = False,

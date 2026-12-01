@@ -76,6 +76,84 @@ def analyze_game_with_stockfish(
     return game
 
 
+def evaluate_position_with_stockfish(
+    fen: str,
+    stockfish_path: Optional[str] = None,
+    depth: int = 16,
+    time_limit_sec: float = 0.25,
+) -> Optional[int]:
+    """Evaluate a single FEN position with Stockfish and return White-perspective centipawns."""
+    binary = find_stockfish_binary(stockfish_path)
+    if not binary:
+        return None
+    board = chess.Board(fen)
+    limit = chess.engine.Limit(depth=depth, time=time_limit_sec)
+    with chess.engine.SimpleEngine.popen_uci(binary) as engine:
+        info = engine.analyse(board, limit)
+        return _score_to_cp(info["score"])
+
+
+def adjudicate_move_limit_game(
+    game: GameRecord,
+    threshold_cp: int = 200,
+    stockfish_path: Optional[str] = None,
+    depth: int = 16,
+    time_limit_sec: float = 0.25,
+    eval_cp_override: Optional[int] = None,
+) -> GameRecord:
+    """Adjudicate a move_limit game using Stockfish: >= +2.0 pawns wins, otherwise draw."""
+    if game.termination != "move_limit" or not game.moves:
+        return game
+
+    final_cp = eval_cp_override
+    if final_cp is None:
+        final_fen = game.moves[-1].fen_after
+        final_cp = evaluate_position_with_stockfish(
+            final_fen,
+            stockfish_path=stockfish_path,
+            depth=depth,
+            time_limit_sec=time_limit_sec,
+        )
+    if final_cp is None:
+        final_cp = game.moves[-1].eval_cp
+    if final_cp is None:
+        return game
+
+    # Keep the last move's eval_cp synced with the adjudication evaluation
+    game.moves[-1].eval_cp = int(final_cp)
+
+    if final_cp >= threshold_cp:
+        new_result = "1-0"
+        new_termination = "adjudicated_stockfish"
+    elif final_cp <= -threshold_cp:
+        new_result = "0-1"
+        new_termination = "adjudicated_stockfish"
+    else:
+        new_result = "1/2-1/2"
+        new_termination = "move_limit"
+
+    if new_result != game.result or new_termination != game.termination:
+        from engine.arbiter import build_pgn
+
+        game.result = new_result
+        game.termination = new_termination
+        game.pgn = build_pgn(
+            game_id=game.game_id,
+            date_str=game.date,
+            season=game.season,
+            league_name=game.league_name,
+            white_name=game.white_name,
+            black_name=game.black_name,
+            white_elo=game.white_elo_before,
+            black_elo=game.black_elo_before,
+            result=game.result,
+            termination=game.termination,
+            moves_uci=[m.uci for m in game.moves],
+        )
+
+    return game
+
+
 def _score_to_cp(score: chess.engine.PovScore) -> int:
     """Convert a python-chess PovScore to clamped White-perspective centipawns."""
     white_score = score.white()

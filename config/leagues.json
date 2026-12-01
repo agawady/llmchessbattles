@@ -37,12 +37,13 @@
     "default_rating": 1500
   },
   "match_rules": {
-    "max_plies": 120,
+    "max_plies": 160,
     "max_illegal_retries": 2,
     "max_assisted_retries": 2,
     "include_legal_moves_hint": false,
     "request_short_comment": false,
-    "parallel_workers": 5
+    "parallel_workers": 5,
+    "move_limit_adjudication_cp": 200
   },
   "promotion_rules": {
     "mode": "daily",
