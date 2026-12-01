@@ -100,6 +100,18 @@ class TestLLMChessBattles(unittest.TestCase):
         w3, b3 = calculate_elo(1600.0, 1600.0, "1-0", white_k=k0_win, black_k=k0_win, white_k_loss=k0_loss, black_k_loss=k0_loss)
         self.assertEqual((w3, b3), (1700.0, 1420.0))
 
+        # Newcomer (0 games) vs Veteran (20 games) at equal 1600 Elo:
+        # Newcomer gets full provisional multiplier (+100 win / -180 loss); veteran gets normal K=20 (±10)
+        vet_k = effective_k_factor(20, k_initial=200.0, k_min=20.0, k_decay_rate=0.28, k_provisional_games=15)
+        vet_k_loss = effective_k_factor(20, k_initial=360.0, k_min=20.0, k_decay_rate=0.28, k_provisional_games=15)
+        self.assertEqual((vet_k, vet_k_loss), (20.0, 20.0))
+        # Newcomer beats veteran -> newcomer +100, veteran -10
+        nw_win, vet_loss = calculate_elo(1600.0, 1600.0, "1-0", white_k=k0_win, black_k=vet_k, white_k_loss=k0_loss, black_k_loss=vet_k_loss)
+        self.assertEqual((nw_win, vet_loss), (1700.0, 1590.0))
+        # Newcomer loses to veteran -> newcomer -180, veteran +10
+        nw_loss, vet_win = calculate_elo(1600.0, 1600.0, "0-1", white_k=k0_win, black_k=vet_k, white_k_loss=k0_loss, black_k_loss=vet_k_loss)
+        self.assertEqual((nw_loss, vet_win), (1420.0, 1610.0))
+
     def test_shuffled_legal_moves_rescue_prevents_early_forfeit(self) -> None:
         conn = FlakyThenRescuedConnector()
         m1 = ModelConfig(id="w", name="White", provider="Test", openrouter_id="test/w", initial_league=1)
