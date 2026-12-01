@@ -548,6 +548,50 @@ class TestLLMChessBattles(unittest.TestCase):
             ["carbon", "argon", "lucky", "vet", "cold"],
         )
 
+    def test_openrouter_steps_down_reasoning_on_empty_content(self) -> None:
+        from unittest.mock import patch
+
+        conn = OpenRouterConnector(api_key="test-key", timeout_seconds=5)
+        seen_reasoning: list[object] = []
+
+        def fake_urlopen(req, timeout_seconds):
+            body = json.loads(req.data.decode("utf-8"))
+            rcfg = body.get("reasoning")
+            seen_reasoning.append(rcfg)
+            if rcfg == {"effort": "low", "exclude": True}:
+                # Simulates DeepSeek V4 Pro exhausting max_tokens in hidden reasoning
+                return {
+                    "choices": [{"finish_reason": "length", "message": {"role": "assistant", "content": None}}],
+                    "usage": {"prompt_tokens": 300, "completion_tokens": 2048},
+                }
+            return {
+                "choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": '{"move":"c8g4"}'}}],
+                "usage": {"prompt_tokens": 300, "completion_tokens": 404},
+            }
+
+        model = ModelConfig(
+            id="deepseek-v4-pro",
+            name="DeepSeek V4 Pro",
+            provider="DeepSeek",
+            openrouter_id="deepseek/deepseek-v4-pro",
+            initial_league=1,
+        )
+        with patch.object(conn, "_urlopen_json_with_hard_timeout", side_effect=fake_urlopen):
+            r1 = conn.request_move(model, chess.STARTING_FEN, "white", [])
+            r2 = conn.request_move(model, chess.STARTING_FEN, "white", ["e4"])
+
+        self.assertEqual(r1.move_str, "c8g4")
+        self.assertEqual(r2.move_str, "c8g4")
+        # Call 1 tried effort:low -> stepped down to max_tokens:512; Call 2 reused cached max_tokens:512 directly
+        self.assertEqual(
+            seen_reasoning,
+            [
+                {"effort": "low", "exclude": True},
+                {"max_tokens": 512, "exclude": True},
+                {"max_tokens": 512, "exclude": True},
+            ],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -32,11 +32,13 @@ SAN_PATTERN = re.compile(
 )
 
 # Uniform low-reasoning cascade for fair head-to-head competition at sustainable daily cost.
-# Non-reasoning endpoints automatically fall through to None.
+# If a model ignores `effort: low` and burns max_tokens into hidden reasoning (content=null),
+# we automatically step down to `max_tokens: 512` -> `minimal` -> `none` -> omitted and cache it.
 REASONING_CASCADE: list[Optional[dict[str, Any]]] = [
     {"effort": "low", "exclude": True},
-    {"effort": "minimal", "exclude": True},
     {"max_tokens": 512, "exclude": True},
+    {"effort": "minimal", "exclude": True},
+    {"effort": "none", "exclude": True},
     None,
 ]
 
@@ -225,6 +227,14 @@ class OpenRouterConnector(BaseLLMConnector):
                         result = self._urlopen_json_with_hard_timeout(
                             req, timeout_seconds=self.timeout_seconds
                         )
+                        choices = result.get("choices") or []
+                        msg = (choices[0].get("message") or {}) if choices else {}
+                        raw_content = str(msg.get("content") or msg.get("reasoning") or "").strip()
+                        if not raw_content and idx + 1 < len(REASONING_CASCADE):
+                            # Model exhausted max_tokens in hidden reasoning (e.g. finish_reason=length,
+                            # content=null) — step down to a stricter reasoning cap and cache it.
+                            action = "next_reasoning"
+                            break
                         with self._cache_lock:
                             self._reasoning_idx_cache[model_id] = idx
                             self._json_mode_cache[model_id] = jmode
