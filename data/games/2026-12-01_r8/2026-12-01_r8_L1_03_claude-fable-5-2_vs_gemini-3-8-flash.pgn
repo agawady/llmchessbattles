@@ -1,0 +1,23 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r8_L1_03_claude-fable-5-2_vs_gemini-3-8-flash"]
+[White "Claude Fable 5.2"]
+[Black "Gemini 3.8 Flash"]
+[Result "0-1"]
+[WhiteElo "1583"]
+[BlackElo "1477"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3
+Nbd7 9. Qd2 b5 10. O-O-O Be7 11. g4 Nb6 12. g5 Nfd7 13. h4 b4 14. Nd5 Bxd5 15.
+exd5 a5 16. Kb1 a4 17. Nc1 a3 18. b3 Ra5 19. Bh3 Rxd5 20. Bxb6 Rxd2 21. Bxd8
+Rxd1 22. Rxd1 Kxd8 23. Bxd7 Kxd7 24. Nd3 Ke6 25. Nxb4 h6 26. Nd5 hxg5 27. hxg5
+Bxg5 28. Nc7+ Kd7 29. Nb5 Be7 30. Nxa3 Rh3 31. Rf1 d5 32. Nb5 f5 33. a4 g5 34.
+a5 Kc6 35. Nc3 Bb4 36. Na2 Bxa5 37. Rg1 Bb6 38. Rxg5 Rxf3 39. Rg6+ Kb7 40. Nb4
+Bd4 41. c3 Bxc3 42. Nxd5 Bd4 43. Kc2 e4 44. Ne7 Rf2+ 45. Kd1 e3 46. Rg1 e2+ 47.
+Kd2 Rf1 48. Kxe2 Rxg1 49. Nxf5 Bc5 50. Kf3 Rf1+ 51. Ke4 Kc6 52. Ke5 Rf3 53. b4
+Bb6 54. Ne7+ Kb5 55. Nd5 Bd8 56. Ke4 Rh3 57. Kd4 Rh4+ 58. Kc3 Kc6 59. Ne3 Rh3
+60. Kd2 Bg5 61. Ke2 Rxe3+ 62. Kf2 Kb5 63. Kg2 Kxb4 64. Kf2 Kc4 65. Kg2 Kd3 66.
+Kf2 Ke4 67. Kg2 Kf4 68. Kf2 Bh4+ 69. Kg2 Re2+ 70. Kf1 Kf3 71. Kg1 Bg3 72. Kh1
+Re1# 0-1

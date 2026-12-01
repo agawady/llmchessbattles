@@ -1,0 +1,15 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r8_L2_01_claude-sonnet-5-5_vs_deepseek-v4-1-flash"]
+[White "Claude Sonnet 5.5"]
+[Black "DeepSeek V4.1 Flash"]
+[Result "1-0"]
+[WhiteElo "1494"]
+[BlackElo "1524"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O d6 6. c3 b6 7. d4 Bb7 8. d5 Nd7
+9. dxc6 h6 10. cxb7 g6 11. bxa8=Q f5 12. Qxd8+ Kf7 13. Qxd7+ Be7 14. Bb3+ d5
+15. exd5 c5 16. dxc6+ Kf8 17. Qd8+ Bxd8 18. Nxe5 a5 19. c7 a4 20. cxd8=Q+ Kg7
+21. Qe7# 1-0

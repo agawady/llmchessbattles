@@ -1,0 +1,17 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r8_L2_02_gemini-4-hydrogen_vs_claude-haiku-5-5"]
+[White "Gemini 4 Hydrogen"]
+[Black "Claude Haiku 5.5"]
+[Result "1-0"]
+[WhiteElo "1756"]
+[BlackElo "1447"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 O-O 7. c3 b5 8. Bb3
+d6 9. h3 b4 10. d4 bxc3 11. Nxc3 Na5 12. Bc2 Nc4 13. b3 Nb6 14. dxe5 dxe5 15.
+Nxe5 Bd6 16. Nf3 Bf4 17. Bxf4 Qxd1 18. Raxd1 Rd8 19. Bxc7 Rxd1 20. Rxd1 Nbd5
+21. exd5 Bg4 22. hxg4 Nxg4 23. d6 Nf6 24. d7 Nxd7 25. Rxd7 h6 26. Rd8+ Rxd8 27.
+Bxd8 a5 28. Bxa5 Kf8 29. b4 Ke8 30. b5 Kd7 31. Ne5+ Ke7 32. Nc6+ Kd7 33. Bf5+
+Ke8 34. b6 Kf8 35. b7 Kg8 36. b8=Q# 1-0

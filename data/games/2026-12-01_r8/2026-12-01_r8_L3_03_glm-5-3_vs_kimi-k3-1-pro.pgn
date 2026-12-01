@@ -1,0 +1,24 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r8_L3_03_glm-5-3_vs_kimi-k3-1-pro"]
+[White "GLM 5.3"]
+[Black "Kimi K3.1 Pro"]
+[Result "0-1"]
+[WhiteElo "1546"]
+[BlackElo "1535"]
+[Termination "adjudicated_stockfish"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3
+O-O 9. d4 Bg4 10. h3 Bh5 11. Nbd2 exd4 12. cxd4 d5 13. exd5 Qxd5 14. Bxd5 Nxd5
+15. Ng5 Bg6 16. Ngf3 Rfe8 17. Qb3 Nb8 18. Qxd5 c6 19. Qb3 Be4 20. d5 Bxd5 21.
+Qd3 Nd7 22. Qxb5 axb5 23. Nc4 Bxc4 24. Re6 Bxe6 25. Nd4 Bd5 26. Nf5 g6 27. Nh6+
+Kg7 28. Nf5+ Kg8 29. Nxe7+ Rxe7 30. Be3 Rxa2 31. Rxa2 Re4 32. f3 Rxe3 33. Ra4
+Re1+ 34. Kf2 Re2+ 35. Kxe2 Nc5 36. Kf2 Nd3+ 37. Ke2 bxa4 38. Kd2 Nxb2 39. Kc1
+Nd3+ 40. Kd2 Nf2 41. Kc3 Nxh3 42. gxh3 a3 43. Kd2 a2 44. Kc2 a1=Q 45. f4 Qa2+
+46. Kd1 Qb1+ 47. Kd2 Qb2+ 48. Ke1 Qe5+ 49. Kd1 Qd4+ 50. Kc2 Qxf4 51. Kd3 Qf5+
+52. Ke3 Qf3+ 53. Kd2 Qf2+ 54. Kd1 Qf1+ 55. Kd2 Qf2+ 56. Kc3 Qe1+ 57. Kd3 Qe4+
+58. Kc3 Qe3+ 59. Kb2 Qc3+ 60. Kxc3 Kf8 61. h4 Kg7 62. Kd3 Kf6 63. Kd4 h5 64.
+Kc5 Ke5 65. Kb6 Kd6 66. Ka5 Kc5 67. Ka6 Bc4+ 68. Ka5 Bd3 69. Ka4 Kc4 70. Ka3
+Kc3 71. Ka2 Kc2 72. Ka3 Kb1 73. Kb4 Bc4 74. Ka4 Bd3 75. Kb4 Bc4 76. Kxc4 Kc2
+77. Kd4 f5 78. Ke5 c5 79. Kd5 f4 80. Kxc5 f3 0-1

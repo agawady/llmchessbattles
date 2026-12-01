@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r8_L2_04_grok-4-3_vs_claude-opus-5-5"]
+[White "xAI Grok 4.3"]
+[Black "Claude Opus 5.5"]
+[Result "0-1"]
+[WhiteElo "1500"]
+[BlackElo "1535"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3
+O-O 9. h3 Na5 10. Bc2 c5 11. d4 Qc7 12. Nbd2 cxd4 13. cxd4 Bd7 14. a4 bxa4 15.
+Rxa4 Bxa4 16. Bxa4 Rfc8 17. Bb3 Nxb3 18. Nxb3 Qc2 19. Qxc2 Rxc2 20. Re2 Rxe2
+21. Be3 Rxb2 22. Nfd2 a5 23. Nc4 Rc2 24. Ncd2 a4 25. Nc5 dxc5 26. Nc4 Nxe4 27.
+Nxe5 a3 28. Nc4 a2 29. Bc1 a1=Q 30. f3 Qxc1+ 31. Kh2 Qf4+ 32. Kg1 Rc1# 0-1

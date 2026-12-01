@@ -1,0 +1,24 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r8_L3_01_ministral-14b_vs_llama-4-scout"]
+[White "Ministral 14B"]
+[Black "Llama 4 Scout"]
+[Result "1-0"]
+[WhiteElo "1332"]
+[BlackElo "1471"]
+[Termination "adjudicated_stockfish"]
+
+1. e4 e5 2. f4 Nc6 3. Nf3 d5 4. exd5 Nb8 5. d4 c5 6. Nc3 Qxd5 7. dxc5 Bd6 8.
+Bd3 Qc6 9. O-O b5 10. Bd2 Bxc5+ 11. Rf2 Qd5 12. Be4 Be6 13. Be3 Ke7 14. Qd3 Kd7
+15. Qd1 g5 16. Qd4 f5 17. Qd2 Kd6 18. Qd4 gxf4 19. Qxd5+ Kc7 20. Qd4 b4 21. Qd2
+Bd4 22. Bd5 b3 23. Qd3 Bxc3 24. Qd1 Kd6 25. Qd4 Nc6 26. Qd3 Nd4 27. Qxd4 Rd8
+28. Qd3 Rd7 29. Qd2 Rd8 30. Qd4 Re8 31. Qb4+ Kd7 32. Qb5+ Kd6 33. Qd3 Rd8 34.
+Qd1 Re8 35. Qd2 Re7 36. Qd4 Rd7 37. Qe4 Rd8 38. Qxe5+ Kd7 39. Qxe6+ Kc7 40. Bd4
+Rd7 41. Rc1 Rxd5 42. Qe7+ Kc6 43. Qe8+ Kd6 44. Be3 Rd4 45. Rd1 Rd3 46. Rxd3+
+Bd4 47. Qh5 Kc7 48. Rxd4 Nf6 49. Rd5 Ne8 50. Rd4 h6 51. Rd7+ Kc6 52. Rd3 Nd6
+53. Rxd6+ Kxd6 54. Bd4 Kd7 55. Kh1 Rg8 56. Bc5 Rg5 57. Rf1 Rg6 58. Re1 Rg5 59.
+Re4 Rg4 60. Rxf4 Rg5 61. Rc4 Rg6 62. Rd4+ Kc6 63. Rd1 Rg5 64. Rd6+ Kxc5 65.
+Rd5+ Kc6 66. Rd4 Kb5 67. Rc4 Rg6 68. Rd4 Rd6 69. Rxd6 Kc4 70. Rd4+ Kc5 71. Rd5+
+Kxd5 72. Qg6 Kc4 73. Qg5 Kd5 74. Qg4 Kc5 75. Qg5 Kd5 76. Qg6 a6 77. Qg5 Kd6 78.
+Qxf5 Kc7 79. Qf7+ Kc6 80. Qf6+ Kd5 1-0

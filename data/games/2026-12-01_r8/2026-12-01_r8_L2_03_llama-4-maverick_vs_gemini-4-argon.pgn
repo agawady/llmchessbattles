@@ -1,0 +1,15 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r8_L2_03_llama-4-maverick_vs_gemini-4-argon"]
+[White "Llama 4 Maverick"]
+[Black "Gemini 4 Argon"]
+[Result "0-1"]
+[WhiteElo "1390"]
+[BlackElo "1746"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Bc4 Nf6 5. e5 dxe5 6. Nxe5 e6 7. Qe2 Nbd7 8.
+Nxd7 Bxd7 9. Nc3 dxc3 10. b4 Bxb4 11. O-O O-O 12. Bb3 Qa5 13. Qd3 Bb5 14. Qd7
+Nxd7 15. Bg5 Bxf1 16. Kxf1 Qxg5 17. g3 Bc5 18. g4 Qf4 19. Kg2 Qxf2+ 20. Kh3 Bd6
+21. g5 Qxh2+ 22. Kg4 Ne5# 0-1
