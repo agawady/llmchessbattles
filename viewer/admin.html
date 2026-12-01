@@ -396,35 +396,53 @@
       return html;
     }
 
+    function decodeGitHubBase64Json(b64) {
+      const bin = atob(b64.replace(/\s/g, ""));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+    }
+
+    let lastPollSource = "";
+
     async function fetchLiveStatus() {
       const bust = `?t=${Date.now()}`;
-      // 1. Prefer GitHub Contents API (0-second CDN lag vs raw.githubusercontent.com's 5-min Fastly cache).
-      //    Send If-None-Match ETag so unchanged 304 responses don't consume rate-limit quota.
+      // 1. Prefer GitHub Contents API (0-second lag vs raw.githubusercontent.com's 5-min Fastly cache).
+      //    IMPORTANT: Do NOT send custom `Accept: application/vnd.github.raw+json` together with `If-None-Match`,
+      //    because GitHub's CORS preflight does NOT list `Accept` in Access-Control-Allow-Headers!
+      //    Using the default JSON response (base64 content) + `If-None-Match` passes CORS cleanly on every poll.
       if (location.protocol.startsWith("http")) {
         try {
-          const headers = { Accept: "application/vnd.github.raw+json" };
+          const headers = {};
           const pat = localStorage.getItem("llmchess_gh_pat") || "";
           if (pat) headers.Authorization = `Bearer ${pat}`;
           if (lastApiEtag && LIVE) headers["If-None-Match"] = lastApiEtag;
           const rApi = await fetch(API_LIVE_URL, { headers, cache: "no-store" });
-          if (rApi.status === 304 && LIVE) return LIVE;
+          if (rApi.status === 304 && LIVE) {
+            lastPollSource = "live";
+            return LIVE;
+          }
           if (rApi.ok) {
             const etag = rApi.headers.get("ETag");
             if (etag) lastApiEtag = etag;
-            return await rApi.json();
+            const meta = await rApi.json();
+            if (meta && meta.content) {
+              lastPollSource = "live";
+              return decodeGitHubBase64Json(meta.content);
+            }
           }
         } catch {}
         // 2. Fallback to raw.githubusercontent.com if API is rate-limited
         try {
           const r = await fetch(RAW_LIVE_URL + bust, { cache: "no-store" });
-          if (r.ok) return await r.json();
+          if (r.ok) { lastPollSource = "cdn"; return await r.json(); }
         } catch {}
         try {
           const r2 = await fetch("data/live_status.json" + bust, { cache: "no-store" });
-          if (r2.ok) return await r2.json();
+          if (r2.ok) { lastPollSource = "static"; return await r2.json(); }
         } catch {}
       }
-      if (window.__LLM_LIVE_STATUS__) return window.__LLM_LIVE_STATUS__;
+      if (window.__LLM_LIVE_STATUS__) { lastPollSource = "local"; return window.__LLM_LIVE_STATUS__; }
       throw new Error("No live tournament snapshot yet. Trigger a tournament to see all 12 boards live!");
     }
 
@@ -561,15 +579,22 @@
       try {
         LIVE = await fetchLiveStatus();
         renderDashboard();
-        document.getElementById("lastPollText").textContent = `Synced ${new Date().toLocaleTimeString()}`;
+        document.getElementById("lastPollText").textContent = `Synced ${new Date().toLocaleTimeString()}${lastPollSource ? ` (${lastPollSource})` : ""}`;
       } catch (err) {
         document.getElementById("lastPollText").textContent = err.message;
       }
     }
 
+    function getPollIntervalMs() {
+      // With PAT (5,000 req/hr): 10s; unauthenticated (60 req/hr): 20s so a full round never hits rate limits
+      return (localStorage.getItem("llmchess_gh_pat") || "") ? 10000 : 20000;
+    }
+
     function resetPolling() {
       if (pollTimer) clearInterval(pollTimer);
-      if (autoPoll) pollTimer = setInterval(pollOnce, 10000);
+      const ms = getPollIntervalMs();
+      document.getElementById("btnTogglePoll").textContent = autoPoll ? `Auto-Refresh: ON (${ms / 1000}s)` : "Auto-Refresh: PAUSED";
+      if (autoPoll) pollTimer = setInterval(pollOnce, ms);
     }
 
     /* Remote GitHub Actions Trigger / Emergency Stop */
