@@ -1146,10 +1146,16 @@
     let speedIdx = 1;
 
     async function loadData() {
+      // On http(s), always fetch fresh JSON with cache-busting so cached site_data.js
+      // never serves a stale round; keep window.__LLM_CHESS_DATA__ fallback for file://.
+      if (location.protocol !== "file:") {
+        try {
+          const resp = await fetch(`data/site_data.json?t=${Date.now()}`, { cache: "no-store" });
+          if (resp.ok) return await resp.json();
+        } catch (_) {}
+      }
       if (window.__LLM_CHESS_DATA__) return window.__LLM_CHESS_DATA__;
-      const resp = await fetch("data/site_data.json");
-      if (!resp.ok) throw new Error("Run scripts/run_daily.py to generate viewer/data/site_data.json");
-      return await resp.json();
+      throw new Error("Run scripts/run_daily.py to generate viewer/data/site_data.json");
     }
 
     function switchTab(tabName) {
@@ -1232,7 +1238,7 @@
 
     /* ==================== TAB 1: EDITORIAL HOME ("TODAY") ==================== */
     function pickSpotlightGame() {
-      // Prefer a real checkmate in the highest league, else longest decisive game in L1; avoid void games
+      // Prefer a real checkmate in the highest league between the highest-rated players; avoid void games
       const sorted = [...DATA.today_games].sort((a, b) => {
         const aVoid = a.result === "*" ? 1 : 0;
         const bVoid = b.result === "*" ? 1 : 0;
@@ -1241,6 +1247,9 @@
         const bMate = b.termination === "checkmate" ? 0 : 1;
         if (aMate !== bMate) return aMate - bMate;
         if (a.league_id !== b.league_id) return a.league_id - b.league_id;
+        const aElo = (a.white_elo_before || 0) + (a.black_elo_before || 0);
+        const bElo = (b.white_elo_before || 0) + (b.black_elo_before || 0);
+        if (Math.abs(bElo - aElo) > 1) return bElo - aElo;
         return b.total_plies - a.total_plies;
       });
       return sorted[0] || null;
@@ -1273,7 +1282,7 @@
 
       el.innerHTML = `
         <div>
-          <div class="eyebrow">★ Highlight of the Day · ${g.league_name}</div>
+          <div class="eyebrow">★ Highlight of Round ${DATA.matchday} · ${g.league_name}</div>
           <h2 class="spotlight-headline">${headline}</h2>
           <p class="spotlight-story">${story}</p>
           <div class="spotlight-players">
