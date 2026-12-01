@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r13_L3_01_gpt-6-luna_vs_deepseek-v4-pro"]
+[White "GPT-6 Luna"]
+[Black "DeepSeek V4 Pro"]
+[Result "1-0"]
+[WhiteElo "1365"]
+[BlackElo "1467"]
+[Termination "checkmate"]
+[Opening "B20 Sicilian Defense (d6)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be7 8. Nd5
+Nxd5 9. Qxd5 O-O 10. Bc4 Be6 11. Qd3 b5 12. Bxe6 fxe6 13. O-O Nc6 14. Rfd1 Qe8
+15. Qc3 Rc8 16. a4 b4 17. Qc4 d5 18. Qd3 d4 19. Bc1 Rxf2 20. Qc4 Rxg2+ 21. Kxg2
+Qh5 22. Qxe6+ Kh8 23. Qxc8+ Bf8 24. Qxf8# 1-0

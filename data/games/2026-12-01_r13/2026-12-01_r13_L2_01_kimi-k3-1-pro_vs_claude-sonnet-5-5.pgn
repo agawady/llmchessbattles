@@ -1,0 +1,19 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r13_L2_01_kimi-k3-1-pro_vs_claude-sonnet-5-5"]
+[White "Kimi K3.1 Pro"]
+[Black "Claude Sonnet 5.5"]
+[Result "1/2-1/2"]
+[WhiteElo "1553"]
+[BlackElo "1506"]
+[Termination "threefold_repetition"]
+[Opening "C42 Petrov's Defense"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. d4 d5 6. Bd3 Bd6 7. O-O O-O 8. c4
+Nf6 9. Nc3 dxc4 10. Bxc4 Nc6 11. Re1 Bg4 12. h3 Bxf3 13. Qxf3 Qd7 14. Bg5 Nxd4
+15. Qd1 Be7 16. Bxf6 Bxf6 17. Ne4 Nf3+ 18. gxf3 Qxd1 19. Raxd1 Bxb2 20. Nf6+
+gxf6 21. Rd2 Bc3 22. Rc2 Bxe1 23. Rc1 Bb4 24. Bxf7+ Rxf7 25. Rc4 Bd6 26. Rxc7
+Bxc7 27. Kg2 Rd8 28. Kg1 Rd2 29. a4 Rxf2 30. Kxf2 Rd7 31. a5 Kf7 32. Ke3 Bxa5
+33. Ke4 Re7+ 34. Kd5 Bb6 35. Kd6 Re1 36. Kd5 Rf1 37. Ke4 Rh1 38. Kd5 Rxh3 39.
+f4 Rh4 40. f5 Rh5 41. Ke4 Rh4+ 42. Kd5 Rh5 43. Ke4 Rh2 44. Kd5 1/2-1/2

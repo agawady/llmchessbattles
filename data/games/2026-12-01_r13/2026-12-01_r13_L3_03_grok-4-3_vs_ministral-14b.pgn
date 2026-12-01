@@ -1,0 +1,25 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r13_L3_03_grok-4-3_vs_ministral-14b"]
+[White "xAI Grok 4.3"]
+[Black "Ministral 14B"]
+[Result "1-0"]
+[WhiteElo "1323"]
+[BlackElo "1345"]
+[Termination "adjudicated_stockfish"]
+[Opening "A09 Reti Opening"]
+
+1. Nf3 d5 2. c4 e6 3. d4 dxc4 4. e3 Bb4+ 5. Nc3 Bxc3+ 6. bxc3 Qxd4 7. cxd4 Nc6
+8. Bxc4 Nb4 9. a3 Nc2+ 10. Qxc2 Ne7 11. O-O Nd5 12. e4 Nf6 13. e5 Nd7 14. d5
+Nc5 15. d6 cxd6 16. Bb5+ Kd8 17. exd6 Nd7 18. Ne5 Rg8 19. Nxf7+ Ke8 20. Qxc8+
+Rxc8 21. Bxd7+ Kxd7 22. Ne5+ Kxd6 23. Nf7+ Kc6 24. Ne5+ Kb6 25. Nd7+ Ka6 26.
+Nc5+ Rxc5 27. Be3 Rgc8 28. Bxc5 Rg8 29. Bb6 Rc8 30. a4 Rc6 31. Bd4 Rc1 32.
+Rfxc1 h5 33. Rc6+ Ka5 34. Bb6+ Kb4 35. Bc5+ Kc4 36. Ra3 bxc6 37. Bb6 c5 38.
+Bxc5 Kd5 39. Rd3+ Kc4 40. Rd4+ Kb3 41. Rb4+ Ka3 42. Rb3+ Kxb3 43. Bxa7 Kb2 44.
+a5 g5 45. Bd4+ Kc1 46. Be3+ Kd1 47. a6 h4 48. a7 Kc2 49. a8=Q Kb1 50. Qb7+ Ka2
+51. Qa7+ Kb2 52. Qb7+ Kc2 53. Qc6+ Kd3 54. Qc2+ Kxc2 55. Bxg5 Kd3 56. Bxh4 Ke4
+57. f3+ Kf5 58. g4+ Kg6 59. f4 e5 60. f5+ Kf7 61. f6 Kg6 62. Kg2 Kf7 63. g5 Kg8
+64. f7+ Kg7 65. f8=Q+ Kxf8 66. g6 e4 67. g7+ Kf7 68. g8=Q+ Kxg8 69. h3 Kg7 70.
+Kg3 Kh8 71. Kf4 Kg8 72. Kxe4 Kh8 73. Bf6+ Kh7 74. Kf5 Kg8 75. h4 Kh7 76. h5 Kh6
+77. Bg5+ Kg7 78. h6+ Kh7 79. Kf6 Kh8 80. Kg6 Kg8 1-0

@@ -1,0 +1,22 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r13_L1_03_gemini-4-argon_vs_gpt-6-2-astra"]
+[White "Gemini 4 Argon"]
+[Black "GPT-6.2 Astra"]
+[Result "0-1"]
+[WhiteElo "1666"]
+[BlackElo "1693"]
+[Termination "checkmate"]
+[Opening "B01 Scandinavian Defense"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Nf3 c6 6. Bc4 Bf5 7. Bd2 Qc7 8.
+Qe2 e6 9. O-O-O Nbd7 10. Nh4 Bg6 11. g4 O-O-O 12. Nxg6 hxg6 13. h4 Nb6 14. Bb3
+Rxd4 15. g5 Nfd5 16. Ne4 Qe5 17. f3 Ba3 18. c3 Rxd2 19. Qxd2 Be7 20. Kb1 Qf5
+21. Qe2 Nf4 22. Qc2 Nbd5 23. Bxd5 exd5 24. Nd6+ Bxd6 25. Qxf5+ gxf5 26. Rde1
+Kd7 27. Reg1 Rh5 28. Kc2 Ng6 29. Rd1 Rxh4 30. Rxh4 Nxh4 31. Rf1 Bf4 32. Rh1
+Nxf3 33. Rf1 Nxg5 34. Rxf4 Ke6 35. Kd3 Ke5 36. Rb4 Ne6 37. Ke3 f4+ 38. Kf3 b5
+39. a4 a5 40. Rxb5 cxb5 41. axb5 Kd6 42. b3 Kc5 43. c4 dxc4 44. bxc4 Kxc4 45.
+b6 Nc5 46. Kxf4 a4 47. Ke5 a3 48. Kd6 a2 49. Kc7 a1=Q 50. b7 Nxb7 51. Kxb7 Qf6
+52. Kc7 Kc5 53. Kd7 Qd6+ 54. Ke8 Qc7 55. Kf8 f5 56. Kg8 Kd6 57. Kh8 g5 58. Kg8
+Ke6 59. Kh8 Kf6 60. Kg8 Qg7# 0-1
