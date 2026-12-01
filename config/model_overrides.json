@@ -1,0 +1,81 @@
+{
+  "_meta": {
+    "description": "Per-model OpenRouter transport & reasoning overrides to eliminate hidden-reasoning starvation, parameter 404/504 errors, and runaway latency/cost while preserving fair ~400-600 token low-reasoning parity.",
+    "default_reasoning": {
+      "effort": "low",
+      "exclude": true
+    },
+    "default_json_mode": true,
+    "default_max_output_tokens": 2048,
+    "default_timeout_seconds": 60
+  },
+  "overrides": {
+    "deepseek-v4-pro": {
+      "reasoning": {
+        "max_tokens": 512,
+        "exclude": true
+      },
+      "json_mode": true,
+      "notes": "Ignores effort='low' (burns all 2048 tokens -> content=null, 52.7% random fallbacks, 58s/move). max_tokens=512 caps reasoning cleanly at ~395 tokens in ~6s with valid JSON."
+    },
+    "deepseek-v4-1-flash": {
+      "reasoning": {
+        "enabled": false
+      },
+      "json_mode": true,
+      "notes": "Upstream ignores effort='low', effort='minimal', and max_tokens=256/512 (burns 2048 tokens -> content=null, 21.8% random fallbacks). Disabling reasoning drops latency from 24s to ~1.1s and cuts cost 25x."
+    },
+    "gemma-4-31b": {
+      "reasoning": {
+        "effort": "minimal",
+        "exclude": true
+      },
+      "json_mode": true,
+      "notes": "Under effort='low', averages ~1967 tokens and 31s/move (spiking to 13k tokens). effort='minimal' keeps fair ~509 reasoning tokens at ~6.8s/move (~2x faster, ~35% cheaper)."
+    },
+    "meta-muse-spark": {
+      "reasoning": {
+        "max_tokens": 512,
+        "exclude": true
+      },
+      "json_mode": true,
+      "notes": "Under effort='low', spikes to 1055-2048 reasoning tokens ($0.92/100 moves, 14s/move). max_tokens=512 caps tail spikes (~340-590 tokens, ~36% cheaper, ~30% faster)."
+    },
+    "grok-4-3": {
+      "reasoning": {
+        "effort": "minimal",
+        "exclude": true
+      },
+      "json_mode": true,
+      "notes": "Under effort='low', spends ~818 reasoning tokens (~12.8s/move). effort='minimal' keeps fair ~572 reasoning tokens while cutting latency ~32% and cost ~36%."
+    },
+    "minimax-m3": {
+      "reasoning": {
+        "effort": "minimal",
+        "exclude": true
+      },
+      "json_mode": true,
+      "notes": "Under effort='low', dumps chain-of-thought into malformed JSON keys ('position', 'from') or starves at 2048 tokens (46/77 illegal in R8). effort='minimal' returns clean JSON in ~1.6-3.0s."
+    },
+    "mistral-large-4": {
+      "reasoning": null,
+      "json_mode": true,
+      "notes": "Non-reasoning endpoint; sending a reasoning parameter caused upstream HTTP 504 timeouts. Omitting reasoning avoids gateway errors."
+    },
+    "ministral-14b": {
+      "reasoning": null,
+      "json_mode": true,
+      "notes": "Non-reasoning endpoint (~9 tokens/move); omit reasoning parameter."
+    },
+    "llama-4-maverick": {
+      "reasoning": null,
+      "json_mode": true,
+      "notes": "Non-reasoning endpoint (~16 tokens/move); omit reasoning parameter."
+    },
+    "llama-4-scout": {
+      "reasoning": null,
+      "json_mode": false,
+      "notes": "Non-reasoning endpoint whose OpenRouter providers reject response_format=json_object with HTTP 404. Pre-setting json_mode=false avoids wasted 404 round-trips."
+    }
+  }
+}

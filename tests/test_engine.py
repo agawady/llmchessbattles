@@ -551,7 +551,7 @@ class TestLLMChessBattles(unittest.TestCase):
     def test_openrouter_steps_down_reasoning_on_empty_content(self) -> None:
         from unittest.mock import patch
 
-        conn = OpenRouterConnector(api_key="test-key", timeout_seconds=5)
+        conn = OpenRouterConnector(api_key="test-key", timeout_seconds=5, model_overrides={})
         seen_reasoning: list[object] = []
 
         def fake_urlopen(req, timeout_seconds):
@@ -591,6 +591,47 @@ class TestLLMChessBattles(unittest.TestCase):
                 {"max_tokens": 512, "exclude": True},
             ],
         )
+
+    def test_openrouter_loads_and_applies_model_overrides(self) -> None:
+        from unittest.mock import patch
+
+        conn = OpenRouterConnector(api_key="test-key", timeout_seconds=5)
+        models_by_id = {
+            m["id"]: ModelConfig(**{k: v for k, v in m.items() if k in ModelConfig.__dataclass_fields__})
+            for m in json.loads((ROOT / "config" / "models.json").read_text(encoding="utf-8"))["models"]
+        }
+        # Every key in config/model_overrides.json must match a valid model in config/models.json
+        for mid in conn.model_overrides:
+            self.assertIn(mid, models_by_id, f"Unknown override model id: {mid}")
+
+        captured: dict[str, dict] = {}
+
+        def fake_urlopen(req, timeout_seconds):
+            body = json.loads(req.data.decode("utf-8"))
+            captured[body["model"]] = body
+            return {
+                "choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": '{"move":"e2e4"}'}}],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 9},
+            }
+
+        checks = [
+            ("deepseek-v4-pro", {"max_tokens": 512, "exclude": True}, True),
+            ("deepseek-v4-1-flash", {"enabled": False}, True),
+            ("gemma-4-31b", {"effort": "minimal", "exclude": True}, True),
+            ("meta-muse-spark", {"max_tokens": 512, "exclude": True}, True),
+            ("grok-4-3", {"effort": "minimal", "exclude": True}, True),
+            ("minimax-m3", {"effort": "minimal", "exclude": True}, True),
+            ("mistral-large-4", None, True),
+            ("llama-4-scout", None, False),
+            ("gemini-4-carbon", {"effort": "low", "exclude": True}, True),
+        ]
+        with patch.object(conn, "_urlopen_json_with_hard_timeout", side_effect=fake_urlopen):
+            for mid, exp_reasoning, exp_jmode in checks:
+                mc = models_by_id[mid]
+                conn.request_move(mc, chess.STARTING_FEN, "white", [])
+                body = captured[mc.openrouter_id]
+                self.assertEqual(body.get("reasoning"), exp_reasoning, f"Bad reasoning for {mid}")
+                self.assertEqual("response_format" in body, exp_jmode, f"Bad json_mode for {mid}")
 
 
 if __name__ == "__main__":
