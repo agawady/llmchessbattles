@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r4_L2_02_gemini-4-neon_vs_deepseek-v4-1-flash"]
+[White "Gemini 4 Neon"]
+[Black "DeepSeek V4.1 Flash"]
+[Result "1-0"]
+[WhiteElo "1593"]
+[BlackElo "1434"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 b5 7. Bb3 d5 8. dxe5
+Be6 9. c3 Nc5 10. Bc2 a5 11. Be3 h6 12. Nbd2 Ra7 13. Nd4 a4 14. Nxc6 Ne4 15.
+Nxd8 Bc5 16. Bxc5 Kxd8 17. Bxa7 h5 18. Nxe4 h4 19. Nc5 h3 20. Nxe6+ fxe6 21.
+Qg4 g6 22. Qxe6 hxg2 23. Qf6+ Kc8 24. Qxh8+ Kb7 25. Qb8+ Kc6 26. Qa8+ Kd7 27.
+Kxg2 g5 28. Bf5+ Ke7 29. Bc5+ Kf7 30. Qf8# 1-0

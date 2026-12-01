@@ -1,0 +1,17 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r4_L3_02_mistral-large-4_vs_gpt-6-luna"]
+[White "Mistral Large"]
+[Black "GPT-6 Luna"]
+[Result "1/2-1/2"]
+[WhiteElo "1474"]
+[BlackElo "1435"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nxd4 5. c3 Ne6 6. Bc4 d5 7. exd5 Nf4 8.
+d6 Bxd6 9. g3 Ng6 10. O-O Ne5 11. Re1 Bc5 12. Qd5 Qxd5 13. Bxd5 Nf6 14. b4 Bd6
+15. Bf4 Nxd5 16. b5 Nxf4 17. Re4 Nd5 18. Rd4 Nf3+ 19. Kf1 Nxd4 20. cxd4 Nb4 21.
+b6 axb6 22. a4 Nc2 23. a5 Nxa1 24. Kg2 O-O 25. a6 Rxa6 26. d5 c6 27. dxc6 b5
+28. h3 Rxc6 29. g4 Nb3 30. g5 Bf4 31. g6 fxg6 32. h4 Rf7 33. h5 gxh5 34. Nc3
+Rxc3 35. Kh1 Rh3+ 36. Kg1 Rg3+ 37. Kh1 Rh3+ 38. Kg1 Rg3+ 39. Kh1 1/2-1/2

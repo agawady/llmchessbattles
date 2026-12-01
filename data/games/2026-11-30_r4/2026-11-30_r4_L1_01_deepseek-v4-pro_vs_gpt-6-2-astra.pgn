@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r4_L1_01_deepseek-v4-pro_vs_gpt-6-2-astra"]
+[White "DeepSeek V4 Pro"]
+[Black "GPT-6.2 Astra"]
+[Result "0-1"]
+[WhiteElo "1542"]
+[BlackElo "1630"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3
+Be7 9. Qd2 O-O 10. Nb1 d5 11. exd5 Nxd5 12. Nc3 Nxe3 13. Nc1 Qxd2+ 14. Kxd2
+Nxf1+ 15. Kd1 Ne3+ 16. Ke2 Nxc2 17. Nb5 Nxa1 18. Nb3 Nxb3 19. Rc1 Nxc1+ 20. Kf1
+axb5 21. b4 Nxa2 22. h4 Bc4+ 23. Ke1 Bxb4+ 24. Kf2 Bc5+ 25. Kg3 Nc6 26. Kg4 f5+
+27. Kg5 Be7+ 28. Kh5 Bf7# 0-1

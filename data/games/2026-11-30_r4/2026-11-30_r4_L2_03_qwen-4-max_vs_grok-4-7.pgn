@@ -1,0 +1,18 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r4_L2_03_qwen-4-max_vs_grok-4-7"]
+[White "Qwen 4 Max"]
+[Black "xAI Grok 4.7"]
+[Result "1/2-1/2"]
+[WhiteElo "1493"]
+[BlackElo "1509"]
+[Termination "cost_cap"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3
+O-O 9. h3 Na5 10. Bc2 c5 11. d4 Qc7 12. Nbd2 cxd4 13. cxd4 Nc6 14. d5 Nb4 15.
+Bb1 a5 16. a3 Na6 17. Nf1 Nc5 18. Ng3 Bd7 19. Bd2 b4 20. axb4 axb4 21. Bxb4
+Rfb8 22. Nh4 Rxb4 23. Qd2 Rc4 24. Ba2 Rca4 25. b3 R4a6 26. b4 Nb7 27. Nhf5 g6
+28. Nxe7+ Kf8 29. Qb2 Kxe7 30. Rac1 Qb6 31. Qb3 Rc8 32. Rxc8 Bxc8 33. Rc1 Bd7
+34. Kh2 Qxb4 35. Qxb4 Nc5 36. Ra1 Nd3 37. Qd2 Nc5 38. Qe1 Ra4 39. Kh1 Bb5 40.
+Kh2 Nfxe4 41. Nxe4 Rxe4 42. Qe3 1/2-1/2

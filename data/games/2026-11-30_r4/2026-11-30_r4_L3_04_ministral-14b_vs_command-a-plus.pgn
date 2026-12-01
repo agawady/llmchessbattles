@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r4_L3_04_ministral-14b_vs_command-a-plus"]
+[White "Ministral 14B"]
+[Black "Cohere Command R"]
+[Result "1/2-1/2"]
+[WhiteElo "1390"]
+[BlackElo "1368"]
+[Termination "move_limit"]
+
+1. e4 e5 2. f4 Nf6 3. Nc3 Bd6 4. Nf3 Ng4 5. Bd3 Be7 6. Bc4 d5 7. d4 dxe4 8. Qd3
+exd4 9. Bxf7+ Kxf7 10. Qd2 g6 11. Qxd4 Nd7 12. Qd6 Kf8 13. Qxd7 Qe8 14. Qd4 Bf6
+15. Qd3 Qe7 16. O-O Qe8 17. Re1 Qe5 18. Qd2 Qd4+ 19. Qxd4 Ke8 20. Rf1 Bf5 21.
+Qd5 Be5 22. Qd4 Bxf4 23. Qd5 Be3+ 24. Kh1 Bf4 25. Qd4 Kf8 26. Qe5 Kf7 27. Qxe4
+Kf6 28. Qe5+ Bxe5 29. Rg1 Rhe8 30. Rf1 Rg8 31. Rg1 Rg7 32. Rd1 Re7 33. Rd7 Re6
+34. Rd5 Ree8 35. Rd6+ Kg7 36. Rd1 Rg8 37. Rd8 Kf7 38. Rd1 Rh8 39. Rd8 c6 40.
+Rd7+ Ke8 41. Rd8+ Ke7 42. Rd1 Kf6 43. Rd8 Ke7 44. Rd5 Rhe8 45. Ne4 Red8 46.
+Neg5 Rd7 47. Rd4 Bxd4 48. b3 Kf6 49. Be3 Rd6 50. Rd1 Rd7 51. Rxd4 a6 52. Rxd7
+Rd8 53. Rxd8 Be4 54. Rd6+ Kf5 55. Rd5+ Bxd5 56. Bd4 Kf4 57. Bg1 h6 58. Bd4 a5
+59. Be5+ Ke3 60. g3 a4 1/2-1/2

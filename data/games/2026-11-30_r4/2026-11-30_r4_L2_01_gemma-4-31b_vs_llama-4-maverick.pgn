@@ -1,0 +1,17 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r4_L2_01_gemma-4-31b_vs_llama-4-maverick"]
+[White "Gemma 4 31B"]
+[Black "Llama 4 Maverick"]
+[Result "1-0"]
+[WhiteElo "1435"]
+[BlackElo "1508"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O d6 6. d4 d5 7. exd5 g6 8. dxc6
+Bg7 9. cxb7+ Kf8 10. bxa8=Q g5 11. dxe5 g4 12. exf6 gxf3 13. Qxc8 fxg2 14.
+fxg7+ Kxg7 15. Qcxd8 Rxd8 16. Kxg2 h5 17. Nc3 h4 18. Qxd8 Kh7 19. Qd7 Kg8 20.
+Qxf7+ Kh8 21. Qf8+ Kh7 22. Qf7+ Kh8 23. Qg8+ Kxg8 24. Be3 h3+ 25. Kxh3 Kg7 26.
+f4 c5 27. f5 Kf7 28. f6 c4 29. Nd5 Kf8 30. Ne7 c3 31. Be8 Kxe8 32. f7+ Kd8 33.
+f8=Q+ Kd7 34. Qf7 Kc7 35. Qc4+ Kb8 36. Qc8# 1-0

@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.11.30"]
+[Round "2026-11-30_r4_L3_03_claude-haiku-5-5_vs_qwen-3-7-flash"]
+[White "Claude Haiku 5.5"]
+[Black "Qwen 3.7 Flash"]
+[Result "1/2-1/2"]
+[WhiteElo "1426"]
+[BlackElo "1405"]
+[Termination "move_limit"]
+
+1. e4 c5 2. Nf3 c4 3. d3 Nf6 4. dxc4 d5 5. exd5 Nxd5 6. Nc3 Nxc3 7. bxc3 Nc6 8.
+Qxd8+ Kxd8 9. Be2 Rb8 10. O-O Na5 11. Ne5 h5 12. Nxf7+ Kc7 13. Nxh8 Bg4 14.
+Bxg4 g6 15. Be6 Re8 16. Nxg6 Rd8 17. Nxf8 Ra8 18. Nd7 Kd6 19. Re1 Rh8 20. Rd1+
+Kc7 21. Bd5 Kd6 22. Nf6 Rh6 23. Ne4+ Ke5 24. Bg5 h4 25. Bxh6 b5 26. Nd6 Kf6 27.
+Ne8+ Kg6 28. Nd6 Nxc4 29. Nxc4 Kf5 30. Ne3+ Ke5 31. Nc4+ Kf6 32. Nd6 Ke5 33.
+Re1+ Kxd6 34. Be4 a5 35. Rad1+ Kc5 36. Rd5+ Kc6 37. Kh1 a4 38. Bd3 a3 39. Re6+
+Kxd5 40. Rxe7 Kc6 41. Re6+ Kd7 42. Rf6 Kc7 43. Rf7+ Kd6 44. Rf6+ Kc5 45. Be3+
+Kd5 46. Rf5+ Kc6 47. Be4+ Kd7 48. Rf7+ Ke6 49. Bg6 h3 50. Bf5+ Kxf7 51. Bxh3
+Ke7 52. Bd4 Kd8 53. Bb6+ Ke7 54. Bc5+ Kf6 55. Bd4+ Kf7 56. Kg1 Kg6 57. Kf1 Kh7
+58. Bf5+ Kg8 59. Be6+ Kf8 60. Bc5+ Ke8 1/2-1/2
