@@ -1,0 +1,71 @@
+{
+  "name": "smart_l1",
+  "label": "Smart L1 (Best Quality / Cost ROI)",
+  "description": "Data-tuned sweet spot from Round 13 Stockfish analysis: keeps proven L1 winners (Carbon, Neon, Hydrogen) at ~2400-2520 performance with clean token caps while returning poor-ROI L1 spenders (Fable, Astra, Sol, 3.8 Flash) to their optimal low/384 sweet spots.",
+  "estimated_cost_per_round_usd": "3.00-3.80",
+  "gateway": {
+    "temperature": 0.0,
+    "timeout_seconds": 60,
+    "max_output_tokens": 2048
+  },
+  "budget": {
+    "max_daily_budget_usd": 10.0,
+    "max_match_cost_usd": 1.6
+  },
+  "league_reasoning_effort": {
+    "1": "medium",
+    "2": "low",
+    "3": "low"
+  },
+  "model_overrides": {
+    "gemini-4-carbon": {
+      "l1_reasoning": {
+        "max_tokens": 768,
+        "exclude": true
+      },
+      "notes": "Jumped +215 Perf Elo on medium (28.2 ACPL), capped at 768 tokens to avoid $2.41/100mv uncapped spikes."
+    },
+    "gemini-4-hydrogen": {
+      "l1_reasoning": {
+        "max_tokens": 768,
+        "exclude": true
+      },
+      "notes": "Jumped +178 Perf Elo on medium (27.9 ACPL), capped at 768 tokens to trim 1,395-token spikes."
+    },
+    "gemini-4-neon": {
+      "l1_reasoning": {
+        "effort": "low",
+        "exclude": true
+      },
+      "notes": "Best ROI winner (+194 Perf Elo, 23.9 ACPL, 0.0% blunders at effort='low')."
+    },
+    "claude-fable-5-2": {
+      "l1_reasoning": {
+        "max_tokens": 384,
+        "exclude": true
+      },
+      "notes": "Already ~2453 Perf (39 ACPL) at 384 tokens; doubling to 768 cost $3.10/100mv with minimal ACPL gain."
+    },
+    "gpt-6-2-astra": {
+      "l1_reasoning": {
+        "effort": "low",
+        "exclude": true
+      },
+      "notes": "Already ~2482 Perf (41.8 ACPL) at effort='low'; medium tripled cost with no accuracy gain."
+    },
+    "gpt-6-2-sol": {
+      "l1_reasoning": {
+        "effort": "low",
+        "exclude": true
+      },
+      "notes": "Already ~2372 Perf at effort='low'; medium quadrupled cost with no accuracy gain."
+    },
+    "gemini-3-8-flash": {
+      "l1_reasoning": {
+        "effort": "low",
+        "exclude": true
+      },
+      "notes": "Already ~2438 Perf (38.6 ACPL) at effort='low'; medium 5.5x'd cost with no accuracy gain."
+    }
+  }
+}

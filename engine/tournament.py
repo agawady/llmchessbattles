@@ -265,6 +265,9 @@ class TournamentManager:
         max_budget_usd: Optional[float] = None,
         enable_stockfish: Optional[bool] = None,
         parallel_workers: Optional[int] = None,
+        max_match_cost_usd: Optional[float] = None,
+        league_reasoning_overrides: Optional[dict[int, str]] = None,
+        profile_name: Optional[str] = None,
     ) -> dict[str, Any]:
         """Execute one full daily matchday in parallel across all leagues."""
         date_str = run_date or date.today().isoformat()
@@ -293,7 +296,17 @@ class TournamentManager:
             if max_budget_usd is not None
             else float(budget_cfg.get("max_daily_budget_usd", 3.0))
         )
-        max_match_cost = float(budget_cfg.get("max_match_cost_usd", 0.40))
+        max_match_cost = (
+            float(max_match_cost_usd)
+            if max_match_cost_usd is not None
+            else float(budget_cfg.get("max_match_cost_usd", 0.40))
+        )
+        eff_reasoning_by_league: dict[int, str] = {
+            l.id: l.reasoning_effort for l in self.leagues
+        }
+        if league_reasoning_overrides:
+            for lid, eff in league_reasoning_overrides.items():
+                eff_reasoning_by_league[int(lid)] = str(eff)
         workers = (
             parallel_workers
             if parallel_workers is not None
@@ -364,9 +377,11 @@ class TournamentManager:
                 black_elo=item["black_st"].elo,
             )
 
+        profile_tag = f", profile={profile_name}" if profile_name else ""
+        tiers_tag = "/".join(f"L{lid}={eff_reasoning_by_league[lid]}" for lid in sorted(eff_reasoning_by_league))
         print(
-            f"\n🚀 Launching {len(scheduled)} matches in parallel (workers={workers}, "
-            f"daily_cap=${budget_cap:.2f}, match_cap=${max_match_cost:.2f})...",
+            f"\n🚀 Launching {len(scheduled)} matches in parallel (workers={workers}{profile_tag}, "
+            f"tiers={tiers_tag}, daily_cap=${budget_cap:.2f}, match_cap=${max_match_cost:.2f})...",
             flush=True,
         )
         broadcaster.start_background_sync()
@@ -414,7 +429,7 @@ class TournamentManager:
                     on_move=broadcaster.update_move,
                     opening_moves_uci=item.get("opening_moves_uci"),
                     opening_name=item.get("opening_name"),
-                    reasoning_effort=league.reasoning_effort,
+                    reasoning_effort=eff_reasoning_by_league.get(league.id, league.reasoning_effort),
                 )
             except BudgetExceededError:
                 print(
@@ -591,6 +606,7 @@ class TournamentManager:
             "date": date_str,
             "season": season,
             "matchday": matchday,
+            "profile": profile_name or "default",
             "matches_played": len(daily_games),
             "total_cost_usd": round(spent_today, 6),
             "budget_halted": budget_halted,

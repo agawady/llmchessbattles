@@ -1,0 +1,21 @@
+{
+  "name": "budget_low",
+  "label": "Budget Low (Economical All-Low)",
+  "description": "Uniform low reasoning across all 3 leagues (L1, L2, L3) with ASCII board, full PGN, SAN, temp=0, 15-word non-reasoning scratchpad, and 16-opening ECO book.",
+  "estimated_cost_per_round_usd": "2.00-2.90",
+  "gateway": {
+    "temperature": 0.0,
+    "timeout_seconds": 60,
+    "max_output_tokens": 2048
+  },
+  "budget": {
+    "max_daily_budget_usd": 8.0,
+    "max_match_cost_usd": 1.5
+  },
+  "league_reasoning_effort": {
+    "1": "low",
+    "2": "low",
+    "3": "low"
+  },
+  "model_overrides": {}
+}

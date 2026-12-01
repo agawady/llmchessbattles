@@ -14,6 +14,11 @@ on:
         options:
           - openrouter
           - mock
+      profile:
+        description: "Config profile from config/profiles/ (smart_l1, medium_l1, budget_low, or any custom JSON name)"
+        required: false
+        default: "smart_l1"
+        type: string
       reset_season:
         description: "Reset tournament state and start fresh Season 1"
         required: false
@@ -48,6 +53,7 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           LLM_MODE: ${{ github.event.inputs.mode || 'openrouter' }}
+          TOURNAMENT_PROFILE: ${{ github.event.inputs.profile || 'smart_l1' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           MAX_DAILY_BUDGET_USD: "10.00"
           LIVE_SYNC_BRANCH: "live-state"
@@ -61,7 +67,7 @@ jobs:
           if [ "${{ github.event.inputs.reset_season }}" = "true" ]; then
             RESET_FLAG="--reset"
           fi
-          python -u scripts/run_daily.py --mode "$LLM_MODE" --publish-google $RESET_FLAG
+          python -u scripts/run_daily.py --mode "$LLM_MODE" --profile "$TOURNAMENT_PROFILE" --publish-google $RESET_FLAG
 
       - name: Commit updated standings, games, and viewer data
         run: |

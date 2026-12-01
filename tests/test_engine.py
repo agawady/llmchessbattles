@@ -16,9 +16,10 @@ import chess
 
 from engine.analyzer import _score_to_cp, adjudicate_move_limit_game
 from engine.arbiter import parse_move, play_match
+from engine.config_loader import list_profiles, load_profile, merge_model_overrides
 from engine.connectors.base import BaseLLMConnector
 from engine.connectors.mock import MockChessConnector
-from engine.connectors.openrouter import OpenRouterConnector, extract_move_and_comment
+from engine.connectors.openrouter import OpenRouterConnector, extract_move_and_comment, load_model_overrides
 from engine.models import ModelConfig, ModelStanding, MoveResponse, compute_league_score
 from engine.performance import (
     estimate_performance_rating,
@@ -775,6 +776,58 @@ class TestLLMChessBattles(unittest.TestCase):
         # Black delivered checkmate (White to move, mated = Mate(-0) for White)
         black_wins = chess.engine.PovScore(chess.engine.Mate(-0), chess.WHITE)
         self.assertEqual(_score_to_cp(black_wins), -10000)
+
+    def test_dynamic_tournament_profiles_load_and_merge(self) -> None:
+        from unittest.mock import patch
+
+        profs = list_profiles()
+        self.assertEqual(profs, ["budget_low", "medium_l1", "smart_l1"])
+
+        models_by_id = {
+            m["id"]: ModelConfig(**{k: v for k, v in m.items() if k in ModelConfig.__dataclass_fields__})
+            for m in json.loads((ROOT / "config" / "models.json").read_text(encoding="utf-8"))["models"]
+        }
+        base_overrides = load_model_overrides()
+
+        # Verify every profile's model_overrides keys exist in config/models.json
+        for pname in profs:
+            cfg = load_profile(pname)
+            for mid in (cfg.get("model_overrides") or {}):
+                self.assertIn(mid, models_by_id, f"Unknown model '{mid}' in profile '{pname}'")
+
+        # Verify smart_l1 merges on top of base_overrides accurately
+        smart_cfg = load_profile("smart_l1")
+        merged_smart = merge_model_overrides(base_overrides, smart_cfg.get("model_overrides"))
+        conn_smart = OpenRouterConnector(api_key="test-key", timeout_seconds=5, model_overrides=merged_smart)
+        captured: dict[str, dict] = {}
+
+        def fake_urlopen(req, timeout_seconds):
+            body = json.loads(req.data.decode("utf-8"))
+            captured[body["model"]] = body
+            return {
+                "choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": '{"move":"Nf3"}'}}],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 9},
+            }
+
+        with patch.object(conn_smart, "_urlopen_json_with_hard_timeout", side_effect=fake_urlopen):
+            conn_smart.request_move(models_by_id["gemini-4-carbon"], chess.STARTING_FEN, "white", [], reasoning_effort="medium")
+            conn_smart.request_move(models_by_id["claude-fable-5-2"], chess.STARTING_FEN, "white", [], reasoning_effort="medium")
+            conn_smart.request_move(models_by_id["gpt-6-2-astra"], chess.STARTING_FEN, "white", [], reasoning_effort="medium")
+            conn_smart.request_move(models_by_id["deepseek-v4-pro"], chess.STARTING_FEN, "white", [], reasoning_effort="medium")
+
+        self.assertEqual(captured[models_by_id["gemini-4-carbon"].openrouter_id]["reasoning"], {"max_tokens": 768, "exclude": True})
+        self.assertEqual(captured[models_by_id["claude-fable-5-2"].openrouter_id]["reasoning"], {"max_tokens": 384, "exclude": True})
+        self.assertEqual(captured[models_by_id["gpt-6-2-astra"].openrouter_id]["reasoning"], {"effort": "low", "exclude": True})
+        # DeepSeek V4 Pro inherits base l1_reasoning (max_tokens: 1024) cleanly
+        self.assertEqual(captured[models_by_id["deepseek-v4-pro"].openrouter_id]["reasoning"], {"max_tokens": 1024, "exclude": True})
+
+        # Verify budget_low sets all 3 leagues to low
+        budget_cfg = load_profile("budget_low")
+        self.assertEqual(budget_cfg["league_reasoning_effort"], {"1": "low", "2": "low", "3": "low"})
+
+        # Verify unknown profile fails cleanly
+        with self.assertRaises(FileNotFoundError):
+            load_profile("nonexistent_profile_xyz")
 
 
 if __name__ == "__main__":

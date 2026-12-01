@@ -13,8 +13,9 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+from engine.config_loader import list_profiles, load_profile, merge_model_overrides
 from engine.connectors.mock import MockChessConnector
-from engine.connectors.openrouter import OpenRouterConnector
+from engine.connectors.openrouter import OpenRouterConnector, load_model_overrides
 from engine.tournament import TournamentManager
 from publishers.gdrive_publisher import GoogleDrivePublisher
 from publishers.gsheets_publisher import GoogleSheetsPublisher
@@ -33,7 +34,12 @@ def load_dotenv(env_path: Path) -> None:
         os.environ.setdefault(key.strip(), value.strip())
 
 
-def build_connector(mode: str, gateway_cfg: dict, seed: int | None):
+def build_connector(
+    mode: str,
+    gateway_cfg: dict,
+    seed: int | None,
+    model_overrides: dict | None = None,
+):
     if mode == "mock":
         return MockChessConnector(seed=seed)
     if mode == "openrouter":
@@ -41,9 +47,10 @@ def build_connector(mode: str, gateway_cfg: dict, seed: int | None):
             base_url=gateway_cfg.get(
                 "base_url", "https://openrouter.ai/api/v1/chat/completions"
             ),
-            timeout_seconds=int(gateway_cfg.get("timeout_seconds", 45)),
-            max_output_tokens=int(gateway_cfg.get("max_output_tokens", 64)),
-            temperature=float(gateway_cfg.get("temperature", 0.2)),
+            timeout_seconds=int(gateway_cfg.get("timeout_seconds", 60)),
+            max_output_tokens=int(gateway_cfg.get("max_output_tokens", 2048)),
+            temperature=float(gateway_cfg.get("temperature", 0.0)),
+            model_overrides=model_overrides,
         )
     raise ValueError(f"Unknown mode '{mode}'. Use 'mock' or 'openrouter'.")
 
@@ -108,8 +115,21 @@ def main() -> int:
     parser.add_argument(
         "--budget",
         type=float,
-        default=float(os.getenv("MAX_DAILY_BUDGET_USD", "3.0")),
-        help="Max daily API budget in USD.",
+        default=None,
+        help="Max daily API budget in USD (overrides profile / env budget).",
+    )
+    parser.add_argument(
+        "--profile",
+        default=os.getenv("TOURNAMENT_PROFILE", "smart_l1"),
+        help=(
+            "Tournament reasoning/cost profile name from config/profiles/ "
+            "(e.g. smart_l1, medium_l1, budget_low) or path to a custom JSON profile."
+        ),
+    )
+    parser.add_argument(
+        "--list-profiles",
+        action="store_true",
+        help="List all available profiles discovered in config/profiles/ and exit.",
     )
     parser.add_argument(
         "--no-stockfish",
@@ -128,6 +148,14 @@ def main() -> int:
     )
     args = parser.parse_args()
 
+    if args.list_profiles:
+        print("Available tournament profiles (config/profiles/):")
+        for name in list_profiles():
+            prof = load_profile(name)
+            est = prof.get("estimated_cost_per_round_usd", "?")
+            print(f"  - {name:14s} | ~${est}/round | {prof.get('label', name)}")
+        return 0
+
     data_dir = ROOT_DIR / "data"
     viewer_data_dir = ROOT_DIR / "viewer" / "data"
 
@@ -138,8 +166,39 @@ def main() -> int:
     leagues_path = ROOT_DIR / "config" / "leagues.json"
 
     import json
-    gateway_cfg = json.loads(models_path.read_text(encoding="utf-8")).get("gateway", {})
-    connector = build_connector(args.mode, gateway_cfg, args.seed)
+    gateway_cfg = dict(json.loads(models_path.read_text(encoding="utf-8")).get("gateway", {}))
+
+    profile_cfg = load_profile(args.profile) if args.profile else {}
+    profile_name = str(profile_cfg.get("name") or args.profile or "default")
+    if profile_cfg:
+        gateway_cfg.update(profile_cfg.get("gateway", {}))
+        print(
+            f"🎛️  Profile: {profile_name} — {profile_cfg.get('label', profile_name)} "
+            f"(est ~${profile_cfg.get('estimated_cost_per_round_usd', '?')}/round)",
+            flush=True,
+        )
+
+    base_overrides = load_model_overrides(ROOT_DIR / "config" / "model_overrides.json")
+    merged_overrides = merge_model_overrides(base_overrides, profile_cfg.get("model_overrides"))
+
+    profile_budget = profile_cfg.get("budget", {})
+    if args.budget is not None:
+        eff_daily_budget = float(args.budget)
+    elif "max_daily_budget_usd" in profile_budget:
+        eff_daily_budget = float(profile_budget["max_daily_budget_usd"])
+    else:
+        eff_daily_budget = float(os.getenv("MAX_DAILY_BUDGET_USD", "10.0"))
+
+    eff_match_cap = (
+        float(profile_budget["max_match_cost_usd"])
+        if "max_match_cost_usd" in profile_budget
+        else None
+    )
+    league_effort_overrides = {
+        int(k): str(v) for k, v in (profile_cfg.get("league_reasoning_effort") or {}).items()
+    }
+
+    connector = build_connector(args.mode, gateway_cfg, args.seed, model_overrides=merged_overrides)
 
     manager = TournamentManager(
         models_config_path=models_path,
@@ -162,8 +221,11 @@ def main() -> int:
         current_date = (start_date + timedelta(days=offset)).isoformat()
         last_result = manager.run_daily(
             run_date=current_date,
-            max_budget_usd=args.budget,
+            max_budget_usd=eff_daily_budget,
             enable_stockfish=not args.no_stockfish,
+            max_match_cost_usd=eff_match_cap,
+            league_reasoning_overrides=league_effort_overrides or None,
+            profile_name=profile_name,
         )
         print_summary(last_result)
 
