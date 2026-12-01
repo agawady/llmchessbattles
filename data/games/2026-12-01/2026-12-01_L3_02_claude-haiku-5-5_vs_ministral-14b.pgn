@@ -1,0 +1,20 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_L3_02_claude-haiku-5-5_vs_ministral-14b"]
+[White "Claude Haiku 5.5"]
+[Black "Ministral 14B"]
+[Result "1-0"]
+[WhiteElo "1427"]
+[BlackElo "1386"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 Nxe4 5. dxe4 d5 6. Bb5 Qf6 7. Bxc6+ Qxc6
+8. Nxe5 b5 9. Bf4 a5 10. Nc3 Qd7 11. Nxd7 Bd6 12. Ne5 Bd7 13. Nxd7 Rd8 14. Bxd6
+b4 15. Qg4 Rxd7 16. Qxg7 Rxd6 17. Qxh8+ Ke7 18. Qe5+ Kd8 19. Nxd5 Rxd5 20.
+Qxd5+ Ke7 21. Qxa5 Ke6 22. Qxb4 Ke5 23. Qb5+ Kxe4 24. Qe2+ Kd5 25. Qd2+ Ke5 26.
+Qe2+ Kd6 27. Qd3+ Ke5 28. Qe3+ Kd5 29. Rd1+ Kc6 30. Qe4+ Kb5 31. Rd5+ Kc6 32.
+Qe6+ fxe6 33. Rd8 Kb5 34. Rb8+ Kc4 35. h3 c5 36. Rb3 h6 37. Rc3+ Kd5 38. f4 Kd4
+39. f5 e5 40. Rb3 Kc4 41. Rd3 Kb4 42. Rb3+ Kc4 43. Rc3+ Kd5 44. Rd3+ Kc4 45. f6
+Kb5 46. f7 Kb4 47. f8=Q Ka5 48. Ra3+ Kb6 49. Qb8+ Kc6 50. Ra6+ Kd5 51. Qd6+ Kc4
+52. Ra4+ Kb5 53. Qd3+ Kc6 54. Ra6+ Kc7 55. Qd6+ Kb7 56. Qc6+ Kb8 57. Ra8# 1-0

@@ -1,0 +1,15 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_L1_01_gpt-6-2-astra_vs_gemma-4-31b"]
+[White "GPT-6.2 Astra"]
+[Black "Gemma 4 31B"]
+[Result "1-0"]
+[WhiteElo "1819"]
+[BlackElo "1724"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be7 8. f3
+O-O 9. Qd2 b5 10. O-O-O b4 11. Nd5 Nxd5 12. Qxd5 Nc6 13. Qxc6 Bb7 14. Qxb7 d5
+15. Rxd5 Rb8 16. Rxd8 Rbxd8 17. Qxe7 h5 18. Bd3 g5 19. Qxg5+ Kh7 20. Qxh5+ Kg7
+21. Bh6+ Kg8 22. Qg5+ Kh8 23. Qg7# 1-0

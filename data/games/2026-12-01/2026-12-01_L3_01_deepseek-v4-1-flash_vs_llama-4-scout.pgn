@@ -1,0 +1,12 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_L3_01_deepseek-v4-1-flash_vs_llama-4-scout"]
+[White "DeepSeek V4.1 Flash"]
+[Black "Llama 4 Scout"]
+[Result "*"]
+[WhiteElo "1452"]
+[BlackElo "1565"]
+[Termination "void_api_error"]
+
+1. e4 *

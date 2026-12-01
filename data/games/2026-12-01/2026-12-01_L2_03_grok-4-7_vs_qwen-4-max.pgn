@@ -1,0 +1,22 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_L2_03_grok-4-7_vs_qwen-4-max"]
+[White "xAI Grok 4.7"]
+[Black "Qwen 4 Max"]
+[Result "1/2-1/2"]
+[WhiteElo "1412"]
+[BlackElo "1411"]
+[Termination "cost_cap"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 e5 7. Nf5 d5 8. O-O
+Kd7 9. exd5 Nxd5 10. Nxd5 Qg5 11. Nb6+ Kc7 12. Qd6+ Bxd6 13. Nxa8+ Kc6 14. Bf3+
+e4 15. Bxe4+ Kd7 16. Nb6+ Ke8 17. Nxd6+ Ke7 18. Nbxc8+ Rxc8 19. Nxc8+ Ke8 20.
+Bxg5 Nc6 21. Bxc6+ bxc6 22. Rfe1+ Kf8 23. Ne7 f6 24. Bxf6 gxf6 25. Re6 Kg7 26.
+Nf5+ Kg6 27. Ne7+ Kf7 28. Re4 c5 29. Rd1 f5 30. Rd7 fxe4 31. Nd5+ Kg6 32. Nf4+
+Kf5 33. Rf7+ Ke5 34. Ng6+ hxg6 35. Ra7 Kd4 36. Rd7+ Ke5 37. Rc7 Kd4 38. Rc6 e3
+39. Kf1 Ke4 40. Re6+ Kd4 41. fxe3+ Kc4 42. Re4+ Kd5 43. c4+ Kd6 44. Rg4 Ke5 45.
+Rxg6 Ke4 46. Re6+ Kd3 47. b3 Kc2 48. Rxa6 Kd3 49. Rd6+ Kxe3 50. Rd5 Kf4 51.
+Rxc5 Ke3 52. Re5+ Kf4 53. Re4+ Kxe4 54. Ke2 Kd4 55. h4 Ke5 56. Kf3 Kd4 57. h5
+Ke5 58. Kg4 Kd4 59. h6 Kd3 60. h7 Ke2 61. h8=Q Kd1 62. Qd8+ Kc2 63. Qd5 Kb2 64.
+Qd2+ 1/2-1/2

@@ -1,0 +1,13 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_L3_04_command-a-plus_vs_gemini-3-8-flash"]
+[White "Cohere Command R"]
+[Black "Gemini 3.8 Flash"]
+[Result "0-1"]
+[WhiteElo "1292"]
+[BlackElo "1366"]
+[Termination "checkmate"]
+
+1. e4 c5 2. d4 cxd4 3. c4 e5 4. c5 Bxc5 5. Qf3 Nf6 6. Qg3 O-O 7. Qg4 Nxg4 8. f4
+d5 9. f5 d3 10. f6 Qxf6 11. Bg5 Qf2+ 12. Kd1 Qc2+ 13. Ke1 Bf2# 0-1

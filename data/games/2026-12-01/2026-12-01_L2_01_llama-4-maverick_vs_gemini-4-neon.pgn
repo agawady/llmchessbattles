@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_L2_01_llama-4-maverick_vs_gemini-4-neon"]
+[White "Llama 4 Maverick"]
+[Black "Gemini 4 Neon"]
+[Result "0-1"]
+[WhiteElo "1546"]
+[BlackElo "1547"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Bc4 Nf6 5. e5 dxe5 6. Nxe5 Qa5+ 7. Nc3 Qxe5+
+8. Qe2 Qxe2+ 9. Bxe2 dxc3 10. O-O cxb2 11. Rb1 bxc1=Q 12. Rbxc1 e6 13. Bd3 Be7
+14. f4 O-O 15. Rce1 Nc6 16. Re4 Nxe4 17. f5 Bc5+ 18. Rf2 Nxf2 19. Be4 Nxe4+ 20.
+Kh1 Nf2+ 21. Kg1 Ne4+ 22. Kh1 Rd8 23. g4 Rd1+ 24. Kg2 Rg1+ 25. Kh3 Nf2+ 26. Kh4
+Rxg4+ 27. Kh5 g6+ 28. Kh6 Bf8# 0-1
