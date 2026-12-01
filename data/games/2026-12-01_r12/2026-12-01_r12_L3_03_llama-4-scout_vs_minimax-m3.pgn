@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r12_L3_03_llama-4-scout_vs_minimax-m3"]
+[White "Llama 4 Scout"]
+[Black "MiniMax M3"]
+[Result "0-1"]
+[WhiteElo "1332"]
+[BlackElo "1348"]
+[Termination "checkmate"]
+[Opening "A09 Reti Opening"]
+
+1. Nf3 d5 2. c4 e6 3. e4 dxe4 4. Nc3 f5 5. d4 exd3 6. Nd2 Nh6 7. f3 Qd5 8. Ne2
+Qxf3 9. g4 fxg4 10. h3 Qxh3 11. Rh2 Qxh2 12. Nb3 Qxe2+ 13. Qxe2 Nf7 14. Qe4
+Bb4+ 15. Kd1 O-O 16. Qe2 Nh6 17. Qe3 Nc6 18. Qe4 Ne7 19. Qe2 Rf3 20. Qe4 Rb8
+21. Bg5 Rxf1+ 22. Qe1 Rxe1# 0-1

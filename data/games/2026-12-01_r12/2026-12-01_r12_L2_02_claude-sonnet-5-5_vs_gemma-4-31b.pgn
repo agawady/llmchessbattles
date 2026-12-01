@@ -1,0 +1,18 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r12_L2_02_claude-sonnet-5-5_vs_gemma-4-31b"]
+[White "Claude Sonnet 5.5"]
+[Black "Gemma 4 31B"]
+[Result "1-0"]
+[WhiteElo "1490"]
+[BlackElo "1548"]
+[Termination "checkmate"]
+[Opening "D02 London System"]
+
+1. d4 d5 2. Nf3 Nf6 3. c4 c6 4. Nc3 dxc4 5. e3 b5 6. a4 b4 7. Na2 e6 8. Bxc4
+Be7 9. O-O O-O 10. Bd2 c5 11. dxc5 Qc7 12. Nxb4 Qxc5 13. Bb3 Nc6 14. Rc1 Bb7
+15. Nxc6 Bxc6 16. Rxc5 Bxc5 17. Qc2 Rfd8 18. Qxc5 Rxd2 19. Nxd2 Rd8 20. Qxc6
+Rxd2 21. Rd1 Rxd1+ 22. Bxd1 h6 23. Qc7 Ne4 24. Qxa7 Nd6 25. Qb8+ Kh7 26. Qxd6
+f5 27. Qxe6 g6 28. Qe7+ Kh8 29. Qe5+ Kg8 30. a5 Kf7 31. a6 Kf8 32. a7 Kf7 33.
+a8=Q h5 34. Qb7+ Kf8 35. Qh8# 1-0

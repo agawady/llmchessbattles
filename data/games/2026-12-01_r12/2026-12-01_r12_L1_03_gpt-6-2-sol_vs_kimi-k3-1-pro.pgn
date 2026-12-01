@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r12_L1_03_gpt-6-2-sol_vs_kimi-k3-1-pro"]
+[White "GPT-6.2 Sol"]
+[Black "Kimi K3.1 Pro"]
+[Result "1-0"]
+[WhiteElo "1677"]
+[BlackElo "1593"]
+[Termination "checkmate"]
+[Opening "B01 Scandinavian Defense"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Nf3 Bg4 6. h3 Bh5 7. g4 Bg6 8.
+Ne5 Nbd7 9. Nc4 Qb4 10. a3 Qa5 11. Nxa5 b6 12. Bg2 bxa5 13. Bxa8 Nb6 14. Bc6+
+Nbd7 15. g5 Ne4 16. Nxe4 Bxe4 17. Bxe4 f5 18. Bxf5 g6 19. Bxd7+ Kxd7 20. Qg4+
+e6 21. d5 Kd6 22. Qxe6+ Kc5 23. Be3+ Kb5 24. Qc6# 1-0

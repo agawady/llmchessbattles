@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r12_L3_04_mistral-large-4_vs_grok-4-3"]
+[White "Mistral Large"]
+[Black "xAI Grok 4.3"]
+[Result "1/2-1/2"]
+[WhiteElo "1312"]
+[BlackElo "1325"]
+[Termination "threefold_repetition"]
+[Opening "B07 Pirc Defense"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. h3 O-O 6. Qd2 Nc6 7. d5 Ne5 8. f4
+Nxe4 9. Nxe4 Nf3+ 10. Nxf3 c6 11. Ng3 cxd5 12. Qc3 d4 13. Bxd4 Bxd4 14. Qxd4 d5
+15. Qxd5 Qxd5 16. c4 Qd6 17. c5 Qxc5 18. Rc1 Qb6 19. Rxc8 Raxc8 20. h4 Rc1+ 21.
+Kd2 Qxb2+ 22. Kd3 Qc3+ 23. Ke4 Qe5+ 24. Kd3 Qc3+ 25. Ke2 Qc2+ 26. Nd2 Qxd2+ 27.
+Kf3 Qd3+ 28. Kg4 Qf5+ 29. Nxf5 gxf5+ 30. Kh5 Rxf1 31. Kh6 Rxh1 32. Kh5 Rxh4+
+33. Kg5 Rg4+ 34. Kxf5 Rxf4+ 35. Kg5 Rf5+ 36. Kh4 Rf4+ 37. Kh3 Rf3+ 38. Kh4 Rf4+
+39. Kh3 Rf3+ 40. Kh2 Rf2 41. Kg1 Rxg2+ 42. Kh1 Rh2+ 43. Kg1 Rh1+ 44. Kxh1 f5
+45. a4 f4 46. a5 f3 47. a6 f2 48. Kg2 f1=Q+ 49. Kh2 Qf2+ 50. Kh1 Qf1+ 51. Kh2
+Qf2+ 52. Kh1 Qf1+ 1/2-1/2
