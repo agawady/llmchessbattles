@@ -203,7 +203,50 @@ class TournamentManager:
                     league_id=m.initial_league,
                     elo=m.initial_elo,
                 )
+        self._rebalance_leagues_to_config_targets(out)
         return out
+
+    def _rebalance_leagues_to_config_targets(
+        self, standings_map: dict[str, ModelStanding]
+    ) -> None:
+        """Ensure league headcounts match config targets (e.g. 8/8/8) after roster additions/removals."""
+        sorted_leagues = sorted(self.leagues, key=lambda l: l.id)
+        targets = {
+            l.id: sum(1 for m in self.model_configs if m.initial_league == l.id)
+            for l in sorted_leagues
+        }
+        # Re-slot iteratively if any league is over/under target (e.g., after removing/adding models)
+        for _ in range(len(standings_map)):
+            counts = {
+                l.id: sum(1 for s in standings_map.values() if s.league_id == l.id)
+                for l in sorted_leagues
+            }
+            if counts == targets:
+                return
+            changed = False
+            for idx in range(len(sorted_leagues) - 1):
+                up_id = sorted_leagues[idx].id
+                dn_id = sorted_leagues[idx + 1].id
+                if counts[up_id] > targets[up_id]:
+                    # Move lowest-ranked model down one league
+                    up_members = sort_standings(
+                        [s for s in standings_map.values() if s.league_id == up_id]
+                    )
+                    up_members[-1].league_id = dn_id
+                    counts[up_id] -= 1
+                    counts[dn_id] += 1
+                    changed = True
+                elif counts[up_id] < targets[up_id] and counts[dn_id] > 0:
+                    # Pull highest-ranked model up one league
+                    dn_members = sort_standings(
+                        [s for s in standings_map.values() if s.league_id == dn_id]
+                    )
+                    dn_members[0].league_id = up_id
+                    counts[dn_id] -= 1
+                    counts[up_id] += 1
+                    changed = True
+            if not changed:
+                break
 
     def run_daily(
         self,

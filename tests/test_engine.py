@@ -220,19 +220,19 @@ class TestLLMChessBattles(unittest.TestCase):
             last = None
             for d in dates:
                 last = mgr.run_daily(run_date=d, enable_stockfish=False)
-                self.assertEqual(last["daily_summary"]["matches_played"], 10)
+                self.assertEqual(last["daily_summary"]["matches_played"], 12)
                 day_dir = tmp_path / "data" / "games" / d
-                self.assertEqual(len(list(day_dir.glob("*.pgn"))), 10)
-                self.assertEqual(len(list(day_dir.glob("*_vs_*.json"))), 10)
+                self.assertEqual(len(list(day_dir.glob("*.pgn"))), 12)
+                self.assertEqual(len(list(day_dir.glob("*_vs_*.json"))), 12)
 
             assert last is not None
             state = last["state"]
             self.assertEqual(len(state["elo_history"]), 3)
-            # League sizes must stay 6, 6, 8 after promotions/relegations
+            # League sizes must stay 8, 8, 8 after promotions/relegations
             counts = {1: 0, 2: 0, 3: 0}
             for st in state["standings"].values():
                 counts[st["league_id"]] += 1
-            self.assertEqual(counts, {1: 6, 2: 6, 3: 8})
+            self.assertEqual(counts, {1: 8, 2: 8, 3: 8})
             self.assertGreaterEqual(len(state["promotion_log"]), 4)
 
             exported = export_site_data(
@@ -242,8 +242,8 @@ class TestLLMChessBattles(unittest.TestCase):
                 viewer_data_dir=tmp_path / "viewer_data",
             )
             payload = json.loads(exported.read_text(encoding="utf-8"))
-            self.assertEqual(len(payload["global_leaderboard"]), 20)
-            self.assertEqual(len(payload["today_games"]), 10)
+            self.assertEqual(len(payload["global_leaderboard"]), 24)
+            self.assertEqual(len(payload["today_games"]), 12)
             self.assertIn("avg_time_per_move_sec", payload["global_leaderboard"][0])
             self.assertTrue((tmp_path / "viewer_data" / "site_data.js").exists())
 

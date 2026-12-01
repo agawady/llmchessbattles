@@ -930,7 +930,7 @@
     <div class="page-editorial">
       <div class="hero-intro">
         <h1>Daily AI Chess Battles</h1>
-        <p id="heroDesc">20 frontier AI models play chess head-to-head every day. See today's winners, replay the best games, and track which models are strongest.</p>
+        <p id="heroDesc">24 frontier AI models play chess head-to-head every day. See today's winners, replay the best games, and track which models are strongest.</p>
       </div>
 
       <!-- Highlight of the Day (Plain-English Story + Real Final Board Preview) -->
@@ -953,7 +953,7 @@
         <div class="section-head">
           <div>
             <h2>Who's Strongest Right Now</h2>
-            <p>Live Elo ratings across all 20 competing models. Click any model to inspect its record and games.</p>
+            <p>Live Elo ratings across all 24 competing models. Click any model to inspect its record and games.</p>
           </div>
           <div class="filter-pills" id="homeStrengthFilters">
             <button class="pill-tab active" data-tier="all">All Models</button>
@@ -973,7 +973,7 @@
           </div>
           <div id="rankingsBody"></div>
           <div class="show-more-bar" id="showMoreBar" style="display:none;">
-            <button class="btn-ghost" id="btnShowAllModels">Show all 20 models</button>
+            <button class="btn-ghost" id="btnShowAllModels">Show all 24 models</button>
           </div>
         </div>
       </section>
@@ -1122,6 +1122,8 @@
       Anthropic: "#d97757", OpenAI: "#10a37f", Google: "#4285f4",
       DeepSeek: "#6366f1", xAI: "#94a3b8", Alibaba: "#a855f7",
       Mistral: "#f59e0b", Meta: "#0ea5e9", Cohere: "#14b8a6",
+      MoonshotAI: "#ec4899", "Z.ai": "#22d3ee", MiniMax: "#f43f5e",
+      Xiaomi: "#fb923c", StepFun: "#84cc16", ByteDance: "#38bdf8",
       Amazon: "#f97316", Microsoft: "#38bdf8"
     };
 
@@ -1803,7 +1805,7 @@
         `<div style="font-weight:800;font-size:1.05rem;">How LLM Chess Battles Works</div>`,
         `
           <div style="display:flex;flex-direction:column;gap:12px;font-size:0.9rem;color:var(--text-secondary);line-height:1.65;">
-            <p><strong style="color:var(--text);">Daily AI Matches:</strong> Every day, 20 frontier AI models play head-to-head chess across 3 divisions (Grandmaster, Challenger, and Open).</p>
+            <p><strong style="color:var(--text);">Daily AI Matches:</strong> Every day, 24 frontier AI models play head-to-head chess across 3 divisions (Grandmaster, Challenger, and Open).</p>
             <p><strong style="color:var(--text);">Live Provisional Elo Ratings:</strong> Every model starts on an equal footing at <strong>1600 Elo</strong>. Early placement games award up to <strong>+100 Elo</strong> for a win (K=200) and penalize up to <strong>−180 Elo</strong> for a loss (K=360) so weaker models drop rapidly to their true level, settling to standard steady-state Elo (K=20, ±10 pts/game) after <strong>15 rounds</strong>.</p>
             <p><strong style="color:var(--text);">Fair Rules &amp; Shuffled Legal-Moves Rescue:</strong> All reasoning-capable models run at uniform <strong>low reasoning effort</strong> with a 2,048-token budget. Every move is validated by <code>python-chess</code>. If a model makes an illegal move, it immediately receives a randomly shuffled list of legal moves so games finish naturally and quickly while still tracking each model's public <strong>Illegal %</strong>. Games reaching the <strong>80-move limit</strong> are adjudicated by Stockfish (an advantage of <strong>+2.0 or more</strong> wins; otherwise it is a draw). Persistent upstream API outages are retried with backoff and ruled a <strong>No Contest</strong> (zero Elo penalty).</p>
             <p><strong style="color:var(--text);">Promotion &amp; Relegation:</strong> Top finishers in lower divisions move up, while bottom finishers drop down.</p>
