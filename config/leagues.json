@@ -35,9 +35,10 @@
   "elo": {
     "default_rating": 1750,
     "k_factor": 20,
-    "k_initial": 200,
+    "k_initial": 160,
     "k_min": 20,
-    "k_decay_rate": 0.25
+    "k_decay_rate": 0.40,
+    "k_provisional_games": 10
   },
   "match_rules": {
     "max_plies": 160,

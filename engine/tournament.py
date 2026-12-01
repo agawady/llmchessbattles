@@ -26,12 +26,15 @@ from engine.models import (
 
 def effective_k_factor(
     games_played: int,
-    k_initial: float = 200.0,
+    k_initial: float = 160.0,
     k_min: float = 20.0,
-    k_decay_rate: float = 0.25,
+    k_decay_rate: float = 0.40,
+    k_provisional_games: int = 10,
 ) -> float:
-    """Provisional K-factor that starts high (like Chess.com placement games) and decays smoothly."""
+    """Provisional K-factor starting at K=160 (±80) and reaching steady-state K=20 after 10 rounds."""
     n = max(0, int(games_played))
+    if k_provisional_games > 0 and n >= k_provisional_games:
+        return round(k_min, 2)
     k = k_min + (k_initial - k_min) * math.exp(-k_decay_rate * n)
     return round(max(k_min, k), 2)
 
@@ -214,9 +217,10 @@ class TournamentManager:
         match_rules = self.leagues_cfg.get("match_rules", {})
         scoring = self.leagues_cfg.get("scoring", {"win": 1.0, "draw": 0.5, "loss": 0.0})
         elo_cfg = self.leagues_cfg.get("elo", {})
-        k_initial = float(elo_cfg.get("k_initial", 200.0))
+        k_initial = float(elo_cfg.get("k_initial", 160.0))
         k_min = float(elo_cfg.get("k_min", elo_cfg.get("k_factor", 20.0)))
-        k_decay_rate = float(elo_cfg.get("k_decay_rate", 0.25))
+        k_decay_rate = float(elo_cfg.get("k_decay_rate", 0.40))
+        k_provisional_games = int(elo_cfg.get("k_provisional_games", 10))
         budget_cfg = self.leagues_cfg.get("budget", {})
         budget_cap = (
             max_budget_usd
@@ -393,8 +397,8 @@ class TournamentManager:
                 game.white_elo_after = white_st.elo
                 game.black_elo_after = black_st.elo
             else:
-                w_k = effective_k_factor(white_st.games_played, k_initial, k_min, k_decay_rate)
-                b_k = effective_k_factor(black_st.games_played, k_initial, k_min, k_decay_rate)
+                w_k = effective_k_factor(white_st.games_played, k_initial, k_min, k_decay_rate, k_provisional_games)
+                b_k = effective_k_factor(black_st.games_played, k_initial, k_min, k_decay_rate, k_provisional_games)
                 new_w_elo, new_b_elo = calculate_elo(
                     white_st.elo, black_st.elo, game.result, white_k=w_k, black_k=b_k
                 )
