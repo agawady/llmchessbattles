@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from engine.models import LeagueConfig
+from engine.models import LeagueConfig, bayesian_score_rate, compute_league_score
 
 
 def export_site_data(
@@ -29,10 +29,17 @@ def export_site_data(
             for s in standings_list
             if s.get("active", True) and s["league_id"] == league.id
         ]
+        for m in members:
+            g = int(m.get("games_played", 0))
+            pts = float(m.get("season_points", 0.0))
+            m["score_rate_pct"] = round((pts / g) * 100.0, 1) if g > 0 else 50.0
+            m["bayesian_score_rate_pct"] = round(bayesian_score_rate(pts, g) * 100.0, 1)
+            m["league_score"] = compute_league_score(float(m["elo"]), pts, g)
         members.sort(
             key=lambda s: (
-                s["season_points"],
+                s["league_score"],
                 s["elo"],
+                s["bayesian_score_rate_pct"],
                 s["wins"],
                 -s.get("illegal_rate_pct", 0.0),
             ),

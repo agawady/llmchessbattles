@@ -19,12 +19,12 @@ from engine.arbiter import parse_move, play_match
 from engine.connectors.base import BaseLLMConnector
 from engine.connectors.mock import MockChessConnector
 from engine.connectors.openrouter import OpenRouterConnector, extract_move_and_comment
-from engine.models import ModelConfig, MoveResponse
+from engine.models import ModelConfig, ModelStanding, MoveResponse, compute_league_score
 from engine.performance import (
     estimate_performance_rating,
     run_incremental_stockfish_performance,
 )
-from engine.tournament import TournamentManager, calculate_elo, effective_k_factor
+from engine.tournament import TournamentManager, calculate_elo, effective_k_factor, sort_standings
 from publishers.static_export import export_site_data
 
 
@@ -505,6 +505,48 @@ class TestLLMChessBattles(unittest.TestCase):
             data = conn._urlopen_json_with_hard_timeout(req, timeout_seconds=2.0)
         self.assertEqual(data["choices"][0]["message"]["content"], '{"move":"e2e4"}')
         self.assertTrue(fast_resp.closed)
+
+    def test_league_power_ranking_fair_to_newcomers(self) -> None:
+        # 0-game model starts neutrally at its exact Elo (50% Bayesian prior)
+        self.assertEqual(compute_league_score(1600.0, 0.0, 0), 1600.0)
+
+        champion = ModelStanding(
+            id="carbon", name="Carbon", provider="Google", openrouter_id="g/c",
+            league_id=1, elo=1832.9, season_points=6.0, total_points=6.0,
+            games_played=7, wins=5, draws=2, losses=0,
+        )
+        newcomer_undefeated = ModelStanding(
+            id="argon", name="Argon", provider="Google", openrouter_id="g/a",
+            league_id=1, elo=1745.8, season_points=2.0, total_points=2.0,
+            games_played=2, wins=2, draws=0, losses=0,
+        )
+        newcomer_one_win = ModelStanding(
+            id="lucky", name="Lucky", provider="Test", openrouter_id="t/l",
+            league_id=1, elo=1700.0, season_points=1.0, total_points=1.0,
+            games_played=1, wins=1, draws=0, losses=0,
+        )
+        struggling_vet = ModelStanding(
+            id="vet", name="Struggling Vet", provider="Test", openrouter_id="t/v",
+            league_id=1, elo=1522.9, season_points=2.5, total_points=2.5,
+            games_played=7, wins=2, draws=1, losses=4,
+        )
+        winless_newcomer = ModelStanding(
+            id="cold", name="Winless", provider="Test", openrouter_id="t/w",
+            league_id=1, elo=1350.0, season_points=0.0, total_points=0.0,
+            games_played=2, wins=0, draws=0, losses=2,
+        )
+
+        ranked = sort_standings([
+            struggling_vet,
+            winless_newcomer,
+            newcomer_one_win,
+            newcomer_undefeated,
+            champion,
+        ])
+        self.assertEqual(
+            [s.id for s in ranked],
+            ["carbon", "argon", "lucky", "vet", "cold"],
+        )
 
 
 if __name__ == "__main__":

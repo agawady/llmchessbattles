@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import math
 import random
@@ -77,15 +78,20 @@ def calculate_elo(
 
 
 def sort_standings(standings: list[ModelStanding]) -> list[ModelStanding]:
-    """Rank models by season points, Elo, wins, and lower illegal rate."""
+    """Rank models within a league by League Power Index (Elo + Bayesian score rate).
+
+    Using `league_score = Elo + 200 * ((season_points + 1) / (games_played + 2) - 0.5)`
+    keeps Elo as the strength-of-schedule anchor while rewarding high win/score rates
+    without penalizing mid-season newcomers for having fewer cumulative games.
+    """
     return sorted(
         standings,
         key=lambda s: (
-            s.season_points,
+            s.league_score,
             s.elo,
+            s.bayesian_score_rate_pct,
             s.wins,
             -s.illegal_rate_pct,
-            s.total_points,
         ),
         reverse=True,
     )
@@ -180,12 +186,9 @@ class TournamentManager:
 
     def _standings_from_state(self, state: dict[str, Any]) -> dict[str, ModelStanding]:
         out: dict[str, ModelStanding] = {}
+        valid_fields = {f.name for f in dataclasses.fields(ModelStanding)}
         for mid, raw in state["standings"].items():
-            cleaned = {
-                k: v
-                for k, v in raw.items()
-                if k not in ("illegal_rate_pct", "cost_per_100_moves_usd", "avg_time_per_move_sec")
-            }
+            cleaned = {k: v for k, v in raw.items() if k in valid_fields}
             st = ModelStanding(**cleaned)
             cfg = self.models_by_id.get(mid)
             if cfg is not None:
@@ -714,7 +717,10 @@ class TournamentManager:
                     from_league=old_lower_id,
                     to_league=new_upper_id,
                     direction="promoted",
-                    reason=f"Top finisher in L{old_lower_id} (Pts: {pro.season_points}, Elo: {pro.elo})",
+                    reason=(
+                        f"Top finisher in L{old_lower_id} "
+                        f"(Power: {pro.league_score:.1f}, Elo: {pro.elo}, Score: {pro.score_rate_pct:.0f}%)"
+                    ),
                 )
             )
             events.append(
@@ -727,7 +733,10 @@ class TournamentManager:
                     from_league=old_upper_id,
                     to_league=new_lower_id,
                     direction="relegated",
-                    reason=f"Bottom finisher in L{old_upper_id} (Pts: {rel.season_points}, Elo: {rel.elo})",
+                    reason=(
+                        f"Bottom finisher in L{old_upper_id} "
+                        f"(Power: {rel.league_score:.1f}, Elo: {rel.elo}, Score: {rel.score_rate_pct:.0f}%)"
+                    ),
                 )
             )
 

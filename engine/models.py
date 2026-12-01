@@ -6,6 +6,31 @@ from dataclasses import asdict, dataclass, field
 from typing import Any, Optional
 
 
+# Bayesian prior (equivalent to 2 draws = 1.0 pt over 2.0 games) so 0-game models
+# start neutrally at 50% and small-sample newcomers aren't inflated or penalized.
+LEAGUE_SCORE_PRIOR_POINTS = 1.0
+LEAGUE_SCORE_PRIOR_GAMES = 2.0
+LEAGUE_SCORE_RATE_WEIGHT = 200.0  # Up to ±100 Elo-equivalent credit for season score rate
+
+
+def bayesian_score_rate(season_points: float, games_played: int) -> float:
+    """Smoothed season score rate in [0, 1] using a 2-draw Bayesian prior."""
+    g = max(0, int(games_played))
+    return (float(season_points) + LEAGUE_SCORE_PRIOR_POINTS) / (g + LEAGUE_SCORE_PRIOR_GAMES)
+
+
+def compute_league_score(elo: float, season_points: float, games_played: int) -> float:
+    """League Power Index combining Elo (strength of schedule) with Bayesian score rate.
+
+    Formula: Elo + 200 * ((season_points + 1.0) / (games_played + 2.0) - 0.5)
+    - Fair to mid-season newcomers (no raw cumulative-points penalty)
+    - Resistant to 1-game flukes (2-draw prior shrinks small samples toward 50%)
+    - Keeps Elo as the primary anchor so beating stronger opponents always matters most
+    """
+    rate = bayesian_score_rate(season_points, games_played)
+    return round(float(elo) + LEAGUE_SCORE_RATE_WEIGHT * (rate - 0.5), 1)
+
+
 @dataclass
 class ModelConfig:
     id: str
@@ -134,11 +159,28 @@ class ModelStanding:
             return None
         return round((self.total_latency_ms / self.total_moves) / 1000.0, 2)
 
+    @property
+    def score_rate_pct(self) -> float:
+        if self.games_played == 0:
+            return 50.0
+        return round((self.season_points / self.games_played) * 100.0, 1)
+
+    @property
+    def bayesian_score_rate_pct(self) -> float:
+        return round(bayesian_score_rate(self.season_points, self.games_played) * 100.0, 1)
+
+    @property
+    def league_score(self) -> float:
+        return compute_league_score(self.elo, self.season_points, self.games_played)
+
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["illegal_rate_pct"] = self.illegal_rate_pct
         d["cost_per_100_moves_usd"] = self.cost_per_100_moves_usd
         d["avg_time_per_move_sec"] = self.avg_time_per_move_sec
+        d["score_rate_pct"] = self.score_rate_pct
+        d["bayesian_score_rate_pct"] = self.bayesian_score_rate_pct
+        d["league_score"] = self.league_score
         return d
 
 
