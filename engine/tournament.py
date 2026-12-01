@@ -46,8 +46,11 @@ def calculate_elo(
     k_factor: float = 32.0,
     white_k: Optional[float] = None,
     black_k: Optional[float] = None,
+    white_k_loss: Optional[float] = None,
+    black_k_loss: Optional[float] = None,
+    min_elo: float = 400.0,
 ) -> tuple[float, float]:
-    """Compute updated Elo ratings after a chess match (supporting per-player provisional K)."""
+    """Compute updated Elo ratings after a chess match (supporting provisional asymmetric win/loss K)."""
     expected_white = 1.0 / (1.0 + math.pow(10.0, (black_elo - white_elo) / 400.0))
     expected_black = 1.0 - expected_white
 
@@ -58,10 +61,18 @@ def calculate_elo(
     else:
         score_w, score_b = 0.5, 0.5
 
-    kw = k_factor if white_k is None else white_k
-    kb = k_factor if black_k is None else black_k
-    new_w = round(white_elo + kw * (score_w - expected_white), 1)
-    new_b = round(black_elo + kb * (score_b - expected_black), 1)
+    kw_win = k_factor if white_k is None else white_k
+    kb_win = k_factor if black_k is None else black_k
+    kw_loss = kw_win if white_k_loss is None else white_k_loss
+    kb_loss = kb_win if black_k_loss is None else black_k_loss
+
+    diff_w = score_w - expected_white
+    diff_b = score_b - expected_black
+    kw = kw_win if diff_w >= 0 else kw_loss
+    kb = kb_win if diff_b >= 0 else kb_loss
+
+    new_w = round(max(min_elo, white_elo + kw * diff_w), 1)
+    new_b = round(max(min_elo, black_elo + kb * diff_b), 1)
     return new_w, new_b
 
 
@@ -218,6 +229,7 @@ class TournamentManager:
         scoring = self.leagues_cfg.get("scoring", {"win": 1.0, "draw": 0.5, "loss": 0.0})
         elo_cfg = self.leagues_cfg.get("elo", {})
         k_initial = float(elo_cfg.get("k_initial", 200.0))
+        k_loss_initial = float(elo_cfg.get("k_loss_initial", 360.0))
         k_min = float(elo_cfg.get("k_min", elo_cfg.get("k_factor", 20.0)))
         k_decay_rate = float(elo_cfg.get("k_decay_rate", 0.28))
         k_provisional_games = int(elo_cfg.get("k_provisional_games", 15))
@@ -399,8 +411,16 @@ class TournamentManager:
             else:
                 w_k = effective_k_factor(white_st.games_played, k_initial, k_min, k_decay_rate, k_provisional_games)
                 b_k = effective_k_factor(black_st.games_played, k_initial, k_min, k_decay_rate, k_provisional_games)
+                w_k_loss = effective_k_factor(white_st.games_played, k_loss_initial, k_min, k_decay_rate, k_provisional_games)
+                b_k_loss = effective_k_factor(black_st.games_played, k_loss_initial, k_min, k_decay_rate, k_provisional_games)
                 new_w_elo, new_b_elo = calculate_elo(
-                    white_st.elo, black_st.elo, game.result, white_k=w_k, black_k=b_k
+                    white_st.elo,
+                    black_st.elo,
+                    game.result,
+                    white_k=w_k,
+                    black_k=b_k,
+                    white_k_loss=w_k_loss,
+                    black_k_loss=b_k_loss,
                 )
                 game.white_elo_after = new_w_elo
                 game.black_elo_after = new_b_elo

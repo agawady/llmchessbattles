@@ -90,15 +90,15 @@ class TestLLMChessBattles(unittest.TestCase):
         w2, b2 = calculate_elo(1500.0, 1500.0, "1/2-1/2", k_factor=32.0)
         self.assertEqual((w2, b2), (1500.0, 1500.0))
 
-        # Provisional K-factor starts at K=200 (+100/-100 on equal win/loss) and hits steady-state K=20 after 15 rounds
-        k0 = effective_k_factor(0, k_initial=200.0, k_min=20.0, k_decay_rate=0.28, k_provisional_games=15)
-        k4 = effective_k_factor(4, k_initial=200.0, k_min=20.0, k_decay_rate=0.28, k_provisional_games=15)
-        k15 = effective_k_factor(15, k_initial=200.0, k_min=20.0, k_decay_rate=0.28, k_provisional_games=15)
-        self.assertEqual(k0, 200.0)
-        self.assertGreater(k0, k4)
-        self.assertEqual(k15, 20.0)
-        w3, b3 = calculate_elo(1600.0, 1600.0, "1-0", white_k=k0, black_k=k0)
-        self.assertEqual((w3, b3), (1700.0, 1500.0))
+        # Asymmetric provisional K-factor: win starts at K=200 (+100), loss starts at K=360 (-180), both settle to K=20 after 15 rounds
+        k0_win = effective_k_factor(0, k_initial=200.0, k_min=20.0, k_decay_rate=0.28, k_provisional_games=15)
+        k0_loss = effective_k_factor(0, k_initial=360.0, k_min=20.0, k_decay_rate=0.28, k_provisional_games=15)
+        k15_loss = effective_k_factor(15, k_initial=360.0, k_min=20.0, k_decay_rate=0.28, k_provisional_games=15)
+        self.assertEqual(k0_win, 200.0)
+        self.assertEqual(k0_loss, 360.0)
+        self.assertEqual(k15_loss, 20.0)
+        w3, b3 = calculate_elo(1600.0, 1600.0, "1-0", white_k=k0_win, black_k=k0_win, white_k_loss=k0_loss, black_k_loss=k0_loss)
+        self.assertEqual((w3, b3), (1700.0, 1420.0))
 
     def test_shuffled_legal_moves_rescue_prevents_early_forfeit(self) -> None:
         conn = FlakyThenRescuedConnector()

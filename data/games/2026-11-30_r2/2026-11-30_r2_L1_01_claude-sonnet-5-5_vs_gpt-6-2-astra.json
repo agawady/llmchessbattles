@@ -11,7 +11,7 @@
   "black_name": "GPT-6.2 Astra",
   "white_elo_before": 1700.0,
   "black_elo_before": 1700.0,
-  "white_elo_after": 1622.0,
+  "white_elo_after": 1561.5,
   "black_elo_after": 1778.0,
   "result": "0-1",
   "termination": "checkmate",
