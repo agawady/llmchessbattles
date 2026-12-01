@@ -60,12 +60,14 @@ def analyze_game_with_stockfish(
             curr_cp = _score_to_cp(info["score"])
             mv_rec.eval_cp = curr_cp
 
-            if mv_rec.side == "white":
-                loss = max(0, prev_cp - curr_cp)
-                white_losses.append(min(loss, 1000))
-            else:
-                loss = max(0, curr_cp - prev_cp)
-                black_losses.append(min(loss, 1000))
+            # Exclude curated opening-book plies from LLM ACPL averages while still annotating eval_cp
+            if not (mv_rec.comment or "").startswith("book:"):
+                if mv_rec.side == "white":
+                    loss = max(0, prev_cp - curr_cp)
+                    white_losses.append(min(loss, 1000))
+                else:
+                    loss = max(0, curr_cp - prev_cp)
+                    black_losses.append(min(loss, 1000))
 
             prev_cp = curr_cp
 

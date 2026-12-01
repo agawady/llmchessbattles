@@ -146,6 +146,11 @@ class TournamentManager:
     ) -> None:
         self.gateway_cfg, self.model_configs = load_models_config(models_config_path)
         self.leagues_cfg, self.leagues = load_leagues_config(leagues_config_path)
+        self.openings: list[dict[str, Any]] = []
+        openings_path = Path(leagues_config_path).resolve().parent / "openings.json"
+        if openings_path.exists():
+            raw_openings = json.loads(openings_path.read_text(encoding="utf-8"))
+            self.openings = list(raw_openings.get("openings", []))
         self.models_by_id: dict[str, ModelConfig] = {m.id: m for m in self.model_configs}
         self.leagues_by_id: dict[int, LeagueConfig] = {l.id: l for l in self.leagues}
         self.data_dir = Path(data_dir)
@@ -307,12 +312,22 @@ class TournamentManager:
         day_games_dir.mkdir(parents=True, exist_ok=True)
 
         # Build scheduled match list across all leagues first (active models only)
+        use_opening_book = bool(match_rules.get("opening_book_enabled", False)) and bool(self.openings)
+        shuffled_openings = list(self.openings)
+        if use_opening_book:
+            self.rng.shuffle(shuffled_openings)
+
         scheduled: list[dict[str, Any]] = []
         for league in sorted(self.leagues, key=lambda l: l.id):
             members = [s for s in standings_map.values() if s.active and s.league_id == league.id]
             pairings = pair_league_models(members, recent_pairs, self.rng)
             for idx, (white_st, black_st) in enumerate(pairings, start=1):
                 game_id = f"{round_tag}_L{league.id}_{idx:02d}_{white_st.id}_vs_{black_st.id}"
+                opening_entry = (
+                    shuffled_openings[len(scheduled) % len(shuffled_openings)]
+                    if use_opening_book
+                    else None
+                )
                 scheduled.append(
                     {
                         "order": len(scheduled),
@@ -320,6 +335,10 @@ class TournamentManager:
                         "league": league,
                         "white_st": white_st,
                         "black_st": black_st,
+                        "opening_moves_uci": opening_entry["moves_uci"] if opening_entry else None,
+                        "opening_name": (
+                            f"{opening_entry['eco']} {opening_entry['name']}" if opening_entry else None
+                        ),
                     }
                 )
 
@@ -362,8 +381,9 @@ class TournamentManager:
                 return item["order"], None
 
             broadcaster.mark_started(gid)
+            opening_lbl = f" [{item['opening_name']}]" if item.get("opening_name") else ""
             print(
-                f"  ▶ [L{league.id}] Starting: {white_st.name} vs {black_st.name}",
+                f"  ▶ [L{league.id}] Starting: {white_st.name} vs {black_st.name}{opening_lbl}",
                 flush=True,
             )
 
@@ -392,6 +412,8 @@ class TournamentManager:
                     max_match_cost_usd=max_match_cost,
                     spend_checker=broadcaster.record_spend_and_check,
                     on_move=broadcaster.update_move,
+                    opening_moves_uci=item.get("opening_moves_uci"),
+                    opening_name=item.get("opening_name"),
                 )
             except BudgetExceededError:
                 print(
@@ -605,8 +627,12 @@ class TournamentManager:
         white_st.last_color = "white"
         black_st.last_color = "black"
 
-        white_moves = sum(1 for m in game.moves if m.side == "white")
-        black_moves = sum(1 for m in game.moves if m.side == "black")
+        white_moves = sum(
+            1 for m in game.moves if m.side == "white" and not (m.comment or "").startswith("book:")
+        )
+        black_moves = sum(
+            1 for m in game.moves if m.side == "black" and not (m.comment or "").startswith("book:")
+        )
         white_cost = sum(m.cost_usd for m in game.moves if m.side == "white")
         black_cost = sum(m.cost_usd for m in game.moves if m.side == "black")
         white_latency = sum(m.latency_ms for m in game.moves if m.side == "white")

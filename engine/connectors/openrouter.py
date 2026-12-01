@@ -12,19 +12,21 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Optional
 
+import chess
+
 from engine.connectors.base import BaseLLMConnector
 from engine.models import ModelConfig, MoveResponse
 
 SYSTEM_PROMPT_CONCISE = (
     "You are a chess engine playing a serious game. "
-    "Output ONLY raw JSON {\"move\":\"<UCI>\"} (e.g. {\"move\":\"e2e4\"}). "
+    "Output ONLY raw JSON {\"move\":\"<SAN or UCI>\"} (e.g. {\"move\":\"Nf3\"} or {\"move\":\"g1f3\"}). "
     "Zero analysis, zero commentary, zero markdown, zero extra text."
 )
 
 SYSTEM_PROMPT_WITH_COMMENT = (
     "You are a chess engine playing a serious game. "
-    "Output ONLY raw JSON: {\"move\":\"<UCI>\",\"comment\":\"<max 10 words>\"}. "
-    "Use standard UCI notation (e.g. e2e4, g1f3, e1g1, e7e8q)."
+    "Output ONLY raw JSON: {\"move\":\"<SAN or UCI>\",\"comment\":\"<max 10 words>\"}. "
+    "Use standard SAN (e.g. Nf3, O-O, exd5) or UCI notation (e.g. g1f3, e1g1, e7e8q)."
 )
 
 UCI_PATTERN = re.compile(r"\b([a-h][1-8][a-h][1-8][qrbn]?)\b", re.IGNORECASE)
@@ -94,6 +96,29 @@ def extract_move_and_comment(raw_text: str) -> tuple[str, str]:
     return text.split()[0] if text else "", ""
 
 
+def _format_ascii_board(board: chess.Board) -> str:
+    """Render a compact 8x8 ASCII chessboard with rank/file coordinates (pure board state, zero hints)."""
+    rows = str(board).splitlines()
+    lines = [f"{8 - idx} {row}" for idx, row in enumerate(rows)]
+    lines.append("  a b c d e f g h")
+    return "\n".join(lines)
+
+
+def _format_numbered_pgn(move_history_san: list[str]) -> str:
+    """Format full SAN move history as standard numbered PGN (1. e4 e5 2. Nf3 Nc6 ...)."""
+    if not move_history_san:
+        return "(start position)"
+    parts: list[str] = []
+    for i in range(0, len(move_history_san), 2):
+        move_no = (i // 2) + 1
+        w = move_history_san[i]
+        if i + 1 < len(move_history_san):
+            parts.append(f"{move_no}. {w} {move_history_san[i + 1]}")
+        else:
+            parts.append(f"{move_no}. {w}")
+    return " ".join(parts)
+
+
 class OpenRouterConnector(BaseLLMConnector):
     """Connects to 200+ LLMs through a single OpenRouter API key with strict cost & reasoning locks."""
 
@@ -133,6 +158,8 @@ class OpenRouterConnector(BaseLLMConnector):
         # Caches the cheapest working reasoning config index & json_mode flag per model slug
         self._reasoning_idx_cache: dict[str, int] = {}
         self._json_mode_cache: dict[str, bool] = {}
+        # Tracks empty-content spikes per (model_id, cascade_idx); only permanently step down after 2 strikes
+        self._empty_content_strikes: dict[tuple[str, int], int] = {}
 
     def _resolve_override(self, model: ModelConfig) -> dict[str, Any]:
         """Look up optional per-model override by internal id or OpenRouter slug."""
@@ -166,19 +193,47 @@ class OpenRouterConnector(BaseLLMConnector):
         legal_moves_uci: Optional[list[str]],
         retry_error: Optional[str],
     ) -> str:
-        recent = move_history_san[-24:]
-        history_str = " ".join(recent) if recent else "(start position)"
+        # Reconstruct board from full SAN history when consistent with FEN so we also know twofold repetitions
+        board = chess.Board(fen)
+        is_twofold = False
+        if move_history_san:
+            try:
+                replay = chess.Board()
+                for san in move_history_san:
+                    replay.push_san(san)
+                if replay.board_fen() == board.board_fen() and replay.turn == board.turn:
+                    board = replay
+                    is_twofold = replay.is_repetition(2)
+            except ValueError:
+                pass
+
         lines = [
             f"Side to move: {side_to_move}",
+            "Board:",
+            _format_ascii_board(board),
             f"FEN: {fen}",
-            f"Recent moves (SAN): {history_str}",
+            f"Moves (PGN): {_format_numbered_pgn(move_history_san)}",
         ]
-        if legal_moves_uci is not None:
+        if board.is_check():
+            lines.append("In check: YES (your move must resolve check)")
+        if is_twofold:
             lines.append(
-                f"You MUST choose ONE exact move from this shuffled list of legal UCI moves: {' '.join(legal_moves_uci)}"
+                "Repetition alert: This exact position has already occurred twice; "
+                "repeating it again will claim a draw by threefold repetition."
+            )
+        if legal_moves_uci is not None:
+            legal_san: list[str] = []
+            for u in legal_moves_uci:
+                try:
+                    mv = chess.Move.from_uci(u)
+                    legal_san.append(board.san(mv) if mv in board.legal_moves else u)
+                except ValueError:
+                    legal_san.append(u)
+            lines.append(
+                f"You MUST choose ONE exact legal move from this shuffled list (SAN): {' '.join(legal_san)}"
             )
         if retry_error:
-            lines.append(f"ERROR: {retry_error}. Return a valid legal move in UCI JSON.")
+            lines.append(f"ERROR: {retry_error}. Return a valid legal move in JSON.")
         return "\n".join(lines)
 
     def _urlopen_json_with_hard_timeout(
@@ -256,6 +311,7 @@ class OpenRouterConnector(BaseLLMConnector):
 
         json_modes = [True, False] if use_json_mode else [False]
         last_err: Optional[Exception] = None
+        should_cache_reasoning_idx = True
 
         for jmode in json_modes:
             for idx in range(start_idx, len(cascade)):
@@ -284,11 +340,16 @@ class OpenRouterConnector(BaseLLMConnector):
                         raw_content = str(msg.get("content") or msg.get("reasoning") or "").strip()
                         if not raw_content and idx + 1 < len(cascade):
                             # Model exhausted max_tokens in hidden reasoning (e.g. finish_reason=length,
-                            # content=null) — step down to a stricter reasoning cap and cache it.
+                            # content=null) — step down for this move, and only lock in permanently after 2 strikes.
+                            with self._cache_lock:
+                                strikes = self._empty_content_strikes.get((model_id, idx), 0) + 1
+                                self._empty_content_strikes[(model_id, idx)] = strikes
+                            should_cache_reasoning_idx = strikes >= 2
                             action = "next_reasoning"
                             break
                         with self._cache_lock:
-                            self._reasoning_idx_cache[model_id] = idx
+                            if should_cache_reasoning_idx:
+                                self._reasoning_idx_cache[model_id] = idx
                             self._json_mode_cache[model_id] = jmode
                         return result
                     except urllib.error.HTTPError as exc:

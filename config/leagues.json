@@ -48,7 +48,8 @@
     "include_legal_moves_hint": false,
     "request_short_comment": false,
     "parallel_workers": 12,
-    "move_limit_adjudication_cp": 200
+    "move_limit_adjudication_cp": 200,
+    "opening_book_enabled": true
   },
   "promotion_rules": {
     "mode": "daily",

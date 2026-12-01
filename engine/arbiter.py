@@ -52,6 +52,7 @@ def build_pgn(
     result: str,
     termination: str,
     moves_uci: list[str],
+    opening_name: Optional[str] = None,
 ) -> str:
     """Build a standard PGN string from a list of UCI moves."""
     game = chess.pgn.Game()
@@ -65,6 +66,8 @@ def build_pgn(
     game.headers["BlackElo"] = str(round(black_elo))
     game.headers["Result"] = result
     game.headers["Termination"] = termination
+    if opening_name:
+        game.headers["Opening"] = opening_name
 
     board = chess.Board()
     node = game
@@ -98,13 +101,15 @@ def play_match(
     max_match_cost_usd: Optional[float] = 0.80,
     spend_checker: Optional[Callable[[float], bool]] = None,
     on_move: Optional[Callable[..., None]] = None,
+    opening_moves_uci: Optional[list[str]] = None,
+    opening_name: Optional[str] = None,
 ) -> GameRecord:
     """Run a full chess game between two LLM models and return a structured GameRecord.
 
     Illegal move handling:
     - Attempt 0 (and up to max_illegal_retries if > 0): Pure chess mode (no legal-move list).
     - Immediately on retry (next max_assisted_retries attempts): Sends a randomly shuffled list of
-      ALL legal UCI moves so the model recovers quickly without wasting unassisted retries, while
+      ALL legal moves so the model recovers quickly without wasting unassisted retries, while
       still counting every illegal attempt.
     - Final safety net: If all assisted retries still fail (and not a hard API outage), picks a
       random legal move so games never die prematurely on move 4.
@@ -122,6 +127,49 @@ def play_match(
     total_prompt_tokens = 0
     total_completion_tokens = 0
     total_cost = 0.0
+
+    # Optional TCEC-style balanced book opening moves (zero API cost, marked with comment="book:...")
+    if opening_moves_uci:
+        book_tag = f"book:{opening_name or 'opening'}"
+        for book_uci in opening_moves_uci:
+            mv = chess.Move.from_uci(book_uci)
+            if mv not in board.legal_moves:
+                break
+            side = "white" if board.turn == chess.WHITE else "black"
+            san = board.san(mv)
+            board.push(mv)
+            san_history.append(san)
+            uci_history.append(mv.uci())
+            ply_num = len(move_records) + 1
+            fen_after = board.fen()
+            move_records.append(
+                MoveRecord(
+                    ply=ply_num,
+                    side=side,
+                    uci=mv.uci(),
+                    san=san,
+                    fen_after=fen_after,
+                    latency_ms=0,
+                    retries=0,
+                    prompt_tokens=0,
+                    completion_tokens=0,
+                    cost_usd=0.0,
+                    comment=book_tag,
+                )
+            )
+            if on_move is not None:
+                on_move(
+                    game_id=game_id,
+                    ply=ply_num,
+                    side=side,
+                    uci=mv.uci(),
+                    san=san,
+                    fen_after=fen_after,
+                    latency_ms=0,
+                    game_cost_usd=0.0,
+                    white_illegal=0,
+                    black_illegal=0,
+                )
 
     result = "*"
     termination = "in_progress"
@@ -286,6 +334,7 @@ def play_match(
         result=result,
         termination=termination,
         moves_uci=uci_history,
+        opening_name=opening_name,
     )
 
     white_avg_ms = int(sum(white_latencies) / len(white_latencies)) if white_latencies else 0

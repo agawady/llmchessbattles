@@ -579,13 +579,19 @@ class TestLLMChessBattles(unittest.TestCase):
         with patch.object(conn, "_urlopen_json_with_hard_timeout", side_effect=fake_urlopen):
             r1 = conn.request_move(model, chess.STARTING_FEN, "white", [])
             r2 = conn.request_move(model, chess.STARTING_FEN, "white", ["e4"])
+            r3 = conn.request_move(model, chess.STARTING_FEN, "white", ["e4", "e5"])
 
         self.assertEqual(r1.move_str, "c8g4")
         self.assertEqual(r2.move_str, "c8g4")
-        # Call 1 tried effort:low -> stepped down to max_tokens:512; Call 2 reused cached max_tokens:512 directly
+        self.assertEqual(r3.move_str, "c8g4")
+        # Strike 1 (r1): tries effort:low -> falls back to max_tokens:512 for that move (doesn't permanently lock out)
+        # Strike 2 (r2): tries effort:low -> falls back AND permanently caches max_tokens:512
+        # Call 3 (r3): uses cached max_tokens:512 directly in 1 call!
         self.assertEqual(
             seen_reasoning,
             [
+                {"effort": "low", "exclude": True},
+                {"max_tokens": 512, "exclude": True},
                 {"effort": "low", "exclude": True},
                 {"max_tokens": 512, "exclude": True},
                 {"max_tokens": 512, "exclude": True},
@@ -610,28 +616,103 @@ class TestLLMChessBattles(unittest.TestCase):
             body = json.loads(req.data.decode("utf-8"))
             captured[body["model"]] = body
             return {
-                "choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": '{"move":"e2e4"}'}}],
+                "choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": '{"move":"Nf3"}'}}],
                 "usage": {"prompt_tokens": 100, "completion_tokens": 9},
             }
 
         checks = [
-            ("deepseek-v4-pro", {"max_tokens": 512, "exclude": True}, True),
-            ("deepseek-v4-1-flash", {"enabled": False}, True),
-            ("gemma-4-31b", {"effort": "minimal", "exclude": True}, True),
-            ("meta-muse-spark", {"max_tokens": 512, "exclude": True}, True),
-            ("grok-4-3", {"effort": "minimal", "exclude": True}, True),
-            ("minimax-m3", {"effort": "minimal", "exclude": True}, True),
-            ("mistral-large-4", None, True),
-            ("llama-4-scout", None, False),
-            ("gemini-4-carbon", {"effort": "low", "exclude": True}, True),
+            ("deepseek-v4-pro", {"max_tokens": 512, "exclude": True}, True, 3072),
+            ("deepseek-v4-1-flash", {"enabled": False}, True, 2048),
+            ("claude-fable-5-2", {"max_tokens": 384, "exclude": True}, True, 2048),
+            ("gemini-4-neon", {"effort": "minimal", "exclude": True}, True, 2048),
+            ("gemma-4-31b", {"max_tokens": 256, "exclude": True}, True, 2048),
+            ("meta-muse-spark", {"max_tokens": 384, "exclude": True}, True, 2048),
+            ("grok-4-3", {"effort": "minimal", "exclude": True}, True, 2048),
+            ("minimax-m3", {"effort": "minimal", "exclude": True}, True, 2048),
+            ("mistral-large-4", None, True, 2048),
+            ("llama-4-scout", None, False, 2048),
+            ("gemini-4-carbon", {"effort": "low", "exclude": True}, True, 2048),
         ]
         with patch.object(conn, "_urlopen_json_with_hard_timeout", side_effect=fake_urlopen):
-            for mid, exp_reasoning, exp_jmode in checks:
+            for mid, exp_reasoning, exp_jmode, exp_max_tok in checks:
                 mc = models_by_id[mid]
                 conn.request_move(mc, chess.STARTING_FEN, "white", [])
                 body = captured[mc.openrouter_id]
                 self.assertEqual(body.get("reasoning"), exp_reasoning, f"Bad reasoning for {mid}")
                 self.assertEqual("response_format" in body, exp_jmode, f"Bad json_mode for {mid}")
+                self.assertEqual(body.get("max_tokens"), exp_max_tok, f"Bad max_tokens for {mid}")
+
+    def test_prompt_includes_ascii_board_full_pgn_san_list_and_status_flags(self) -> None:
+        conn = OpenRouterConnector(api_key="test-key", timeout_seconds=5, model_overrides={})
+
+        # 1. Check position + SAN legal moves list + numbered PGN + ASCII board
+        b = chess.Board()
+        hist = ["e4", "e5", "Qh5", "g6", "Qxe5+"]
+        for san in hist:
+            b.push_san(san)
+        prompt = conn._build_user_prompt(
+            fen=b.fen(),
+            side_to_move="black",
+            move_history_san=hist,
+            legal_moves_uci=["f8e7", "d8e7"],
+            retry_error=None,
+        )
+        self.assertIn("a b c d e f g h", prompt)
+        self.assertIn("Moves (PGN): 1. e4 e5 2. Qh5 g6 3. Qxe5+", prompt)
+        self.assertIn("In check: YES", prompt)
+        self.assertNotIn("Repetition alert:", prompt)
+        self.assertIn("Be7 Qe7", prompt)  # Converted UCI -> SAN!
+
+        # 2. Twofold repetition alert triggers accurately
+        b2 = chess.Board()
+        rep_hist = ["Nf3", "Nf6", "Ng1", "Ng8"]
+        for san in rep_hist:
+            b2.push_san(san)
+        prompt_rep = conn._build_user_prompt(
+            fen=b2.fen(),
+            side_to_move="white",
+            move_history_san=rep_hist,
+            legal_moves_uci=None,
+            retry_error=None,
+        )
+        self.assertIn("Repetition alert:", prompt_rep)
+        self.assertNotIn("In check: YES", prompt_rep)
+
+    def test_opening_book_is_valid_and_assigns_diverse_openings(self) -> None:
+        raw = json.loads((ROOT / "config" / "openings.json").read_text(encoding="utf-8"))
+        openings = raw["openings"]
+        self.assertGreaterEqual(len(openings), 12)
+        for op in openings:
+            b = chess.Board()
+            self.assertEqual(len(op["moves_uci"]), 4, f"Opening must be 4 plies: {op}")
+            for u in op["moves_uci"]:
+                mv = chess.Move.from_uci(u)
+                self.assertIn(mv, b.legal_moves, f"Illegal book move {u} in {op['name']}")
+                b.push(mv)
+
+        # Play a short match starting from Queen's Gambit Declined
+        m1 = ModelConfig(id="w", name="White", provider="Test", openrouter_id="test/w", initial_league=1)
+        m2 = ModelConfig(id="b", name="Black", provider="Test", openrouter_id="test/b", initial_league=1)
+        game = play_match(
+            game_id="test_book",
+            date_str="2026-12-01",
+            season=1,
+            matchday=10,
+            league_id=1,
+            league_name="Grandmaster League",
+            white_model=m1,
+            black_model=m2,
+            white_elo=1600.0,
+            black_elo=1600.0,
+            connector=MockChessConnector(seed=5),
+            max_plies=8,
+            opening_moves_uci=["d2d4", "d7d5", "c2c4", "e7e6"],
+            opening_name="D06 Queen's Gambit Declined",
+        )
+        self.assertEqual([m.uci for m in game.moves[:4]], ["d2d4", "d7d5", "c2c4", "e7e6"])
+        self.assertTrue(all(m.comment.startswith("book:") for m in game.moves[:4]))
+        self.assertTrue(all(not m.comment.startswith("book:") for m in game.moves[4:]))
+        self.assertIn('[Opening "D06 Queen\'s Gambit Declined"]', game.pgn)
 
 
 if __name__ == "__main__":
