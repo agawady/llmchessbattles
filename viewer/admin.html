@@ -264,7 +264,7 @@
 
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span id="lastPollText" class="mono" style="font-size:0.72rem;color:var(--text-muted);">—</span>
-        <button class="btn" id="btnTogglePoll">Auto-Refresh: ON (4s)</button>
+        <button class="btn" id="btnTogglePoll">Auto-Refresh: ON (10s)</button>
         <button class="btn" id="btnRefreshNow">↻ Refresh</button>
         <a class="btn" id="linkRunUrl" href="https://github.com/agawady/llmchessbattles/actions" target="_blank" rel="noopener">GitHub Actions ↗</a>
         <a class="btn" href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener">OpenRouter Credits ↗</a>
@@ -332,10 +332,12 @@
   <script src="data/live_status.js"></script>
   <script>
     const REPO = "agawady/llmchessbattles";
+    const API_LIVE_URL = `https://api.github.com/repos/${REPO}/contents/live_status.json?ref=live-state`;
     const RAW_LIVE_URL = `https://raw.githubusercontent.com/${REPO}/live-state/live_status.json`;
     const START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
     let LIVE = null;
+    let lastApiEtag = null;
     let autoPoll = true;
     let pollTimer = null;
     let expandedGameId = null;
@@ -374,8 +376,23 @@
 
     async function fetchLiveStatus() {
       const bust = `?t=${Date.now()}`;
-      // 1. Try live-state GitHub branch first (updates every 10s during GitHub Actions runs!)
+      // 1. Prefer GitHub Contents API (0-second CDN lag vs raw.githubusercontent.com's 5-min Fastly cache).
+      //    Send If-None-Match ETag so unchanged 304 responses don't consume rate-limit quota.
       if (location.protocol.startsWith("http")) {
+        try {
+          const headers = { Accept: "application/vnd.github.raw+json" };
+          const pat = localStorage.getItem("llmchess_gh_pat") || "";
+          if (pat) headers.Authorization = `Bearer ${pat}`;
+          if (lastApiEtag && LIVE) headers["If-None-Match"] = lastApiEtag;
+          const rApi = await fetch(API_LIVE_URL, { headers, cache: "no-store" });
+          if (rApi.status === 304 && LIVE) return LIVE;
+          if (rApi.ok) {
+            const etag = rApi.headers.get("ETag");
+            if (etag) lastApiEtag = etag;
+            return await rApi.json();
+          }
+        } catch {}
+        // 2. Fallback to raw.githubusercontent.com if API is rate-limited
         try {
           const r = await fetch(RAW_LIVE_URL + bust, { cache: "no-store" });
           if (r.ok) return await r.json();
@@ -386,7 +403,7 @@
         } catch {}
       }
       if (window.__LLM_LIVE_STATUS__) return window.__LLM_LIVE_STATUS__;
-      throw new Error("No live tournament snapshot yet. Trigger a tournament to see all 10 boards live!");
+      throw new Error("No live tournament snapshot yet. Trigger a tournament to see all 12 boards live!");
     }
 
     function renderDashboard() {
@@ -530,7 +547,7 @@
 
     function resetPolling() {
       if (pollTimer) clearInterval(pollTimer);
-      if (autoPoll) pollTimer = setInterval(pollOnce, 4000);
+      if (autoPoll) pollTimer = setInterval(pollOnce, 10000);
     }
 
     /* Remote GitHub Actions Trigger / Emergency Stop */
@@ -579,7 +596,7 @@
     document.getElementById("btnRefreshNow").onclick = pollOnce;
     document.getElementById("btnTogglePoll").onclick = () => {
       autoPoll = !autoPoll;
-      document.getElementById("btnTogglePoll").textContent = autoPoll ? "Auto-Refresh: ON (4s)" : "Auto-Refresh: PAUSED";
+      document.getElementById("btnTogglePoll").textContent = autoPoll ? "Auto-Refresh: ON (10s)" : "Auto-Refresh: PAUSED";
       resetPolling();
     };
     document.getElementById("btnStartLive").onclick = () => triggerWorkflow(false);
