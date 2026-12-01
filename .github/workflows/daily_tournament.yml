@@ -1,9 +1,9 @@
 name: Daily LLM Chess Tournament
 
 on:
-  schedule:
-    # Runs daily at 02:43 UTC (off-minute slot to avoid GitHub Actions :00/:30 cron crowding + fresh morning results)
-    - cron: "43 2 * * *"
+  # Schedule paused for now — uncomment to re-enable daily 02:43 UTC runs:
+  # schedule:
+  #   - cron: "43 2 * * *"
   workflow_dispatch:
     inputs:
       mode:
