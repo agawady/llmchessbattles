@@ -202,6 +202,7 @@ class TestLLMChessBattles(unittest.TestCase):
             payload = json.loads(exported.read_text(encoding="utf-8"))
             self.assertEqual(len(payload["global_leaderboard"]), 20)
             self.assertEqual(len(payload["today_games"]), 10)
+            self.assertIn("avg_time_per_move_sec", payload["global_leaderboard"][0])
             self.assertTrue((tmp_path / "viewer_data" / "site_data.js").exists())
 
     def test_incremental_stockfish_performance_matches_full_recompute(self) -> None:

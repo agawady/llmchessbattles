@@ -109,6 +109,7 @@ class ModelStanding:
     illegal_attempts: int = 0
     total_moves: int = 0
     total_cost_usd: float = 0.0
+    total_latency_ms: int = 0
     avg_acpl: Optional[float] = None
     last_color: str = ""  # "white" or "black" for color alternation
     trend: str = "same"  # "up", "down", "same", "promoted", "relegated"
@@ -125,10 +126,17 @@ class ModelStanding:
             return None
         return round((self.total_cost_usd / self.total_moves) * 100.0, 4)
 
+    @property
+    def avg_time_per_move_sec(self) -> Optional[float]:
+        if self.total_moves == 0:
+            return None
+        return round((self.total_latency_ms / self.total_moves) / 1000.0, 2)
+
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["illegal_rate_pct"] = self.illegal_rate_pct
         d["cost_per_100_moves_usd"] = self.cost_per_100_moves_usd
+        d["avg_time_per_move_sec"] = self.avg_time_per_move_sec
         return d
 
 

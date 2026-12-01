@@ -37,7 +37,9 @@
           "last_color": "black",
           "trend": "same",
           "illegal_rate_pct": 1.77,
-          "cost_per_100_moves_usd": 0.2813
+          "cost_per_100_moves_usd": 0.2813,
+          "total_latency_ms": 565138,
+          "avg_time_per_move_sec": 5.0
         },
         {
           "id": "gemma-4-31b",
@@ -60,7 +62,9 @@
           "last_color": "white",
           "trend": "promoted",
           "illegal_rate_pct": 74.0,
-          "cost_per_100_moves_usd": 0.0475
+          "cost_per_100_moves_usd": 0.0475,
+          "total_latency_ms": 1679391,
+          "avg_time_per_move_sec": 16.79
         },
         {
           "id": "gemini-4-carbon",
@@ -83,7 +87,9 @@
           "last_color": "black",
           "trend": "down",
           "illegal_rate_pct": 8.07,
-          "cost_per_100_moves_usd": 0.3659
+          "cost_per_100_moves_usd": 0.3659,
+          "total_latency_ms": 2292343,
+          "avg_time_per_move_sec": 14.24
         },
         {
           "id": "claude-fable-5-2",
@@ -106,7 +112,9 @@
           "last_color": "white",
           "trend": "up",
           "illegal_rate_pct": 68.18,
-          "cost_per_100_moves_usd": 0.9853
+          "cost_per_100_moves_usd": 0.9853,
+          "total_latency_ms": 581172,
+          "avg_time_per_move_sec": 5.28
         },
         {
           "id": "gpt-6-2-sol",
@@ -129,7 +137,9 @@
           "last_color": "white",
           "trend": "same",
           "illegal_rate_pct": 26.97,
-          "cost_per_100_moves_usd": 0.259
+          "cost_per_100_moves_usd": 0.259,
+          "total_latency_ms": 988474,
+          "avg_time_per_move_sec": 6.5
         },
         {
           "id": "deepseek-v4-pro",
@@ -152,7 +162,9 @@
           "last_color": "white",
           "trend": "same",
           "illegal_rate_pct": 141.46,
-          "cost_per_100_moves_usd": 0.258
+          "cost_per_100_moves_usd": 0.258,
+          "total_latency_ms": 2113665,
+          "avg_time_per_move_sec": 17.18
         }
       ]
     },
@@ -185,7 +197,9 @@
           "last_color": "white",
           "trend": "same",
           "illegal_rate_pct": 163.1,
-          "cost_per_100_moves_usd": 1.0926
+          "cost_per_100_moves_usd": 1.0926,
+          "total_latency_ms": 1218966,
+          "avg_time_per_move_sec": 14.51
         },
         {
           "id": "llama-4-maverick",
@@ -208,7 +222,9 @@
           "last_color": "black",
           "trend": "down",
           "illegal_rate_pct": 103.85,
-          "cost_per_100_moves_usd": 0.0132
+          "cost_per_100_moves_usd": 0.0132,
+          "total_latency_ms": 120555,
+          "avg_time_per_move_sec": 1.16
         },
         {
           "id": "claude-sonnet-5-5",
@@ -231,7 +247,9 @@
           "last_color": "black",
           "trend": "relegated",
           "illegal_rate_pct": 93.55,
-          "cost_per_100_moves_usd": 0.7615
+          "cost_per_100_moves_usd": 0.7615,
+          "total_latency_ms": 631690,
+          "avg_time_per_move_sec": 6.79
         },
         {
           "id": "grok-4-7",
@@ -254,7 +272,9 @@
           "last_color": "black",
           "trend": "same",
           "illegal_rate_pct": 2.44,
-          "cost_per_100_moves_usd": 1.5997
+          "cost_per_100_moves_usd": 1.5997,
+          "total_latency_ms": 4068385,
+          "avg_time_per_move_sec": 33.08
         },
         {
           "id": "qwen-4-max",
@@ -277,7 +297,9 @@
           "last_color": "white",
           "trend": "up",
           "illegal_rate_pct": 94.32,
-          "cost_per_100_moves_usd": 0.8595
+          "cost_per_100_moves_usd": 0.8595,
+          "total_latency_ms": 2139215,
+          "avg_time_per_move_sec": 24.31
         },
         {
           "id": "mistral-large-4",
@@ -300,7 +322,9 @@
           "last_color": "white",
           "trend": "promoted",
           "illegal_rate_pct": 245.28,
-          "cost_per_100_moves_usd": 0.086
+          "cost_per_100_moves_usd": 0.086,
+          "total_latency_ms": 1311537,
+          "avg_time_per_move_sec": 8.25
         }
       ]
     },
@@ -333,7 +357,9 @@
           "last_color": "black",
           "trend": "same",
           "illegal_rate_pct": 40.59,
-          "cost_per_100_moves_usd": 0.0327
+          "cost_per_100_moves_usd": 0.0327,
+          "total_latency_ms": 553488,
+          "avg_time_per_move_sec": 5.48
         },
         {
           "id": "deepseek-v4-1-flash",
@@ -356,7 +382,9 @@
           "last_color": "black",
           "trend": "relegated",
           "illegal_rate_pct": 84.68,
-          "cost_per_100_moves_usd": 0.0758
+          "cost_per_100_moves_usd": 0.0758,
+          "total_latency_ms": 743740,
+          "avg_time_per_move_sec": 6.0
         },
         {
           "id": "claude-haiku-5-5",
@@ -379,7 +407,9 @@
           "last_color": "white",
           "trend": "same",
           "illegal_rate_pct": 107.23,
-          "cost_per_100_moves_usd": 0.035
+          "cost_per_100_moves_usd": 0.035,
+          "total_latency_ms": 737615,
+          "avg_time_per_move_sec": 4.44
         },
         {
           "id": "llama-4-scout",
@@ -402,7 +432,9 @@
           "last_color": "white",
           "trend": "same",
           "illegal_rate_pct": 206.25,
-          "cost_per_100_moves_usd": 0.0087
+          "cost_per_100_moves_usd": 0.0087,
+          "total_latency_ms": 72769,
+          "avg_time_per_move_sec": 1.14
         },
         {
           "id": "qwen-3-7-flash",
@@ -425,7 +457,9 @@
           "last_color": "black",
           "trend": "same",
           "illegal_rate_pct": 205.84,
-          "cost_per_100_moves_usd": 0.0468
+          "cost_per_100_moves_usd": 0.0468,
+          "total_latency_ms": 4686758,
+          "avg_time_per_move_sec": 34.21
         },
         {
           "id": "ministral-14b",
@@ -448,7 +482,9 @@
           "last_color": "white",
           "trend": "same",
           "illegal_rate_pct": 188.96,
-          "cost_per_100_moves_usd": 0.0104
+          "cost_per_100_moves_usd": 0.0104,
+          "total_latency_ms": 243862,
+          "avg_time_per_move_sec": 1.58
         },
         {
           "id": "gemini-3-8-flash",
@@ -471,7 +507,9 @@
           "last_color": "white",
           "trend": "same",
           "illegal_rate_pct": 75.0,
-          "cost_per_100_moves_usd": 0.1046
+          "cost_per_100_moves_usd": 0.1046,
+          "total_latency_ms": 113244,
+          "avg_time_per_move_sec": 4.04
         },
         {
           "id": "command-a-plus",
@@ -494,7 +532,9 @@
           "last_color": "black",
           "trend": "same",
           "illegal_rate_pct": 208.03,
-          "cost_per_100_moves_usd": 0.0435
+          "cost_per_100_moves_usd": 0.0435,
+          "total_latency_ms": 616750,
+          "avg_time_per_move_sec": 4.5
         }
       ]
     }
@@ -521,7 +561,9 @@
       "last_color": "black",
       "trend": "same",
       "illegal_rate_pct": 1.77,
-      "cost_per_100_moves_usd": 0.2813
+      "cost_per_100_moves_usd": 0.2813,
+      "total_latency_ms": 565138,
+      "avg_time_per_move_sec": 5.0
     },
     {
       "id": "claude-fable-5-2",
@@ -544,7 +586,9 @@
       "last_color": "white",
       "trend": "up",
       "illegal_rate_pct": 68.18,
-      "cost_per_100_moves_usd": 0.9853
+      "cost_per_100_moves_usd": 0.9853,
+      "total_latency_ms": 581172,
+      "avg_time_per_move_sec": 5.28
     },
     {
       "id": "gemini-4-carbon",
@@ -567,7 +611,9 @@
       "last_color": "black",
       "trend": "down",
       "illegal_rate_pct": 8.07,
-      "cost_per_100_moves_usd": 0.3659
+      "cost_per_100_moves_usd": 0.3659,
+      "total_latency_ms": 2292343,
+      "avg_time_per_move_sec": 14.24
     },
     {
       "id": "gemini-4-neon",
@@ -590,7 +636,9 @@
       "last_color": "white",
       "trend": "same",
       "illegal_rate_pct": 163.1,
-      "cost_per_100_moves_usd": 1.0926
+      "cost_per_100_moves_usd": 1.0926,
+      "total_latency_ms": 1218966,
+      "avg_time_per_move_sec": 14.51
     },
     {
       "id": "gpt-6-2-sol",
@@ -613,7 +661,9 @@
       "last_color": "white",
       "trend": "same",
       "illegal_rate_pct": 26.97,
-      "cost_per_100_moves_usd": 0.259
+      "cost_per_100_moves_usd": 0.259,
+      "total_latency_ms": 988474,
+      "avg_time_per_move_sec": 6.5
     },
     {
       "id": "claude-sonnet-5-5",
@@ -636,7 +686,9 @@
       "last_color": "black",
       "trend": "relegated",
       "illegal_rate_pct": 93.55,
-      "cost_per_100_moves_usd": 0.7615
+      "cost_per_100_moves_usd": 0.7615,
+      "total_latency_ms": 631690,
+      "avg_time_per_move_sec": 6.79
     },
     {
       "id": "deepseek-v4-pro",
@@ -659,7 +711,9 @@
       "last_color": "white",
       "trend": "same",
       "illegal_rate_pct": 141.46,
-      "cost_per_100_moves_usd": 0.258
+      "cost_per_100_moves_usd": 0.258,
+      "total_latency_ms": 2113665,
+      "avg_time_per_move_sec": 17.18
     },
     {
       "id": "grok-4-7",
@@ -682,7 +736,9 @@
       "last_color": "black",
       "trend": "same",
       "illegal_rate_pct": 2.44,
-      "cost_per_100_moves_usd": 1.5997
+      "cost_per_100_moves_usd": 1.5997,
+      "total_latency_ms": 4068385,
+      "avg_time_per_move_sec": 33.08
     },
     {
       "id": "qwen-4-max",
@@ -705,7 +761,9 @@
       "last_color": "white",
       "trend": "up",
       "illegal_rate_pct": 94.32,
-      "cost_per_100_moves_usd": 0.8595
+      "cost_per_100_moves_usd": 0.8595,
+      "total_latency_ms": 2139215,
+      "avg_time_per_move_sec": 24.31
     },
     {
       "id": "llama-4-maverick",
@@ -728,7 +786,9 @@
       "last_color": "black",
       "trend": "down",
       "illegal_rate_pct": 103.85,
-      "cost_per_100_moves_usd": 0.0132
+      "cost_per_100_moves_usd": 0.0132,
+      "total_latency_ms": 120555,
+      "avg_time_per_move_sec": 1.16
     },
     {
       "id": "gemini-3-8-flash",
@@ -751,7 +811,9 @@
       "last_color": "white",
       "trend": "same",
       "illegal_rate_pct": 75.0,
-      "cost_per_100_moves_usd": 0.1046
+      "cost_per_100_moves_usd": 0.1046,
+      "total_latency_ms": 113244,
+      "avg_time_per_move_sec": 4.04
     },
     {
       "id": "mistral-large-4",
@@ -774,7 +836,9 @@
       "last_color": "white",
       "trend": "promoted",
       "illegal_rate_pct": 245.28,
-      "cost_per_100_moves_usd": 0.086
+      "cost_per_100_moves_usd": 0.086,
+      "total_latency_ms": 1311537,
+      "avg_time_per_move_sec": 8.25
     },
     {
       "id": "gemma-4-31b",
@@ -797,7 +861,9 @@
       "last_color": "white",
       "trend": "promoted",
       "illegal_rate_pct": 74.0,
-      "cost_per_100_moves_usd": 0.0475
+      "cost_per_100_moves_usd": 0.0475,
+      "total_latency_ms": 1679391,
+      "avg_time_per_move_sec": 16.79
     },
     {
       "id": "gpt-6-luna",
@@ -820,7 +886,9 @@
       "last_color": "black",
       "trend": "same",
       "illegal_rate_pct": 40.59,
-      "cost_per_100_moves_usd": 0.0327
+      "cost_per_100_moves_usd": 0.0327,
+      "total_latency_ms": 553488,
+      "avg_time_per_move_sec": 5.48
     },
     {
       "id": "deepseek-v4-1-flash",
@@ -843,7 +911,9 @@
       "last_color": "black",
       "trend": "relegated",
       "illegal_rate_pct": 84.68,
-      "cost_per_100_moves_usd": 0.0758
+      "cost_per_100_moves_usd": 0.0758,
+      "total_latency_ms": 743740,
+      "avg_time_per_move_sec": 6.0
     },
     {
       "id": "claude-haiku-5-5",
@@ -866,7 +936,9 @@
       "last_color": "white",
       "trend": "same",
       "illegal_rate_pct": 107.23,
-      "cost_per_100_moves_usd": 0.035
+      "cost_per_100_moves_usd": 0.035,
+      "total_latency_ms": 737615,
+      "avg_time_per_move_sec": 4.44
     },
     {
       "id": "llama-4-scout",
@@ -889,7 +961,9 @@
       "last_color": "white",
       "trend": "same",
       "illegal_rate_pct": 206.25,
-      "cost_per_100_moves_usd": 0.0087
+      "cost_per_100_moves_usd": 0.0087,
+      "total_latency_ms": 72769,
+      "avg_time_per_move_sec": 1.14
     },
     {
       "id": "qwen-3-7-flash",
@@ -912,7 +986,9 @@
       "last_color": "black",
       "trend": "same",
       "illegal_rate_pct": 205.84,
-      "cost_per_100_moves_usd": 0.0468
+      "cost_per_100_moves_usd": 0.0468,
+      "total_latency_ms": 4686758,
+      "avg_time_per_move_sec": 34.21
     },
     {
       "id": "ministral-14b",
@@ -935,7 +1011,9 @@
       "last_color": "white",
       "trend": "same",
       "illegal_rate_pct": 188.96,
-      "cost_per_100_moves_usd": 0.0104
+      "cost_per_100_moves_usd": 0.0104,
+      "total_latency_ms": 243862,
+      "avg_time_per_move_sec": 1.58
     },
     {
       "id": "command-a-plus",
@@ -958,7 +1036,9 @@
       "last_color": "black",
       "trend": "same",
       "illegal_rate_pct": 208.03,
-      "cost_per_100_moves_usd": 0.0435
+      "cost_per_100_moves_usd": 0.0435,
+      "total_latency_ms": 616750,
+      "avg_time_per_move_sec": 4.5
     }
   ],
   "today_games": [

@@ -155,7 +155,7 @@ class TournamentManager:
             cleaned = {
                 k: v
                 for k, v in raw.items()
-                if k not in ("illegal_rate_pct", "cost_per_100_moves_usd")
+                if k not in ("illegal_rate_pct", "cost_per_100_moves_usd", "avg_time_per_move_sec")
             }
             st = ModelStanding(**cleaned)
             cfg = self.models_by_id[mid]
@@ -508,10 +508,14 @@ class TournamentManager:
         black_moves = sum(1 for m in game.moves if m.side == "black")
         white_cost = sum(m.cost_usd for m in game.moves if m.side == "white")
         black_cost = sum(m.cost_usd for m in game.moves if m.side == "black")
+        white_latency = sum(m.latency_ms for m in game.moves if m.side == "white")
+        black_latency = sum(m.latency_ms for m in game.moves if m.side == "black")
         white_st.total_moves += white_moves
         black_st.total_moves += black_moves
         white_st.total_cost_usd = round(white_st.total_cost_usd + white_cost, 6)
         black_st.total_cost_usd = round(black_st.total_cost_usd + black_cost, 6)
+        white_st.total_latency_ms += white_latency
+        black_st.total_latency_ms += black_latency
         white_st.illegal_attempts += game.white_illegal_attempts
         black_st.illegal_attempts += game.black_illegal_attempts
 
