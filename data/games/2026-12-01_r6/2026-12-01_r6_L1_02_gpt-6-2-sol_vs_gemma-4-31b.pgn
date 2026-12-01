@@ -1,0 +1,15 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r6_L1_02_gpt-6-2-sol_vs_gemma-4-31b"]
+[White "GPT-6.2 Sol"]
+[Black "Gemma 4 31B"]
+[Result "1-0"]
+[WhiteElo "1685"]
+[BlackElo "1676"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e6 7. f3 Be7 8. Qd2
+O-O 9. O-O-O b5 10. g4 b4 11. Na4 d5 12. e5 Nfd7 13. Bd3 Nc5 14. Nxc5 Bxc5 15.
+h4 Bxd4 16. Bxd4 Nc6 17. Bc5 b3 18. Bxf8 Kxf8 19. axb3 Nb4 20. Qxb4+ Qd6 21.
+Qxd6+ Kg8 22. Qd8# 1-0

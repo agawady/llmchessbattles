@@ -1,0 +1,17 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r6_L2_01_claude-fable-5-2_vs_claude-sonnet-5-5"]
+[White "Claude Fable 5.2"]
+[Black "Claude Sonnet 5.5"]
+[Result "1-0"]
+[WhiteElo "1517"]
+[BlackElo "1524"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e6 7. f3 b5 8. Qd2
+Bb7 9. O-O-O Nbd7 10. g4 b4 11. Nce2 e5 12. Nf5 g6 13. Nxd6+ Bxd6 14. Qxd6 Nc5
+15. Qxc5 Qe7 16. Qxe7+ Kxe7 17. Ng3 Rhd8 18. Bc5+ Ke8 19. Bxb4 Rxd1+ 20. Kxd1
+Rd8+ 21. Bd3 Nd7 22. Ke2 Bc6 23. Bxa6 Nb6 24. Ba5 Rd6 25. Rd1 Nd7 26. Rxd6 Ke7
+27. Rxc6 Nb8 28. Rb6 Nd7 29. Rb7 Ke8 30. Bb5 Ke7 31. Rxd7+ Ke6 32. Bd8 f6 33.
+a4 f5 34. exf5+ gxf5 35. gxf5# 1-0

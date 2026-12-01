@@ -1,0 +1,22 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r6_L3_03_mistral-large-4_vs_ministral-14b"]
+[White "Mistral Large"]
+[Black "Ministral 14B"]
+[Result "1/2-1/2"]
+[WhiteElo "1376"]
+[BlackElo "1329"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. e5 d5 6. exf6 Qd6 7. fxg7 Qe5+ 8.
+Qe2 Bd6 9. gxh8=Q+ Kd7 10. Bf4 Qxe2+ 11. Bxe2 b5 12. Kd1 a5 13. Bxd6 b4 14.
+Bxc7 Ke6 15. a4 Na7 16. Qg7 Nb5 17. Qxh7 Rb8 18. Qe4+ Kd7 19. Qe6+ Kxe6 20. c3
+Ra8 21. cxb4 Na3 22. bxa5 Rxa5 23. Nxd4+ Ke7 24. bxa3 Ra7 25. Nf5+ Kf6 26. f4
+Ra6 27. Bg4 Ra5 28. Nh6 Ba6 29. Bf5 Bc8 30. Nxf7 Rxa4 31. Bg6 Ra6 32. h4 Ra5
+33. h5 Ra7 34. f5 Ra5 35. h6 Ra4 36. Rh5 Ra5 37. h7 Ra7 38. h8=Q+ Ke7 39. Qg7
+Ra5 40. Bd8+ Kd7 41. Kd2 Ra6 42. Bc7 Ra8 43. Be5 Ra6 44. Qh8 Ra5 45. Qf6 Ra6
+46. Qg7 Ra5 47. Bh7 Ra8 48. Qf8 Ra5 49. Nh6 Ra6 50. Bg8 Ra8 51. Nf7 Ra6 52. Bc7
+Ra5 53. f6 Kc6 54. Rh8 Kb5 55. a4+ Kc6 56. Qe7 Rxa4 57. Kc1 Bd7 58. Kb2 Ra8 59.
+Ba5 Rc8 60. Bb6 Re8 61. Bc7 Rb8+ 62. Bxb8 Be6 63. Kc3 Bxf7 64. Kb4 Bg6 65. Qc5+
+Kb7 66. Qa7+ Kc6 67. Qc5+ Kb7 68. Qa7+ Kc6 1/2-1/2

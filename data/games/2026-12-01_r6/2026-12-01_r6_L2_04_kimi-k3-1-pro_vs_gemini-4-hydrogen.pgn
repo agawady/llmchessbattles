@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r6_L2_04_kimi-k3-1-pro_vs_gemini-4-hydrogen"]
+[White "Kimi K3.1 Pro"]
+[Black "Gemini 4 Hydrogen"]
+[Result "0-1"]
+[WhiteElo "1600"]
+[BlackElo "1600"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3
+Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. g5 b4 13. Nd5 Nxd5 14. exd5 Bf5 15.
+Qxb4 Bxg5 16. Bxg5 Qxg5+ 17. Qd2 Qxd2+ 18. Rxd2 Rfc8 19. Bd3 Bxd3 20. Rxd3 a5
+21. Rhd1 a4 22. Nd2 Nc5 23. Rc3 a3 24. Rxa3 Rxa3 25. bxa3 Na4 26. Nc4 Rxc4 27.
+Kb1 Nc3+ 28. Kc1 Nxd1 29. Kxd1 Rc3 30. Kd2 Rxa3 31. Kc1 Rxf3 32. Kd2 Rf2+ 33.
+Ke3 Rxc2 34. Kd3 Rxh2 35. Ke4 f5+ 36. Kxf5 Kf7 37. a4 Ra2 38. Kg5 Rxa4 39. Kf5
+g6+ 40. Kg5 e4 41. Kf4 e3+ 42. Kxe3 Kf6 43. Kf3 Ke5 44. Ke3 Kxd5 45. Kd3 Ra3+
+46. Kc2 Kc4 47. Kb2 Rb3+ 48. Kc2 d5 49. Kd2 Rb2+ 50. Kc1 Kc3 51. Kd1 Rb1+ 52.
+Ke2 d4 53. Kf3 d3 54. Ke3 d2 55. Kf2 d1=Q 56. Kg3 Qg1+ 57. Kh4 Rb4+ 58. Kh3
+Qg4+ 59. Kh2 Rb2+ 60. Kh1 Qg2# 0-1

@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r6_L2_03_meta-muse-spark_vs_grok-4-3"]
+[White "Meta Muse Spark"]
+[Black "xAI Grok 4.3"]
+[Result "1/2-1/2"]
+[WhiteElo "1600"]
+[BlackElo "1600"]
+[Termination "insufficient_material"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. c3
+d6 9. h3 Na5 10. Bc2 c5 11. d4 exd4 12. cxd4 Bb7 13. Nbd2 cxd4 14. Nxd4 Nc4 15.
+b3 Nxd2 16. Qxd2 d5 17. e5 Ne4 18. f3 Nxd2 19. e6 Nxf3+ 20. gxf3 Qd6 21. Bb1
+Qg3+ 22. Kf1 Qxh3+ 23. Kg1 Qg2+ 24. Kxg2 Bf6 25. exf7+ Rxf7 26. Re8+ Rxe8 27.
+Ne6 Rxe6 28. Kf1 Re1+ 29. Kxe1 Bc3+ 30. Bd2 Bxd2+ 31. Kxd2 Rd7 32. Bc2 Rd6 33.
+Kd3 Bc6 34. a4 bxa4 35. Ra2 Rd7 36. bxa4 Bxa4 37. Bxa4 Rd6 38. Bc6 Rxc6 39. Kd4
+Rc4+ 40. Kxd5 Rc5+ 41. Kxc5 Kf7 42. f4 a5 43. Rxa5 Kg6 44. Ra6+ Kf7 45. Ra7+
+Kg6 46. f5+ Kxf5 47. Ra6 Ke5 48. Ra7 Kf6 49. Rf7+ Kxf7 50. Kd6 Kg6 51. Ke6 Kg5
+52. Kf7 h5 53. Kxg7 h4 54. Kf7 h3 55. Ke6 h2 56. Ke5 h1=Q 57. Kd6 Qd5+ 58. Kxd5
+1/2-1/2

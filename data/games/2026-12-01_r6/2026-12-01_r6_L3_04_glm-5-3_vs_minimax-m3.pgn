@@ -1,0 +1,20 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r6_L3_04_glm-5-3_vs_minimax-m3"]
+[White "GLM 5.3"]
+[Black "MiniMax M3"]
+[Result "1/2-1/2"]
+[WhiteElo "1600"]
+[BlackElo "1600"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Nf3 d6 3. d4 d5 4. dxe5 dxe4 5. Ng5 Qd5 6. Nxf7 Kd7 7. Nxh8 Qd6 8.
+Nf7 Qd5 9. c4 Qd6 10. Nxd6 Ke6 11. Nxc8 Nc6 12. Nd6 Bxd6 13. f4 e3 14. Qd5+ Ke7
+15. Nc3 Kd8 16. Qf7 h6 17. Qxg7 Nxe5 18. fxe5 Kc8 19. Qf8+ Kd7 20. e6+ Kxe6 21.
+Qxg8+ Kf6 22. Qf8+ Ke6 23. Qxa8 a6 24. Qxb7 e2 25. Bxe2 Ke5 26. Nd5 Bb4+ 27.
+Nxb4 Kf6 28. Nd5+ Kg6 29. Qb8 a5 30. Qxc7 a4 31. b4 a3 32. Qa7 Kf5 33. Qf7+ Ke5
+34. Qf4+ Ke6 35. Nb6 Ke7 36. Qe5+ Kf7 37. Qe8+ Kg7 38. Kd1 h5 39. Qe7+ Kg8 40.
+Qe8+ Kg7 41. Qe7+ Kg8 42. b5 h4 43. Qe8+ Kg7 44. Qd7+ Kf8 45. Qd8+ Kf7 46. Nc8
+h3 47. gxh3 Kg7 48. h4 Kf7 49. Qd7+ Kg6 50. Qd6+ Kf7 51. Qd7+ Kf8 52. Qd8+ Kf7
+1/2-1/2

@@ -1,0 +1,14 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r6_L2_02_llama-4-maverick_vs_claude-haiku-5-5"]
+[White "Llama 4 Maverick"]
+[Black "Claude Haiku 5.5"]
+[Result "0-1"]
+[WhiteElo "1480"]
+[BlackElo "1462"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nc3 Nc6 3. Nf3 Nf6 4. d4 exd4 5. Bc4 Bc5 6. O-O O-O 7. b3 dxc3 8.
+Qd2 cxd2 9. Bxd2 Nxe4 10. Rae1 Nxd2 11. Re4 Nxe4 12. Be6 fxe6 13. Ne5 Nxf2 14.
+Nxc6 dxc6 15. Rxf2 Rxf2 16. h3 Qd1+ 17. Kh2 Qf1 18. h4 Qxg2# 0-1

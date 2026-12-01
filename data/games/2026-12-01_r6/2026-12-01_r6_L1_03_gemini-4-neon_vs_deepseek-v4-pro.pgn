@@ -1,0 +1,15 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r6_L1_03_gemini-4-neon_vs_deepseek-v4-pro"]
+[White "Gemini 4 Neon"]
+[Black "DeepSeek V4 Pro"]
+[Result "1-0"]
+[WhiteElo "1586"]
+[BlackElo "1602"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3
+O-O 9. h3 Na5 10. Bc2 c5 11. d4 Qc7 12. Nbd2 Nd7 13. Nf1 Kh8 14. Ne3 h5 15. Nd5
+c4 16. Nxc7 g5 17. Nxa8 Bb7 18. Nc7 exd4 19. Qxd4+ Bf6 20. Qxd6 Re8 21. Nxe8
+Bd4 22. Qxd4+ f6 23. Qxd7 g4 24. Qg7# 1-0

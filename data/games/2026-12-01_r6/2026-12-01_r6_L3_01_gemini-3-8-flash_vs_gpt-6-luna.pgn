@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r6_L3_01_gemini-3-8-flash_vs_gpt-6-luna"]
+[White "Gemini 3.8 Flash"]
+[Black "GPT-6 Luna"]
+[Result "1-0"]
+[WhiteElo "1405"]
+[BlackElo "1369"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. c3
+d6 9. h3 Na5 10. Bc2 c5 11. d4 exd4 12. cxd4 cxd4 13. Nxd4 Nc4 14. Nc6 Qd7 15.
+Nxe7+ Qxe7 16. Nc3 Nxb2 17. Bxb2 Nxe4 18. Bxe4 d5 19. Bxh7+ Kxh7 20. Rxe7 Bxh3
+21. Qh5+ Kg8 22. Qxh3 Rfe8 23. Rae1 Rxe7 24. Rxe7 d4 25. Ne4 f5 26. Qb3+ Kf8
+27. Qf7# 1-0
