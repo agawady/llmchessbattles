@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app-version="__APP_VERSION__">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Admin Live Control Room — LLM Chess Battles</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -329,7 +332,26 @@
   </div>
 
   <script src="pieces.js"></script>
-  <script src="data/live_status.js"></script>
+  <script>
+    if (location.protocol === "file:") {
+      const s = document.createElement("script"); s.src = "data/live_status.js"; document.head.appendChild(s);
+    }
+    if (location.search.startsWith("?v=") && history.replaceState) {
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
+    async function checkForNewDeploy() {
+      const localVer = document.documentElement.dataset.appVersion;
+      if (location.protocol === "file:" || !localVer || localVer === "__APP_" + "VERSION__") return;
+      try {
+        const r = await fetch(`version.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!r.ok) return;
+        const { version } = await r.json();
+        if (version && version !== localVer) {
+          location.replace(`${location.pathname}?v=${encodeURIComponent(version)}${location.hash}`);
+        }
+      } catch {}
+    }
+  </script>
   <script>
     const REPO = "agawady/llmchessbattles";
     const API_LIVE_URL = `https://api.github.com/repos/${REPO}/contents/live_status.json?ref=live-state`;
@@ -607,6 +629,13 @@
 
     pollOnce();
     resetPolling();
+    checkForNewDeploy();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) { checkForNewDeploy(); pollOnce(); }
+    });
+    setInterval(() => {
+      if (!document.hidden) checkForNewDeploy();
+    }, 60000);
   </script>
 </body>
 </html>

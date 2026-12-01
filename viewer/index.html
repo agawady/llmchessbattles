@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app-version="__APP_VERSION__">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>LLM Chess Battles — Daily AI Chess Results &amp; Elo Rankings</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1110,7 +1113,26 @@
   </div>
 
   <script src="pieces.js"></script>
-  <script src="data/site_data.js"></script>
+  <script>
+    if (location.protocol === "file:") {
+      const s = document.createElement("script"); s.src = "data/site_data.js"; document.head.appendChild(s);
+    }
+    if (location.search.startsWith("?v=") && history.replaceState) {
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
+    async function checkForNewDeploy() {
+      const localVer = document.documentElement.dataset.appVersion;
+      if (location.protocol === "file:" || !localVer || localVer === "__APP_" + "VERSION__") return;
+      try {
+        const r = await fetch(`version.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!r.ok) return;
+        const { version } = await r.json();
+        if (version && version !== localVer) {
+          location.replace(`${location.pathname}?v=${encodeURIComponent(version)}${location.hash}`);
+        }
+      } catch {}
+    }
+  </script>
   <script>
     const START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
     const INITIAL_COUNTS = { P: 8, N: 2, B: 2, R: 2, Q: 1, p: 8, n: 2, b: 2, r: 2, q: 1 };
@@ -1923,8 +1945,11 @@
       });
     }
 
-    async function boot() {
-      DATA = await loadData();
+    function applyDataAndRender(freshData, isInitial) {
+      DATA = freshData;
+      MODEL_META = {};
+      GLOBAL_RANK = {};
+      TODAY_GAME_BY_MODEL = {};
 
       const elos = DATA.global_leaderboard.map(m => m.elo);
       ELO_BOUNDS = { min: Math.min(...elos), max: Math.max(...elos) };
@@ -1937,24 +1962,26 @@
       ind.innerHTML = `<span class="live-dot"></span>${isLive ? "Live" : "Demo"}`;
       document.getElementById("seasonMeta").textContent = `Season ${DATA.season} · Day ${DATA.matchday} (${DATA.last_updated || ""})`;
 
-      const filters = document.getElementById("homeLeagueFilters");
-      const chips = [{ id: "all", label: "All Matches" }].concat(
-        DATA.leagues.map(l => ({ id: String(l.id), label: l.name.replace(" League", "") }))
-      );
-      chips.forEach(c => {
-        const b = document.createElement("button");
-        b.className = "pill-tab" + (c.id === "all" ? " active" : "");
-        b.textContent = c.label;
-        b.onclick = () => {
-          homeLeagueFilter = c.id;
-          document.querySelectorAll("#homeLeagueFilters .pill-tab").forEach(x => x.classList.remove("active"));
-          b.classList.add("active");
-          renderHomeResults();
-        };
-        filters.appendChild(b);
-      });
+      if (isInitial) {
+        const filters = document.getElementById("homeLeagueFilters");
+        const chips = [{ id: "all", label: "All Matches" }].concat(
+          DATA.leagues.map(l => ({ id: String(l.id), label: l.name.replace(" League", "") }))
+        );
+        chips.forEach(c => {
+          const b = document.createElement("button");
+          b.className = "pill-tab" + (c.id === "all" ? " active" : "");
+          b.textContent = c.label;
+          b.onclick = () => {
+            homeLeagueFilter = c.id;
+            document.querySelectorAll("#homeLeagueFilters .pill-tab").forEach(x => x.classList.remove("active"));
+            b.classList.add("active");
+            renderHomeResults();
+          };
+          filters.appendChild(b);
+        });
+        initControls();
+      }
 
-      initControls();
       renderSpotlight();
       renderHomeResults();
       renderHomeRankings();
@@ -1962,7 +1989,30 @@
       renderLeaguesTab();
 
       const spot = pickSpotlightGame();
-      if (spot) selectGame(spot, true);
+      if (spot && (isInitial || !currentGame)) selectGame(spot, true);
+    }
+
+    async function refreshIfNewRound() {
+      if (location.protocol === "file:") return;
+      try {
+        const fresh = await loadData();
+        if (fresh && DATA && (fresh.matchday !== DATA.matchday || fresh.last_updated !== DATA.last_updated)) {
+          currentGame = null;
+          applyDataAndRender(fresh, false);
+        }
+      } catch {}
+    }
+
+    async function boot() {
+      const initialData = await loadData();
+      applyDataAndRender(initialData, true);
+      checkForNewDeploy();
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) { checkForNewDeploy(); refreshIfNewRound(); }
+      });
+      setInterval(() => {
+        if (!document.hidden) { checkForNewDeploy(); refreshIfNewRound(); }
+      }, 60000);
     }
 
     boot().catch(err => {

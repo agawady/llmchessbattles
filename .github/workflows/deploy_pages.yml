@@ -28,6 +28,11 @@ jobs:
           ref: main
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Stamp deploy version for automatic client refresh
+        run: |
+          VER="${GITHUB_SHA::8}-${GITHUB_RUN_NUMBER}"
+          sed -i "s/__APP_VERSION__/${VER}/g" viewer/index.html viewer/admin.html
+          printf '{"version":"%s"}\n' "${VER}" > viewer/version.json
       - name: Upload viewer artifact
         uses: actions/upload-pages-artifact@v3
         with:
