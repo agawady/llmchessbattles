@@ -36,9 +36,10 @@ jobs:
           python-version: "3.12"
 
       - name: Install free Stockfish engine
+        timeout-minutes: 3
         run: |
-          sudo apt-get update
-          sudo apt-get install -y stockfish
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 -o Acquire::Retries=2 update
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends stockfish
 
       - name: Install Python dependencies
         run: pip install -r requirements.txt
