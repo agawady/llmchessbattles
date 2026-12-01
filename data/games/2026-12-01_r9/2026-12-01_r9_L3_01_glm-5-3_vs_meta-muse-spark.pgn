@@ -1,0 +1,15 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r9_L3_01_glm-5-3_vs_meta-muse-spark"]
+[White "GLM 5.3"]
+[Black "Meta Muse Spark"]
+[Result "1-0"]
+[WhiteElo "1435"]
+[BlackElo "1396"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. c3
+d5 9. exd5 Nxd5 10. Nxe5 Nxe5 11. Bxd5 c6 12. Bb3 Qd5 13. Bc2 Nf3+ 14. gxf3
+Qxf3 15. Qxf3 Kh8 16. d4 c5 17. Bb3 c4 18. Bxc4 a5 19. Qxa8 bxc4 20. Qc6 Be6
+21. Qb5 a4 22. Qb7 Kg8 23. Qa7 Ra8 24. Qxa8+ Bf8 25. Qe8 Kh8 26. Qxf8# 1-0

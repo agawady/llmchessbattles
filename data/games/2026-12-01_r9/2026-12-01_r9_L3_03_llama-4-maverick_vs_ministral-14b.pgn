@@ -1,0 +1,22 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r9_L3_03_llama-4-maverick_vs_ministral-14b"]
+[White "Llama 4 Maverick"]
+[Black "Ministral 14B"]
+[Result "1/2-1/2"]
+[WhiteElo "1382"]
+[BlackElo "1363"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Nc3 Nf6 3. Nf3 d5 4. d4 exd4 5. Nxd4 Nc6 6. Nxc6 b5 7. g3 a5 8. Bg2
+b4 9. Qd4 Nd7 10. O-O Nf6 11. Ne2 Bc5 12. b3 Ba6 13. Be3 Qd7 14. Rfd1 Qd6 15.
+Bg5 Qd7 16. Rd2 Qxc6 17. Rad1 Rd8 18. f4 Rc8 19. f5 Bxd4+ 20. Kh1 Kd7 21. g4 h6
+22. Rd3 Ke8 23. Bh4 Bc5 24. g5 Bd4 25. Ng3 dxe4 26. Nxe4 Bc5 27. gxh6 Qd5 28.
+hxg7 Qd4 29. Rg3 Qd2 30. Rg4 Qxd1+ 31. Be1 Qd4 32. Bd2 Qd6 33. Rg5 Qd5 34.
+g8=Q+ Rxg8 35. Rg7 Qd4 36. Rg4 Rxg4 37. Bc1 Qd8 38. Nxf6+ Kf8 39. Nd7+ Kg8 40.
+Be3 Qe7 41. f6 Rf8 42. fxe7 Re4 43. Bd4 Re8 44. Nf8 Re5 45. Bxe5 Rxe7 46. Bd4
+Bb5 47. Be5 c6 48. Bd4 Re5 49. Bxe5 Bxf8 50. Bd6 Be7 51. Be5 Bf6 52. Bd6 Be5
+53. Bxe5 Ba6 54. Bd6 Bb5 55. Bf3 Ba4 56. Bg4 f6 57. Kg2 c5 58. h3 Bb5 59. Kf3
+Bd3 60. Ke3 Bxc2 61. Bc7 c4 62. Kd2 Bf5 63. bxc4 Be4 64. Bd8 Bf5 65. Ke3 Be4
+66. Kd2 Bf5 67. Ke3 Be4 1/2-1/2

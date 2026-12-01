@@ -1,0 +1,18 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r9_L2_03_deepseek-v4-1-flash_vs_deepseek-v4-pro"]
+[White "DeepSeek V4.1 Flash"]
+[Black "DeepSeek V4 Pro"]
+[Result "1/2-1/2"]
+[WhiteElo "1479"]
+[BlackElo "1494"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 5. O-O Bg4 6. d3 Bd6 7. h3 Bh5 8.
+Nc3 f6 9. g4 b5 10. a3 b4 11. Ne2 bxa3 12. bxa3 Rb8 13. g5 fxg5 14. Nxg5 Bg6
+15. Nf4 h6 16. Nxg6 hxg5 17. Nxh8 Rb1 18. Rxb1 g6 19. Qh5 g4 20. Qh7 gxh3 21.
+Qh5 Qg5+ 22. Qxg5 Nf6 23. Nf7 Kxf7 24. Rb8 Ke7 25. Rb7 h2+ 26. Kxh2 Kd7 27. Rb8
+Be7 28. Rb7 Nxe4 29. dxe4 Ke8 30. Rb8+ Kd7 31. Rb7 c5 32. Qxe5 c4 33. Qe6+ Kxe6
+34. Re1 c6 35. Re3 a5 36. Re1 c5 37. Re3 Kd6 38. Re1 g5 39. Re3 g4 40. Re1 Kc6
+41. Re3 Kxb7 42. Re2 Kb6 43. Re3 Kb7 44. Re2 Kc6 45. Re3 1/2-1/2

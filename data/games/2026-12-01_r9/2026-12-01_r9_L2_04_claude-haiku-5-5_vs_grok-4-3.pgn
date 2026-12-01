@@ -1,0 +1,15 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r9_L2_04_claude-haiku-5-5_vs_grok-4-3"]
+[White "Claude Haiku 5.5"]
+[Black "xAI Grok 4.3"]
+[Result "1-0"]
+[WhiteElo "1438"]
+[BlackElo "1404"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 Bxc3+
+8. bxc3 O-O 9. e5 Nd5 10. Bxd5 d6 11. Bxc6 bxc6 12. Bg5 Qe8 13. Bf4 c5 14. dxc5
+dxe5 15. Nxe5 Qxe5+ 16. Bxe5 Re8 17. f4 Rxe5+ 18. fxe5 Bf5 19. Qd5 Bc2 20. Qd2
+Bd3 21. Qxd3 Rd8 22. Qxd8# 1-0

@@ -1,0 +1,24 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r9_L3_04_mistral-large-4_vs_gpt-6-luna"]
+[White "Mistral Large"]
+[Black "GPT-6 Luna"]
+[Result "0-1"]
+[WhiteElo "1341"]
+[BlackElo "1324"]
+[Termination "adjudicated_stockfish"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. c3 dxc3 5. e5 d6 6. exd6 cxd6 7. bxc3 Nf6 8.
+Qxd6 Qxd6 9. Ne5 Nxe5 10. Bg5 h6 11. Bxf6 Nf3+ 12. gxf3 Qxf6 13. Rg1 Qxf3 14.
+a3 Qxf2+ 15. Kxf2 Bc5+ 16. Ke2 Bxg1 17. Kd3 Bf5+ 18. Kc4 Bxh2 19. a4 Bxb1 20.
+a5 Ba2+ 21. Kd3 Bc4+ 22. Kxc4 O-O 23. a6 Rfc8+ 24. Kd5 Rc5+ 25. Ke4 Rc4+ 26.
+Kf5 Rc5+ 27. Kg4 Rc4+ 28. Kh5 Rc5+ 29. Kg4 Rg5+ 30. Kh3 Rg3+ 31. Kh4 Rg1 32.
+Ra3 Bg3+ 33. Kg4 Bf2+ 34. Kf3 Rxf1 35. c4 Bc5+ 36. Kg4 Rg1+ 37. Kf4 Rf1+ 38.
+Kg3 Bxa3 39. axb7 Rb8 40. Kh4 Rxb7 41. c5 Rf4+ 42. Kh5 Rf5+ 43. Kg4 Rb4+ 44.
+Kxf5 Rb5 45. Ke5 Rxc5+ 46. Kd6 Rc6+ 47. Kd7 Rb6 48. Kd8 Rb8+ 49. Kc7 Rb2 50.
+Kc8 Rb7 51. Kxb7 f5 52. Kc8 Bb4 53. Kb7 f4 54. Kc6 f3 55. Kb7 f2 56. Kc6 f1=Q
+57. Kb7 Qf7+ 58. Kc6 Qf6+ 59. Kb5 Qf5+ 60. Kc4 Qc5+ 61. Kd3 Qc4+ 62. Kxc4 Bc3
+63. Kxc3 a5 64. Kc2 a4 65. Kb1 a3 66. Ka1 a2 67. Kb2 a1=Q+ 68. Kxa1 g5 69. Kb1
+h5 70. Kc2 g4 71. Kb3 g3 72. Kb4 g2 73. Kb5 g1=Q 74. Ka5 Qg5+ 75. Ka6 Qg6+ 76.
+Kb7 Qb6+ 77. Kxb6 h4 78. Ka7 h3 79. Kb7 h2 80. Ka6 h1=Q 0-1

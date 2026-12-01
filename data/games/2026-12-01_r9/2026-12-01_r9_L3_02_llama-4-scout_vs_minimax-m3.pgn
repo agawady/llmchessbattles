@@ -1,0 +1,19 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r9_L3_02_llama-4-scout_vs_minimax-m3"]
+[White "Llama 4 Scout"]
+[Black "MiniMax M3"]
+[Result "1/2-1/2"]
+[WhiteElo "1399"]
+[BlackElo "1396"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Nc3 a6 3. d4 a5 4. Bd3 exd4 5. Bg5 dxc3 6. f3 cxb2 7. Rb1 Nc6 8.
+Qe2 h6 9. h3 hxg5 10. Qe3 g4 11. fxg4 b5 12. a4 Rxh3 13. axb5 Bc5 14. Qf4 Be7
+15. e5 Rh8 16. Kf2 Rxh1 17. g3 Bf6 18. Ke3 Rh3 19. Ke4 Rxg3 20. Qf3 Rxg4+ 21.
+Kf5 Rg3 22. e6 Rxg1 23. Qd1 Be5 24. Qe2 Rg3 25. Qe4 f6 26. Qxe5 fxe5 27. Re1
+Rg2 28. Re3 Rg4 29. Re2 e4 30. Rxe4 Rg3 31. Re5 Rg5+ 32. Ke4 Qe7 33. Ke3 Qxe6
+34. Ke4 Qxe5+ 35. Kf3 Qd5+ 36. Kf4 Rh5 37. c4 Qd4+ 38. Be4 Qd3 39. Bd5 Rh6 40.
+c5 Rh4+ 41. Kg5 Qxd5+ 42. Kxh4 Qd3 43. Kg4 Qe3 44. bxc6 Qe4+ 45. Kg3 Qe2 46.
+Kh4 Qe4+ 47. Kg3 Qe3+ 48. Kh4 Qe4+ 1/2-1/2

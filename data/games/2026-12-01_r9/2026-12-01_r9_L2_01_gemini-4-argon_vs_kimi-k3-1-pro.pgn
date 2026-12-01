@@ -1,0 +1,14 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r9_L2_01_gemini-4-argon_vs_kimi-k3-1-pro"]
+[White "Gemini 4 Argon"]
+[Black "Kimi K3.1 Pro"]
+[Result "1-0"]
+[WhiteElo "1760"]
+[BlackElo "1598"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3
+O-O 9. h3 Na5 10. Bc2 c5 11. d4 cxd4 12. cxd4 exd4 13. Nxd4 Bb7 14. Nf5 d5 15.
+e5 Nd7 16. Qg4 Nxe5 17. Qxg7# 1-0

@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r9_L1_01_gemini-4-carbon_vs_gemini-4-hydrogen"]
+[White "Gemini 4 Carbon"]
+[Black "Gemini 4 Hydrogen"]
+[Result "1-0"]
+[WhiteElo "1783"]
+[BlackElo "1774"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3
+Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. g5 b4 13. Ne2 Ne8 14. f4 a5 15. f5
+a4 16. fxe6 axb3 17. exf7+ Rxf7 18. Kb1 bxa2+ 19. Ka1 Qa5 20. Bh3 Nc5 21. Bxc5
+Qxc5 22. Be6 Nc7 23. Bxf7+ Kxf7 24. Rhf1+ Kg8 25. Ng3 Nb5 26. Nf5 Ra7 27. Qd5+
+Qxd5 28. Rxd5 Nc7 29. Nxe7+ Kh8 30. Rf8# 1-0

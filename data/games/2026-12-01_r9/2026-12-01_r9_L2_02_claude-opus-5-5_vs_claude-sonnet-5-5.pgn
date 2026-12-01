@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r9_L2_02_claude-opus-5-5_vs_claude-sonnet-5-5"]
+[White "Claude Opus 5.5"]
+[Black "Claude Sonnet 5.5"]
+[Result "1-0"]
+[WhiteElo "1590"]
+[BlackElo "1519"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3
+Qc7 9. Qd2 b5 10. g4 b4 11. Nd5 Nxd5 12. exd5 Bd7 13. Qxb4 a5 14. Qd2 a4 15.
+Nc1 Be7 16. Nd3 O-O 17. h4 a3 18. b3 Qa5 19. Qxa5 Nc6 20. Qc7 Be8 21. dxc6 Bd8
+22. Qxd6 Be7 23. Qxe5 Bf6 24. Qc7 Rc8 25. Qxc8 Bxc6 26. Qxc6 Rd8 27. Rd1 h6 28.
+Be2 Rd6 29. Qxd6 Bg5 30. hxg5 hxg5 31. Qd8# 1-0
