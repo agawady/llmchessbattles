@@ -1,0 +1,20 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r11_L1_04_gemini-3-8-flash_vs_claude-opus-5-5"]
+[White "Gemini 3.8 Flash"]
+[Black "Claude Opus 5.5"]
+[Result "1-0"]
+[WhiteElo "1536"]
+[BlackElo "1629"]
+[Termination "checkmate"]
+[Opening "D06 Queen's Gambit Declined"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 Be7 6. e3 O-O 7. Bd3 Nbd7 8.
+Qc2 c6 9. Nf3 Re8 10. O-O Nf8 11. h3 Ne6 12. Bxf6 Bxf6 13. Bxh7+ Kh8 14. Bd3 g6
+15. b4 Kg7 16. Rab1 Nc7 17. b5 cxb5 18. Nxb5 Nxb5 19. Rxb5 a6 20. Rb3 Qd6 21.
+Rc1 Re7 22. Qc5 Qxc5 23. Rxc5 Be6 24. g4 Rc8 25. g5 Rxc5 26. gxf6+ Kxf6 27.
+dxc5 Rc7 28. Rb6 Rxc5 29. Rxb7 Ra5 30. Bb1 Bxh3 31. Nd4 Rc5 32. Kh2 Bc8 33.
+Rb6+ Kg7 34. Kg3 Bd7 35. Rxa6 Rc1 36. Bd3 Rc3 37. Be2 Rc1 38. Ra7 Bc8 39. Bf3
+Be6 40. Nxe6+ Kf6 41. Nd4 Rc4 42. Bxd5 Rc5 43. Rxf7+ Ke5 44. Bb3 Rc3 45. Re7+
+Kf6 46. Re6+ Kf7 47. Rc6+ Kg7 48. Rxc3 Kf6 49. Rc6+ Ke5 50. Re6# 1-0

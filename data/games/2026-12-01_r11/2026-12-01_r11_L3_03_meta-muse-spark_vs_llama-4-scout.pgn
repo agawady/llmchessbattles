@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r11_L3_03_meta-muse-spark_vs_llama-4-scout"]
+[White "Meta Muse Spark"]
+[Black "Llama 4 Scout"]
+[Result "1-0"]
+[WhiteElo "1322"]
+[BlackElo "1363"]
+[Termination "checkmate"]
+[Opening "A09 Reti Opening"]
+
+1. Nf3 d5 2. c4 e6 3. d4 c6 4. Nc3 c5 5. cxd5 exd5 6. Nxd5 Qe7 7. Nf4 Nc6 8. d5
+Na5 9. b4 Qe6 10. dxe6 fxe6 11. Nxe6 Ke7 12. Qd6+ Kf7 13. Qxf8+ Kg6 14. Qf5+
+Kxf5 15. Ned4+ Kg4 16. h3+ Kh5 17. g4+ Kg6 18. bxc5 Nh6 19. Bxh6 Kxh6 20. g5+
+Kg6 21. Nh4+ Kf7 22. g6+ Ke7 23. Ndf5+ Kf6 24. Nh6 Ke7 25. gxh7 Kf6 26. Ng8+
+Rxg8 27. hxg8=Q Nc4 28. Qxg7+ Ke6 29. Qg6+ Kd5 30. Qd6+ Nxd6 31. O-O-O+ Ke6 32.
+Rxd6+ Ke7 33. Ng6+ Ke8 34. Re6+ Kd7 35. Re7+ Kd8 36. Re8+ Kd7 37. c6+ Kd6 38.
+Re6+ Kd5 39. Re5+ Kd4 40. Re4+ Kc3 41. Re3+ Kc4 42. Ne5+ Kd4 43. Nf3+ Kc4 44.
+Re4+ Kd5 45. Re5+ Kc4 46. Re4+ Kd5 47. Rd4+ Ke6 48. Rd6+ Kf7 49. Rd7+ Ke6 50.
+Rd6+ Kf7 51. c7 Be6 52. c8=Q Kg6 53. Qg8+ Kf6 54. Rxe6+ Kf5 55. Qg4# 1-0

@@ -1,0 +1,24 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r11_L2_04_minimax-m3_vs_claude-haiku-5-5"]
+[White "MiniMax M3"]
+[Black "Claude Haiku 5.5"]
+[Result "0-1"]
+[WhiteElo "1390"]
+[BlackElo "1455"]
+[Termination "adjudicated_stockfish"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 O-O 5. Nf3 d6 6. h3 c6 7. Be2 e5 8. O-O Nh5
+9. dxe5 dxe5 10. Nxe5 Nf4 11. Nxf7 Rxf7 12. Bxf4 Rxf4 13. Qc2 Qd4 14. Rfd1 Qe5
+15. Rd5 cxd5 16. Nxd5 Qxe4 17. Ne7+ Qxe7 18. Qxg6 Qxe2 19. Qxh7+ Kxh7 20. Kh1
+Rxf2 21. Kg1 Qxc4 22. Kxf2 Qc2+ 23. Kf1 Qxb2 24. Kg1 Qxa1+ 25. Kf2 Qd4+ 26. Kf1
+Qd1+ 27. Kf2 Qd2+ 28. Kf1 Qe2+ 29. Kxe2 Nd7 30. Kf2 Nf6 31. Ke1 Bxh3 32. Kf1
+Bxg2+ 33. Kxg2 Kg8 34. a3 Rd8 35. a4 Rd2+ 36. Kf1 Rd1+ 37. Kf2 Rd2+ 38. Kf3
+Rd3+ 39. Kf2 Rd2+ 40. Kf1 Ne4 41. Ke1 Bc3 42. Kf1 Rf2+ 43. Kg1 Ng3 44. Kxf2
+Ne4+ 45. Kg1 Ng3 46. Kf2 Bd4+ 47. Kf3 Nf5 48. Kf4 Nd6 49. Kg4 Ne4 50. Kf4 Nf6
+51. a5 Nd5+ 52. Kf5 Ne7+ 53. Ke4 Bc5 54. a6 b6 55. Kd3 Nc6 56. Kc4 Bd6 57. Kd3
+Nb4+ 58. Kc4 Nxa6 59. Kd3 Kf7 60. Ke4 Ke6 61. Kd4 Bc5+ 62. Kc4 Bd6 63. Kd4 Nc5
+64. Kc4 Ne4 65. Kb5 Nc3+ 66. Kc4 Ne4 67. Kd4 Bc5+ 68. Kxe4 Kd6 69. Kf4 Kd5 70.
+Kf5 Kc4 71. Kf6 Bd6 72. Kf7 Kd5 73. Ke8 Ke6 74. Kd8 Bc7+ 75. Kxc7 b5 76. Kb7
+Kd6 77. Ka8 Kc5 78. Kxa7 Kd4 79. Ka8 Kc4 80. Ka7 b4 0-1

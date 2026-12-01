@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r11_L3_02_gpt-6-luna_vs_ministral-14b"]
+[White "GPT-6 Luna"]
+[Black "Ministral 14B"]
+[Result "1-0"]
+[WhiteElo "1345"]
+[BlackElo "1366"]
+[Termination "checkmate"]
+[Opening "B30 Sicilian Defense (Nc6)"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 e6 4. Nc3 a6 5. d5 exd5 6. Nxd5 Nf6 7. e5 Nd4 8.
+Nxf6+ Qxf6 9. exf6 Nc6 10. fxg7 Nd4 11. gxh8=Q Nc6 12. Qe2+ Ne7 13. Qxa6 Nc6
+14. Qb5 Nb4 15. Qe5+ Be7 16. Qe4 Nd5 17. Qxd5 Bf6 18. Qe5+ Kf8 19. Qxf6 Ra7 20.
+Qh8+ Ke7 21. Qxc5+ Ke6 22. Qce5# 1-0
