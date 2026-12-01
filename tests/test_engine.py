@@ -14,7 +14,7 @@ if str(ROOT) not in sys.path:
 
 import chess
 
-from engine.analyzer import adjudicate_move_limit_game
+from engine.analyzer import _score_to_cp, adjudicate_move_limit_game
 from engine.arbiter import parse_move, play_match
 from engine.connectors.base import BaseLLMConnector
 from engine.connectors.mock import MockChessConnector
@@ -713,6 +713,68 @@ class TestLLMChessBattles(unittest.TestCase):
         self.assertTrue(all(m.comment.startswith("book:") for m in game.moves[:4]))
         self.assertTrue(all(not m.comment.startswith("book:") for m in game.moves[4:]))
         self.assertIn('[Opening "D06 Queen\'s Gambit Declined"]', game.pgn)
+
+    def test_l1_medium_reasoning_temp_zero_and_non_reasoning_scratchpad(self) -> None:
+        from unittest.mock import patch
+
+        conn = OpenRouterConnector(api_key="test-key", timeout_seconds=5)
+        models_by_id = {
+            m["id"]: ModelConfig(**{k: v for k, v in m.items() if k in ModelConfig.__dataclass_fields__})
+            for m in json.loads((ROOT / "config" / "models.json").read_text(encoding="utf-8"))["models"]
+        }
+        seen: list[dict] = []
+
+        def fake_urlopen(req, timeout_seconds):
+            body = json.loads(req.data.decode("utf-8"))
+            seen.append({"body": body, "timeout": timeout_seconds})
+            return {
+                "choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": '{"check":"safe","move":"Nf3"}'}}],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 15},
+            }
+
+        with patch.object(conn, "_urlopen_json_with_hard_timeout", side_effect=fake_urlopen):
+            # 1. L1 medium for standard frontier model -> effort:medium, max_tokens:4096, temp=0.0, timeout>=75
+            conn.request_move(models_by_id["gemini-4-carbon"], chess.STARTING_FEN, "white", [], reasoning_effort="medium")
+            b1 = seen[-1]["body"]
+            self.assertEqual(b1["reasoning"], {"effort": "medium", "exclude": True})
+            self.assertEqual(b1["max_tokens"], 4096)
+            self.assertEqual(b1["temperature"], 0.0)
+            self.assertGreaterEqual(seen[-1]["timeout"], 75.0)
+            self.assertIn("Think carefully", b1["messages"][0]["content"])
+            self.assertNotIn("Zero analysis", b1["messages"][0]["content"])
+
+            # 2. L1 medium for budget-capped models uses l1_reasoning override
+            conn.request_move(models_by_id["gemini-4-neon"], chess.STARTING_FEN, "white", [], reasoning_effort="medium")
+            self.assertEqual(seen[-1]["body"]["reasoning"], {"effort": "low", "exclude": True})
+            conn.request_move(models_by_id["claude-fable-5-2"], chess.STARTING_FEN, "white", [], reasoning_effort="medium")
+            self.assertEqual(seen[-1]["body"]["reasoning"], {"max_tokens": 768, "exclude": True})
+
+            # 3. Non-reasoning model gets 15-word JSON tactical scratchpad prompt
+            r_nr = conn.request_move(models_by_id["mistral-large-4"], chess.STARTING_FEN, "white", [], reasoning_effort="low")
+            self.assertEqual(r_nr.move_str, "Nf3")
+            self.assertIn('"check"', seen[-1]["body"]["messages"][0]["content"])
+            self.assertNotIn("reasoning", seen[-1]["body"])
+
+            # 4. Retry or twofold repetition bumps temperature to 0.3
+            conn.request_move(models_by_id["gemini-4-carbon"], chess.STARTING_FEN, "white", [], retry_error="Illegal move", reasoning_effort="low")
+            self.assertEqual(seen[-1]["body"]["temperature"], 0.3)
+            b_rep = chess.Board()
+            rep_hist = ["Nf3", "Nf6", "Ng1", "Ng8"]
+            for san in rep_hist:
+                b_rep.push_san(san)
+            conn.request_move(models_by_id["gemini-4-carbon"], b_rep.fen(), "white", rep_hist, reasoning_effort="low")
+            self.assertEqual(seen[-1]["body"]["temperature"], 0.3)
+
+    def test_stockfish_score_to_cp_handles_mate_zero_sign_correctly(self) -> None:
+        import chess.engine
+
+        # White delivered checkmate (Black to move, mated = Mate(-0) for Black -> Mate(+0) for White)
+        white_wins = chess.engine.PovScore(chess.engine.Mate(-0), chess.BLACK)
+        self.assertEqual(_score_to_cp(white_wins), 10000)
+
+        # Black delivered checkmate (White to move, mated = Mate(-0) for White)
+        black_wins = chess.engine.PovScore(chess.engine.Mate(-0), chess.WHITE)
+        self.assertEqual(_score_to_cp(black_wins), -10000)
 
 
 if __name__ == "__main__":

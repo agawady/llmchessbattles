@@ -414,6 +414,7 @@ class TournamentManager:
                     on_move=broadcaster.update_move,
                     opening_moves_uci=item.get("opening_moves_uci"),
                     opening_name=item.get("opening_name"),
+                    reasoning_effort=league.reasoning_effort,
                 )
             except BudgetExceededError:
                 print(

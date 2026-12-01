@@ -56,8 +56,12 @@ def analyze_game_with_stockfish(
         for mv_rec in game.moves:
             mv = chess.Move.from_uci(mv_rec.uci)
             board.push(mv)
-            info = engine.analyse(board, limit)
-            curr_cp = _score_to_cp(info["score"])
+            if board.is_checkmate():
+                # Side that just moved delivered checkmate: +10000 for White, -10000 for Black
+                curr_cp = 10000 if mv_rec.side == "white" else -10000
+            else:
+                info = engine.analyse(board, limit)
+                curr_cp = _score_to_cp(info["score"])
             mv_rec.eval_cp = curr_cp
 
             # Exclude curated opening-book plies from LLM ACPL averages while still annotating eval_cp
@@ -137,6 +141,10 @@ def adjudicate_move_limit_game(
     if new_result != game.result or new_termination != game.termination:
         from engine.arbiter import build_pgn
 
+        opening_name = None
+        if game.moves and (game.moves[0].comment or "").startswith("book:"):
+            opening_name = game.moves[0].comment[len("book:"):]
+
         game.result = new_result
         game.termination = new_termination
         game.pgn = build_pgn(
@@ -151,6 +159,7 @@ def adjudicate_move_limit_game(
             result=game.result,
             termination=game.termination,
             moves_uci=[m.uci for m in game.moves],
+            opening_name=opening_name,
         )
 
     return game
@@ -160,8 +169,8 @@ def _score_to_cp(score: chess.engine.PovScore) -> int:
     """Convert a python-chess PovScore to clamped White-perspective centipawns."""
     white_score = score.white()
     if white_score.is_mate():
-        mate = white_score.mate()
-        return 10000 if (mate is not None and mate > 0) else -10000
+        # In python-chess, Mate(+0) > Cp(0) is True (White delivered mate) and Mate(-0) > Cp(0) is False
+        return 10000 if white_score > chess.engine.Cp(0) else -10000
     cp = white_score.score()
     if cp is None:
         return 0

@@ -53,6 +53,7 @@ class LeagueConfig:
     badge: str
     promote_count: int = 0
     relegate_count: int = 0
+    reasoning_effort: str = "low"
 
 
 @dataclass

@@ -18,14 +18,23 @@ from engine.connectors.base import BaseLLMConnector
 from engine.models import ModelConfig, MoveResponse
 
 SYSTEM_PROMPT_CONCISE = (
-    "You are a chess engine playing a serious game. "
-    "Output ONLY raw JSON {\"move\":\"<SAN or UCI>\"} (e.g. {\"move\":\"Nf3\"} or {\"move\":\"g1f3\"}). "
-    "Zero analysis, zero commentary, zero markdown, zero extra text."
+    "You are a strong chess player playing a serious tournament game. "
+    "Think carefully about tactics, hanging pieces, checks, and opponent threats before choosing your move, "
+    "then output ONLY raw JSON {\"move\":\"<SAN or UCI>\"} (e.g. {\"move\":\"Nf3\"} or {\"move\":\"g1f3\"}). "
+    "No markdown or extra text outside the JSON."
+)
+
+SYSTEM_PROMPT_SCRATCHPAD = (
+    "You are a strong chess player playing a serious tournament game. "
+    "Output ONLY raw JSON {\"check\":\"<max 15 words checking hanging pieces and opponent threats>\",\"move\":\"<SAN or UCI>\"} "
+    "(e.g. {\"check\":\"e4 is defended, Nf3 develops safely\",\"move\":\"Nf3\"}). "
+    "No markdown or extra text outside the JSON."
 )
 
 SYSTEM_PROMPT_WITH_COMMENT = (
-    "You are a chess engine playing a serious game. "
-    "Output ONLY raw JSON: {\"move\":\"<SAN or UCI>\",\"comment\":\"<max 10 words>\"}. "
+    "You are a strong chess player playing a serious tournament game. "
+    "Think carefully about tactics and opponent threats, then output ONLY raw JSON: "
+    "{\"move\":\"<SAN or UCI>\",\"comment\":\"<max 10 words>\"}. "
     "Use standard SAN (e.g. Nf3, O-O, exd5) or UCI notation (e.g. g1f3, e1g1, e7e8q)."
 )
 
@@ -122,13 +131,15 @@ def _format_numbered_pgn(move_history_san: list[str]) -> str:
 class OpenRouterConnector(BaseLLMConnector):
     """Connects to 200+ LLMs through a single OpenRouter API key with strict cost & reasoning locks."""
 
+    supports_reasoning_effort = True
+
     def __init__(
         self,
         api_key: Optional[str] = None,
         base_url: str = "https://openrouter.ai/api/v1/chat/completions",
         timeout_seconds: int = 60,
         max_output_tokens: int = 2048,
-        temperature: float = 0.2,
+        temperature: float = 0.0,
         site_url: Optional[str] = None,
         site_name: Optional[str] = None,
         overrides_path: Optional[str | Path] = None,
@@ -170,12 +181,26 @@ class OpenRouterConnector(BaseLLMConnector):
         )
 
     def _build_reasoning_cascade(
-        self, override: dict[str, Any]
+        self, override: dict[str, Any], reasoning_effort: str = "low"
     ) -> list[Optional[dict[str, Any]]]:
-        """Build the ordered reasoning cascade for a model, honoring explicit overrides."""
-        if "reasoning" not in override:
+        """Build the ordered reasoning cascade for a model, honoring league tier & explicit overrides."""
+        is_medium = str(reasoning_effort or "low").lower() == "medium"
+
+        if is_medium:
+            if "l1_reasoning" in override:
+                preferred = override["l1_reasoning"]
+            elif "reasoning" in override and (
+                override["reasoning"] is None
+                or (isinstance(override["reasoning"], dict) and override["reasoning"].get("enabled") is False)
+            ):
+                preferred = override["reasoning"]
+            else:
+                preferred = {"effort": "medium", "exclude": True}
+        elif "reasoning" in override:
+            preferred = override["reasoning"]
+        else:
             return list(REASONING_CASCADE)
-        preferred = override["reasoning"]
+
         if preferred is None:
             # Explicit non-reasoning endpoint: never send a reasoning field
             return [None]
@@ -184,6 +209,13 @@ class OpenRouterConnector(BaseLLMConnector):
             if item != preferred:
                 cascade.append(item)
         return cascade
+
+    @staticmethod
+    def _is_non_reasoning_cascade(cascade: list[Optional[dict[str, Any]]]) -> bool:
+        if not cascade:
+            return True
+        first = cascade[0]
+        return first is None or (isinstance(first, dict) and first.get("enabled") is False)
 
     def _build_user_prompt(
         self,
@@ -398,10 +430,8 @@ class OpenRouterConnector(BaseLLMConnector):
         legal_moves_uci: Optional[list[str]] = None,
         retry_error: Optional[str] = None,
         request_comment: bool = False,
+        reasoning_effort: str = "low",
     ) -> MoveResponse:
-        system_prompt = (
-            SYSTEM_PROMPT_WITH_COMMENT if request_comment else SYSTEM_PROMPT_CONCISE
-        )
         user_prompt = self._build_user_prompt(
             fen=fen,
             side_to_move=side_to_move,
@@ -411,10 +441,26 @@ class OpenRouterConnector(BaseLLMConnector):
         )
 
         override = self._resolve_override(model)
-        cascade = self._build_reasoning_cascade(override)
+        cascade = self._build_reasoning_cascade(override, reasoning_effort=reasoning_effort)
+        is_non_reasoning = self._is_non_reasoning_cascade(cascade)
         default_json_mode = bool(override.get("json_mode", True))
-        max_tokens = int(override.get("max_output_tokens", self.max_output_tokens))
-        timeout_sec = float(override.get("timeout_seconds", self.timeout_seconds))
+
+        if request_comment:
+            system_prompt = SYSTEM_PROMPT_WITH_COMMENT
+        elif is_non_reasoning:
+            system_prompt = SYSTEM_PROMPT_SCRATCHPAD
+        else:
+            system_prompt = SYSTEM_PROMPT_CONCISE
+
+        is_medium = str(reasoning_effort or "low").lower() == "medium" and not is_non_reasoning
+        base_max_tokens = int(override.get("max_output_tokens", self.max_output_tokens))
+        max_tokens = max(4096, base_max_tokens) if is_medium else base_max_tokens
+        base_timeout = float(override.get("timeout_seconds", self.timeout_seconds))
+        timeout_sec = max(75.0, base_timeout) if is_medium else base_timeout
+
+        # Greedy temperature=0.0 on normal moves prevents sampling blunders; bump to 0.3 on retries/repetition alerts
+        is_twofold = "Repetition alert:" in user_prompt
+        eff_temperature = max(self.temperature, 0.3) if (retry_error or is_twofold) else self.temperature
 
         base_payload: dict[str, Any] = {
             "model": model.openrouter_id,
@@ -422,13 +468,14 @@ class OpenRouterConnector(BaseLLMConnector):
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
-            "temperature": self.temperature,
+            "temperature": eff_temperature,
             "max_tokens": max_tokens,
         }
 
+        cache_key = f"{model.openrouter_id}::{reasoning_effort}"
         t0 = time.perf_counter()
         raw_json = self._post_chat_with_reasoning_lock(
-            model.openrouter_id,
+            cache_key,
             base_payload,
             reasoning_cascade=cascade,
             default_json_mode=default_json_mode,

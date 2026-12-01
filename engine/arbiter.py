@@ -103,6 +103,7 @@ def play_match(
     on_move: Optional[Callable[..., None]] = None,
     opening_moves_uci: Optional[list[str]] = None,
     opening_name: Optional[str] = None,
+    reasoning_effort: str = "low",
 ) -> GameRecord:
     """Run a full chess game between two LLM models and return a structured GameRecord.
 
@@ -213,7 +214,7 @@ def play_match(
                 rng.shuffle(legal_uci)
 
             try:
-                resp = connector.request_move(
+                req_kwargs: dict = dict(
                     model=active_model,
                     fen=board.fen(),
                     side_to_move=side,
@@ -222,6 +223,9 @@ def play_match(
                     retry_error=retry_error,
                     request_comment=request_short_comment,
                 )
+                if getattr(connector, "supports_reasoning_effort", False):
+                    req_kwargs["reasoning_effort"] = reasoning_effort
+                resp = connector.request_move(**req_kwargs)
             except Exception as exc:
                 retry_error = f"API error: {exc}"
                 retries_used += 1

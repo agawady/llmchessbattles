@@ -1,13 +1,19 @@
 {
   "_meta": {
-    "description": "Per-model OpenRouter transport & reasoning overrides to eliminate hidden-reasoning starvation, parameter 404/504 errors, and runaway latency/cost while preserving fair ~200-550 token low-reasoning parity.",
+    "description": "Per-model OpenRouter transport & reasoning overrides. L2/L3 use `reasoning` (default effort='low'); L1 Grandmaster League uses `l1_reasoning` (default effort='medium') for sharper flagship play while keeping spend controlled.",
     "default_reasoning": {
       "effort": "low",
       "exclude": true
     },
+    "default_l1_reasoning": {
+      "effort": "medium",
+      "exclude": true
+    },
     "default_json_mode": true,
     "default_max_output_tokens": 2048,
-    "default_timeout_seconds": 60
+    "default_l1_max_output_tokens": 4096,
+    "default_timeout_seconds": 60,
+    "default_l1_timeout_seconds": 75
   },
   "overrides": {
     "deepseek-v4-pro": {
@@ -15,84 +21,115 @@
         "max_tokens": 512,
         "exclude": true
       },
+      "l1_reasoning": {
+        "max_tokens": 1024,
+        "exclude": true
+      },
       "max_output_tokens": 3072,
       "json_mode": true,
-      "notes": "Ignores effort='low' (burns 2048 tokens -> content=null). max_tokens=512 keeps typical moves at ~350-450 rtok, while max_output_tokens=3072 gives headroom for rare ~1750-token deep-position spikes so it doesn't collide with 2048 and downgrade to effort='none'."
+      "notes": "Ignores effort='low' (burns 2048 tokens -> content=null). max_tokens=512 (L2/L3) / 1024 (L1) caps reasoning cleanly while max_output_tokens=3072+ prevents 2048 starvation spikes."
     },
     "deepseek-v4-1-flash": {
       "reasoning": {
         "enabled": false
       },
+      "l1_reasoning": {
+        "enabled": false
+      },
       "json_mode": true,
-      "notes": "Upstream ignores effort='low', effort='minimal', and max_tokens=256/512 (burns 2048 tokens -> content=null). Disabling reasoning drops latency from 24s to ~0.8s and cuts cost 25x."
+      "notes": "Upstream ignores effort='low'/'minimal' and max_tokens=256/512 (burns 2048 tokens -> content=null). Runs non-reasoning + 15-word JSON tactical scratchpad."
     },
     "claude-fable-5-2": {
       "reasoning": {
         "max_tokens": 384,
         "exclude": true
       },
+      "l1_reasoning": {
+        "max_tokens": 768,
+        "exclude": true
+      },
       "json_mode": true,
-      "notes": "Was 33.8% of total Round 9 spend ($0.74) due to 1,805-token reasoning spikes. max_tokens=384 keeps strong ~200-token low reasoning in ~5.5s while capping runaway spikes (~40% cost savings)."
+      "notes": "Priced at $8/$40 per 1M. max_tokens=384 in L2/L3 and 768 in L1 keeps strong calculation without $3/game runaway spikes."
     },
     "gemini-4-neon": {
       "reasoning": {
         "effort": "minimal",
         "exclude": true
       },
+      "l1_reasoning": {
+        "effort": "low",
+        "exclude": true
+      },
       "json_mode": true,
-      "notes": "Was 18.9% of Round 9 spend ($0.42) with 1,336-token spikes (note: max_tokens=384 starves Neon into content=null). effort='minimal' keeps fair ~500 reasoning tokens with clean JSON and caps tail spikes."
+      "notes": "Priced at $3/$15 per 1M (note: max_tokens=384 starves Neon into content=null). Uses effort='minimal' in L2/L3 (~380 tok) and effort='low' in L1 (~540 tok) for sharp, budget-safe play."
     },
     "gemma-4-31b": {
       "reasoning": {
         "max_tokens": 256,
         "exclude": true
       },
+      "l1_reasoning": {
+        "max_tokens": 512,
+        "exclude": true
+      },
       "json_mode": true,
-      "notes": "Under effort='low'/'minimal', still averaged 33s/move with 2,316-token spikes. max_tokens=256 caps actual reasoning at ~500 tokens (~2x faster, exact same tactical move)."
+      "notes": "Under effort='low'/'minimal', averaged 33s/move with 2,316-token spikes. max_tokens=256 (L2/L3) / 512 (L1) keeps ~500-900 reasoning tokens at healthy speed."
     },
     "meta-muse-spark": {
       "reasoning": {
         "max_tokens": 384,
         "exclude": true
       },
+      "l1_reasoning": {
+        "max_tokens": 768,
+        "exclude": true
+      },
       "json_mode": true,
-      "notes": "Under effort='low'/max_tokens=512, still averaged 1,193 tokens with 3,090-token retry spikes. max_tokens=384 caps reasoning around ~458 tokens (~7.9s, ~50% cheaper)."
+      "notes": "Caps tail spikes around ~450 tokens in L2/L3 and ~768 in L1 (~36-50% cheaper)."
     },
     "grok-4-3": {
       "reasoning": {
         "effort": "minimal",
         "exclude": true
       },
+      "l1_reasoning": {
+        "effort": "low",
+        "exclude": true
+      },
       "json_mode": true,
-      "notes": "Under effort='low', spends ~818 reasoning tokens (~12.8s/move). effort='minimal' keeps fair ~572 reasoning tokens while cutting latency ~32% and cost ~36%."
+      "notes": "Uses effort='minimal' (~570 tok) in L2/L3 and effort='low' (~820 tok) in L1."
     },
     "minimax-m3": {
       "reasoning": {
         "effort": "minimal",
         "exclude": true
       },
+      "l1_reasoning": {
+        "effort": "minimal",
+        "exclude": true
+      },
       "json_mode": true,
-      "notes": "Under effort='low', dumps chain-of-thought into malformed JSON keys ('position', 'from') or starves at 2048 tokens. effort='minimal' returns clean JSON in ~1.6-3.0s."
+      "notes": "Under effort='low', dumps chain-of-thought into malformed JSON keys ('position', 'from') or starves at 2048 tokens. Keep effort='minimal' for clean JSON."
     },
     "mistral-large-4": {
       "reasoning": null,
       "json_mode": true,
-      "notes": "Non-reasoning endpoint; sending a reasoning parameter caused upstream HTTP 504 timeouts. Omitting reasoning avoids gateway errors."
+      "notes": "Non-reasoning endpoint (uses 15-word JSON scratchpad); sending a reasoning parameter caused upstream HTTP 504 timeouts."
     },
     "ministral-14b": {
       "reasoning": null,
       "json_mode": true,
-      "notes": "Non-reasoning endpoint (~9 tokens/move); omit reasoning parameter."
+      "notes": "Non-reasoning endpoint (uses 15-word JSON scratchpad); omit reasoning parameter."
     },
     "llama-4-maverick": {
       "reasoning": null,
       "json_mode": true,
-      "notes": "Non-reasoning endpoint (~12-16 tokens/move); omit reasoning parameter."
+      "notes": "Non-reasoning endpoint (uses 15-word JSON scratchpad); omit reasoning parameter."
     },
     "llama-4-scout": {
       "reasoning": null,
       "json_mode": false,
-      "notes": "Non-reasoning endpoint whose OpenRouter providers reject response_format=json_object with HTTP 404. Pre-setting json_mode=false avoids wasted 404 round-trips."
+      "notes": "Non-reasoning endpoint (uses 15-word JSON scratchpad) whose providers reject response_format=json_object with HTTP 404."
     }
   }
 }
