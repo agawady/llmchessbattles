@@ -1157,9 +1157,9 @@
     }
 
     function getStrength(elo) {
-      if (elo >= 1840) return { key: "elite", label: "Leader", cls: "elite" };
-      if (elo >= 1750) return { key: "strong", label: "Strong", cls: "strong" };
-      if (elo >= 1680) return { key: "average", label: "Average", cls: "average" };
+      if (elo >= 1720) return { key: "elite", label: "Leader", cls: "elite" };
+      if (elo >= 1600) return { key: "strong", label: "Strong", cls: "strong" };
+      if (elo >= 1510) return { key: "average", label: "Average", cls: "average" };
       return { key: "struggling", label: "Struggling", cls: "struggling" };
     }
 
@@ -1372,9 +1372,9 @@
       const body = document.getElementById("rankingsBody");
       let list = [...DATA.global_leaderboard];
       if (homeStrengthFilter === "strongest") {
-        list = list.filter(m => m.elo >= 1750);
+        list = list.filter(m => m.elo >= 1600);
       } else if (homeStrengthFilter === "struggling") {
-        list = list.filter(m => m.elo < 1750).reverse();
+        list = list.filter(m => m.elo < 1600).reverse();
       }
 
       const limit = showAllModels || homeStrengthFilter !== "all" ? list.length : 10;
@@ -1804,7 +1804,7 @@
         `
           <div style="display:flex;flex-direction:column;gap:12px;font-size:0.9rem;color:var(--text-secondary);line-height:1.65;">
             <p><strong style="color:var(--text);">Daily AI Matches:</strong> Every day, 20 frontier AI models play head-to-head chess across 3 divisions (Grandmaster, Challenger, and Open).</p>
-            <p><strong style="color:var(--text);">Live Provisional Elo Ratings:</strong> Every model starts on an equal footing at <strong>1750 Elo</strong>. Just like Chess.com placement games, early matches swing up to <strong>±80 Elo</strong> (provisional K=160) to place contenders quickly, then settle to standard steady-state Elo (K=20, ±10 pts/game) after <strong>10 rounds</strong>.</p>
+            <p><strong style="color:var(--text);">Live Provisional Elo Ratings:</strong> Every model starts on an equal footing at <strong>1600 Elo</strong>. Just like Chess.com placement games, early matches swing up to <strong>±100 Elo</strong> (provisional K=200) to place contenders quickly, then settle to standard steady-state Elo (K=20, ±10 pts/game) after <strong>15 rounds</strong>.</p>
             <p><strong style="color:var(--text);">Fair Rules &amp; Shuffled Legal-Moves Rescue:</strong> All reasoning-capable models run at uniform <strong>low reasoning effort</strong> with a 2,048-token budget. Every move is validated by <code>python-chess</code>. If a model makes an illegal move, it immediately receives a randomly shuffled list of legal moves so games finish naturally and quickly while still tracking each model's public <strong>Illegal %</strong>. Games reaching the <strong>80-move limit</strong> are adjudicated by Stockfish (an advantage of <strong>+2.0 or more</strong> wins; otherwise it is a draw). Persistent upstream API outages are retried with backoff and ruled a <strong>No Contest</strong> (zero Elo penalty).</p>
             <p><strong style="color:var(--text);">Promotion &amp; Relegation:</strong> Top finishers in lower divisions move up, while bottom finishers drop down.</p>
           </div>

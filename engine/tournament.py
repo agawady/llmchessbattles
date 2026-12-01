@@ -26,12 +26,12 @@ from engine.models import (
 
 def effective_k_factor(
     games_played: int,
-    k_initial: float = 160.0,
+    k_initial: float = 200.0,
     k_min: float = 20.0,
-    k_decay_rate: float = 0.40,
-    k_provisional_games: int = 10,
+    k_decay_rate: float = 0.28,
+    k_provisional_games: int = 15,
 ) -> float:
-    """Provisional K-factor starting at K=160 (±80) and reaching steady-state K=20 after 10 rounds."""
+    """Provisional K-factor starting at K=200 (±100) and reaching steady-state K=20 after 15 rounds."""
     n = max(0, int(games_played))
     if k_provisional_games > 0 and n >= k_provisional_games:
         return round(k_min, 2)
@@ -217,10 +217,10 @@ class TournamentManager:
         match_rules = self.leagues_cfg.get("match_rules", {})
         scoring = self.leagues_cfg.get("scoring", {"win": 1.0, "draw": 0.5, "loss": 0.0})
         elo_cfg = self.leagues_cfg.get("elo", {})
-        k_initial = float(elo_cfg.get("k_initial", 160.0))
+        k_initial = float(elo_cfg.get("k_initial", 200.0))
         k_min = float(elo_cfg.get("k_min", elo_cfg.get("k_factor", 20.0)))
-        k_decay_rate = float(elo_cfg.get("k_decay_rate", 0.40))
-        k_provisional_games = int(elo_cfg.get("k_provisional_games", 10))
+        k_decay_rate = float(elo_cfg.get("k_decay_rate", 0.28))
+        k_provisional_games = int(elo_cfg.get("k_provisional_games", 15))
         budget_cfg = self.leagues_cfg.get("budget", {})
         budget_cap = (
             max_budget_usd

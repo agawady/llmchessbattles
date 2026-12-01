@@ -33,12 +33,12 @@
     "loss": 0.0
   },
   "elo": {
-    "default_rating": 1750,
+    "default_rating": 1600,
     "k_factor": 20,
-    "k_initial": 160,
+    "k_initial": 200,
     "k_min": 20,
-    "k_decay_rate": 0.40,
-    "k_provisional_games": 10
+    "k_decay_rate": 0.28,
+    "k_provisional_games": 15
   },
   "match_rules": {
     "max_plies": 160,
