@@ -96,15 +96,15 @@
       "est_output_per_1m_usd": 20.0
     },
     {
-      "id": "grok-4-7",
-      "name": "xAI Grok 4.7",
+      "id": "grok-4-3",
+      "name": "xAI Grok 4.3",
       "provider": "xAI",
-      "openrouter_id": "x-ai/grok-4.7",
+      "openrouter_id": "x-ai/grok-4.3",
       "initial_league": 2,
       "initial_elo": 1600,
       "mock_skill": 0.85,
-      "est_input_per_1m_usd": 2.0,
-      "est_output_per_1m_usd": 6.0
+      "est_input_per_1m_usd": 1.25,
+      "est_output_per_1m_usd": 2.5
     },
     {
       "id": "meta-muse-spark",
@@ -270,6 +270,18 @@
       "mock_skill": 0.6,
       "est_input_per_1m_usd": 0.2,
       "est_output_per_1m_usd": 0.4
+    },
+    {
+      "id": "grok-4-7",
+      "name": "xAI Grok 4.7",
+      "provider": "xAI",
+      "openrouter_id": "x-ai/grok-4.7",
+      "initial_league": 2,
+      "initial_elo": 1600,
+      "mock_skill": 0.85,
+      "est_input_per_1m_usd": 2.0,
+      "est_output_per_1m_usd": 6.0,
+      "active": false
     },
     {
       "id": "command-a-plus",

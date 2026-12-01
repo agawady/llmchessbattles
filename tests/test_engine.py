@@ -250,7 +250,7 @@ class TestLLMChessBattles(unittest.TestCase):
                     retired_ids.append(st["id"])
                     self.assertEqual(st["games_played"], 0)
             self.assertEqual(counts, {1: 8, 2: 8, 3: 8})
-            self.assertEqual(set(retired_ids), {"command-a-plus", "qwen-4-max", "qwen-3-7-flash"})
+            self.assertEqual(set(retired_ids), {"grok-4-7", "command-a-plus", "qwen-4-max", "qwen-3-7-flash"})
             self.assertGreaterEqual(len(state["promotion_log"]), 4)
 
             # Simulate a retired model with prior games/Elo — must stay on global leaderboard with frozen Elo!
