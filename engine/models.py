@@ -17,6 +17,7 @@ class ModelConfig:
     mock_skill: float = 0.7
     est_input_per_1m_usd: float = 0.5
     est_output_per_1m_usd: float = 1.5
+    active: bool = True
 
 
 @dataclass
@@ -113,6 +114,7 @@ class ModelStanding:
     avg_acpl: Optional[float] = None
     last_color: str = ""  # "white" or "black" for color alternation
     trend: str = "same"  # "up", "down", "same", "promoted", "relegated"
+    active: bool = True
 
     @property
     def illegal_rate_pct(self) -> float:

@@ -163,6 +163,7 @@ class TournamentManager:
                 openrouter_id=m.openrouter_id,
                 league_id=m.initial_league,
                 elo=m.initial_elo,
+                active=m.active,
             )
             standings[m.id] = st.to_dict()
 
@@ -180,18 +181,21 @@ class TournamentManager:
     def _standings_from_state(self, state: dict[str, Any]) -> dict[str, ModelStanding]:
         out: dict[str, ModelStanding] = {}
         for mid, raw in state["standings"].items():
-            if mid not in self.models_by_id:
-                continue
             cleaned = {
                 k: v
                 for k, v in raw.items()
                 if k not in ("illegal_rate_pct", "cost_per_100_moves_usd", "avg_time_per_move_sec")
             }
             st = ModelStanding(**cleaned)
-            cfg = self.models_by_id[mid]
-            st.name = cfg.name
-            st.provider = cfg.provider
-            st.openrouter_id = cfg.openrouter_id
+            cfg = self.models_by_id.get(mid)
+            if cfg is not None:
+                st.name = cfg.name
+                st.provider = cfg.provider
+                st.openrouter_id = cfg.openrouter_id
+                st.active = cfg.active
+            else:
+                # Preserve retired historical models in standings with frozen ratings
+                st.active = False
             out[mid] = st
         for m in self.model_configs:
             if m.id not in out:
@@ -202,6 +206,7 @@ class TournamentManager:
                     openrouter_id=m.openrouter_id,
                     league_id=m.initial_league,
                     elo=m.initial_elo,
+                    active=m.active,
                 )
         self._rebalance_leagues_to_config_targets(out)
         return out
@@ -209,16 +214,16 @@ class TournamentManager:
     def _rebalance_leagues_to_config_targets(
         self, standings_map: dict[str, ModelStanding]
     ) -> None:
-        """Ensure league headcounts match config targets (e.g. 8/8/8) after roster additions/removals."""
+        """Ensure active league headcounts match config targets (e.g. 8/8/8) after roster changes."""
         sorted_leagues = sorted(self.leagues, key=lambda l: l.id)
         targets = {
-            l.id: sum(1 for m in self.model_configs if m.initial_league == l.id)
+            l.id: sum(1 for m in self.model_configs if m.active and m.initial_league == l.id)
             for l in sorted_leagues
         }
-        # Re-slot iteratively if any league is over/under target (e.g., after removing/adding models)
+        # Re-slot iteratively if any active league is over/under target
         for _ in range(len(standings_map)):
             counts = {
-                l.id: sum(1 for s in standings_map.values() if s.league_id == l.id)
+                l.id: sum(1 for s in standings_map.values() if s.active and s.league_id == l.id)
                 for l in sorted_leagues
             }
             if counts == targets:
@@ -228,18 +233,16 @@ class TournamentManager:
                 up_id = sorted_leagues[idx].id
                 dn_id = sorted_leagues[idx + 1].id
                 if counts[up_id] > targets[up_id]:
-                    # Move lowest-ranked model down one league
                     up_members = sort_standings(
-                        [s for s in standings_map.values() if s.league_id == up_id]
+                        [s for s in standings_map.values() if s.active and s.league_id == up_id]
                     )
                     up_members[-1].league_id = dn_id
                     counts[up_id] -= 1
                     counts[dn_id] += 1
                     changed = True
                 elif counts[up_id] < targets[up_id] and counts[dn_id] > 0:
-                    # Pull highest-ranked model up one league
                     dn_members = sort_standings(
-                        [s for s in standings_map.values() if s.league_id == dn_id]
+                        [s for s in standings_map.values() if s.active and s.league_id == dn_id]
                     )
                     dn_members[0].league_id = up_id
                     counts[dn_id] -= 1
@@ -300,10 +303,10 @@ class TournamentManager:
             day_games_dir = self.data_dir / "games" / round_tag
         day_games_dir.mkdir(parents=True, exist_ok=True)
 
-        # Build scheduled match list across all leagues first
+        # Build scheduled match list across all leagues first (active models only)
         scheduled: list[dict[str, Any]] = []
         for league in sorted(self.leagues, key=lambda l: l.id):
-            members = [s for s in standings_map.values() if s.league_id == league.id]
+            members = [s for s in standings_map.values() if s.active and s.league_id == league.id]
             pairings = pair_league_models(members, recent_pairs, self.rng)
             for idx, (white_st, black_st) in enumerate(pairings, start=1):
                 game_id = f"{round_tag}_L{league.id}_{idx:02d}_{white_st.id}_vs_{black_st.id}"
@@ -680,10 +683,10 @@ class TournamentManager:
                 continue
 
             upper_ranked = sort_standings(
-                [s for s in standings_map.values() if s.league_id == upper.id]
+                [s for s in standings_map.values() if s.active and s.league_id == upper.id]
             )
             lower_ranked = sort_standings(
-                [s for s in standings_map.values() if s.league_id == lower.id]
+                [s for s in standings_map.values() if s.active and s.league_id == lower.id]
             )
             if len(upper_ranked) < swap_count or len(lower_ranked) < swap_count:
                 continue

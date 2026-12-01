@@ -129,11 +129,22 @@
       "est_output_per_1m_usd": 8.8
     },
     {
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "provider": "Google",
+      "openrouter_id": "google/gemini-4-hydrogen",
+      "initial_league": 2,
+      "initial_elo": 1600,
+      "mock_skill": 0.87,
+      "est_input_per_1m_usd": 1.5,
+      "est_output_per_1m_usd": 7.5
+    },
+    {
       "id": "glm-5-3",
       "name": "GLM 5.3",
       "provider": "Z.ai",
       "openrouter_id": "z-ai/glm-5.3",
-      "initial_league": 2,
+      "initial_league": 3,
       "initial_elo": 1600,
       "mock_skill": 0.82,
       "est_input_per_1m_usd": 0.07,
@@ -269,7 +280,32 @@
       "initial_elo": 1600,
       "mock_skill": 0.58,
       "est_input_per_1m_usd": 0.15,
-      "est_output_per_1m_usd": 0.6
+      "est_output_per_1m_usd": 0.6,
+      "active": false
+    },
+    {
+      "id": "qwen-4-max",
+      "name": "Qwen 4 Max",
+      "provider": "Alibaba",
+      "openrouter_id": "qwen/qwen4-max",
+      "initial_league": 2,
+      "initial_elo": 1600,
+      "mock_skill": 0.83,
+      "est_input_per_1m_usd": 1.425,
+      "est_output_per_1m_usd": 4.275,
+      "active": false
+    },
+    {
+      "id": "qwen-3-7-flash",
+      "name": "Qwen 3.7 Flash",
+      "provider": "Alibaba",
+      "openrouter_id": "qwen/qwen3.7-flash",
+      "initial_league": 3,
+      "initial_elo": 1600,
+      "mock_skill": 0.68,
+      "est_input_per_1m_usd": 0.03,
+      "est_output_per_1m_usd": 0.13,
+      "active": false
     }
   ]
 }

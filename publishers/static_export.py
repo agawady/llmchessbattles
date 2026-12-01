@@ -24,7 +24,11 @@ def export_site_data(
 
     leagues_payload = []
     for league in sorted(leagues, key=lambda l: l.id):
-        members = [s for s in standings_list if s["league_id"] == league.id]
+        members = [
+            s
+            for s in standings_list
+            if s.get("active", True) and s["league_id"] == league.id
+        ]
         members.sort(
             key=lambda s: (
                 s["season_points"],
@@ -46,8 +50,12 @@ def export_site_data(
             }
         )
 
+    # Keep active models AND any retired models that have played at least 1 game
+    visible_leaderboard = [
+        s for s in standings_list if s.get("active", True) or int(s.get("games_played", 0)) > 0
+    ]
     global_leaderboard = sorted(
-        standings_list,
+        visible_leaderboard,
         key=lambda s: (s["elo"], s["total_points"], s["wins"]),
         reverse=True,
     )

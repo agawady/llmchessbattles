@@ -228,12 +228,22 @@ class TestLLMChessBattles(unittest.TestCase):
             assert last is not None
             state = last["state"]
             self.assertEqual(len(state["elo_history"]), 3)
-            # League sizes must stay 8, 8, 8 after promotions/relegations
+            # Active league sizes must stay 8, 8, 8 after promotions/relegations; retired models never paired
             counts = {1: 0, 2: 0, 3: 0}
+            retired_ids = []
             for st in state["standings"].values():
-                counts[st["league_id"]] += 1
+                if st.get("active", True):
+                    counts[st["league_id"]] += 1
+                else:
+                    retired_ids.append(st["id"])
+                    self.assertEqual(st["games_played"], 0)
             self.assertEqual(counts, {1: 8, 2: 8, 3: 8})
+            self.assertEqual(set(retired_ids), {"command-a-plus", "qwen-4-max", "qwen-3-7-flash"})
             self.assertGreaterEqual(len(state["promotion_log"]), 4)
+
+            # Simulate a retired model with prior games/Elo — must stay on global leaderboard with frozen Elo!
+            state["standings"]["qwen-4-max"]["games_played"] = 4
+            state["standings"]["qwen-4-max"]["elo"] = 1410.7
 
             exported = export_site_data(
                 state=state,
@@ -242,7 +252,8 @@ class TestLLMChessBattles(unittest.TestCase):
                 viewer_data_dir=tmp_path / "viewer_data",
             )
             payload = json.loads(exported.read_text(encoding="utf-8"))
-            self.assertEqual(len(payload["global_leaderboard"]), 24)
+            self.assertEqual(len(payload["global_leaderboard"]), 25)  # 24 active + 1 retired with games
+            self.assertEqual(sum(len(lg["standings"]) for lg in payload["leagues"]), 24)
             self.assertEqual(len(payload["today_games"]), 12)
             self.assertIn("avg_time_per_move_sec", payload["global_leaderboard"][0])
             self.assertTrue((tmp_path / "viewer_data" / "site_data.js").exists())

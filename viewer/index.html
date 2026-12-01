@@ -1392,17 +1392,18 @@
         const costInfo = formatCostPer100(m.cost_per_100_moves_usd);
         const timeInfo = formatAvgTime(m.avg_time_per_move_sec);
 
+        const isRetired = m.active === false;
         const recText = `${m.wins}W – ${m.losses}L` + (m.draws ? ` – ${m.draws}D` : "");
         const hasToday = Boolean(TODAY_GAME_BY_MODEL[m.id]);
 
         return `
-          <div class="rank-row" data-mid="${m.id}">
+          <div class="rank-row" data-mid="${m.id}" style="${isRetired ? "opacity:0.74;" : ""}">
             <div class="rank-num ${rankCls}">${rank}</div>
             <div class="rank-model">
               <span class="lab-dot" style="background:${dotColor};width:10px;height:10px;"></span>
               <div style="min-width:0;">
-                <div class="rank-model-name">${m.name}</div>
-                <div class="rank-model-lab">${m.provider} · League ${m.league_id}</div>
+                <div class="rank-model-name">${m.name}${isRetired ? ` <span class="tag" style="background:rgba(148,163,184,0.14);color:var(--text-muted);margin-left:5px;font-size:0.64rem;">Retired</span>` : ""}</div>
+                <div class="rank-model-lab">${m.provider} · ${isRetired ? "Not paired" : `League ${m.league_id}`}</div>
               </div>
             </div>
             <div class="elo-visual">
@@ -1777,7 +1778,7 @@
           <span class="lab-dot" style="background:${LAB_COLOR[m.provider] || '#94a3b8'};width:12px;height:12px;"></span>
           <div>
             <div style="font-weight:800;font-size:1.05rem;">${m.name}</div>
-            <div style="font-size:0.78rem;color:var(--text-secondary);">#${rank} Overall · ${m.provider} · League ${m.league_id} · <span class="strength-word ${st.cls}">${st.label}</span></div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">#${rank} Overall · ${m.provider} · ${m.active === false ? "Retired" : `League ${m.league_id}`} · <span class="strength-word ${st.cls}">${st.label}</span></div>
           </div>
         </div>`,
         `
