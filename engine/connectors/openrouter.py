@@ -184,9 +184,13 @@ class OpenRouterConnector(BaseLLMConnector):
                         if exc.code in TRANSIENT_HTTP_CODES and net_attempt < len(TRANSIENT_BACKOFF_SECONDS):
                             time.sleep(TRANSIENT_BACKOFF_SECONDS[net_attempt])
                             continue
-                        if exc.code == 400:
+                        if exc.code in (400, 404):
                             err_lower = err_body.lower()
-                            if jmode and ("response_format" in err_lower or "json_object" in err_lower):
+                            if jmode and (
+                                "response_format" in err_lower
+                                or "json_object" in err_lower
+                                or (exc.code == 404 and ("filter by parameters" in err_lower or "no endpoints found" in err_lower))
+                            ):
                                 action = "disable_json_mode"
                                 break
                             if idx + 1 < len(REASONING_CASCADE):
