@@ -1,0 +1,17 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r7_L2_02_claude-sonnet-5-5_vs_llama-4-maverick"]
+[White "Claude Sonnet 5.5"]
+[Black "Llama 4 Maverick"]
+[Result "1-0"]
+[WhiteElo "1471"]
+[BlackElo "1426"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O d6 6. c3 g6 7. d4 Bg7 8. dxe5
+Qe7 9. exf6 Bxf6 10. Bxc6+ bxc6 11. Nbd2 Kf8 12. Qc2 h6 13. b3 Qe5 14. Nxe5
+dxe5 15. Nc4 Bd8 16. Nxe5 c5 17. Rd1 c6 18. Nxc6 Bc7 19. Ba3 Bb8 20. Rd8+ Kg7
+21. Rxc8 Rxc8 22. Nxb8 Kh8 23. Nd7 Re8 24. Bxc5 Red8 25. Ne5 Rd1+ 26. Rxd1 Rd8
+27. Rxd8+ Kg7 28. Rd7 Kh7 29. Rxf7+ Kh8 30. Nxg6+ Kg8 31. Rf8+ Kg7 32. Qd3 Kh7
+33. e5 Kg7 34. Qf5 a5 35. Qf7# 1-0

@@ -18,7 +18,7 @@ from engine.analyzer import adjudicate_move_limit_game
 from engine.arbiter import parse_move, play_match
 from engine.connectors.base import BaseLLMConnector
 from engine.connectors.mock import MockChessConnector
-from engine.connectors.openrouter import extract_move_and_comment
+from engine.connectors.openrouter import OpenRouterConnector, extract_move_and_comment
 from engine.models import ModelConfig, MoveResponse
 from engine.performance import (
     estimate_performance_rating,
@@ -453,6 +453,58 @@ class TestLLMChessBattles(unittest.TestCase):
         g_draw = adjudicate_move_limit_game(copy.deepcopy(base_game), threshold_cp=200, eval_cp_override=199)
         self.assertEqual(g_draw.result, "1/2-1/2")
         self.assertEqual(g_draw.termination, "move_limit")
+
+    def test_openrouter_hard_wall_clock_timeout_breaks_keepalive_hang(self) -> None:
+        import time
+        import urllib.request
+        from unittest.mock import patch
+
+        class SlowKeepAliveResponse:
+            def __init__(self) -> None:
+                self.closed = False
+
+            def read(self, amt: int = -1) -> bytes:
+                if self.closed:
+                    return b""
+                time.sleep(0.06)
+                return b"\n         \n"
+
+            def close(self) -> None:
+                self.closed = True
+
+        class FastValidResponse:
+            def __init__(self) -> None:
+                self._sent = False
+                self.closed = False
+
+            def read(self, amt: int = -1) -> bytes:
+                if self._sent:
+                    return b""
+                self._sent = True
+                return b'{"choices":[{"message":{"content":"{\\"move\\":\\"e2e4\\"}"}}]}'
+
+            def close(self) -> None:
+                self.closed = True
+
+        conn = OpenRouterConnector(api_key="test-key", timeout_seconds=0.3)
+        req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", method="POST")
+
+        # 1. Keep-alive whitespace drip must NOT reset the hard wall-clock timeout
+        slow_resp = SlowKeepAliveResponse()
+        with patch("urllib.request.urlopen", return_value=slow_resp):
+            t0 = time.monotonic()
+            with self.assertRaises(TimeoutError):
+                conn._urlopen_json_with_hard_timeout(req, timeout_seconds=0.3)
+            elapsed = time.monotonic() - t0
+        self.assertLess(elapsed, 1.0)
+        self.assertTrue(slow_resp.closed)
+
+        # 2. Fast valid JSON response succeeds and closes cleanly
+        fast_resp = FastValidResponse()
+        with patch("urllib.request.urlopen", return_value=fast_resp):
+            data = conn._urlopen_json_with_hard_timeout(req, timeout_seconds=2.0)
+        self.assertEqual(data["choices"][0]["message"]["content"], '{"move":"e2e4"}')
+        self.assertTrue(fast_resp.closed)
 
 
 if __name__ == "__main__":

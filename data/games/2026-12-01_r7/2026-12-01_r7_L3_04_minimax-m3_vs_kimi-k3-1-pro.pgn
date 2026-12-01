@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r7_L3_04_minimax-m3_vs_kimi-k3-1-pro"]
+[White "MiniMax M3"]
+[Black "Kimi K3.1 Pro"]
+[Result "0-1"]
+[WhiteElo "1600"]
+[BlackElo "1420"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. c3 b5 7. d3 d6 8. Re1
+O-O 9. Bxb5 axb5 10. Nfd2 d5 11. Nf1 dxe4 12. dxe4 Qxd1 13. Rxd1 Nxe4 14. Rd8
+Rxd8 15. Be3 Rd1 16. Bc5 Bxc5 17. g3 Bxf2+ 18. Kh1 Rxf1+ 19. Kg2 Rg1+ 20. Kf3
+Rxg3+ 21. hxg3 Bxg3 22. Kg2 Bf5 23. Kf3 Bg4+ 24. Kxg4 Nf2+ 25. Kh5 g6+ 26. Kh6
+Bf4# 0-1

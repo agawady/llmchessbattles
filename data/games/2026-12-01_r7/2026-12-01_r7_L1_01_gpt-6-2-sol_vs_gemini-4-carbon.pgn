@@ -1,0 +1,20 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r7_L1_01_gpt-6-2-sol_vs_gemini-4-carbon"]
+[White "GPT-6.2 Sol"]
+[Black "Gemini 4 Carbon"]
+[Result "0-1"]
+[WhiteElo "1716"]
+[BlackElo "1813"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be7 8. f3
+Be6 9. Qd2 Nbd7 10. O-O-O b5 11. g4 Nb6 12. g5 Nh5 13. Na5 Qc7 14. Nd5 Nxd5 15.
+exd5 Bf5 16. Nc6 O-O 17. Nxe7+ Qxe7 18. Bd3 Bxd3 19. Qxd3 f5 20. gxf6 Qxf6 21.
+Rhg1 Qxf3 22. Bh6 Qxd3 23. Rxd3 Rf6 24. Rh3 Rxh6 25. Rg5 Nf4 26. Rxh6 Rd8 27.
+Rxd6 Rxd6 28. Rxe5 Rxd5 29. Rxd5 Nxd5 30. Kd2 Kf7 31. c4 bxc4 32. b3 cxb3 33.
+axb3 Ke6 34. Kd3 Ke5 35. Kc4 Ke4 36. b4 Nc7 37. Kc5 Ke5 38. Kc6 Nd5 39. Kc5 g5
+40. b5 axb5 41. Kxb5 Kf4 42. Kc4 Ne3+ 43. Kd3 Kf3 44. Kd4 Ng4 45. h3 Nf2 46.
+Ke5 Nxh3 47. Kf5 h6 48. Kg6 g4 49. Kxh6 g3 50. Kh5 g2 51. Kh4 g1=Q 52. Kxh3
+Qg3# 0-1

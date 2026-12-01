@@ -136,6 +136,56 @@ class OpenRouterConnector(BaseLLMConnector):
             lines.append(f"ERROR: {retry_error}. Return a valid legal move in UCI JSON.")
         return "\n".join(lines)
 
+    def _urlopen_json_with_hard_timeout(
+        self, req: urllib.request.Request, timeout_seconds: float
+    ) -> dict[str, Any]:
+        """Execute an HTTP request and read the full JSON body under a strict wall-clock deadline.
+
+        Python's urllib `timeout` only guards against idle sockets; OpenRouter drips periodic
+        keep-alive whitespace (`\\n         \\n`) while waiting on stalled upstream providers,
+        which resets idle timeouts indefinitely. Reading in chunks against a monotonic deadline
+        plus a daemon-thread guard guarantees we always abort at `timeout_seconds`.
+        """
+        deadline = time.monotonic() + float(timeout_seconds)
+        box: dict[str, Any] = {}
+        resp_holder: list[Any] = []
+
+        def _worker() -> None:
+            try:
+                resp = urllib.request.urlopen(req, timeout=timeout_seconds)
+                resp_holder.append(resp)
+                try:
+                    chunks: list[bytes] = []
+                    while True:
+                        remaining = deadline - time.monotonic()
+                        if remaining <= 0:
+                            raise TimeoutError(
+                                f"Hard wall-clock timeout after {timeout_seconds:g}s"
+                            )
+                        chunk = resp.read(4096)
+                        if not chunk:
+                            break
+                        chunks.append(chunk)
+                    box["result"] = json.loads(b"".join(chunks).decode("utf-8"))
+                finally:
+                    resp.close()
+            except Exception as exc:
+                box["error"] = exc
+
+        worker = threading.Thread(target=_worker, daemon=True)
+        worker.start()
+        worker.join(timeout=float(timeout_seconds))
+        if worker.is_alive():
+            if resp_holder:
+                try:
+                    resp_holder[0].close()
+                except Exception:
+                    pass
+            raise TimeoutError(f"Hard wall-clock timeout after {timeout_seconds:g}s")
+        if "error" in box:
+            raise box["error"]
+        return box["result"]
+
     def _post_chat_with_reasoning_lock(
         self, model_id: str, base_payload: dict[str, Any]
     ) -> dict[str, Any]:
@@ -172,8 +222,9 @@ class OpenRouterConnector(BaseLLMConnector):
                 action = "raise"
                 for net_attempt in range(len(TRANSIENT_BACKOFF_SECONDS) + 1):
                     try:
-                        with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:
-                            result = json.loads(resp.read().decode("utf-8"))
+                        result = self._urlopen_json_with_hard_timeout(
+                            req, timeout_seconds=self.timeout_seconds
+                        )
                         with self._cache_lock:
                             self._reasoning_idx_cache[model_id] = idx
                             self._json_mode_cache[model_id] = jmode
@@ -200,7 +251,7 @@ class OpenRouterConnector(BaseLLMConnector):
                                 action = "next_reasoning"
                                 break
                         raise last_err from exc
-                    except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+                    except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError) as exc:
                         last_err = RuntimeError(f"OpenRouter network/timeout error: {exc}")
                         if net_attempt < len(TRANSIENT_BACKOFF_SECONDS):
                             time.sleep(TRANSIENT_BACKOFF_SECONDS[net_attempt])

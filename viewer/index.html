@@ -1173,6 +1173,7 @@
       if (t === "adjudicated_stockfish") return `Won on Stockfish eval (${mLbl} · ≥+2.0)`;
       if (t === "void_api_error") return `No contest (provider outage)`;
       if (t === "forfeit_illegal_move") return `Won by forfeit (${mLbl} · illegal move)`;
+      if (t === "forfeit_timeout") return `Won by timeout (${mLbl})`;
       if (t === "forfeit_api_error") return `Won by forfeit (API error)`;
       if (t === "threefold_repetition") return `Draw by repetition (${mLbl})`;
       if (t === "stalemate") return `Draw by stalemate (${mLbl})`;

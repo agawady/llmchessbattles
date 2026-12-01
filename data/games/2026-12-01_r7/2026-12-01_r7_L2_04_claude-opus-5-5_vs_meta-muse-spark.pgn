@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r7_L2_04_claude-opus-5-5_vs_meta-muse-spark"]
+[White "Claude Opus 5.5"]
+[Black "Meta Muse Spark"]
+[Result "1-0"]
+[WhiteElo "1420"]
+[BlackElo "1600"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 b5 5. Bb3 Na5 6. Nxe5 d6 7. Bxf7+ Ke7 8.
+Qh5 g6 9. Qg5+ Nf6 10. Ng4 b4 11. Qxf6+ Kd7 12. Qe6+ Kc6 13. Qd5+ Kb6 14. Qxa8
+Bb7 15. Qxd8 Bh6 16. Qxh8 Bd5 17. exd5 Bg7 18. Qxg7 Ka7 19. Qd4+ Ka8 20. Qh8+
+Kb7 21. Qxh7 Ka8 22. Qh8+ Kb7 23. O-O g5 24. d3 Ka7 25. Qd8 c6 26. Qc7+ Ka8 27.
+dxc6 Nxc6 28. Qxc6+ Kb8 29. Qb6+ Ka8 30. Bd5# 1-0

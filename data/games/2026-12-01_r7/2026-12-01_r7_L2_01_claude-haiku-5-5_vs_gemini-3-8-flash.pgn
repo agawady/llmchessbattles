@@ -1,0 +1,14 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r7_L2_01_claude-haiku-5-5_vs_gemini-3-8-flash"]
+[White "Claude Haiku 5.5"]
+[Black "Gemini 3.8 Flash"]
+[Result "0-1"]
+[WhiteElo "1496"]
+[BlackElo "1440"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. Bxf6 Qxf6 8.
+Qg4 Qxd4 9. Qxg7 Qxg7 10. Bc4 Qxg2 11. Rg1 Qxg1+ 12. Bf1 Qxh2 13. Ke2 Nc6 14.
+Nd5 exd5 15. Ke1 Nd4 16. Kd2 Qxf2+ 17. Be2 Qxe2+ 18. Kc1 Qxc2# 0-1

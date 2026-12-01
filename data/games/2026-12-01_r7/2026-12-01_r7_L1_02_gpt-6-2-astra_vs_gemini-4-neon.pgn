@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r7_L1_02_gpt-6-2-astra_vs_gemini-4-neon"]
+[White "GPT-6.2 Astra"]
+[Black "Gemini 4 Neon"]
+[Result "0-1"]
+[WhiteElo "1785"]
+[BlackElo "1620"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3
+Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. g5 b4 13. gxf6 bxc3 14. fxe7 cxd2+
+15. Rxd2 Qxe7 16. Be2 Rfd8 17. Rhd1 Nf6 18. f4 Nxe4 19. Rd3 exf4 20. Bxf4 Nf2
+21. Bxd6 Nxd3+ 22. Rxd3 Rxd6 23. Rxd6 Qxd6 24. Bd3 Qxh2 25. Nd4 Qf4+ 26. Kb1
+Qxd4 27. Bxh7+ Kxh7 28. a3 Qd1# 0-1
