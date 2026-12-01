@@ -1,0 +1,14 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r10_L2_04_deepseek-v4-pro_vs_claude-haiku-5-5"]
+[White "DeepSeek V4 Pro"]
+[Black "Claude Haiku 5.5"]
+[Result "*"]
+[WhiteElo "1493"]
+[BlackElo "1455"]
+[Termination "void_api_error"]
+[Opening "E60 King's Indian Defense"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 O-O 5. Nf3 d6 6. Be2 e5 7. O-O Nc6 8. d5
+Ne7 9. Ne1 c6 *

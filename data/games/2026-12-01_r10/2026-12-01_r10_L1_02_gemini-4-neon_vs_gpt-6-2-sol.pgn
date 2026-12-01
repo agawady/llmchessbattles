@@ -1,0 +1,19 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r10_L1_02_gemini-4-neon_vs_gpt-6-2-sol"]
+[White "Gemini 4 Neon"]
+[Black "GPT-6.2 Sol"]
+[Result "*"]
+[WhiteElo "1713"]
+[BlackElo "1703"]
+[Termination "void_api_error"]
+[Opening "E20 Nimzo/Queen's Indian"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 Be7 5. Bg5 O-O 6. e3 h6 7. Bh4 b6 8. cxd5
+exd5 9. Bd3 Bb7 10. O-O Nbd7 11. Rc1 c5 12. Qe2 Ne4 13. Bxe7 Qxe7 14. Ba6 Bxa6
+15. Qxa6 Nxc3 16. Rxc3 c4 17. b3 Qb4 18. Rfc1 Nf6 19. bxc4 Ne4 20. Rb3 Qd6 21.
+cxd5 Qxd5 22. Rc7 Qf5 23. Rxa7 Rxa7 24. Qxa7 Nxf2 25. Kxf2 Qd5 26. Rxb6 Ra8 27.
+Rb8+ Rxb8 28. Qxb8+ Kh7 29. Qb3 Qf5 30. a4 g5 31. h3 Qc2+ 32. Qxc2+ Kg7 33. a5
+g4 34. hxg4 Kg8 35. a6 Kg7 36. a7 Kg8 37. a8=Q+ Kg7 38. Qcc8 Kf6 39. Qd8+ Kg6
+40. Qg8+ Kf6 41. Qad8+ *

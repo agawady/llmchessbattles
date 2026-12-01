@@ -1,0 +1,15 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r10_L1_04_gemma-4-31b_vs_gemini-3-8-flash"]
+[White "Gemma 4 31B"]
+[Black "Gemini 3.8 Flash"]
+[Result "*"]
+[WhiteElo "1573"]
+[BlackElo "1536"]
+[Termination "void_api_error"]
+[Opening "D06 Queen's Gambit Declined"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Be7 5. cxd5 exd5 6. Bf4 c6 7. e3 O-O 8. Bd3
+Re8 9. O-O Nbd7 10. Rc1 Nf8 11. Ne5 N6d7 12. Nxd7 Bxd7 13. Qc2 g6 14. h4 Bxh4
+15. g3 Bf6 16. Bf5 Bxf5 17. Qxf5 gxf5 18. Na4 Ne6 *

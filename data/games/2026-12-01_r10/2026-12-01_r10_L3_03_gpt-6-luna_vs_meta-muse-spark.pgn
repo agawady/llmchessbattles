@@ -1,0 +1,15 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r10_L3_03_gpt-6-luna_vs_meta-muse-spark"]
+[White "GPT-6 Luna"]
+[Black "Meta Muse Spark"]
+[Result "*"]
+[WhiteElo "1345"]
+[BlackElo "1322"]
+[Termination "void_api_error"]
+[Opening "A09 Reti Opening"]
+
+1. Nf3 d5 2. c4 e6 3. d4 Nf6 4. Nc3 Be7 5. Bg5 O-O 6. cxd5 exd5 7. e3 c6 8. Bd3
+Nbd7 9. O-O Re8 10. Ne5 Nxe5 11. dxe5 Nd7 12. f4 f6 13. Bxh7+ Kh8 14. Bf5 g6
+15. Bxg6 fxg5 16. Bxe8 Qxe8 17. Qh5+ Qxh5 18. g4 Qxg4+ 19. Kh1 Qh3 *

@@ -1,0 +1,20 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r10_L1_03_gemini-4-hydrogen_vs_gpt-6-2-astra"]
+[White "Gemini 4 Hydrogen"]
+[Black "GPT-6.2 Astra"]
+[Result "1-0"]
+[WhiteElo "1693"]
+[BlackElo "1690"]
+[Termination "checkmate"]
+[Opening "B01 Scandinavian Defense"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Nf3 c6 6. Bc4 Bf5 7. Bd2 e6 8.
+Qe2 Bb4 9. O-O-O Nbd7 10. a3 Bxc3 11. Bxc3 Qc7 12. Rhe1 O-O 13. Ne5 b5 14. Bd3
+Bxd3 15. Qxd3 Nd5 16. Bd2 c5 17. Nxd7 Qxd7 18. dxc5 Rfc8 19. b4 a5 20. Kb2 axb4
+21. Bxb4 Qa7 22. Qd4 Nxb4 23. axb4 Qa3+ 24. Kb1 Qa2+ 25. Kc1 Qa3+ 26. Qb2 Qxb2+
+27. Kxb2 Ra4 28. c3 Rca8 29. Ra1 Rxa1 30. Rxa1 Rc8 31. Ra7 Kf8 32. Rb7 Ke8 33.
+Rxb5 Rc7 34. Kb3 Kd7 35. Kc4 Kc8 36. Rb6 Ra7 37. b5 Ra2 38. Kb3 Rxf2 39. c6
+Rxg2 40. Rb7 Rg5 41. Kb4 Rf5 42. c4 Rf1 43. b6 Rb1+ 44. Kc5 Rd1 45. Ra7 Kd8 46.
+b7 Kc7 47. Ra8 Rd5+ 48. cxd5 exd5 49. Rc8# 1-0
