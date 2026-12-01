@@ -21,12 +21,12 @@
       "date": "2026-12-01",
       "season": 1,
       "matchday": 13,
-      "model_id": "claude-fable-5-2",
-      "model_name": "Claude Fable 5.2",
+      "model_id": "gemini-3-8-flash",
+      "model_name": "Gemini 3.8 Flash",
       "from_league": 1,
       "to_league": 2,
       "direction": "relegated",
-      "reason": "Bottom finisher in L1 (Power: 1574.2, Elo: 1554.2, Score: 62%)"
+      "reason": "Bottom finisher in L1 (Power: 1548.8, Elo: 1525.7, Score: 64%)"
     },
     {
       "date": "2026-12-01",
@@ -65,10 +65,10 @@
       "black_name": "Gemini 4 Hydrogen",
       "white_elo_before": 1793.4,
       "black_elo_before": 1707.5,
-      "white_elo_after": 1789.1,
-      "black_elo_after": 1713.0,
-      "result": "1/2-1/2",
-      "termination": "cost_cap",
+      "white_elo_after": 1804.1,
+      "black_elo_after": 1681.8,
+      "result": "1-0",
+      "termination": "adjudicated_stockfish",
       "total_plies": 117,
       "white_illegal_attempts": 0,
       "black_illegal_attempts": 1,
@@ -79,7 +79,7 @@
       "total_cost_usd": 2.005533,
       "white_acpl": 28.2,
       "black_acpl": 27.9,
-      "pgn": "[Event \"LLM Chess Battles S1 - Grandmaster League\"]\n[Site \"https://llmchessbattles.com\"]\n[Date \"2026.12.01\"]\n[Round \"2026-12-01_r13_L1_01_gemini-4-carbon_vs_gemini-4-hydrogen\"]\n[White \"Gemini 4 Carbon\"]\n[Black \"Gemini 4 Hydrogen\"]\n[Result \"1/2-1/2\"]\n[WhiteElo \"1793\"]\n[BlackElo \"1708\"]\n[Termination \"cost_cap\"]\n[Opening \"D10 Slav Defense\"]\n\n1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. e3 e6 7. Bxc4 Bb4 8. O-O\nO-O 9. Qe2 Nbd7 10. e4 Bg6 11. Bd3 Bh5 12. e5 Nd5 13. Nxd5 cxd5 14. Qe3 Bg6 15.\nBxg6 hxg6 16. Bd2 Bxd2 17. Qxd2 Rc8 18. Rfc1 Qb6 19. a5 Qb5 20. Rc3 Rxc3 21.\nQxc3 Nb8 22. Rc1 Nc6 23. Ra1 Qb4 24. a6 Qxc3 25. bxc3 b6 26. Kf1 Rc8 27. Ke2\nNa5 28. Kd3 Kf8 29. Nd2 Nc4 30. Nxc4 dxc4+ 31. Ke4 Ke7 32. f4 Rd8 33. g4 Rh8\n34. Ra2 Rh3 35. Rc2 f5+ 36. exf6+ gxf6 37. f5 g5 38. fxe6 Kxe6 39. d5+ Kd6 40.\nRf2 Rxc3 41. Kd4 Rd3+ 42. Kxc4 Ra3 43. Rxf6+ Ke5 44. Rf5+ Ke4 45. Rxg5 Rxa6 46.\nd6 b5+ 47. Kxb5 Rxd6 48. h4 Kf4 49. Rg7 a6+ 50. Kc5 Rh6 51. h5 Ke5 52. Rg5+ Kf6\n53. Rf5+ Kg7 54. Kd4 Rb6 55. Kc5 Re6 56. g5 a5 57. Kb5 a4 58. Kxa4 Re4+ 59. Kb5\n1/2-1/2",
+      "pgn": "[Event \"LLM Chess Battles S1 - Grandmaster League\"]\n[Site \"https://llmchessbattles.com\"]\n[Date \"2026.12.01\"]\n[Round \"2026-12-01_r13_L1_01_gemini-4-carbon_vs_gemini-4-hydrogen\"]\n[White \"Gemini 4 Carbon\"]\n[Black \"Gemini 4 Hydrogen\"]\n[Result \"1-0\"]\n[WhiteElo \"1793\"]\n[BlackElo \"1708\"]\n[Termination \"adjudicated_stockfish\"]\n[Opening \"D10 Slav Defense\"]\n\n1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. e3 e6 7. Bxc4 Bb4 8. O-O\nO-O 9. Qe2 Nbd7 10. e4 Bg6 11. Bd3 Bh5 12. e5 Nd5 13. Nxd5 cxd5 14. Qe3 Bg6 15.\nBxg6 hxg6 16. Bd2 Bxd2 17. Qxd2 Rc8 18. Rfc1 Qb6 19. a5 Qb5 20. Rc3 Rxc3 21.\nQxc3 Nb8 22. Rc1 Nc6 23. Ra1 Qb4 24. a6 Qxc3 25. bxc3 b6 26. Kf1 Rc8 27. Ke2\nNa5 28. Kd3 Kf8 29. Nd2 Nc4 30. Nxc4 dxc4+ 31. Ke4 Ke7 32. f4 Rd8 33. g4 Rh8\n34. Ra2 Rh3 35. Rc2 f5+ 36. exf6+ gxf6 37. f5 g5 38. fxe6 Kxe6 39. d5+ Kd6 40.\nRf2 Rxc3 41. Kd4 Rd3+ 42. Kxc4 Ra3 43. Rxf6+ Ke5 44. Rf5+ Ke4 45. Rxg5 Rxa6 46.\nd6 b5+ 47. Kxb5 Rxd6 48. h4 Kf4 49. Rg7 a6+ 50. Kc5 Rh6 51. h5 Ke5 52. Rg5+ Kf6\n53. Rf5+ Kg7 54. Kd4 Rb6 55. Kc5 Re6 56. g5 a5 57. Kb5 a4 58. Kxa4 Re4+ 59. Kb5\n1-0",
       "moves": [
         {
           "ply": 1,
@@ -4666,10 +4666,10 @@
       "black_name": "Gemini 3.8 Flash",
       "white_elo_before": 1554.6,
       "black_elo_before": 1545.5,
-      "white_elo_after": 1554.2,
-      "black_elo_after": 1545.9,
-      "result": "1/2-1/2",
-      "termination": "cost_cap",
+      "white_elo_after": 1567.4,
+      "black_elo_after": 1525.7,
+      "result": "1-0",
+      "termination": "adjudicated_stockfish",
       "total_plies": 117,
       "white_illegal_attempts": 0,
       "black_illegal_attempts": 0,
@@ -4680,7 +4680,7 @@
       "total_cost_usd": 2.007938,
       "white_acpl": 38.7,
       "black_acpl": 68.2,
-      "pgn": "[Event \"LLM Chess Battles S1 - Grandmaster League\"]\n[Site \"https://llmchessbattles.com\"]\n[Date \"2026.12.01\"]\n[Round \"2026-12-01_r13_L1_04_claude-fable-5-2_vs_gemini-3-8-flash\"]\n[White \"Claude Fable 5.2\"]\n[Black \"Gemini 3.8 Flash\"]\n[Result \"1/2-1/2\"]\n[WhiteElo \"1555\"]\n[BlackElo \"1546\"]\n[Termination \"cost_cap\"]\n[Opening \"D06 Queen's Gambit Declined\"]\n\n1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Be7 5. Bg5 O-O 6. e3 h6 7. Bh4 Ne4 8. Bxe7\nQxe7 9. Rc1 c6 10. Bd3 Nxc3 11. Rxc3 Nd7 12. O-O dxc4 13. Bxc4 e5 14. Bb3 e4\n15. Nd2 Nf6 16. f3 exf3 17. Qxf3 Be6 18. e4 Rad8 19. e5 Nd5 20. Rc5 Ne3 21.\nQxe3 Bxb3 22. Nxb3 f6 23. Re1 fxe5 24. Qxe5 Qf7 25. Qe6 Rde8 26. Qxf7+ Kxf7 27.\nRxe8 Rxe8 28. Kf2 Re6 29. Na5 b6 30. Rxc6 bxa5 31. Rxe6 Kxe6 32. Ke3 Kd5 33.\nKd3 a4 34. b3 axb3 35. axb3 a5 36. Kc3 h5 37. h4 g6 38. Kd3 Kd6 39. Ke4 Ke6 40.\nd5+ Kd7 41. Ke5 Ke7 42. d6+ Kd7 43. Kf6 Kxd6 44. Kxg6 Ke5 45. Kxh5 Kf5 46. g4+\nKf6 47. Kh6 Kf7 48. g5 Kg8 49. Kg6 Kh8 50. Kf7 Kh7 51. g6+ Kh6 52. g7 Kh5 53.\ng8=Q Kxh4 54. Qg6 Kh3 55. Qg5 Kh2 56. Qg4 Kh1 57. Kf6 Kh2 58. Kf5 a4 59. Kf4\n1/2-1/2",
+      "pgn": "[Event \"LLM Chess Battles S1 - Grandmaster League\"]\n[Site \"https://llmchessbattles.com\"]\n[Date \"2026.12.01\"]\n[Round \"2026-12-01_r13_L1_04_claude-fable-5-2_vs_gemini-3-8-flash\"]\n[White \"Claude Fable 5.2\"]\n[Black \"Gemini 3.8 Flash\"]\n[Result \"1-0\"]\n[WhiteElo \"1555\"]\n[BlackElo \"1546\"]\n[Termination \"adjudicated_stockfish\"]\n[Opening \"D06 Queen's Gambit Declined\"]\n\n1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Be7 5. Bg5 O-O 6. e3 h6 7. Bh4 Ne4 8. Bxe7\nQxe7 9. Rc1 c6 10. Bd3 Nxc3 11. Rxc3 Nd7 12. O-O dxc4 13. Bxc4 e5 14. Bb3 e4\n15. Nd2 Nf6 16. f3 exf3 17. Qxf3 Be6 18. e4 Rad8 19. e5 Nd5 20. Rc5 Ne3 21.\nQxe3 Bxb3 22. Nxb3 f6 23. Re1 fxe5 24. Qxe5 Qf7 25. Qe6 Rde8 26. Qxf7+ Kxf7 27.\nRxe8 Rxe8 28. Kf2 Re6 29. Na5 b6 30. Rxc6 bxa5 31. Rxe6 Kxe6 32. Ke3 Kd5 33.\nKd3 a4 34. b3 axb3 35. axb3 a5 36. Kc3 h5 37. h4 g6 38. Kd3 Kd6 39. Ke4 Ke6 40.\nd5+ Kd7 41. Ke5 Ke7 42. d6+ Kd7 43. Kf6 Kxd6 44. Kxg6 Ke5 45. Kxh5 Kf5 46. g4+\nKf6 47. Kh6 Kf7 48. g5 Kg8 49. Kg6 Kh8 50. Kf7 Kh7 51. g6+ Kh6 52. g7 Kh5 53.\ng8=Q Kxh4 54. Qg6 Kh3 55. Qg5 Kh2 56. Qg4 Kh1 57. Kf6 Kh2 58. Kf5 a4 59. Kf4\n1-0",
       "moves": [
         {
           "ply": 1,

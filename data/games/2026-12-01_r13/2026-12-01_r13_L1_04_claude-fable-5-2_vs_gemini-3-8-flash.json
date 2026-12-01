@@ -11,10 +11,10 @@
   "black_name": "Gemini 3.8 Flash",
   "white_elo_before": 1554.6,
   "black_elo_before": 1545.5,
-  "white_elo_after": 1554.2,
-  "black_elo_after": 1545.9,
-  "result": "1/2-1/2",
-  "termination": "cost_cap",
+  "white_elo_after": 1567.4,
+  "black_elo_after": 1525.7,
+  "result": "1-0",
+  "termination": "adjudicated_stockfish",
   "total_plies": 117,
   "white_illegal_attempts": 0,
   "black_illegal_attempts": 0,
@@ -25,7 +25,7 @@
   "total_cost_usd": 2.007938,
   "white_acpl": 38.7,
   "black_acpl": 68.2,
-  "pgn": "[Event \"LLM Chess Battles S1 - Grandmaster League\"]\n[Site \"https://llmchessbattles.com\"]\n[Date \"2026.12.01\"]\n[Round \"2026-12-01_r13_L1_04_claude-fable-5-2_vs_gemini-3-8-flash\"]\n[White \"Claude Fable 5.2\"]\n[Black \"Gemini 3.8 Flash\"]\n[Result \"1/2-1/2\"]\n[WhiteElo \"1555\"]\n[BlackElo \"1546\"]\n[Termination \"cost_cap\"]\n[Opening \"D06 Queen's Gambit Declined\"]\n\n1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Be7 5. Bg5 O-O 6. e3 h6 7. Bh4 Ne4 8. Bxe7\nQxe7 9. Rc1 c6 10. Bd3 Nxc3 11. Rxc3 Nd7 12. O-O dxc4 13. Bxc4 e5 14. Bb3 e4\n15. Nd2 Nf6 16. f3 exf3 17. Qxf3 Be6 18. e4 Rad8 19. e5 Nd5 20. Rc5 Ne3 21.\nQxe3 Bxb3 22. Nxb3 f6 23. Re1 fxe5 24. Qxe5 Qf7 25. Qe6 Rde8 26. Qxf7+ Kxf7 27.\nRxe8 Rxe8 28. Kf2 Re6 29. Na5 b6 30. Rxc6 bxa5 31. Rxe6 Kxe6 32. Ke3 Kd5 33.\nKd3 a4 34. b3 axb3 35. axb3 a5 36. Kc3 h5 37. h4 g6 38. Kd3 Kd6 39. Ke4 Ke6 40.\nd5+ Kd7 41. Ke5 Ke7 42. d6+ Kd7 43. Kf6 Kxd6 44. Kxg6 Ke5 45. Kxh5 Kf5 46. g4+\nKf6 47. Kh6 Kf7 48. g5 Kg8 49. Kg6 Kh8 50. Kf7 Kh7 51. g6+ Kh6 52. g7 Kh5 53.\ng8=Q Kxh4 54. Qg6 Kh3 55. Qg5 Kh2 56. Qg4 Kh1 57. Kf6 Kh2 58. Kf5 a4 59. Kf4\n1/2-1/2",
+  "pgn": "[Event \"LLM Chess Battles S1 - Grandmaster League\"]\n[Site \"https://llmchessbattles.com\"]\n[Date \"2026.12.01\"]\n[Round \"2026-12-01_r13_L1_04_claude-fable-5-2_vs_gemini-3-8-flash\"]\n[White \"Claude Fable 5.2\"]\n[Black \"Gemini 3.8 Flash\"]\n[Result \"1-0\"]\n[WhiteElo \"1555\"]\n[BlackElo \"1546\"]\n[Termination \"adjudicated_stockfish\"]\n[Opening \"D06 Queen's Gambit Declined\"]\n\n1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Be7 5. Bg5 O-O 6. e3 h6 7. Bh4 Ne4 8. Bxe7\nQxe7 9. Rc1 c6 10. Bd3 Nxc3 11. Rxc3 Nd7 12. O-O dxc4 13. Bxc4 e5 14. Bb3 e4\n15. Nd2 Nf6 16. f3 exf3 17. Qxf3 Be6 18. e4 Rad8 19. e5 Nd5 20. Rc5 Ne3 21.\nQxe3 Bxb3 22. Nxb3 f6 23. Re1 fxe5 24. Qxe5 Qf7 25. Qe6 Rde8 26. Qxf7+ Kxf7 27.\nRxe8 Rxe8 28. Kf2 Re6 29. Na5 b6 30. Rxc6 bxa5 31. Rxe6 Kxe6 32. Ke3 Kd5 33.\nKd3 a4 34. b3 axb3 35. axb3 a5 36. Kc3 h5 37. h4 g6 38. Kd3 Kd6 39. Ke4 Ke6 40.\nd5+ Kd7 41. Ke5 Ke7 42. d6+ Kd7 43. Kf6 Kxd6 44. Kxg6 Ke5 45. Kxh5 Kf5 46. g4+\nKf6 47. Kh6 Kf7 48. g5 Kg8 49. Kg6 Kh8 50. Kf7 Kh7 51. g6+ Kh6 52. g7 Kh5 53.\ng8=Q Kxh4 54. Qg6 Kh3 55. Qg5 Kh2 56. Qg4 Kh1 57. Kf6 Kh2 58. Kf5 a4 59. Kf4\n1-0",
   "moves": [
     {
       "ply": 1,

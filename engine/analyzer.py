@@ -107,8 +107,8 @@ def adjudicate_move_limit_game(
     time_limit_sec: float = 0.25,
     eval_cp_override: Optional[int] = None,
 ) -> GameRecord:
-    """Adjudicate a move_limit game using Stockfish: >= +2.0 pawns wins, otherwise draw."""
-    if game.termination != "move_limit" or not game.moves:
+    """Adjudicate a move_limit or cost_cap game using Stockfish: >= +2.0 pawns wins, otherwise draw."""
+    if game.termination not in ("move_limit", "cost_cap") or not game.moves:
         return game
 
     final_cp = eval_cp_override
@@ -136,7 +136,7 @@ def adjudicate_move_limit_game(
         new_termination = "adjudicated_stockfish"
     else:
         new_result = "1/2-1/2"
-        new_termination = "move_limit"
+        new_termination = game.termination
 
     if new_result != game.result or new_termination != game.termination:
         from engine.arbiter import build_pgn

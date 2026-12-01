@@ -4,10 +4,10 @@
 [Round "2026-12-01_r13_L1_04_claude-fable-5-2_vs_gemini-3-8-flash"]
 [White "Claude Fable 5.2"]
 [Black "Gemini 3.8 Flash"]
-[Result "1/2-1/2"]
+[Result "1-0"]
 [WhiteElo "1555"]
 [BlackElo "1546"]
-[Termination "cost_cap"]
+[Termination "adjudicated_stockfish"]
 [Opening "D06 Queen's Gambit Declined"]
 
 1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Be7 5. Bg5 O-O 6. e3 h6 7. Bh4 Ne4 8. Bxe7
@@ -19,4 +19,4 @@ Kd3 a4 34. b3 axb3 35. axb3 a5 36. Kc3 h5 37. h4 g6 38. Kd3 Kd6 39. Ke4 Ke6 40.
 d5+ Kd7 41. Ke5 Ke7 42. d6+ Kd7 43. Kf6 Kxd6 44. Kxg6 Ke5 45. Kxh5 Kf5 46. g4+
 Kf6 47. Kh6 Kf7 48. g5 Kg8 49. Kg6 Kh8 50. Kf7 Kh7 51. g6+ Kh6 52. g7 Kh5 53.
 g8=Q Kxh4 54. Qg6 Kh3 55. Qg5 Kh2 56. Qg4 Kh1 57. Kf6 Kh2 58. Kf5 a4 59. Kf4
-1/2-1/2
+1-0

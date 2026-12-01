@@ -429,7 +429,7 @@ class TournamentManager:
                     depth=int(sf_cfg.get("depth", 12)),
                     time_limit_sec=float(sf_cfg.get("time_limit_sec", 0.08)),
                 )
-                if game.termination == "move_limit":
+                if game.termination in ("move_limit", "cost_cap"):
                     game = adjudicate_move_limit_game(
                         game,
                         threshold_cp=int(match_rules.get("move_limit_adjudication_cp", 200)),
