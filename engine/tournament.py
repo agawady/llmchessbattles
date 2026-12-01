@@ -297,7 +297,7 @@ class TournamentManager:
                     black_elo=black_st.elo,
                     connector=self.connector,
                     max_plies=int(match_rules.get("max_plies", 160)),
-                    max_illegal_retries=int(match_rules.get("max_illegal_retries", 2)),
+                    max_illegal_retries=int(match_rules.get("max_illegal_retries", 0)),
                     max_assisted_retries=int(match_rules.get("max_assisted_retries", 2)),
                     include_legal_moves_hint=bool(
                         match_rules.get("include_legal_moves_hint", False)

@@ -90,7 +90,7 @@ def play_match(
     black_elo: float,
     connector: BaseLLMConnector,
     max_plies: int = 160,
-    max_illegal_retries: int = 2,
+    max_illegal_retries: int = 0,
     max_assisted_retries: int = 2,
     include_legal_moves_hint: bool = False,
     request_short_comment: bool = False,
@@ -102,9 +102,10 @@ def play_match(
     """Run a full chess game between two LLM models and return a structured GameRecord.
 
     Illegal move handling:
-    - Attempts 0..max_illegal_retries: Pure chess mode (no legal-move list unless configured).
-    - Next max_assisted_retries attempts: Sends a randomly shuffled list of ALL legal UCI moves
-      so the model can recover and keep the game exciting, while still counting every illegal attempt.
+    - Attempt 0 (and up to max_illegal_retries if > 0): Pure chess mode (no legal-move list).
+    - Immediately on retry (next max_assisted_retries attempts): Sends a randomly shuffled list of
+      ALL legal UCI moves so the model recovers quickly without wasting unassisted retries, while
+      still counting every illegal attempt.
     - Final safety net: If all assisted retries still fail (and not a hard API outage), picks a
       random legal move so games never die prematurely on move 4.
     """

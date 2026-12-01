@@ -117,6 +117,37 @@ class TestLLMChessBattles(unittest.TestCase):
         self.assertEqual(game.white_illegal_attempts, 6)
         self.assertEqual(game.black_illegal_attempts, 6)
 
+    def test_immediate_legal_moves_list_on_first_invalid_move(self) -> None:
+        leagues_cfg = json.loads((ROOT / "config" / "leagues.json").read_text(encoding="utf-8"))
+        self.assertEqual(leagues_cfg["match_rules"]["max_illegal_retries"], 0)
+        self.assertEqual(leagues_cfg["match_rules"]["max_assisted_retries"], 2)
+
+        conn = FlakyThenRescuedConnector()
+        m1 = ModelConfig(id="w", name="White", provider="Test", openrouter_id="test/w", initial_league=1)
+        m2 = ModelConfig(id="b", name="Black", provider="Test", openrouter_id="test/b", initial_league=1)
+        game = play_match(
+            game_id="test_immediate_list",
+            date_str="2026-12-01",
+            season=1,
+            matchday=5,
+            league_id=1,
+            league_name="Grandmaster League",
+            white_model=m1,
+            black_model=m2,
+            white_elo=1500.0,
+            black_elo=1500.0,
+            connector=conn,
+            max_plies=4,
+            max_illegal_retries=0,
+            max_assisted_retries=2,
+        )
+        self.assertTrue(conn.saw_legal_list)
+        self.assertEqual(game.total_plies, 4)
+        # Only 1 illegal attempt per move before immediate legal-list rescue (2 moves * 1 = 2)
+        self.assertEqual(game.white_illegal_attempts, 2)
+        self.assertEqual(game.black_illegal_attempts, 2)
+        self.assertEqual(conn.calls, 8)  # 4 plies * (1 invalid + 1 immediate list rescue)
+
     def test_persistent_api_error_is_void_no_elo_penalty(self) -> None:
         conn = AlwaysApiErrorConnector()
         m1 = ModelConfig(id="w", name="White", provider="Test", openrouter_id="test/w", initial_league=1)

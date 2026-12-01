@@ -38,7 +38,7 @@
   },
   "match_rules": {
     "max_plies": 160,
-    "max_illegal_retries": 2,
+    "max_illegal_retries": 0,
     "max_assisted_retries": 2,
     "include_legal_moves_hint": false,
     "request_short_comment": false,
