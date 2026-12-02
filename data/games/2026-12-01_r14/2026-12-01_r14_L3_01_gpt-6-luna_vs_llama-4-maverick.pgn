@@ -1,0 +1,15 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r14_L3_01_gpt-6-luna_vs_llama-4-maverick"]
+[White "GPT-6 Luna"]
+[Black "Llama 4 Maverick"]
+[Result "1-0"]
+[WhiteElo "1383"]
+[BlackElo "1402"]
+[Termination "checkmate"]
+[Opening "B20 Sicilian Defense (d6)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e5 6. Ndb5 a6 7. Na3 b5 8. Nd5
+Nxd5 9. exd5 e4 10. Bxb5+ axb5 11. Nxb5 Qe7 12. O-O Nd7 13. Nc7+ Kd8 14. Nxa8
+Qg5 15. Bxg5+ Ke8 16. Nc7# 1-0

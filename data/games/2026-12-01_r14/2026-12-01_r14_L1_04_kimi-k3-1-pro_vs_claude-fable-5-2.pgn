@@ -1,0 +1,17 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r14_L1_04_kimi-k3-1-pro_vs_claude-fable-5-2"]
+[White "Kimi K3.1 Pro"]
+[Black "Claude Fable 5.2"]
+[Result "0-1"]
+[WhiteElo "1548"]
+[BlackElo "1567"]
+[Termination "checkmate"]
+[Opening "D06 Queen's Gambit Declined"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 Be7 6. e3 c6 7. Bd3 Nbd7 8.
+Nge2 O-O 9. O-O Re8 10. Qc2 Nf8 11. Bxf6 Bxf6 12. Rab1 a5 13. b4 axb4 14. Rxb4
+Be7 15. Rfb1 Bxb4 16. Rxb4 Qd6 17. Qb2 Ne6 18. Na4 c5 19. dxc5 Nxc5 20. Nxc5
+Qxc5 21. Rb5 Qa3 22. Qb3 Qxa2 23. Qd1 Qa1 24. Qxa1 Rxa1+ 25. Rb1 Rxb1+ 26. Bxb1
+Be6 27. Nf4 Rc8 28. Nxe6 Rc1# 0-1

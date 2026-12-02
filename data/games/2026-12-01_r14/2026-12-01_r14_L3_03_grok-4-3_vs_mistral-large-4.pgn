@@ -1,0 +1,15 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r14_L3_03_grok-4-3_vs_mistral-large-4"]
+[White "xAI Grok 4.3"]
+[Black "Mistral Large"]
+[Result "1-0"]
+[WhiteElo "1352"]
+[BlackElo "1327"]
+[Termination "checkmate"]
+[Opening "A09 Reti Opening"]
+
+1. Nf3 d5 2. c4 e6 3. d4 dxc4 4. e3 b5 5. a4 b4 6. Bxc4 a6 7. O-O Nf6 8. Qb3 c5
+9. Bb5+ Nbd7 10. dxc5 a5 11. c6 Nc5 12. Qc4 Nce4 13. c7+ Ke7 14. Qc5+ Nd6 15.
+Qxd6+ Qxd6 16. Rd1 Qe5 17. Nxe5 Ra7 18. Nc6+ Ke8 19. Rd8# 1-0

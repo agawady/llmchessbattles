@@ -1,0 +1,25 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.01"]
+[Round "2026-12-01_r14_L3_02_minimax-m3_vs_meta-muse-spark"]
+[White "MiniMax M3"]
+[Black "Meta Muse Spark"]
+[Result "0-1"]
+[WhiteElo "1373"]
+[BlackElo "1362"]
+[Termination "adjudicated_stockfish"]
+[Opening "B30 Sicilian Defense (Nc6)"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 d6 6. Be3 e5 7. Nb3 Be6 8.
+Qd2 Be7 9. O-O-O a5 10. Qxd6 Bxd6 11. Rxd6 Qxd6 12. Nd5 Qxd5 13. exd5 Nxd5 14.
+Be2 Nxe3 15. fxe3 O-O 16. e4 Nb4 17. Nc5 b6 18. Nb7 Nd3+ 19. Bxd3 Bxa2 20. Kd2
+Rab8 21. Nc5 bxc5 22. Kc3 Rxb2 23. Kxb2 Rb8+ 24. Kc1 Rb1+ 25. Kd2 Rb2 26. Rb1
+Rxb1 27. Bc4 Bxc4 28. g4 Rb2 29. Kc1 Rxc2+ 30. Kxc2 Bd5 31. Kd2 Bxe4 32. Kc3
+Bd5 33. Kd2 Bf3 34. h4 Bxg4 35. Kc2 e4 36. Kb2 e3 37. Kc3 e2 38. Kc2 e1=Q 39.
+Kb3 c4+ 40. Kxc4 Qe2+ 41. Kb3 Qb2+ 42. Kxb2 Kf8 43. Kc2 Ke7 44. Kc3 Kd6 45. Kd4
+Ke6 46. Kc3 Kd5 47. h5 Bxh5 48. Kd3 a4 49. Kc2 Kc4 50. Kd2 a3 51. Kc2 a2 52.
+Kb2 a1=Q+ 53. Kxa1 Kb3 54. Kb1 Kc3 55. Ka2 Kb4 56. Kb2 Kc4 57. Kc2 Kb4 58. Kd2
+Kb3 59. Ke1 Kc3 60. Kf1 Kd3 61. Kf2 Ke4 62. Kf1 Ke3 63. Kg2 Bf3+ 64. Kh3 Ke4
+65. Kg3 Ke3 66. Kh4 Ke4 67. Kg3 f5 68. Kh2 Ke3 69. Kg3 Ke4 70. Kf2 Kf4 71. Ke1
+Ke3 72. Kf1 Bg2+ 73. Kxg2 Kf4 74. Kf2 Ke4 75. Ke2 Ke5 76. Kf3 Kf6 77. Ke3 Ke5
+78. Ke2 Ke4 79. Ke1 Kd4 80. Kf2 Ke4 0-1
