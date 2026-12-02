@@ -10,7 +10,7 @@
   },
   "budget": {
     "max_daily_budget_usd": 10.0,
-    "max_match_cost_usd": 1.6
+    "max_match_cost_usd": 2.0
   },
   "league_reasoning_effort": {
     "1": "medium",
@@ -20,10 +20,10 @@
   "model_overrides": {
     "gemini-4-carbon": {
       "l1_reasoning": {
-        "max_tokens": 768,
+        "effort": "low",
         "exclude": true
       },
-      "notes": "Jumped +215 Perf Elo on medium (28.2 ACPL), capped at 768 tokens to avoid $2.41/100mv uncapped spikes."
+      "notes": "Ignores reasoning.max_tokens=768 (burned 1,200-3,047 tokens/move and $1.08 in 38 moves in R14). Uses effort='low' in smart_l1 for reliable speed and budget; use medium_l1 profile for uncapped medium."
     },
     "gemini-4-hydrogen": {
       "l1_reasoning": {

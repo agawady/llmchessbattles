@@ -815,7 +815,7 @@ class TestLLMChessBattles(unittest.TestCase):
             conn_smart.request_move(models_by_id["gpt-6-2-astra"], chess.STARTING_FEN, "white", [], reasoning_effort="medium")
             conn_smart.request_move(models_by_id["deepseek-v4-pro"], chess.STARTING_FEN, "white", [], reasoning_effort="medium")
 
-        self.assertEqual(captured[models_by_id["gemini-4-carbon"].openrouter_id]["reasoning"], {"max_tokens": 768, "exclude": True})
+        self.assertEqual(captured[models_by_id["gemini-4-carbon"].openrouter_id]["reasoning"], {"effort": "low", "exclude": True})
         self.assertEqual(captured[models_by_id["claude-fable-5-2"].openrouter_id]["reasoning"], {"max_tokens": 384, "exclude": True})
         self.assertEqual(captured[models_by_id["gpt-6-2-astra"].openrouter_id]["reasoning"], {"effort": "low", "exclude": True})
         # DeepSeek V4 Pro inherits base l1_reasoning (max_tokens: 1024) cleanly
