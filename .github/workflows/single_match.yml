@@ -1,0 +1,93 @@
+name: Single 1v1 Exhibition Match
+
+on:
+  workflow_dispatch:
+    inputs:
+      white:
+        description: "White model id or name (e.g. gemini-4-neon)"
+        required: true
+        default: "gemini-4-neon"
+        type: string
+      black:
+        description: "Black model id or name (e.g. gemini-4-hydrogen)"
+        required: true
+        default: "gemini-4-hydrogen"
+        type: string
+      profile:
+        description: "Config profile from config/profiles/ (smart_l1, medium_l1, budget_low)"
+        required: false
+        default: "smart_l1"
+        type: string
+      league_id:
+        description: "League tier for reasoning effort (1=L1, 2=L2, 3=L3)"
+        required: false
+        default: "1"
+        type: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+      opening:
+        description: "Opening ECO code (e.g. D06), 'random', or 'none'"
+        required: false
+        default: "random"
+        type: string
+      mode:
+        description: "Execution mode (openrouter or mock)"
+        required: false
+        default: "openrouter"
+        type: choice
+        options:
+          - openrouter
+          - mock
+
+permissions:
+  contents: write
+
+jobs:
+  run-single-match:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install free Stockfish engine
+        timeout-minutes: 3
+        run: |
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 -o Acquire::Retries=2 update
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends stockfish
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run single 1v1 match
+        env:
+          PYTHONUNBUFFERED: "1"
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          LIVE_SYNC_BRANCH: "live-state"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STOCKFISH_PATH: "/usr/games/stockfish"
+        run: |
+          python -u scripts/run_single_match.py \
+            --white "${{ github.event.inputs.white }}" \
+            --black "${{ github.event.inputs.black }}" \
+            --profile "${{ github.event.inputs.profile || 'smart_l1' }}" \
+            --league-id "${{ github.event.inputs.league_id || '1' }}" \
+            --opening "${{ github.event.inputs.opening || 'random' }}" \
+            --mode "${{ github.event.inputs.mode || 'openrouter' }}"
+
+      - name: Commit exhibition game archive
+        run: |
+          git config user.name "LLM Chess Bot"
+          git config user.email "bot@llmchessbattles.com"
+          git add data/exhibitions/ viewer/data/live_status.json viewer/data/live_status.js
+          if ! git diff --staged --quiet; then
+            git commit -m "Exhibition 1v1: ${{ github.event.inputs.white }} vs ${{ github.event.inputs.black }} (${{ github.event.inputs.profile || 'smart_l1' }})"
+            git pull --rebase --autostash origin main
+            git push
+          fi
