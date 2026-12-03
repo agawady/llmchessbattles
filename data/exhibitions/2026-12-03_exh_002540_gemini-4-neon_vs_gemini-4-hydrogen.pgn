@@ -1,0 +1,25 @@
+[Event "LLM Chess Battles S1 - Grandmaster League (1v1 · smart_l1)"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.03"]
+[Round "2026-12-03_exh_002540_gemini-4-neon_vs_gemini-4-hydrogen"]
+[White "Gemini 4 Neon"]
+[Black "Gemini 4 Hydrogen"]
+[Result "1-0"]
+[WhiteElo "1777"]
+[BlackElo "1703"]
+[Termination "checkmate"]
+[Opening "E20 Nimzo/Queen's Indian"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 Be7 5. Bg5 O-O 6. e3 h6 7. Bh4 b6 8. cxd5
+Nxd5 9. Bxe7 Qxe7 10. Nxd5 exd5 11. Rc1 Be6 12. Qa4 c5 13. Qa3 Rc8 14. Be2 Nd7
+15. O-O Nf6 16. Ba6 Rc7 17. dxc5 bxc5 18. b4 c4 19. Nd4 Ne4 20. f3 Nd6 21. Rfe1
+Bc8 22. Bxc8 Raxc8 23. Qc3 Rb8 24. a3 Re8 25. Re2 Qg5 26. Rce1 Nf5 27. Nxf5
+Qxf5 28. e4 dxe4 29. Rxe4 Rxe4 30. Rxe4 Qd5 31. Rd4 Qb5 32. Rg4 g6 33. Rd4 Qe8
+34. Kf2 Qc8 35. Rd6 Rc6 36. Rd4 Kh7 37. a4 a6 38. b5 axb5 39. axb5 Rc5 40. b6
+Qc6 41. Rd8 g5 42. Qh8+ Kg6 43. Rg8+ Kf5 44. g4+ Ke6 45. Qxh6+ Kd7 46. Qxc6+
+Kxc6 47. Ke3 Kxb6 48. Kd4 c3 49. Rb8+ Ka7 50. Rb1 Rc6 51. Rc1 Rf6 52. Rxc3 Rf4+
+53. Ke3 Rf6 54. Rc5 Re6+ 55. Kd4 Rd6+ 56. Rd5 Rf6 57. Rf5 Rd6+ 58. Ke5 Re6+ 59.
+Kd5 Re2 60. Rxf7+ Kb6 61. Rf5 Rxh2 62. Rxg5 Rd2+ 63. Ke4 Kc6 64. f4 Re2+ 65.
+Kf5 Kd5 66. Kf6+ Kd6 67. f5 Rg2 68. Kg7 Ke7 69. f6+ Ke6 70. f7 Rf2 71. f8=Q
+Rxf8 72. Kxf8 Kf6 73. Rf5+ Kg6 74. Ke7 Kg7 75. Rg5+ Kh6 76. Kf6 Kh7 77. Kf7 Kh6
+78. Rg6+ Kh7 79. g5 Kh8 80. Rh6# 1-0
