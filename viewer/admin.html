@@ -248,7 +248,27 @@
       max-height: 400px; overflow-y: auto; background: var(--bg-card);
       border: 1px solid var(--border); border-radius: 10px; padding: 10px;
       font-family: "JetBrains Mono", monospace; font-size: 0.78rem;
-      display: grid; grid-template-columns: 32px 1fr 1fr; gap: 4px; align-content: start;
+      display: grid; grid-template-columns: 32px 1fr 1fr; gap: 3px; align-content: start;
+    }
+    .modal-move-btn {
+      background: transparent; border: 1px solid transparent; border-radius: 5px;
+      color: var(--text-secondary); font-family: inherit; font-size: inherit;
+      text-align: left; padding: 3px 6px; cursor: pointer; touch-action: manipulation;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+    .modal-move-btn:hover { background: rgba(148,163,184,0.12); color: var(--text); }
+    .modal-move-btn.active {
+      background: rgba(59,130,246,0.22); border-color: rgba(96,165,250,0.55);
+      color: #fff; font-weight: 700;
+    }
+    .modal-nav {
+      display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap;
+    }
+    .modal-nav .btn { padding: 5px 10px; font-size: 0.76rem; touch-action: manipulation; }
+    .modal-nav .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .modal-nav-pos {
+      margin-left: auto; font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem; color: var(--text-muted);
     }
   </style>
 </head>
@@ -321,10 +341,17 @@
           <div id="modalTopPlayer" class="bc-player" style="padding:6px 0;"></div>
           <div id="modalBoard" class="mini-board" style="border-radius:8px;overflow:hidden;border:1px solid var(--border-strong);"></div>
           <div id="modalBottomPlayer" class="bc-player" style="padding:6px 0;"></div>
+          <div class="modal-nav">
+            <button class="btn" id="modalBtnStart" title="Start position (Home)">⏮</button>
+            <button class="btn" id="modalBtnPrev" title="Previous move (←)">◀ Prev</button>
+            <button class="btn" id="modalBtnNext" title="Next move (→)">Next ▶</button>
+            <button class="btn primary" id="modalBtnLive" title="Jump to latest / follow live (End)">⏭ Live</button>
+            <span class="modal-nav-pos" id="modalNavPos"></span>
+          </div>
           <div id="modalMeta" class="mono" style="font-size:0.74rem;color:var(--text-secondary);margin-top:6px;"></div>
         </div>
         <div>
-          <div style="font-size:0.74rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;margin-bottom:6px;">Live Move Sheet</div>
+          <div style="font-size:0.74rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;margin-bottom:6px;">Live Move Sheet (Click or ←/→)</div>
           <div class="modal-moves" id="modalMoves"></div>
         </div>
       </div>
@@ -363,6 +390,7 @@
     let autoPoll = true;
     let pollTimer = null;
     let expandedGameId = null;
+    let modalCursor = null; // null = follow live/latest ply; 0..moves.length = pinned ply
 
     function parseFen(fen) {
       return (fen || START_FEN).split(" ")[0].split("/").map(row => {
@@ -571,34 +599,111 @@
       if (expandedGameId) renderExpandedModal();
     }
 
-    function openExpanded(gid) {
-      expandedGameId = gid;
-      document.getElementById("modalBackdrop").classList.add("open");
-      renderExpandedModal();
+    function getExpandedGame() {
+      if (!LIVE || !expandedGameId) return null;
+      return (LIVE.games || []).find(x => x.game_id === expandedGameId) || null;
     }
 
-    function renderExpandedModal() {
-      if (!LIVE || !expandedGameId) return;
-      const g = (LIVE.games || []).find(x => x.game_id === expandedGameId);
+    function openExpanded(gid) {
+      expandedGameId = gid;
+      modalCursor = null;
+      document.getElementById("modalBackdrop").classList.add("open");
+      renderExpandedModal(true);
+    }
+
+    function closeExpanded() {
+      expandedGameId = null;
+      modalCursor = null;
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function setModalCursor(nextPly) {
+      const g = getExpandedGame();
       if (!g) return;
+      const maxPly = (g.moves || []).length;
+      if (nextPly === null || nextPly >= maxPly) {
+        modalCursor = null;
+      } else {
+        modalCursor = Math.max(0, nextPly);
+      }
+      renderExpandedModal(true);
+    }
+
+    function stepModalCursor(delta) {
+      const g = getExpandedGame();
+      if (!g) return;
+      const maxPly = (g.moves || []).length;
+      const current = modalCursor === null ? maxPly : Math.min(modalCursor, maxPly);
+      setModalCursor(current + delta);
+    }
+
+    function renderExpandedModal(scrollActive = false) {
+      const g = getExpandedGame();
+      if (!g) return;
+      const moves = g.moves || [];
+      const maxPly = moves.length;
+      const followingLive = modalCursor === null || modalCursor >= maxPly;
+      if (followingLive) modalCursor = null;
+      const activePly = followingLive ? maxPly : Math.max(0, modalCursor);
+
+      let displayFen = g.fen;
+      let displayLastUci = g.last_move_uci;
+      if (!followingLive) {
+        if (activePly === 0) {
+          displayFen = START_FEN;
+          displayLastUci = "";
+        } else {
+          const mv = moves[activePly - 1];
+          displayFen = mv ? mv.fen_after : START_FEN;
+          displayLastUci = mv ? mv.uci : "";
+        }
+      }
+
       document.getElementById("modalTitle").textContent =
         `[L${g.league_id}] ${g.white_name} vs ${g.black_name} — ${g.status === "playing" ? "LIVE" : g.result + " (" + g.termination + ")"}`;
       document.getElementById("modalTopPlayer").innerHTML =
         `<span>⬛ <strong>${g.black_name}</strong> (${g.black_elo})</span><span class="pmeta">Illegal: ${g.black_illegal}</span>`;
       document.getElementById("modalBottomPlayer").innerHTML =
         `<span>⬜ <strong>${g.white_name}</strong> (${g.white_elo})</span><span class="pmeta">Illegal: ${g.white_illegal}</span>`;
-      document.getElementById("modalBoard").innerHTML = renderMiniBoardHtml(g.fen, g.last_move_uci);
+      document.getElementById("modalBoard").innerHTML = renderMiniBoardHtml(displayFen, displayLastUci);
+
+      const viewingLabel = followingLive
+        ? (g.status === "playing" ? `LIVE • Ply ${g.ply}` : `Final • Ply ${g.ply}`)
+        : `Viewing Ply ${activePly} / ${maxPly}`;
+      document.getElementById("modalNavPos").textContent = viewingLabel;
+      document.getElementById("modalBtnStart").disabled = activePly <= 0;
+      document.getElementById("modalBtnPrev").disabled = activePly <= 0;
+      document.getElementById("modalBtnNext").disabled = followingLive || activePly >= maxPly;
+      document.getElementById("modalBtnLive").disabled = followingLive;
+
       document.getElementById("modalMeta").textContent =
         `Ply ${g.ply} • Cost: $${Number(g.cost_usd || 0).toFixed(4)} • Last latency: ${g.last_latency_ms || 0}ms`;
 
-      const moves = g.moves || [];
+      const movesEl = document.getElementById("modalMoves");
       let mHtml = "";
       for (let i = 0; i < moves.length; i += 2) {
         const w = moves[i], b = moves[i + 1];
-        mHtml += `<div style="color:var(--text-muted);text-align:right;">${Math.floor(i/2)+1}.</div>`;
-        mHtml += `<div>${w ? w.san : ""}</div><div>${b ? b.san : ""}</div>`;
+        const wPly = i + 1, bPly = i + 2;
+        mHtml += `<div style="color:var(--text-muted);text-align:right;padding:3px 2px;">${Math.floor(i/2)+1}.</div>`;
+        mHtml += w
+          ? `<button type="button" class="modal-move-btn${activePly === wPly ? " active" : ""}" data-ply="${wPly}">${w.san}</button>`
+          : `<div></div>`;
+        mHtml += b
+          ? `<button type="button" class="modal-move-btn${activePly === bPly ? " active" : ""}" data-ply="${bPly}">${b.san}</button>`
+          : `<div></div>`;
       }
-      document.getElementById("modalMoves").innerHTML = mHtml || "<div style='grid-column:1/-1;color:var(--text-muted);'>Waiting for move 1...</div>";
+      movesEl.innerHTML = mHtml || "<div style='grid-column:1/-1;color:var(--text-muted);'>Waiting for move 1...</div>";
+
+      if (scrollActive) {
+        const activeBtn = movesEl.querySelector(".modal-move-btn.active");
+        if (activeBtn) {
+          const top = activeBtn.offsetTop - movesEl.offsetTop;
+          const target = Math.max(0, top - movesEl.clientHeight / 2 + activeBtn.clientHeight / 2);
+          movesEl.scrollTop = target;
+        } else if (activePly === 0) {
+          movesEl.scrollTop = 0;
+        }
+      }
     }
 
     async function pollOnce() {
@@ -683,8 +788,27 @@
     document.getElementById("btnStartLive").onclick = () => triggerWorkflow(false);
     document.getElementById("btnStartReset").onclick = () => triggerWorkflow(true);
     document.getElementById("btnEmergencyStop").onclick = emergencyStop;
-    document.getElementById("modalClose").onclick = () => { expandedGameId = null; document.getElementById("modalBackdrop").classList.remove("open"); };
-    document.getElementById("modalBackdrop").onclick = e => { if (e.target.id === "modalBackdrop") { expandedGameId = null; document.getElementById("modalBackdrop").classList.remove("open"); } };
+    document.getElementById("modalClose").onclick = closeExpanded;
+    document.getElementById("modalBackdrop").onclick = e => { if (e.target.id === "modalBackdrop") closeExpanded(); };
+    document.getElementById("modalBtnStart").onclick = () => setModalCursor(0);
+    document.getElementById("modalBtnPrev").onclick = () => stepModalCursor(-1);
+    document.getElementById("modalBtnNext").onclick = () => stepModalCursor(1);
+    document.getElementById("modalBtnLive").onclick = () => setModalCursor(null);
+    document.getElementById("modalMoves").onclick = e => {
+      const btn = e.target.closest(".modal-move-btn");
+      if (!btn) return;
+      setModalCursor(Number(btn.dataset.ply));
+    };
+    document.addEventListener("keydown", e => {
+      if (!expandedGameId) return;
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); stepModalCursor(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); stepModalCursor(1); }
+      else if (e.key === "Home") { e.preventDefault(); setModalCursor(0); }
+      else if (e.key === "End") { e.preventDefault(); setModalCursor(null); }
+      else if (e.key === "Escape") { e.preventDefault(); closeExpanded(); }
+    });
 
     pollOnce();
     resetPolling();
