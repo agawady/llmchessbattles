@@ -404,6 +404,17 @@
     }
 
     let lastPollSource = "";
+    let apiRateLimitResetAt = 0;
+
+    function getSavedOrInputPat() {
+      const inp = document.getElementById("ghPatInput");
+      const val = inp ? inp.value.trim() : "";
+      if (val) {
+        localStorage.setItem("llmchess_gh_pat", val);
+        return val;
+      }
+      return localStorage.getItem("llmchess_gh_pat") || "";
+    }
 
     async function fetchLiveStatus() {
       const bust = `?t=${Date.now()}`;
@@ -412,30 +423,45 @@
       //    because GitHub's CORS preflight does NOT list `Accept` in Access-Control-Allow-Headers!
       //    Using the default JSON response (base64 content) + `If-None-Match` passes CORS cleanly on every poll.
       if (location.protocol.startsWith("http")) {
-        try {
-          const headers = {};
-          const pat = localStorage.getItem("llmchess_gh_pat") || "";
-          if (pat) headers.Authorization = `Bearer ${pat}`;
-          if (lastApiEtag && LIVE) headers["If-None-Match"] = lastApiEtag;
-          const rApi = await fetch(API_LIVE_URL, { headers, cache: "no-store" });
-          if (rApi.status === 304 && LIVE) {
-            lastPollSource = "live";
-            return LIVE;
-          }
-          if (rApi.ok) {
-            const etag = rApi.headers.get("ETag");
-            if (etag) lastApiEtag = etag;
-            const meta = await rApi.json();
-            if (meta && meta.content) {
+        const pat = getSavedOrInputPat();
+        const apiAllowed = pat || Date.now() >= apiRateLimitResetAt;
+        if (apiAllowed) {
+          try {
+            const headers = {};
+            if (pat) headers.Authorization = `Bearer ${pat}`;
+            if (lastApiEtag && LIVE) headers["If-None-Match"] = lastApiEtag;
+            const rApi = await fetch(API_LIVE_URL, { headers, cache: "no-store" });
+            if (rApi.status === 304 && LIVE) {
               lastPollSource = "live";
-              return decodeGitHubBase64Json(meta.content);
+              return LIVE;
             }
-          }
-        } catch {}
+            if (rApi.ok) {
+              apiRateLimitResetAt = 0;
+              const etag = rApi.headers.get("ETag");
+              if (etag) lastApiEtag = etag;
+              const meta = await rApi.json();
+              if (meta && meta.content) {
+                lastPollSource = "live";
+                return decodeGitHubBase64Json(meta.content);
+              }
+            } else if (rApi.status === 403) {
+              const resetSec = Number(rApi.headers.get("X-RateLimit-Reset") || 0);
+              if (resetSec) apiRateLimitResetAt = resetSec * 1000;
+            }
+          } catch {}
+        }
         // 2. Fallback to raw.githubusercontent.com if API is rate-limited
         try {
           const r = await fetch(RAW_LIVE_URL + bust, { cache: "no-store" });
-          if (r.ok) { lastPollSource = "cdn"; return await r.json(); }
+          if (r.ok) {
+            if (!pat && apiRateLimitResetAt > Date.now()) {
+              const resetTime = new Date(apiRateLimitResetAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+              lastPollSource = `cdn · API limit resets ${resetTime} (add PAT for 5k/hr)`;
+            } else {
+              lastPollSource = "cdn";
+            }
+            return await r.json();
+          }
         } catch {}
         try {
           const r2 = await fetch("data/live_status.json" + bust, { cache: "no-store" });
@@ -586,15 +612,15 @@
     }
 
     function getPollIntervalMs() {
-      // With PAT (5,000 req/hr): 10s; unauthenticated (60 req/hr): 20s so a full round never hits rate limits
-      return (localStorage.getItem("llmchess_gh_pat") || "") ? 10000 : 20000;
+      // With PAT (5,000 req/hr): 10s; unauthenticated (60 req/hr): 30s so tabs don't burn quota
+      return getSavedOrInputPat() ? 10000 : 30000;
     }
 
     function resetPolling() {
       if (pollTimer) clearInterval(pollTimer);
       const ms = getPollIntervalMs();
       document.getElementById("btnTogglePoll").textContent = autoPoll ? `Auto-Refresh: ON (${ms / 1000}s)` : "Auto-Refresh: PAUSED";
-      if (autoPoll) pollTimer = setInterval(pollOnce, ms);
+      if (autoPoll) pollTimer = setInterval(() => { if (!document.hidden) pollOnce(); }, ms);
     }
 
     /* Remote GitHub Actions Trigger / Emergency Stop */
@@ -639,7 +665,15 @@
       fb.textContent = `⛔ Cancelled ${runs.length} active run(s)!`;
     }
 
-    document.getElementById("ghPatInput").value = localStorage.getItem("llmchess_gh_pat") || "";
+    const patInputEl = document.getElementById("ghPatInput");
+    patInputEl.value = localStorage.getItem("llmchess_gh_pat") || "";
+    patInputEl.addEventListener("change", () => {
+      const val = patInputEl.value.trim();
+      if (val) { localStorage.setItem("llmchess_gh_pat", val); apiRateLimitResetAt = 0; }
+      else { localStorage.removeItem("llmchess_gh_pat"); }
+      resetPolling();
+      pollOnce();
+    });
     document.getElementById("btnRefreshNow").onclick = pollOnce;
     document.getElementById("btnTogglePoll").onclick = () => {
       autoPoll = !autoPoll;
