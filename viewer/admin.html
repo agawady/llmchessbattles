@@ -433,6 +433,43 @@
 
     let lastPollSource = "";
     let apiRateLimitResetAt = 0;
+    let apiRateLimitRemaining = null;
+
+    function snapshotTimestampMs(snap) {
+      if (!snap) return 0;
+      const t = Date.parse(snap.updated_at || snap.started_at || "");
+      return Number.isFinite(t) ? t : 0;
+    }
+
+    function snapshotTotalPlies(snap) {
+      return Number((snap && snap.counts && snap.counts.total_plies) || 0);
+    }
+
+    function isOlderSnapshot(candidate, current) {
+      if (!current || !candidate) return false;
+      const cStart = Date.parse(candidate.started_at || "") || 0;
+      const curStart = Date.parse(current.started_at || "") || 0;
+      // Newer run always supersedes older run
+      if (cStart > curStart) return false;
+      if (cStart < curStart) return true;
+      // Same run: never rewind updated_at or total_plies
+      const cTs = snapshotTimestampMs(candidate);
+      const curTs = snapshotTimestampMs(current);
+      if (cTs && curTs && cTs < curTs) return true;
+      if (cTs === curTs && snapshotTotalPlies(candidate) < snapshotTotalPlies(current)) return true;
+      return false;
+    }
+
+    function pickNewestSnapshot(candidate, sourceLabel) {
+      if (!candidate) return null;
+      if (LIVE && isOlderSnapshot(candidate, LIVE)) {
+        lastPollSource = `${sourceLabel} stale · kept newer`;
+        return LIVE;
+      }
+      lastPollSource = sourceLabel;
+      try { sessionStorage.setItem("llmchess_live_cache", JSON.stringify(candidate)); } catch {}
+      return candidate;
+    }
 
     function getSavedOrInputPat() {
       const inp = document.getElementById("ghPatInput");
@@ -445,20 +482,23 @@
     }
 
     async function fetchLiveStatus() {
-      const bust = `?t=${Date.now()}`;
-      // 1. Prefer GitHub Contents API (0-second lag vs raw.githubusercontent.com's 5-min Fastly cache).
+      const now = Date.now();
+      const bust = `?t=${now}`;
+      // 1. Prefer GitHub Contents API with `&_=<timestamp>` to bypass GitHub's multi-node `s-maxage=60` edge cache
+      //    (without `&_=`, different edge nodes serve stale snapshots up to 60s old and can rewind boards!).
       //    IMPORTANT: Do NOT send custom `Accept: application/vnd.github.raw+json` together with `If-None-Match`,
-      //    because GitHub's CORS preflight does NOT list `Accept` in Access-Control-Allow-Headers!
-      //    Using the default JSON response (base64 content) + `If-None-Match` passes CORS cleanly on every poll.
+      //    because GitHub's CORS preflight does NOT list `Accept` in Access-Control-Allow-Headers.
       if (location.protocol.startsWith("http")) {
         const pat = getSavedOrInputPat();
-        const apiAllowed = pat || Date.now() >= apiRateLimitResetAt;
+        const apiAllowed = pat || now >= apiRateLimitResetAt;
         if (apiAllowed) {
           try {
             const headers = {};
             if (pat) headers.Authorization = `Bearer ${pat}`;
             if (lastApiEtag && LIVE) headers["If-None-Match"] = lastApiEtag;
-            const rApi = await fetch(API_LIVE_URL, { headers, cache: "no-store" });
+            const rApi = await fetch(`${API_LIVE_URL}&_=${now}`, { headers, cache: "no-store" });
+            const remHdr = rApi.headers.get("X-RateLimit-Remaining");
+            if (remHdr !== null) apiRateLimitRemaining = Number(remHdr);
             if (rApi.status === 304 && LIVE) {
               lastPollSource = "live";
               return LIVE;
@@ -466,11 +506,16 @@
             if (rApi.ok) {
               apiRateLimitResetAt = 0;
               const etag = rApi.headers.get("ETag");
-              if (etag) lastApiEtag = etag;
               const meta = await rApi.json();
               if (meta && meta.content) {
-                lastPollSource = "live";
-                return decodeGitHubBase64Json(meta.content);
+                const decoded = decodeGitHubBase64Json(meta.content);
+                if (!LIVE || !isOlderSnapshot(decoded, LIVE)) {
+                  if (etag) lastApiEtag = etag;
+                }
+                const lowQuotaNote = (!pat && apiRateLimitRemaining !== null && apiRateLimitRemaining <= 15)
+                  ? ` · ${apiRateLimitRemaining} req left`
+                  : "";
+                return pickNewestSnapshot(decoded, `live${lowQuotaNote}`);
               }
             } else if (rApi.status === 403) {
               const resetSec = Number(rApi.headers.get("X-RateLimit-Reset") || 0);
@@ -478,24 +523,24 @@
             }
           } catch {}
         }
-        // 2. Fallback to raw.githubusercontent.com if API is rate-limited
+        // 2. Fallback to raw.githubusercontent.com if API is rate-limited (never overwrites newer LIVE state)
         try {
           const r = await fetch(RAW_LIVE_URL + bust, { cache: "no-store" });
           if (r.ok) {
+            let label = "cdn";
             if (!pat && apiRateLimitResetAt > Date.now()) {
               const resetTime = new Date(apiRateLimitResetAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-              lastPollSource = `cdn · API limit resets ${resetTime} (add PAT for 5k/hr)`;
-            } else {
-              lastPollSource = "cdn";
+              label = `cdn · API limit resets ${resetTime} (add PAT for 5k/hr)`;
             }
-            return await r.json();
+            return pickNewestSnapshot(await r.json(), label);
           }
         } catch {}
         try {
           const r2 = await fetch("data/live_status.json" + bust, { cache: "no-store" });
-          if (r2.ok) { lastPollSource = "static"; return await r2.json(); }
+          if (r2.ok) return pickNewestSnapshot(await r2.json(), "static");
         } catch {}
       }
+      if (LIVE) return LIVE;
       if (window.__LLM_LIVE_STATUS__) { lastPollSource = "local"; return window.__LLM_LIVE_STATUS__; }
       throw new Error("No live tournament snapshot yet. Trigger a tournament to see all 12 boards live!");
     }
@@ -810,6 +855,10 @@
       else if (e.key === "Escape") { e.preventDefault(); closeExpanded(); }
     });
 
+    try {
+      const cached = sessionStorage.getItem("llmchess_live_cache");
+      if (cached) { LIVE = JSON.parse(cached); renderDashboard(); }
+    } catch {}
     pollOnce();
     resetPolling();
     checkForNewDeploy();
