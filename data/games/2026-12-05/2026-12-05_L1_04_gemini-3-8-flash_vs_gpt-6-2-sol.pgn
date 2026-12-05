@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.05"]
+[Round "2026-12-05_L1_04_gemini-3-8-flash_vs_gpt-6-2-sol"]
+[White "Gemini 3.8 Flash"]
+[Black "GPT-6.2 Sol"]
+[Result "1-0"]
+[WhiteElo "1540"]
+[BlackElo "1656"]
+[Termination "checkmate"]
+[Opening "D06 Queen's Gambit Declined"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 b6 8. cxd5
+exd5 9. Bd3 Bb7 10. O-O Nbd7 11. Rc1 c5 12. Qe2 Re8 13. Rfd1 Ne4 14. Bxe7 Qxe7
+15. Ba6 Bxa6 16. Qxa6 Ndf6 17. dxc5 Nxc3 18. Rxc3 Ne4 19. Rc2 Nxc5 20. Qe2 Rad8
+21. Nd4 Qf6 22. b4 Ne4 23. Rdc1 Qg5 24. Rc7 Nxf2 25. Qxf2 Rf8 26. Rxa7 Rfe8 27.
+Qxf7+ Kh7 28. Qf5+ Qxf5 29. Nxf5 Kg6 30. g4 Re4 31. Rxg7+ Kf6 32. Rc6+ Re6 33.
+Rxe6+ Kxe6 34. Re7+ Kf6 35. Rh7 Kg5 36. h3 Kg6 37. Rxh6+ Kf7 38. Rxb6 Ra8 39.
+Rd6 Rxa2 40. Rxd5 Rb2 41. b5 Ke6 42. e4 Re2 43. Nd4+ Kf6 44. Nxe2 Ke6 45. Nd4+
+Kf6 46. b6 Ke7 47. b7 Kf6 48. b8=Q Kg6 49. Qd6+ Kh7 50. Rh5+ Kg8 51. Qe6+ Kf8
+52. Rf5+ Kg7 53. Rf7+ Kh8 54. Qe8# 1-0

@@ -1,0 +1,17 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.05"]
+[Round "2026-12-05_L2_03_glm-5-3_vs_claude-haiku-5-5"]
+[White "GLM 5.3"]
+[Black "Claude Haiku 5.5"]
+[Result "0-1"]
+[WhiteElo "1463"]
+[BlackElo "1468"]
+[Termination "checkmate"]
+[Opening "A30 Symmetrical English"]
+
+1. c4 c5 2. Nf3 Nf6 3. Nc3 Nc6 4. d4 cxd4 5. Nxd4 Nxd4 6. Qxd4 d5 7. cxd5 Nxd5
+8. Qxd5 Qxd5 9. e4 Qxe4+ 10. Ne2 Qb4+ 11. Nc3 Bg4 12. Bd2 Qxb2 13. Rb1 Qxa2 14.
+Rxb7 Qa1+ 15. Nd1 Bxd1 16. Rxa7 Rxa7 17. Be2 Bxe2+ 18. Kxe2 Qxh1 19. Bc3 Ra2+
+20. Kd3 Qd1+ 21. Kc4 Qe2+ 22. Kd5 Qd3+ 23. Bd4 Ra5+ 24. Kc6 Qc4+ 25. Bc5 Qxc5+
+26. Kb7 Ra7+ 27. Kb8 Qc7# 0-1

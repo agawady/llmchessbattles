@@ -1,0 +1,15 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.05"]
+[Round "2026-12-05_L3_02_llama-4-maverick_vs_grok-4-3"]
+[White "Llama 4 Maverick"]
+[Black "xAI Grok 4.3"]
+[Result "0-1"]
+[WhiteElo "1386"]
+[BlackElo "1373"]
+[Termination "checkmate"]
+[Opening "B30 Sicilian Defense (Nc6)"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nxc6 bxc6 6. Bd3 d5 7. exd5 cxd5
+8. Qe2 Bg4 9. Qe4 Nxe4 10. Bxe4 dxe4 11. Nc3 Bf3 12. g3 Bxh1 13. Ke2 Qd3+ 14.
+Ke1 Qxc3+ 15. Kf1 Qe1+ 16. Kxe1 Bf3 17. Kd2 O-O-O+ 18. Ke1 Rd1# 0-1

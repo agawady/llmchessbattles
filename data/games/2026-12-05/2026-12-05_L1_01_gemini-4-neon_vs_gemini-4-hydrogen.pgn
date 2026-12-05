@@ -1,0 +1,23 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.05"]
+[Round "2026-12-05_L1_01_gemini-4-neon_vs_gemini-4-hydrogen"]
+[White "Gemini 4 Neon"]
+[Black "Gemini 4 Hydrogen"]
+[Result "1/2-1/2"]
+[WhiteElo "1777"]
+[BlackElo "1703"]
+[Termination "threefold_repetition"]
+[Opening "D10 Slav Defense"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. e3 e6 7. Bxc4 Bb4 8. O-O
+O-O 9. Qe2 Nbd7 10. e4 Bg6 11. Bd3 Bh5 12. e5 Nd5 13. Nxd5 cxd5 14. Bf4 Rc8 15.
+Rac1 Qb6 16. Bxh7+ Kh8 17. Bd3 Rxc1 18. Rxc1 Kg8 19. Qe3 Bxf3 20. gxf3 f5 21.
+exf6 Rxf6 22. Rc8+ Rf8 23. Rxf8+ Kxf8 24. Bb5 Nf6 25. Be5 Bd6 26. Bxf6 gxf6 27.
+Qh6+ Kf7 28. Qh7+ Kf8 29. Qd7 Qc7 30. Qxc7 Bxc7 31. Bd7 Ke7 32. Bc8 b6 33. Kg2
+e5 34. dxe5 fxe5 35. Bb7 Kd6 36. h4 Bd8 37. Kg3 Bf6 38. Kg4 d4 39. h5 d3 40.
+Ba6 d2 41. Be2 Kc5 42. Kf5 Bh8 43. h6 Kb4 44. Bd1 Kc4 45. Ke4 b5 46. axb5 Kxb5
+47. Kd3 e4+ 48. fxe4 Bxb2 49. Kxd2 a5 50. Kc2 Bh8 51. Kb3 Kc5 52. Ka4 Kd4 53.
+f3 Ke3 54. Kxa5 Kf4 55. Kb4 Kg5 56. Kc5 Kxh6 57. Kd5 Kg5 58. e5 Kf5 59. Bc2+
+Kf4 60. Be4 Bxe5 61. Ke6 Bb2 62. Kd5 Ba1 63. Kc4 Ke3 64. Kd5 Kf4 65. Kc4 Ke3
+66. Kd5 1/2-1/2

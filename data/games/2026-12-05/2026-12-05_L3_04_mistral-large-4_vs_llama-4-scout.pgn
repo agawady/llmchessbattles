@@ -1,0 +1,23 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.05"]
+[Round "2026-12-05_L3_04_mistral-large-4_vs_llama-4-scout"]
+[White "Mistral Large"]
+[Black "Llama 4 Scout"]
+[Result "1/2-1/2"]
+[WhiteElo "1312"]
+[BlackElo "1291"]
+[Termination "threefold_repetition"]
+[Opening "B07 Pirc Defense"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 a6 4. Bg5 h6 5. Qd2 Qd7 6. Bxf6 gxf6 7. O-O-O Qe6 8.
+f3 Nc6 9. d5 Na5 10. Bb5+ Kd8 11. Bc6 Nxc6 12. dxe6 Rg8 13. Nd5 Ne5 14. Nxe7
+Bxe7 15. Qd4 Rg4 16. fxg4 Nd7 17. Qxf6 b6 18. Qxe7+ Kxe7 19. h4 Kd8 20. exd7
+Ke7 21. h5 Kd8 22. dxc8=Q+ Kxc8 23. Rd5 Kd7 24. Ra5 Rf8 25. Rxa6 Kc8 26. Ra7
+Kd7 27. Rxc7+ Ke8 28. Rb7 Rg8 29. Rb8+ Kd7 30. Rb7+ Ke8 31. Rxf7 Rf8 32. Rxf8+
+Kd7 33. Rf7+ Kc8 34. Rf8+ Kd7 35. Nh3 Ke6 36. Rf6+ Ke7 37. Rxh6 Kf7 38. Rh8 Ke7
+39. Rf8 Ke6 40. Rf6+ Ke5 41. h6 Kxf6 42. h7 Ke7 43. h8=Q Kf7 44. Ng5+ Ke7 45.
+Qh7+ Kf8 46. Qh8+ Ke7 47. Qg8 Kf6 48. Qf8+ Kxg5 49. Qf6+ Kxg4 50. Qh6 b5 51.
+Qh8 Kg5 52. Qg8+ Kf6 53. Qf8+ Kg6 54. Qg7+ Kxg7 55. Rh7+ Kg8 56. Rh8+ Kf7 57.
+Rh7+ Ke6 58. Rh6+ Ke7 59. Rh7+ Ke6 60. Rg7 Ke5 61. Rg5+ Kf6 62. Rg6+ Ke7 63.
+Rg7+ Ke6 64. Rg6+ Ke7 65. Rg8 Kf6 66. Rg6+ 1/2-1/2

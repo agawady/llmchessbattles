@@ -1,0 +1,18 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.05"]
+[Round "2026-12-05_L1_03_gemini-4-argon_vs_claude-fable-5-2"]
+[White "Gemini 4 Argon"]
+[Black "Claude Fable 5.2"]
+[Result "1/2-1/2"]
+[WhiteElo "1653"]
+[BlackElo "1579"]
+[Termination "threefold_repetition"]
+[Opening "B01 Scandinavian Defense"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Nf3 c6 6. Bc4 Bf5 7. Bd2 e6 8.
+Qe2 Bb4 9. O-O-O Nbd7 10. a3 Bxc3 11. Bxc3 Qc7 12. Ne5 Nxe5 13. dxe5 Nd5 14.
+Bxd5 cxd5 15. g4 Be4 16. f3 Bg6 17. h4 h5 18. g5 O-O 19. Bb4 Rfc8 20. Bc3 b5
+21. Rd4 a5 22. Qxb5 Rab8 23. Qa4 Qxe5 24. Rhd1 Rxc3 25. bxc3 Qe3+ 26. R4d2 Qxc3
+27. Rd3 Bxd3 28. Rxd3 Qe1+ 29. Rd1 Qc3 30. Rd3 Qe1+ 31. Rd1 Qe3+ 32. Rd2 Qxf3
+33. Rd1 Qe3+ 34. Rd2 Qe1+ 35. Rd1 Qe3+ 36. Rd2 Qg1+ 37. Rd1 1/2-1/2

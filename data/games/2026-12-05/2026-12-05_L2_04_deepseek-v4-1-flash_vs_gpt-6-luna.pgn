@@ -1,0 +1,20 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.05"]
+[Round "2026-12-05_L2_04_deepseek-v4-1-flash_vs_gpt-6-luna"]
+[White "DeepSeek V4.1 Flash"]
+[Black "GPT-6 Luna"]
+[Result "1/2-1/2"]
+[WhiteElo "1432"]
+[BlackElo "1397"]
+[Termination "threefold_repetition"]
+[Opening "E60 King's Indian Defense"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5 5. e4 Nb6 6. Nf3 Bg7 7. Be3 O-O 8.
+Qd2 Nc6 9. O-O-O Nxd4 10. Nxd4 Bxd4 11. Bxd4 e5 12. Be3 Be6 13. Kb1 Bxa2+ 14.
+Kxa2 Qxd2 15. Rxd2 Nc4 16. Bxc4 Rac8 17. Bd3 Rfd8 18. Rhd1 Rxd3 19. Rxd3 f5 20.
+exf5 gxf5 21. Rc1 f4 22. Bd2 Rd8 23. Rxd8+ Kg7 24. Rc2 f3 25. gxf3 Kg6 26. Rd6+
+Kf5 27. Rd5 Kg6 28. Rxe5 Kf6 29. Re3 Kf5 30. Re5+ Kxe5 31. f4+ Kf5 32. Ne4 Kxe4
+33. f5 Kxf5 34. Rc5+ Kf6 35. Rc6+ Kf5 36. Rxc7 Kf6 37. Rxb7 a6 38. Rc7 h5 39.
+Rc6+ Ke5 40. Rc5+ Kd6 41. Rc6+ Kxc6 42. Be3 Kb5 43. Bf4 a5 44. Be3 Kb4 45. Bd2+
+Kc4 46. Be3 Kd3 47. Bf4 Kc4 48. Be3 Kd3 49. Bf4 Ke4 50. Be3 1/2-1/2

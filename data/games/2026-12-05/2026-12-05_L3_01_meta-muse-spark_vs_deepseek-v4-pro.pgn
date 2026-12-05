@@ -1,0 +1,20 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://llmchessbattles.com"]
+[Date "2026.12.05"]
+[Round "2026-12-05_L3_01_meta-muse-spark_vs_deepseek-v4-pro"]
+[White "Meta Muse Spark"]
+[Black "DeepSeek V4 Pro"]
+[Result "1/2-1/2"]
+[WhiteElo "1390"]
+[BlackElo "1443"]
+[Termination "threefold_repetition"]
+[Opening "B20 Sicilian Defense (d6)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nf5 d5 8. Nxd5
+Nxe4 9. Nf6+ Qxf6 10. Qd2 Nc6 11. Qd7+ Kxd7 12. O-O-O+ Kc7 13. Ne7 Qxe7 14. Bf4
+Qb4 15. Bxe5+ Nxe5 16. Rd3 Nxd3+ 17. Kb1 Nc3+ 18. Ka1 Qa3 19. bxc3 Qxa2+ 20.
+Kxa2 Nb4+ 21. cxb4 Bf5 22. Rg1 Bxc2 23. Kb2 Bd3 24. Kc1 Bxf1 25. Rxf1 Bc5 26.
+b5 axb5 27. Kd2 Rhd8+ 28. Kc1 b4 29. Kb1 b3 30. Kc1 Rd1+ 31. Kxd1 Bxf2 32. Rxf2
+b2 33. Ke2 b1=Q 34. Kf3 Qe4+ 35. Kg3 Qe1 36. Kh4 Qe7+ 37. Kh3 Qe3+ 38. Rf3 Qe6+
+39. g4 Qe1 40. Rf1 Qe3+ 41. Kg2 Qe2+ 42. Kh3 Qxf1+ 43. Kh4 Qf6+ 44. g5 Qf4+ 45.
+Kh5 Qf5 46. Kh4 Qf4+ 47. Kh3 Qf5+ 48. Kg2 Qf2+ 49. Kh3 Qf3+ 50. Kh4 1/2-1/2
