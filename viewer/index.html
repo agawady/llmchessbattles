@@ -1111,7 +1111,7 @@
           </svg>
         </div>
         <div class="brand-name">
-          LLM Chess Battles
+          AI Chess Battles
           <span id="liveIndicator" class="live-indicator"><span class="live-dot"></span>Live</span>
         </div>
       </div>
@@ -1188,7 +1188,8 @@
 
       <footer>
         AI Chess Battles (aichessbattles.com) ·
-        <a href="leaderboard.html">Full Leaderboard</a> ·
+        <a href="leaderboard.html">Leaderboard</a> ·
+        <a href="insights.html">2026 Report &amp; Comparisons</a> ·
         <a href="methodology.html">Methodology &amp; FAQ</a> ·
         <a href="llms.txt">llms.txt</a> ·
         <a href="api/leaderboard.json">JSON API</a> ·
@@ -1303,7 +1304,8 @@
 
       <footer>
         AI Chess Battles (aichessbattles.com) ·
-        <a href="leaderboard.html">Full Leaderboard</a> ·
+        <a href="leaderboard.html">Leaderboard</a> ·
+        <a href="insights.html">2026 Report &amp; Comparisons</a> ·
         <a href="methodology.html">Methodology &amp; FAQ</a> ·
         <a href="llms.txt">llms.txt</a> ·
         <a href="api/leaderboard.json">JSON API</a> ·
@@ -1737,7 +1739,7 @@
 
       const byId = Object.fromEntries(DATA.today_games.map(g => [g.game_id, g]));
       list.querySelectorAll(".match-item").forEach(item => {
-        item.onclick = () => selectGame(byId[item.dataset.gid], true);
+        item.onclick = () => selectGame(byId[item.dataset.gid], true, true);
       });
     }
 
@@ -1867,11 +1869,20 @@
         <div class="detail-row"><span>Stockfish Accuracy (ACPL)</span><strong class="mono">${g.white_acpl ?? "—"} / ${g.black_acpl ?? "—"}</strong></div>
         <div class="detail-row"><span>Illegal Move Retries</span><strong class="mono">${g.white_illegal_attempts} W · ${g.black_illegal_attempts} B</strong></div>
         <div class="detail-row"><span>Avg Response Speed</span><strong class="mono">${g.white_avg_latency_ms}ms · ${g.black_avg_latency_ms}ms</strong></div>
-        <div style="display:flex;gap:8px;margin-top:4px;">
+        <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;">
+          <button class="icon-btn" id="btnShareGame" style="flex:1;">Share Link</button>
           <button class="icon-btn" id="btnCopyPgn" style="flex:1;">Copy PGN</button>
           <button class="icon-btn" id="btnDownloadPgn" style="flex:1;">Download .pgn</button>
         </div>
       `;
+      document.getElementById("btnShareGame").onclick = async () => {
+        const shareUrl = `${location.origin}${location.pathname}?game=${encodeURIComponent(g.game_id)}`;
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          document.getElementById("btnShareGame").textContent = "Link Copied!";
+          setTimeout(() => { const b = document.getElementById("btnShareGame"); if (b) b.textContent = "Share Link"; }, 1400);
+        } catch { prompt("Copy game replay link:", shareUrl); }
+      };
       document.getElementById("btnCopyPgn").onclick = async () => {
         try { await navigator.clipboard.writeText(g.pgn); document.getElementById("btnCopyPgn").textContent = "Copied!"; setTimeout(() => document.getElementById("btnCopyPgn").textContent = "Copy PGN", 1400); }
         catch { alert(g.pgn); }
@@ -1883,13 +1894,22 @@
       };
     }
 
-    function selectGame(game, startAtEnd = true) {
+    function updateUrlQuery(paramsObj) {
+      if (!history.replaceState || location.protocol === "file:") return;
+      const sp = new URLSearchParams();
+      Object.entries(paramsObj || {}).forEach(([k, v]) => { if (v) sp.set(k, v); });
+      const qs = sp.toString();
+      history.replaceState(null, "", qs ? `${location.pathname}?${qs}` : location.pathname);
+    }
+
+    function selectGame(game, startAtEnd = true, syncUrl = false) {
       stopAutoplay();
       currentGame = game;
       currentPly = startAtEnd ? game.moves.length : 0;
       renderMovesAndDetails();
       renderBoard();
       renderArenaList();
+      if (syncUrl && game && game.game_id) updateUrlQuery({ game: game.game_id });
     }
 
     /* ==================== TAB 3: LEAGUES & HISTORY ==================== */
@@ -2011,11 +2031,15 @@
       document.getElementById("modalBody").innerHTML = bodyHtml;
       document.getElementById("modalBackdrop").classList.add("open");
     }
-    function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+      if (new URLSearchParams(location.search).has("model")) updateUrlQuery({});
+    }
 
     function openModelProfile(mid) {
       const m = MODEL_META[mid];
       if (!m) return;
+      updateUrlQuery({ model: mid });
       const rank = GLOBAL_RANK[mid];
       const st = getStrength(m.elo);
       const games = (DATA.match_archive || []).filter(g => g.white_id === mid || g.black_id === mid).slice().reverse().slice(0, 8);
@@ -2054,22 +2078,35 @@
             <div class="pstat"><div class="k">Cost / 100 Moves</div><div class="v">${formatCostPer100(m.cost_per_100_moves_usd).text}</div></div>
             <div class="pstat"><div class="k">Accuracy (ACPL)</div><div class="v">${m.avg_acpl ?? "—"}</div></div>
           </div>
-          <div style="font-size:0.78rem;color:var(--text-muted);margin:-10px 0 16px;">Avg time / move: <strong class="mono" style="color:var(--text-secondary);">${formatAvgTime(m.avg_time_per_move_sec).text}</strong> · Illegal retry rate: <strong class="mono" style="color:var(--text-secondary);">${m.illegal_rate_pct}%</strong> (${m.illegal_attempts} retries across ${m.total_moves} moves)</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin:-10px 0 12px;">Avg time / move: <strong class="mono" style="color:var(--text-secondary);">${formatAvgTime(m.avg_time_per_move_sec).text}</strong> · Illegal retry rate: <strong class="mono" style="color:var(--text-secondary);">${m.illegal_rate_pct}%</strong> (${m.illegal_attempts} retries across ${m.total_moves} moves)</div>
+          <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+            <a class="icon-btn" href="models/${m.id}.html" style="text-decoration:none;">Full Benchmark Page ↗</a>
+            <button class="icon-btn" id="btnShareModel">Share Model Link</button>
+          </div>
           <div style="font-size:0.8rem;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">Recent Matches</div>
           ${gamesHtml || "<p style='color:var(--text-muted);font-size:0.85rem;'>No games recorded yet.</p>"}
         `
       );
 
+      const shareModelBtn = document.getElementById("btnShareModel");
+      if (shareModelBtn) {
+        shareModelBtn.onclick = async () => {
+          const u = `${location.origin}${location.pathname.replace(/[^/]*$/, "")}models/${m.id}.html`;
+          try { await navigator.clipboard.writeText(u); shareModelBtn.textContent = "Link Copied!"; setTimeout(() => shareModelBtn.textContent = "Share Model Link", 1400); }
+          catch { prompt("Copy model link:", u); }
+        };
+      }
+
       document.querySelectorAll("[data-watch-gid]").forEach(el => {
         const gid = el.dataset.watchGid;
         if (!gid) return;
-        el.onclick = () => { closeModal(); switchTab("board"); selectGame(todayMap[gid], false); };
+        el.onclick = () => { closeModal(); switchTab("board"); selectGame(todayMap[gid], false, true); };
       });
     }
 
     function openHowItWorks() {
       openModal(
-        `<div style="font-weight:800;font-size:1.05rem;">How LLM Chess Battles Works</div>`,
+        `<div style="font-weight:800;font-size:1.05rem;">How AI Chess Battles Works</div>`,
         `
           <div style="display:flex;flex-direction:column;gap:12px;font-size:0.9rem;color:var(--text-secondary);line-height:1.65;">
             <p><strong style="color:var(--text);">Daily AI Matches:</strong> Every day, 24 frontier AI models play head-to-head chess across 3 divisions (Grandmaster, Challenger, and Open).</p>
@@ -2205,7 +2242,21 @@
       renderLeaguesTab();
 
       const spot = pickSpotlightGame();
-      if (spot && (isInitial || !currentGame)) selectGame(spot, true);
+      if (isInitial) {
+        const sp = new URLSearchParams(location.search);
+        const deepGid = sp.get("game");
+        const deepMid = sp.get("model");
+        const matchedGame = deepGid ? (DATA.today_games || []).find(g => g.game_id === deepGid) : null;
+        if (matchedGame) {
+          switchTab("board");
+          selectGame(matchedGame, false, true);
+          return;
+        }
+        if (spot) selectGame(spot, true, false);
+        if (deepMid && MODEL_META[deepMid]) openModelProfile(deepMid);
+      } else if (spot && !currentGame) {
+        selectGame(spot, true, false);
+      }
     }
 
     async function refreshIfNewRound() {

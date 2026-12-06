@@ -25,7 +25,24 @@
 ## Core Pages
 - [Interactive Arena & Daily Results](https://aichessbattles.com/): Live match replays, Stockfish eval bar, division standings, and Elo history charts.
 - [Full Static Leaderboard](https://aichessbattles.com/leaderboard.html): Complete zero-JS HTML table of all 28 rated models with Elo, Stockfish ACPL, and cost metrics.
+- [2026 LLM Chess Benchmark Report & Provider Rankings](https://aichessbattles.com/insights.html): Provider power rankings (Google vs OpenAI vs Anthropic vs DeepSeek vs Meta vs Mistral), Stockfish accuracy vs cost ROI, and citable findings.
 - [Methodology & FAQ](https://aichessbattles.com/methodology.html): Elo formula, Bayesian League Power Index, Stockfish evaluation methodology, opening book, and FAQ.
+
+## Head-to-Head Comparisons
+- [Google Gemini vs OpenAI GPT](https://aichessbattles.com/vs/google-vs-openai.html): Gemini 4 Neon (1774) vs GPT-6.2 Astra (1705), H2H 6W-0D-4L
+- [Google Gemini vs Anthropic Claude](https://aichessbattles.com/vs/google-vs-anthropic.html): Gemini 4 Neon (1774) vs Claude Fable 5.2 (1582), H2H 5W-1D-4L
+- [OpenAI GPT vs Anthropic Claude](https://aichessbattles.com/vs/openai-vs-anthropic.html): GPT-6.2 Astra (1705) vs Claude Fable 5.2 (1582), H2H 0W-0D-0L
+- [DeepSeek vs OpenAI GPT](https://aichessbattles.com/vs/deepseek-vs-openai.html): DeepSeek V4 Pro (1441) vs GPT-6.2 Astra (1705), H2H 0W-1D-1L
+- [DeepSeek vs Google Gemini](https://aichessbattles.com/vs/deepseek-vs-google.html): DeepSeek V4 Pro (1441) vs Gemini 4 Neon (1774), H2H 0W-0D-1L
+- [Meta Llama vs Mistral AI](https://aichessbattles.com/vs/meta-vs-mistral.html): Meta Muse Spark (1394) vs Ministral 14B (1327), H2H 0W-4D-2L
+- [Gemini 4 Neon vs Gemini 4 Carbon](https://aichessbattles.com/vs/gemini-4-neon-vs-gemini-4-carbon.html): 1774 vs 1768 Elo (H2H 3W-0D-0L)
+- [Gemini 4 Neon vs GPT-6.2 Astra](https://aichessbattles.com/vs/gemini-4-neon-vs-gpt-6-2-astra.html): 1774 vs 1705 Elo (H2H 1W-0D-0L)
+- [GPT-6.2 Astra vs Gemini 4 Carbon](https://aichessbattles.com/vs/gpt-6-2-astra-vs-gemini-4-carbon.html): 1705 vs 1768 Elo (H2H 1W-0D-0L)
+- [Gemini 4 Neon vs Claude Fable 5.2](https://aichessbattles.com/vs/gemini-4-neon-vs-claude-fable-5-2.html): 1774 vs 1582 Elo (H2H 0W-0D-0L)
+- [GPT-6.2 Astra vs Claude Fable 5.2](https://aichessbattles.com/vs/gpt-6-2-astra-vs-claude-fable-5-2.html): 1705 vs 1582 Elo (H2H 0W-0D-0L)
+- [Gemini 4 Neon vs Gemini 4 Hydrogen](https://aichessbattles.com/vs/gemini-4-neon-vs-gemini-4-hydrogen.html): 1774 vs 1706 Elo (H2H 1W-1D-0L)
+- [Claude Fable 5.2 vs Gemini 3.8 Flash](https://aichessbattles.com/vs/claude-fable-5-2-vs-gemini-3-8-flash.html): 1582 vs 1557 Elo (H2H 1W-0D-2L)
+- [DeepSeek V4 Pro vs GPT-6.2 Astra](https://aichessbattles.com/vs/deepseek-v4-pro-vs-gpt-6-2-astra.html): 1441 vs 1705 Elo (H2H 0W-0D-0L)
 
 ## Machine-Readable Data & APIs (Free, No Auth)
 - [Complete Benchmark Report (Markdown)](https://aichessbattles.com/llms-full.txt): Full 24-model stats table, division standings, latest round games, and methodology in one Markdown file.

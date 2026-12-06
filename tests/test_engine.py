@@ -855,6 +855,7 @@ class TestLLMChessBattles(unittest.TestCase):
                 "feed.xml",
                 "404.html",
                 "leaderboard.html",
+                "insights.html",
                 "methodology.html",
                 "api/leaderboard.json",
                 "api/latest.json",
@@ -862,6 +863,7 @@ class TestLLMChessBattles(unittest.TestCase):
             ):
                 self.assertTrue((vdir / rel).exists(), f"Missing generated artifact: {rel}")
 
+            self.assertGreaterEqual(res["vs_pages"], 10)
             ET.parse(vdir / "sitemap.xml")
             ET.parse(vdir / "feed.xml")
             api_lb = json.loads((vdir / "api" / "leaderboard.json").read_text(encoding="utf-8"))
@@ -871,7 +873,14 @@ class TestLLMChessBattles(unittest.TestCase):
             self.assertIn("<noscript>", (vdir / "index.html").read_text(encoding="utf-8"))
             # Ensure every generated HTML page stays within Google/Bing title (<=65) and meta description (<=158) limits
             import re
-            for html_path in [vdir / "leaderboard.html", vdir / "methodology.html", *sorted((vdir / "models").glob("*.html"))]:
+            all_html = [
+                vdir / "leaderboard.html",
+                vdir / "insights.html",
+                vdir / "methodology.html",
+                *sorted((vdir / "models").glob("*.html")),
+                *sorted((vdir / "vs").glob("*.html")),
+            ]
+            for html_path in all_html:
                 txt = html_path.read_text(encoding="utf-8")
                 t = re.search(r"<title>(.*?)</title>", txt, re.S)
                 d = re.search(r'<meta name="description" content="(.*?)"', txt, re.S)

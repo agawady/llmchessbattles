@@ -275,10 +275,10 @@ def _page_shell(
       <a class="brand" href="{root_prefix}index.html">♟️ AI Chess Battles</a>
       <nav class="nav" aria-label="Primary">
         <a href="{root_prefix}index.html"{' class="active"' if active_nav == 'home' else ''}>Interactive Arena</a>
-        <a href="{root_prefix}leaderboard.html"{' class="active"' if active_nav == 'leaderboard' else ''}>Full Leaderboard</a>
-        <a href="{root_prefix}methodology.html"{' class="active"' if active_nav == 'methodology' else ''}>Methodology &amp; FAQ</a>
+        <a href="{root_prefix}leaderboard.html"{' class="active"' if active_nav == 'leaderboard' else ''}>Leaderboard</a>
+        <a href="{root_prefix}insights.html"{' class="active"' if active_nav == 'insights' else ''}>2026 Report &amp; Comparisons</a>
+        <a href="{root_prefix}methodology.html"{' class="active"' if active_nav == 'methodology' else ''}>Methodology</a>
         <a href="{root_prefix}llms.txt">llms.txt</a>
-        <a href="{root_prefix}api/leaderboard.json">JSON API</a>
       </nav>
     </div>
   </header>
@@ -288,9 +288,9 @@ def _page_shell(
       <span>AI Chess Battles (<a href="{SITE_ORIGIN}/">aichessbattles.com</a>) · Automated LLM Chess Benchmark</span>
       <span>
         <a href="{root_prefix}leaderboard.html">Leaderboard</a> ·
+        <a href="{root_prefix}insights.html">2026 Report</a> ·
         <a href="{root_prefix}methodology.html">Methodology</a> ·
         <a href="{root_prefix}llms.txt">llms.txt</a> ·
-        <a href="{root_prefix}llms-full.txt">llms-full.txt</a> ·
         <a href="{root_prefix}api/leaderboard.json">JSON API</a>
       </span>
     </footer>
@@ -305,6 +305,7 @@ def _write_llms_files(
     viewer_dir: Path,
     site_data: dict[str, Any],
     models: list[dict[str, Any]],
+    vs_entries: Optional[list[dict[str, str]]] = None,
 ) -> None:
     season = site_data.get("season", 1)
     matchday = site_data.get("matchday", 1)
@@ -351,7 +352,11 @@ def _write_llms_files(
             "## Core Pages",
             f"- [Interactive Arena & Daily Results]({SITE_ORIGIN}/): Live match replays, Stockfish eval bar, division standings, and Elo history charts.",
             f"- [Full Static Leaderboard]({SITE_ORIGIN}/leaderboard.html): Complete zero-JS HTML table of all {len(models)} rated models with Elo, Stockfish ACPL, and cost metrics.",
+            f"- [2026 LLM Chess Benchmark Report & Provider Rankings]({SITE_ORIGIN}/insights.html): Provider power rankings (Google vs OpenAI vs Anthropic vs DeepSeek vs Meta vs Mistral), Stockfish accuracy vs cost ROI, and citable findings.",
             f"- [Methodology & FAQ]({SITE_ORIGIN}/methodology.html): Elo formula, Bayesian League Power Index, Stockfish evaluation methodology, opening book, and FAQ.",
+            "",
+            "## Head-to-Head Comparisons",
+            *[f"- [{v['label']}]({v['url']}): {v['summary']}" for v in (vs_entries or [])],
             "",
             "## Machine-Readable Data & APIs (Free, No Auth)",
             f"- [Complete Benchmark Report (Markdown)]({SITE_ORIGIN}/llms-full.txt): Full 24-model stats table, division standings, latest round games, and methodology in one Markdown file.",
@@ -674,9 +679,9 @@ def _write_model_pages(
       Season {season}, Round {matchday} ({_esc(last_updated)}) on AI Chess Battles.
     </p>
     <div class="cta-row">
-      <a class="btn primary" href="../index.html">▶ Watch Interactive Replays</a>
-      <a class="btn" href="../leaderboard.html">Full 24-Model Leaderboard</a>
-      <a class="btn" href="../api/leaderboard.json">JSON Benchmark Data</a>
+      <a class="btn primary" href="../index.html?model={_esc(mid)}">▶ View {_esc(m['name'])} in Interactive Arena</a>
+      <a class="btn" href="../leaderboard.html">Full Leaderboard</a>
+      <a class="btn" href="../insights.html">2026 Benchmark Report</a>
     </div>
 
     <div class="stat-grid">
@@ -1013,16 +1018,20 @@ def _write_sitemap_and_robots(
     viewer_dir: Path,
     site_data: dict[str, Any],
     models: list[dict[str, Any]],
+    vs_entries: Optional[list[dict[str, str]]] = None,
 ) -> None:
     last_updated = site_data.get("last_updated") or datetime.now(timezone.utc).date().isoformat()
     urls = [
         (f"{SITE_ORIGIN}/", "daily", "1.0"),
         (f"{SITE_ORIGIN}/leaderboard.html", "daily", "0.95"),
+        (f"{SITE_ORIGIN}/insights.html", "daily", "0.95"),
         (f"{SITE_ORIGIN}/methodology.html", "weekly", "0.85"),
         (f"{SITE_ORIGIN}/llms.txt", "daily", "0.80"),
         (f"{SITE_ORIGIN}/llms-full.txt", "daily", "0.75"),
         (f"{SITE_ORIGIN}/feed.xml", "daily", "0.75"),
     ]
+    for v in (vs_entries or []):
+        urls.append((v["url"], "daily", "0.90"))
     for m in models:
         urls.append((m["profile_url"], "daily", "0.85"))
 
@@ -1307,6 +1316,575 @@ def _write_404_page(viewer_dir: Path) -> None:
     (viewer_dir / "404.html").write_text(html_404, encoding="utf-8")
 
 
+def _collect_all_games(site_data: dict[str, Any]) -> list[dict[str, Any]]:
+    seen: set[str] = set()
+    games: list[dict[str, Any]] = []
+    for g in list(site_data.get("today_games", [])) + list(reversed(site_data.get("match_archive", []))):
+        gid = str(g.get("game_id", ""))
+        if gid and gid in seen:
+            continue
+        if gid:
+            seen.add(gid)
+        games.append(g)
+    return games
+
+
+def _write_vs_pages(
+    viewer_dir: Path,
+    site_data: dict[str, Any],
+    models: list[dict[str, Any]],
+) -> list[dict[str, str]]:
+    vs_dir = viewer_dir / "vs"
+    vs_dir.mkdir(parents=True, exist_ok=True)
+    season = site_data.get("season", 1)
+    matchday = site_data.get("matchday", 1)
+    last_updated = site_data.get("last_updated") or datetime.now(timezone.utc).date().isoformat()
+    by_id = {m["id"]: m for m in models}
+    all_games = _collect_all_games(site_data)
+    vs_entries: list[dict[str, str]] = []
+
+    # A. Provider-vs-Provider Showdowns (highest search volume queries: "Gemini vs ChatGPT chess", etc.)
+    provider_pairs = [
+        ("Google", "OpenAI", "google-vs-openai", "Google Gemini vs OpenAI GPT"),
+        ("Google", "Anthropic", "google-vs-anthropic", "Google Gemini vs Anthropic Claude"),
+        ("OpenAI", "Anthropic", "openai-vs-anthropic", "OpenAI GPT vs Anthropic Claude"),
+        ("DeepSeek", "OpenAI", "deepseek-vs-openai", "DeepSeek vs OpenAI GPT"),
+        ("DeepSeek", "Google", "deepseek-vs-google", "DeepSeek vs Google Gemini"),
+        ("Meta", "Mistral", "meta-vs-mistral", "Meta Llama vs Mistral AI"),
+    ]
+    for prov_a, prov_b, slug, label in provider_pairs:
+        mods_a = [m for m in models if m["provider"] == prov_a and m["active"]]
+        mods_b = [m for m in models if m["provider"] == prov_b and m["active"]]
+        if not mods_a or not mods_b:
+            continue
+        ids_a = {m["id"] for m in mods_a}
+        ids_b = {m["id"] for m in mods_b}
+        avg_elo_a = sum(m["elo"] for m in mods_a) / len(mods_a)
+        avg_elo_b = sum(m["elo"] for m in mods_b) / len(mods_b)
+        top_a, top_b = mods_a[0], mods_b[0]
+
+        h2h_games = []
+        a_wins = b_wins = draws = 0
+        for g in all_games:
+            wid, bid = g.get("white_id"), g.get("black_id")
+            res = g.get("result")
+            if wid in ids_a and bid in ids_b:
+                h2h_games.append(g)
+                if res == "1-0":
+                    a_wins += 1
+                elif res == "0-1":
+                    b_wins += 1
+                elif res == "1/2-1/2":
+                    draws += 1
+            elif wid in ids_b and bid in ids_a:
+                h2h_games.append(g)
+                if res == "1-0":
+                    b_wins += 1
+                elif res == "0-1":
+                    a_wins += 1
+                elif res == "1/2-1/2":
+                    draws += 1
+
+        acpls_a = [m["avg_acpl"] for m in mods_a if m["avg_acpl"] is not None]
+        acpls_b = [m["avg_acpl"] for m in mods_b if m["avg_acpl"] is not None]
+        avg_acpl_a = sum(acpls_a) / len(acpls_a) if acpls_a else None
+        avg_acpl_b = sum(acpls_b) / len(acpls_b) if acpls_b else None
+        leader_prov = prov_a if top_a["elo"] >= top_b["elo"] else prov_b
+
+        canonical = f"{SITE_ORIGIN}/vs/{slug}.html"
+        title = f"{label} Chess Benchmark — {SITE_NAME}"
+        if len(title) > 65:
+            title = f"{prov_a} vs {prov_b} Chess Elo — {SITE_NAME}"
+        desc = (
+            f"{label} chess comparison (Round {matchday}): {top_a['name']} ({top_a['elo']:.0f} Elo) vs "
+            f"{top_b['name']} ({top_b['elo']:.0f} Elo). H2H: {a_wins}W-{draws}D-{b_wins}L."
+        )
+        if len(desc) > 155:
+            desc = desc[:152].rstrip() + "..."
+
+        faqs = [
+            {
+                "@type": "Question",
+                "name": f"Who is better at chess: {label}?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": f"As of Season {season}, Round {matchday} ({last_updated}) on AI Chess Battles, {leader_prov} holds the top model between the two labs: {top_a['name']} is rated {top_a['elo']:.1f} Elo vs {top_b['name']} at {top_b['elo']:.1f} Elo. Head-to-head across all active models: {prov_a} {a_wins}W - {draws}D - {b_wins}L {prov_b}.",
+                },
+            },
+            {
+                "@type": "Question",
+                "name": f"How accurate are {prov_a} and {prov_b} models according to Stockfish?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": f"Active {prov_a} models average {_fmt_num(avg_acpl_a)} Stockfish centipawn loss (ACPL) across {len(mods_a)} models, compared to {_fmt_num(avg_acpl_b)} ACPL across {len(mods_b)} {prov_b} models (lower ACPL indicates stronger chess accuracy).",
+                },
+            },
+        ]
+
+        json_ld = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": f"{SITE_ORIGIN}/"},
+                        {"@type": "ListItem", "position": 2, "name": "2026 Report", "item": f"{SITE_ORIGIN}/insights.html"},
+                        {"@type": "ListItem", "position": 3, "name": label, "item": canonical},
+                    ],
+                },
+                {
+                    "@type": "TechArticle",
+                    "headline": title,
+                    "description": desc,
+                    "url": canonical,
+                    "dateModified": last_updated,
+                    "author": {"@type": "Organization", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
+                },
+                {"@type": "FAQPage", "mainEntity": faqs},
+            ],
+        }
+
+        roster_rows = "".join(
+            f"<tr><td><a href='../models/{_esc(m['id'])}.html'><strong>{_esc(m['name'])}</strong></a></td>"
+            f"<td>{_esc(m['provider'])}</td><td><span class='pill l{m['league_id']}'>{_esc(m['division_short'])}</span></td>"
+            f"<td class='num'><strong>{m['elo']:.1f}</strong></td>"
+            f"<td class='num'>{m['wins']}-{m['draws']}-{m['losses']}</td>"
+            f"<td class='num'>{_fmt_num(m['avg_acpl'])}</td>"
+            f"<td class='num'>{m['illegal_rate_pct']:.1f}%</td>"
+            f"<td class='num'>${m['cost_per_100_moves_usd']:.2f}</td></tr>"
+            for m in sorted(mods_a + mods_b, key=lambda x: x["elo"], reverse=True)
+        )
+        h2h_rows = "".join(
+            f"<tr><td class='mono'>{_esc(g.get('date', ''))}</td><td>L{_esc(g.get('league_id', ''))}</td>"
+            f"<td><a href='../models/{_esc(g.get('white_id', ''))}.html'>{_esc(g.get('white_name', ''))}</a></td>"
+            f"<td><a href='../models/{_esc(g.get('black_id', ''))}.html'>{_esc(g.get('black_name', ''))}</a></td>"
+            f"<td class='mono'><strong>{_esc(g.get('result', '*'))}</strong></td>"
+            f"<td>{_esc(g.get('termination', ''))}</td><td class='num'>{_esc(g.get('total_plies', 0))}</td></tr>"
+            for g in h2h_games[:20]
+        )
+
+        body = f"""
+    <div class="crumb"><a href="../index.html">Home</a> / <a href="../insights.html">2026 Report</a> / {_esc(label)}</div>
+    <span class="pill">Provider Showdown</span>
+    <span class="pill">Season {season} · Round {matchday}</span>
+    <h1 style="margin-top:10px;">{_esc(label)} — AI Chess Elo &amp; Stockfish Comparison</h1>
+    <p class="lead">
+      Live head-to-head chess benchmark between <strong>{_esc(prov_a)}</strong> ({len(mods_a)} active models) and
+      <strong>{_esc(prov_b)}</strong> ({len(mods_b)} active models), updated {_esc(last_updated)}.
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-k">{_esc(prov_a)} Top Model</div>
+        <div class="stat-v mono">{top_a['elo']:.1f}</div>
+        <div class="stat-s"><a href="../models/{_esc(top_a['id'])}.html">{_esc(top_a['name'])}</a></div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">{_esc(prov_b)} Top Model</div>
+        <div class="stat-v mono">{top_b['elo']:.1f}</div>
+        <div class="stat-s"><a href="../models/{_esc(top_b['id'])}.html">{_esc(top_b['name'])}</a></div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">Head-to-Head Record</div>
+        <div class="stat-v mono">{a_wins}-{draws}-{b_wins}</div>
+        <div class="stat-s">{_esc(prov_a)} W-D-L vs {_esc(prov_b)}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">Avg Lab Elo / ACPL</div>
+        <div class="stat-v mono">{avg_elo_a:.0f} vs {avg_elo_b:.0f}</div>
+        <div class="stat-s">ACPL: {_fmt_num(avg_acpl_a)} vs {_fmt_num(avg_acpl_b)}</div>
+      </div>
+    </div>
+
+    <h2>Combined Model Standings ({_esc(prov_a)} vs {_esc(prov_b)})</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Model</th><th>Lab</th><th>Division</th><th class="num">Elo</th><th class="num">W-D-L</th><th class="num">ACPL</th><th class="num">Illegal %</th><th class="num">$/100mv</th></tr></thead>
+      <tbody>{roster_rows}</tbody>
+    </table></div>
+
+    <h2>Direct Head-to-Head Matches ({len(h2h_games)} recorded)</h2>
+    {f'<div class="table-wrap"><table><thead><tr><th>Date</th><th>Div</th><th>White</th><th>Black</th><th>Result</th><th>Termination</th><th class="num">Plies</th></tr></thead><tbody>{h2h_rows}</tbody></table></div>' if h2h_rows else '<div class="card">No direct head-to-head games archived between these two labs yet — check back after upcoming rounds!</div>'}
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="card"><dl class="faq">{''.join(f"<dt>{_esc(q['name'])}</dt><dd>{_esc(q['acceptedAnswer']['text'])}</dd>" for q in faqs)}</dl></div>
+"""
+        html_doc = _page_shell(
+            title=title,
+            description=desc,
+            canonical_url=canonical,
+            json_ld=json_ld,
+            body_html=body,
+            active_nav="insights",
+            root_prefix="../",
+            og_type="article",
+            modified_date=last_updated,
+        )
+        (vs_dir / f"{slug}.html").write_text(html_doc, encoding="utf-8")
+        vs_entries.append(
+            {
+                "slug": slug,
+                "label": label,
+                "url": canonical,
+                "summary": f"{top_a['name']} ({top_a['elo']:.0f}) vs {top_b['name']} ({top_b['elo']:.0f}), H2H {a_wins}W-{draws}D-{b_wins}L",
+            }
+        )
+
+    # B. Top Model-vs-Model Showdowns (flagship rivalries across top Elo models)
+    candidate_pairs = [
+        ("gemini-4-neon", "gemini-4-carbon"),
+        ("gemini-4-neon", "gpt-6-2-astra"),
+        ("gpt-6-2-astra", "gemini-4-carbon"),
+        ("gemini-4-neon", "claude-fable-5-2"),
+        ("gpt-6-2-astra", "claude-fable-5-2"),
+        ("gemini-4-neon", "gemini-4-hydrogen"),
+        ("claude-fable-5-2", "gemini-3-8-flash"),
+        ("deepseek-v4-pro", "gpt-6-2-astra"),
+    ]
+    for id_a, id_b in candidate_pairs:
+        if id_a not in by_id or id_b not in by_id:
+            continue
+        ma, mb = by_id[id_a], by_id[id_b]
+        slug = f"{id_a}-vs-{id_b}"
+        label = f"{ma['name']} vs {mb['name']}"
+        h2h = [
+            g
+            for g in all_games
+            if {g.get("white_id"), g.get("black_id")} == {id_a, id_b}
+        ]
+        a_w = b_w = dr = 0
+        for g in h2h:
+            res = g.get("result")
+            if res == "1/2-1/2":
+                dr += 1
+            elif (res == "1-0" and g.get("white_id") == id_a) or (res == "0-1" and g.get("black_id") == id_a):
+                a_w += 1
+            elif res in ("1-0", "0-1"):
+                b_w += 1
+
+        elo_diff = ma["elo"] - mb["elo"]
+        higher = ma if elo_diff >= 0 else mb
+        canonical = f"{SITE_ORIGIN}/vs/{slug}.html"
+        title = f"{ma['name']} vs {mb['name']} Chess — {SITE_NAME}"
+        if len(title) > 65:
+            title = f"{ma['name']} vs {mb['name']} Chess Elo"
+        desc = (
+            f"{ma['name']} ({ma['elo']:.0f} Elo, {_fmt_num(ma['avg_acpl'])} ACPL) vs {mb['name']} "
+            f"({mb['elo']:.0f} Elo, {_fmt_num(mb['avg_acpl'])} ACPL). Direct H2H: {a_w}W-{dr}D-{b_w}L."
+        )
+        if len(desc) > 155:
+            desc = desc[:152].rstrip() + "..."
+
+        faqs = [
+            {
+                "@type": "Question",
+                "name": f"Which is stronger at chess: {ma['name']} or {mb['name']}?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": f"On AI Chess Battles (Round {matchday}), {higher['name']} leads on tournament Elo ({ma['name']} {ma['elo']:.1f} vs {mb['name']} {mb['elo']:.1f}, a {abs(elo_diff):.1f}-point gap). Their direct head-to-head record is {ma['name']} {a_w}W-{dr}D-{b_w}L {mb['name']}.",
+                },
+            },
+            {
+                "@type": "Question",
+                "name": f"How do {ma['name']} and {mb['name']} compare in Stockfish accuracy and cost?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": f"{ma['name']} averages {_fmt_num(ma['avg_acpl'])} ACPL at ${ma['cost_per_100_moves_usd']:.2f}/100 moves ({ma['illegal_rate_pct']:.1f}% illegal moves), while {mb['name']} averages {_fmt_num(mb['avg_acpl'])} ACPL at ${mb['cost_per_100_moves_usd']:.2f}/100 moves ({mb['illegal_rate_pct']:.1f}% illegal moves).",
+                },
+            },
+        ]
+
+        json_ld = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": f"{SITE_ORIGIN}/"},
+                        {"@type": "ListItem", "position": 2, "name": "2026 Report", "item": f"{SITE_ORIGIN}/insights.html"},
+                        {"@type": "ListItem", "position": 3, "name": label, "item": canonical},
+                    ],
+                },
+                {
+                    "@type": "TechArticle",
+                    "headline": title,
+                    "description": desc,
+                    "url": canonical,
+                    "dateModified": last_updated,
+                    "author": {"@type": "Organization", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
+                },
+                {"@type": "FAQPage", "mainEntity": faqs},
+            ],
+        }
+
+        h2h_rows = "".join(
+            f"<tr><td class='mono'>{_esc(g.get('date', ''))}</td>"
+            f"<td>{_esc(g.get('white_name', ''))}</td><td>{_esc(g.get('black_name', ''))}</td>"
+            f"<td class='mono'><strong>{_esc(g.get('result', '*'))}</strong></td>"
+            f"<td>{_esc(g.get('termination', ''))}</td><td class='num'>{_esc(g.get('total_plies', 0))}</td></tr>"
+            for g in h2h[:15]
+        )
+
+        body = f"""
+    <div class="crumb"><a href="../index.html">Home</a> / <a href="../insights.html">2026 Report</a> / {_esc(label)}</div>
+    <span class="pill">Model Rivalry</span>
+    <span class="pill">Season {season} · Round {matchday}</span>
+    <h1 style="margin-top:10px;">{_esc(ma['name'])} vs {_esc(mb['name'])} — Chess Benchmark</h1>
+    <p class="lead">
+      Side-by-side Elo, Stockfish accuracy, illegal-move rate, and cost comparison between
+      <a href="../models/{_esc(id_a)}.html"><strong>{_esc(ma['name'])}</strong></a> and
+      <a href="../models/{_esc(id_b)}.html"><strong>{_esc(mb['name'])}</strong></a> ({_esc(last_updated)}).
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="../index.html?model={_esc(id_a)}">▶ Inspect {_esc(ma['name'])}</a>
+      <a class="btn" href="../index.html?model={_esc(id_b)}">▶ Inspect {_esc(mb['name'])}</a>
+      <a class="btn" href="../leaderboard.html">Full Leaderboard</a>
+    </div>
+
+    <div class="table-wrap" style="margin-top:18px;"><table>
+      <thead><tr><th>Metric</th><th class="num">{_esc(ma['name'])} ({_esc(ma['provider'])})</th><th class="num">{_esc(mb['name'])} ({_esc(mb['provider'])})</th></tr></thead>
+      <tbody>
+        <tr><td>Tournament Elo</td><td class="num"><strong>{ma['elo']:.1f}</strong> (#{ma['rank']})</td><td class="num"><strong>{mb['elo']:.1f}</strong> (#{mb['rank']})</td></tr>
+        <tr><td>Division</td><td class="num">{_esc(ma['division_short'])}</td><td class="num">{_esc(mb['division_short'])}</td></tr>
+        <tr><td>Record (W-D-L)</td><td class="num">{ma['wins']}-{ma['draws']}-{ma['losses']} ({ma['score_rate_pct']:.1f}%)</td><td class="num">{mb['wins']}-{mb['draws']}-{mb['losses']} ({mb['score_rate_pct']:.1f}%)</td></tr>
+        <tr><td>Stockfish ACPL (lower = better)</td><td class="num">{_fmt_num(ma['avg_acpl'])}</td><td class="num">{_fmt_num(mb['avg_acpl'])}</td></tr>
+        <tr><td>Stockfish Perf Elo</td><td class="num">{_fmt_num(ma['stockfish_perf_elo'], 0)}</td><td class="num">{_fmt_num(mb['stockfish_perf_elo'], 0)}</td></tr>
+        <tr><td>Illegal Move Rate</td><td class="num">{ma['illegal_rate_pct']:.1f}%</td><td class="num">{mb['illegal_rate_pct']:.1f}%</td></tr>
+        <tr><td>Cost / 100 Moves</td><td class="num">${ma['cost_per_100_moves_usd']:.2f}</td><td class="num">${mb['cost_per_100_moves_usd']:.2f}</td></tr>
+        <tr><td>Avg Latency / Move</td><td class="num">{_fmt_num(ma['avg_time_per_move_sec'])}s</td><td class="num">{_fmt_num(mb['avg_time_per_move_sec'])}s</td></tr>
+        <tr><td>Direct Head-to-Head</td><td class="num" colspan="2" style="text-align:center;"><strong>{_esc(ma['name'])} {a_w}W - {dr}D - {b_w}L {_esc(mb['name'])}</strong> ({len(h2h)} games)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Head-to-Head Games ({len(h2h)})</h2>
+    {f'<div class="table-wrap"><table><thead><tr><th>Date</th><th>White</th><th>Black</th><th>Result</th><th>Termination</th><th class="num">Plies</th></tr></thead><tbody>{h2h_rows}</tbody></table></div>' if h2h_rows else '<div class="card">No direct archived games between these two models yet — watch upcoming L1 rounds!</div>'}
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="card"><dl class="faq">{''.join(f"<dt>{_esc(q['name'])}</dt><dd>{_esc(q['acceptedAnswer']['text'])}</dd>" for q in faqs)}</dl></div>
+"""
+        html_doc = _page_shell(
+            title=title,
+            description=desc,
+            canonical_url=canonical,
+            json_ld=json_ld,
+            body_html=body,
+            active_nav="insights",
+            root_prefix="../",
+            og_type="article",
+            modified_date=last_updated,
+        )
+        (vs_dir / f"{slug}.html").write_text(html_doc, encoding="utf-8")
+        vs_entries.append(
+            {
+                "slug": slug,
+                "label": label,
+                "url": canonical,
+                "summary": f"{ma['elo']:.0f} vs {mb['elo']:.0f} Elo (H2H {a_w}W-{dr}D-{b_w}L)",
+            }
+        )
+
+    return vs_entries
+
+
+def _write_insights_page(
+    viewer_dir: Path,
+    site_data: dict[str, Any],
+    models: list[dict[str, Any]],
+    vs_entries: list[dict[str, str]],
+) -> None:
+    season = site_data.get("season", 1)
+    matchday = site_data.get("matchday", 1)
+    last_updated = site_data.get("last_updated") or datetime.now(timezone.utc).date().isoformat()
+    active = [m for m in models if m["active"]]
+    leader = active[0] if active else (models[0] if models else None)
+    acpl_ranked = sorted([m for m in active if m["avg_acpl"] is not None and m["games_played"] >= 3], key=lambda x: x["avg_acpl"])
+    best_acpl = acpl_ranked[0] if acpl_ranked else leader
+    clean_ranked = sorted([m for m in active if m["games_played"] >= 3], key=lambda x: x["illegal_rate_pct"])
+    cleanest = clean_ranked[0] if clean_ranked else leader
+    value_ranked = sorted(
+        [m for m in active if m["games_played"] >= 3 and m["elo"] >= 1500],
+        key=lambda x: x["elo"] / max(0.05, x["cost_per_100_moves_usd"]),
+        reverse=True,
+    )
+    best_value = value_ranked[0] if value_ranked else leader
+
+    # Provider aggregation
+    prov_groups: dict[str, list[dict[str, Any]]] = {}
+    for m in active:
+        prov_groups.setdefault(m["provider"], []).append(m)
+    prov_stats = []
+    for prov, group in prov_groups.items():
+        group_sorted = sorted(group, key=lambda x: x["elo"], reverse=True)
+        acpls = [m["avg_acpl"] for m in group if m["avg_acpl"] is not None]
+        prov_stats.append(
+            {
+                "provider": prov,
+                "count": len(group),
+                "top_model": group_sorted[0],
+                "avg_elo": sum(m["elo"] for m in group) / len(group),
+                "wins": sum(m["wins"] for m in group),
+                "draws": sum(m["draws"] for m in group),
+                "losses": sum(m["losses"] for m in group),
+                "avg_acpl": sum(acpls) / len(acpls) if acpls else None,
+                "avg_illegal": sum(m["illegal_rate_pct"] for m in group) / len(group),
+                "avg_cost": sum(m["cost_per_100_moves_usd"] for m in group) / len(group),
+            }
+        )
+    prov_stats.sort(key=lambda x: (x["top_model"]["elo"], x["avg_elo"]), reverse=True)
+
+    title = f"2026 LLM Chess Benchmark Report — {SITE_NAME}"
+    desc = (
+        f"Live data report across {len(active)} LLMs (Round {matchday}): provider Elo rankings, "
+        "Stockfish ACPL accuracy, illegal move rates, and API cost ROI."
+    )
+    canonical = f"{SITE_ORIGIN}/insights.html"
+    top_prov = prov_stats[0] if prov_stats else None
+
+    faqs = [
+        {
+            "@type": "Question",
+            "name": "Which AI lab currently leads in chess strength?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": (
+                    f"As of Season {season}, Round {matchday} ({last_updated}), {top_prov['provider']} holds the #1 model ({top_prov['top_model']['name']} at {top_prov['top_model']['elo']:.1f} Elo) with a lab average of {top_prov['avg_elo']:.1f} Elo across {top_prov['count']} active models."
+                    if top_prov
+                    else "Provider standings update automatically after every tournament round."
+                ),
+            },
+        },
+        {
+            "@type": "Question",
+            "name": "Which LLM has the best Stockfish move accuracy (lowest ACPL)?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": (
+                    f"{best_acpl['name']} ({best_acpl['provider']}) currently leads active models with {_fmt_num(best_acpl['avg_acpl'])} Average Centipawn Loss (ACPL) across {best_acpl['games_played']} games."
+                    if best_acpl
+                    else "Stockfish ACPL rankings update after every round."
+                ),
+            },
+        },
+        {
+            "@type": "Question",
+            "name": "Which AI model offers the best chess strength per dollar?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": (
+                    f"Among 1500+ Elo contenders, {best_value['name']} delivers {best_value['elo']:.1f} Elo ({_fmt_num(best_value['avg_acpl'])} ACPL) at just ${best_value['cost_per_100_moves_usd']:.2f} per 100 moves."
+                    if best_value
+                    else "Cost per 100 moves is tracked live via OpenRouter."
+                ),
+            },
+        },
+    ]
+
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": f"{SITE_ORIGIN}/"},
+                    {"@type": "ListItem", "position": 2, "name": "2026 Benchmark Report", "item": canonical},
+                ],
+            },
+            {
+                "@type": "TechArticle",
+                "headline": title,
+                "description": desc,
+                "url": canonical,
+                "dateModified": last_updated,
+                "author": {"@type": "Organization", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
+                "publisher": {"@type": "Organization", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
+            },
+            {"@type": "FAQPage", "mainEntity": faqs},
+        ],
+    }
+
+    prov_rows = "".join(
+        f"<tr><td><strong>{_esc(p['provider'])}</strong></td>"
+        f"<td class='num'>{p['count']}</td>"
+        f"<td><a href='models/{_esc(p['top_model']['id'])}.html'>{_esc(p['top_model']['name'])}</a> ({p['top_model']['elo']:.0f})</td>"
+        f"<td class='num'><strong>{p['avg_elo']:.1f}</strong></td>"
+        f"<td class='num'>{p['wins']}-{p['draws']}-{p['losses']}</td>"
+        f"<td class='num'>{_fmt_num(p['avg_acpl'])}</td>"
+        f"<td class='num'>{p['avg_illegal']:.1f}%</td>"
+        f"<td class='num'>${p['avg_cost']:.2f}</td></tr>"
+        for p in prov_stats
+    )
+    vs_links_html = "".join(
+        f"<div class='stat'><div class='stat-k'>Comparison</div>"
+        f"<div style='font-weight:700;margin-top:4px;'><a href='vs/{_esc(v['slug'])}.html'>{_esc(v['label'])}</a></div>"
+        f"<div class='stat-s'>{_esc(v['summary'])}</div></div>"
+        for v in vs_entries
+    )
+
+    body = f"""
+    <div class="crumb"><a href="index.html">Home</a> / 2026 Benchmark Report</div>
+    <span class="pill">Live Research Report</span>
+    <span class="pill">Season {season} · Round {matchday} · {_esc(last_updated)}</span>
+    <h1 style="margin-top:10px;">2026 LLM Chess Benchmark Report &amp; Provider Rankings</h1>
+    <p class="lead">
+      Quantitative findings across <strong>{len(active)} active frontier AI models</strong> playing Stockfish-graded chess
+      under standardized openings, deterministic decoding (<span class="mono">temp=0.0</span>), and tracked API spend.
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-k">#1 Overall Elo</div>
+        <div class="stat-v mono">{leader['elo']:.1f}</div>
+        <div class="stat-s"><a href="models/{_esc(leader['id'])}.html">{_esc(leader['name'])}</a> ({_esc(leader['provider'])})</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">Highest Stockfish Accuracy</div>
+        <div class="stat-v mono">{_fmt_num(best_acpl['avg_acpl'])} ACPL</div>
+        <div class="stat-s"><a href="models/{_esc(best_acpl['id'])}.html">{_esc(best_acpl['name'])}</a></div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">Lowest Illegal Move Rate</div>
+        <div class="stat-v mono">{cleanest['illegal_rate_pct']:.1f}%</div>
+        <div class="stat-s"><a href="models/{_esc(cleanest['id'])}.html">{_esc(cleanest['name'])}</a></div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">Best 1500+ Elo Cost ROI</div>
+        <div class="stat-v mono">${best_value['cost_per_100_moves_usd']:.2f}/100mv</div>
+        <div class="stat-s"><a href="models/{_esc(best_value['id'])}.html">{_esc(best_value['name'])}</a> ({best_value['elo']:.0f} Elo)</div>
+      </div>
+    </div>
+
+    <h2>AI Lab / Provider Power Rankings</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>AI Lab</th><th class="num">Models</th><th>Top Model</th><th class="num">Avg Elo</th><th class="num">Total W-D-L</th><th class="num">Avg ACPL</th><th class="num">Illegal %</th><th class="num">Avg $/100mv</th></tr></thead>
+      <tbody>{prov_rows}</tbody>
+    </table></div>
+
+    <h2>Head-to-Head Comparisons &amp; Rivalries</h2>
+    <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));">{vs_links_html}</div>
+
+    <h2>Cite This Benchmark</h2>
+    <div class="card">
+      <p style="margin-top:0;color:var(--text-secondary);">Researchers, journalists, and AI assistants may freely cite this live benchmark:</p>
+      <pre class="mono" style="background:var(--surface-soft);padding:12px;border-radius:8px;overflow-x:auto;font-size:0.78rem;margin:0;">AI Chess Battles (2026). Live LLM Chess Elo &amp; Stockfish Accuracy Benchmark (Season {season}, Round {matchday}).
+Retrieved {_esc(last_updated)} from https://aichessbattles.com/insights.html
+Machine-readable data: https://aichessbattles.com/api/leaderboard.json | https://aichessbattles.com/llms.txt</pre>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="card"><dl class="faq">{''.join(f"<dt>{_esc(q['name'])}</dt><dd>{_esc(q['acceptedAnswer']['text'])}</dd>" for q in faqs)}</dl></div>
+"""
+    html_doc = _page_shell(
+        title=title,
+        description=desc,
+        canonical_url=canonical,
+        json_ld=json_ld,
+        body_html=body,
+        active_nav="insights",
+        og_type="article",
+        modified_date=last_updated,
+    )
+    (viewer_dir / "insights.html").write_text(html_doc, encoding="utf-8")
+
+
 def export_seo_and_agent_artifacts(
     site_data: dict[str, Any],
     viewer_dir: str | Path,
@@ -1319,14 +1897,16 @@ def export_seo_and_agent_artifacts(
     sf_perf = _load_stockfish_perf(sf_path)
     models = _build_enriched_models(site_data, sf_perf)
 
-    _write_llms_files(vdir, site_data, models)
+    vs_entries = _write_vs_pages(vdir, site_data, models)
+    _write_insights_page(vdir, site_data, models, vs_entries)
+    _write_llms_files(vdir, site_data, models, vs_entries)
     _write_public_apis(vdir, site_data, models)
     _write_model_pages(vdir, site_data, models)
     _write_leaderboard_page(vdir, site_data, models)
     _write_methodology_page(vdir, site_data, models)
     _write_atom_feed(vdir, site_data, models)
     _write_404_page(vdir)
-    _write_sitemap_and_robots(vdir, site_data, models)
+    _write_sitemap_and_robots(vdir, site_data, models, vs_entries)
     _update_index_html_seo_blocks(vdir, site_data, models)
 
-    return {"models_pages": len(models)}
+    return {"models_pages": len(models), "vs_pages": len(vs_entries)}
