@@ -155,7 +155,7 @@ class OpenRouterConnector(BaseLLMConnector):
         self.max_output_tokens = max_output_tokens
         self.temperature = temperature
         self.site_url = site_url or os.getenv(
-            "OPENROUTER_SITE_URL", "https://llmchessbattles.com"
+            "OPENROUTER_SITE_URL", "https://aichessbattles.com"
         )
         self.site_name = site_name or os.getenv(
             "OPENROUTER_SITE_NAME", "LLM Chess Battles"

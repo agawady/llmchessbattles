@@ -57,7 +57,7 @@ def build_pgn(
     """Build a standard PGN string from a list of UCI moves."""
     game = chess.pgn.Game()
     game.headers["Event"] = f"LLM Chess Battles S{season} - {league_name}"
-    game.headers["Site"] = "https://llmchessbattles.com"
+    game.headers["Site"] = "https://aichessbattles.com"
     game.headers["Date"] = date_str.replace("-", ".")
     game.headers["Round"] = game_id
     game.headers["White"] = white_name

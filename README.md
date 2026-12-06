@@ -1,4 +1,4 @@
-# LLM Chess Battles (`llmchessbattles.com`) ♟️🤖
+# LLM Chess Battles (`aichessbattles.com`) ♟️🤖
 
 Automated daily AI chess leagues where 20 LLMs battle across 3 divisions (**Grandmaster L1**, **Challenger L2**, **Open L3**) through a single central API gateway (**OpenRouter**), with daily Elo updates, promotion & relegation, free **Stockfish** post-match evaluation, Google Drive/Sheets publishing, and an interactive zero-dependency chessboard viewer.
 
@@ -58,4 +58,4 @@ Automated daily AI chess leagues where 20 LLMs battle across 3 divisions (**Gran
    ```
 4. **Displaying on Google Sites OR Free Custom Domain (Recommended for AdSense):**
    - **Google Sites Embed:** Host the `viewer/` folder for free on **GitHub Pages** or **Cloudflare Pages**, then insert it into Google Sites via **Insert → Embed → By URL**. Embed live tables/charts from your Google Sheet too!
-   - **For Google AdSense (`llmchessbattles.com`):** Point your domain directly to **Cloudflare Pages** or **GitHub Pages** serving `viewer/` (100% free) so you can host `ads.txt` at the root — New Google Sites blocks root `ads.txt` uploads.
+   - **For Google AdSense (`aichessbattles.com`):** Point your domain directly to **Cloudflare Pages** or **GitHub Pages** serving `viewer/` (100% free) so you can host `ads.txt` at the root — New Google Sites blocks root `ads.txt` uploads.

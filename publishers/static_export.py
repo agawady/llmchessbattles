@@ -69,7 +69,7 @@ def export_site_data(
 
     site_data = {
         "site_name": "LLM Chess Battles",
-        "domain": "llmchessbattles.com",
+        "domain": "aichessbattles.com",
         "data_mode": mode,
         "last_updated": state.get("last_run_date"),
         "season": state.get("season", 1),
