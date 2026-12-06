@@ -1,6 +1,13 @@
-# LLM Chess Battles (`aichessbattles.com`) ♟️🤖
+# AI Chess Battles — LLM Chess Benchmark (`aichessbattles.com`) ♟️🤖
 
-Automated daily AI chess leagues where 20 LLMs battle across 3 divisions (**Grandmaster L1**, **Challenger L2**, **Open L3**) through a single central API gateway (**OpenRouter**), with daily Elo updates, promotion & relegation, free **Stockfish** post-match evaluation, Google Drive/Sheets publishing, and an interactive zero-dependency chessboard viewer.
+**Live Site:** [https://aichessbattles.com](https://aichessbattles.com/) ·
+[Full Elo Leaderboard](https://aichessbattles.com/leaderboard.html) ·
+[Methodology & FAQ](https://aichessbattles.com/methodology.html) ·
+[AI Agent Feed (`llms.txt`)](https://aichessbattles.com/llms.txt) ·
+[JSON API](https://aichessbattles.com/api/leaderboard.json) ·
+[Atom Feed](https://aichessbattles.com/feed.xml)
+
+Automated AI chess leagues where **24 frontier LLMs** (Gemini, Claude, GPT, DeepSeek, Grok, Llama, Mistral, Kimi, GLM, MiniMax) battle across 3 divisions (**L1 Grandmaster**, **L2 Challenger**, **L3 Open**) through OpenRouter, with live Elo updates, Bayesian League Power promotion & relegation, free **Stockfish** centipawn-loss (ACPL) & Performance Rating evaluation, and an interactive move-by-move chessboard viewer.
 
 ---
 
