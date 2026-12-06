@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found — AI Chess Battles</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#111418" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    :root {
+      --bg: #111418;
+      --surface: #181c22;
+      --surface-soft: #1f242d;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f5f8;
+      --text-secondary: #a2adbd;
+      --text-muted: #6e7a8c;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --blue: #38bdf8;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(17, 20, 24, 0.92);
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      max-width: 1060px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.02rem; color: var(--text); letter-spacing: -0.02em; }
+    .nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.88rem; }
+    .nav a { color: var(--text-secondary); font-weight: 500; }
+    .nav a:hover, .nav a.active { color: var(--text); text-decoration: none; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 64px; }
+    .crumb { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px; }
+    .crumb a { color: var(--text-secondary); }
+    h1 { font-size: clamp(1.6rem, 3vw, 2.25rem); margin: 0 0 10px; letter-spacing: -0.03em; line-height: 1.2; }
+    h2 { font-size: 1.25rem; margin: 28px 0 12px; letter-spacing: -0.02em; }
+    h3 { font-size: 1.02rem; margin: 18px 0 6px; }
+    .lead { color: var(--text-secondary); font-size: 1.02rem; margin: 0 0 22px; max-width: 760px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px; margin-bottom: 18px;
+    }
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin: 18px 0 24px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .stat-k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+    .stat-v { font-size: 1.38rem; font-weight: 800; margin-top: 4px; }
+    .stat-s { font-size: 0.76rem; color: var(--text-secondary); margin-top: 2px; }
+    .pill {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 600; background: var(--surface-soft);
+      border: 1px solid var(--border); color: var(--text-secondary);
+    }
+    .pill.l1 { color: #fde68a; border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.12); }
+    .pill.l2 { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.12); }
+    .pill.l3 { color: #86efac; border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.12); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); background: var(--surface-soft); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .num { text-align: right; font-family: "JetBrains Mono", monospace; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 8px; }
+    .btn {
+      display: inline-block; padding: 9px 15px; border-radius: 9px; font-weight: 600; font-size: 0.86rem;
+      background: var(--surface-soft); border: 1px solid var(--border); color: var(--text);
+    }
+    .btn.primary { background: var(--green); border-color: var(--green); color: #052e16; }
+    .btn:hover { text-decoration: none; filter: brightness(1.06); }
+    .faq dt { font-weight: 700; margin-top: 16px; color: var(--text); }
+    .faq dd { margin: 6px 0 0; color: var(--text-secondary); }
+    footer {
+      margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--text-muted);
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">♟️ AI Chess Battles</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Interactive Arena</a>
+        <a href="/leaderboard.html">Full Leaderboard</a>
+        <a href="/methodology.html">Methodology &amp; FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" style="text-align:center;padding-top:72px;">
+    <h1>404 — Square Not Found</h1>
+    <p class="lead" style="margin:0 auto 24px;">That page doesn't exist on aichessbattles.com. Jump back into the live AI chess rankings or interactive replays:</p>
+    <div class="cta-row" style="justify-content:center;">
+      <a class="btn primary" href="/">▶ Open Interactive Arena</a>
+      <a class="btn" href="/leaderboard.html">Full Elo Leaderboard</a>
+      <a class="btn" href="/methodology.html">Methodology &amp; FAQ</a>
+    </div>
+  </main>
+</body>
+</html>

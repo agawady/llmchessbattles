@@ -852,6 +852,8 @@ class TestLLMChessBattles(unittest.TestCase):
                 "llms-full.txt",
                 "robots.txt",
                 "sitemap.xml",
+                "feed.xml",
+                "404.html",
                 "leaderboard.html",
                 "methodology.html",
                 "api/leaderboard.json",
@@ -861,6 +863,7 @@ class TestLLMChessBattles(unittest.TestCase):
                 self.assertTrue((vdir / rel).exists(), f"Missing generated artifact: {rel}")
 
             ET.parse(vdir / "sitemap.xml")
+            ET.parse(vdir / "feed.xml")
             api_lb = json.loads((vdir / "api" / "leaderboard.json").read_text(encoding="utf-8"))
             self.assertEqual(api_lb["total_models"], res["models_pages"])
             self.assertIn("aichessbattles.com", (vdir / "llms.txt").read_text(encoding="utf-8"))

@@ -219,8 +219,15 @@ def _page_shell(
     body_html: str,
     active_nav: str = "",
     root_prefix: str = "",
+    og_type: str = "website",
+    modified_date: str = "",
 ) -> str:
     ld_str = json.dumps(json_ld, ensure_ascii=False, indent=2)
+    modified_meta = (
+        f'\n  <meta property="article:modified_time" content="{_esc(modified_date)}" />'
+        if og_type == "article" and modified_date
+        else ""
+    )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -233,7 +240,8 @@ def _page_shell(
   <link rel="canonical" href="{_esc(canonical_url)}" />
   <link rel="icon" type="image/svg+xml" href="{root_prefix}favicon.svg" />
   <link rel="manifest" href="{root_prefix}site.webmanifest" />
-  <meta property="og:type" content="website" />
+  <link rel="alternate" type="application/atom+xml" title="AI Chess Battles Round Updates" href="{SITE_ORIGIN}/feed.xml" />
+  <meta property="og:type" content="{_esc(og_type)}" />{modified_meta}
   <meta property="og:site_name" content="{SITE_NAME} ({ALT_SITE_NAME})" />
   <meta property="og:title" content="{_esc(title)}" />
   <meta property="og:description" content="{_esc(description)}" />
@@ -241,10 +249,12 @@ def _page_shell(
   <meta property="og:image" content="{SITE_ORIGIN}/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AI Chess Battles — Daily LLM Chess Benchmark and Elo Rankings" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{_esc(title)}" />
   <meta name="twitter:description" content="{_esc(description)}" />
   <meta name="twitter:image" content="{SITE_ORIGIN}/og-image.png" />
+  <meta name="twitter:image:alt" content="AI Chess Battles — Daily LLM Chess Benchmark and Elo Rankings" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
@@ -341,6 +351,7 @@ def _write_llms_files(
             f"- [Leaderboard JSON API]({SITE_ORIGIN}/api/leaderboard.json): Structured JSON array of all rated models with Elo, Stockfish metrics, W-D-L, and cost efficiency.",
             f"- [Latest Round JSON API]({SITE_ORIGIN}/api/latest.json): Latest round games, results, terminations, and promotions/relegations.",
             f"- [OpenAPI 3.1 Spec]({SITE_ORIGIN}/api/openapi.json): Read-only OpenAPI schema for agent tool discovery.",
+            f"- [Atom Update Feed]({SITE_ORIGIN}/feed.xml): Machine-readable Atom 1.0 feed of tournament rounds and match highlights.",
             "",
             "## All Model Benchmark Profiles",
         ]
@@ -715,6 +726,8 @@ def _write_model_pages(
             body_html=body,
             active_nav="leaderboard",
             root_prefix="../",
+            og_type="article",
+            modified_date=last_updated,
         )
         (models_dir / f"{mid}.html").write_text(html_doc, encoding="utf-8")
 
@@ -983,6 +996,8 @@ def _write_methodology_page(
         json_ld=json_ld,
         body_html=body,
         active_nav="methodology",
+        og_type="article",
+        modified_date=last_updated,
     )
     (viewer_dir / "methodology.html").write_text(html_doc, encoding="utf-8")
 
@@ -999,6 +1014,7 @@ def _write_sitemap_and_robots(
         (f"{SITE_ORIGIN}/methodology.html", "weekly", "0.85"),
         (f"{SITE_ORIGIN}/llms.txt", "daily", "0.80"),
         (f"{SITE_ORIGIN}/llms-full.txt", "daily", "0.75"),
+        (f"{SITE_ORIGIN}/feed.xml", "daily", "0.75"),
     ]
     for m in models:
         urls.append((m["profile_url"], "daily", "0.85"))
@@ -1192,6 +1208,97 @@ def _update_index_html_seo_blocks(
     index_path.write_text(raw, encoding="utf-8")
 
 
+def _write_atom_feed(
+    viewer_dir: Path,
+    site_data: dict[str, Any],
+    models: list[dict[str, Any]],
+) -> None:
+    season = site_data.get("season", 1)
+    matchday = site_data.get("matchday", 1)
+    last_date = site_data.get("last_updated") or datetime.now(timezone.utc).date().isoformat()
+    updated_iso = f"{last_date}T00:00:00Z" if len(str(last_date)) == 10 else str(last_date)
+    leader = models[0] if models else None
+    top3_str = ", ".join(f"#{m['rank']} {m['name']} ({m['elo']:.1f})" for m in models[:3])
+
+    entries = [
+        f"""  <entry>
+    <title>{_esc(f"Season {season}, Round {matchday} Results & Elo Standings — {SITE_NAME}")}</title>
+    <link href="{SITE_ORIGIN}/leaderboard.html" rel="alternate" />
+    <id>urn:aichessbattles:round:{season}:{matchday}</id>
+    <updated>{_esc(updated_iso)}</updated>
+    <summary>{_esc(f"Round {matchday} completed across 3 AI chess divisions. Current top 3: {top3_str or 'see live standings'}.")}</summary>
+  </entry>"""
+    ]
+    for g in (site_data.get("today_games") or [])[:12]:
+        gid = g.get("game_id", "")
+        headline = f"[L{g.get('league_id', '')}] {g.get('white_name', '')} vs {g.get('black_name', '')}: {g.get('result', '*')} ({g.get('termination', '')})"
+        summary = (
+            f"{g.get('white_name', '')} ({_fmt_num(g.get('white_acpl'))} ACPL) vs "
+            f"{g.get('black_name', '')} ({_fmt_num(g.get('black_acpl'))} ACPL) finished {g.get('result', '*')} "
+            f"in {g.get('total_plies', 0)} plies."
+        )
+        entries.append(
+            f"""  <entry>
+    <title>{_esc(headline)}</title>
+    <link href="{SITE_ORIGIN}/models/{_esc(g.get('white_id', ''))}.html" rel="alternate" />
+    <id>urn:aichessbattles:game:{_esc(gid)}</id>
+    <updated>{_esc(updated_iso)}</updated>
+    <summary>{_esc(summary)}</summary>
+  </entry>"""
+        )
+
+    feed_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{SITE_NAME} — Live LLM Chess Benchmark Feed</title>
+  <subtitle>{_esc(f"Automated AI chess tournament results & Elo ratings. Current #1: {leader['name']} ({leader['elo']:.1f} Elo)." if leader else "Automated AI chess tournament results & Elo ratings.")}</subtitle>
+  <link href="{SITE_ORIGIN}/feed.xml" rel="self" type="application/atom+xml" />
+  <link href="{SITE_ORIGIN}/" rel="alternate" type="text/html" />
+  <id>{SITE_ORIGIN}/</id>
+  <updated>{_esc(updated_iso)}</updated>
+{chr(10).join(entries)}
+</feed>
+"""
+    (viewer_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")
+
+
+def _write_404_page(viewer_dir: Path) -> None:
+    html_404 = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found — {SITE_NAME}</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#111418" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>{_shared_css()}</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">♟️ AI Chess Battles</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Interactive Arena</a>
+        <a href="/leaderboard.html">Full Leaderboard</a>
+        <a href="/methodology.html">Methodology &amp; FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" style="text-align:center;padding-top:72px;">
+    <h1>404 — Square Not Found</h1>
+    <p class="lead" style="margin:0 auto 24px;">That page doesn't exist on aichessbattles.com. Jump back into the live AI chess rankings or interactive replays:</p>
+    <div class="cta-row" style="justify-content:center;">
+      <a class="btn primary" href="/">▶ Open Interactive Arena</a>
+      <a class="btn" href="/leaderboard.html">Full Elo Leaderboard</a>
+      <a class="btn" href="/methodology.html">Methodology &amp; FAQ</a>
+    </div>
+  </main>
+</body>
+</html>
+"""
+    (viewer_dir / "404.html").write_text(html_404, encoding="utf-8")
+
+
 def export_seo_and_agent_artifacts(
     site_data: dict[str, Any],
     viewer_dir: str | Path,
@@ -1209,6 +1316,8 @@ def export_seo_and_agent_artifacts(
     _write_model_pages(vdir, site_data, models)
     _write_leaderboard_page(vdir, site_data, models)
     _write_methodology_page(vdir, site_data, models)
+    _write_atom_feed(vdir, site_data, models)
+    _write_404_page(vdir)
     _write_sitemap_and_robots(vdir, site_data, models)
     _update_index_html_seo_blocks(vdir, site_data, models)
 

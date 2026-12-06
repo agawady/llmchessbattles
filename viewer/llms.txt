@@ -32,6 +32,7 @@
 - [Leaderboard JSON API](https://aichessbattles.com/api/leaderboard.json): Structured JSON array of all rated models with Elo, Stockfish metrics, W-D-L, and cost efficiency.
 - [Latest Round JSON API](https://aichessbattles.com/api/latest.json): Latest round games, results, terminations, and promotions/relegations.
 - [OpenAPI 3.1 Spec](https://aichessbattles.com/api/openapi.json): Read-only OpenAPI schema for agent tool discovery.
+- [Atom Update Feed](https://aichessbattles.com/feed.xml): Machine-readable Atom 1.0 feed of tournament rounds and match highlights.
 
 ## All Model Benchmark Profiles
 - [Gemini 4 Neon](https://aichessbattles.com/models/gemini-4-neon.html): 1773.7 Elo, L1 Grandmaster, 11W-2D-1L (Google)
