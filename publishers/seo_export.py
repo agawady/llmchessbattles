@@ -22,6 +22,12 @@ from typing import Any, Optional
 SITE_ORIGIN = "https://aichessbattles.com"
 SITE_NAME = "AI Chess Battles"
 ALT_SITE_NAME = "LLM Chess Battles"
+CF_WEB_ANALYTICS_SNIPPET = (
+    "<!-- Cloudflare Web Analytics -->"
+    "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+    'data-cf-beacon=\'{"token": "450e0c53887b4ccd842ced996c77831a"}\'></script>'
+    "<!-- End Cloudflare Web Analytics -->"
+)
 
 
 def _esc(val: Any) -> str:
@@ -289,6 +295,7 @@ def _page_shell(
       </span>
     </footer>
   </main>
+  {CF_WEB_ANALYTICS_SNIPPET}
 </body>
 </html>
 """
@@ -1293,6 +1300,7 @@ def _write_404_page(viewer_dir: Path) -> None:
       <a class="btn" href="/methodology.html">Methodology &amp; FAQ</a>
     </div>
   </main>
+  {CF_WEB_ANALYTICS_SNIPPET}
 </body>
 </html>
 """
