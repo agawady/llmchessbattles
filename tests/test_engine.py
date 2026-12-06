@@ -829,6 +829,44 @@ class TestLLMChessBattles(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             load_profile("nonexistent_profile_xyz")
 
+    def test_seo_and_agent_artifacts_export(self) -> None:
+        import xml.etree.ElementTree as ET
+        from publishers.seo_export import export_seo_and_agent_artifacts
+
+        site_data = json.loads((ROOT / "viewer" / "data" / "site_data.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            vdir = Path(tmp) / "viewer"
+            vdir.mkdir()
+            # Minimal index.html with SEO marker placeholders
+            (vdir / "index.html").write_text(
+                "<html><head><!-- SEO_LD_START --><!-- SEO_LD_END --></head>"
+                "<body><!-- SEO_NOSCRIPT_START --><!-- SEO_NOSCRIPT_END --></body></html>",
+                encoding="utf-8",
+            )
+            res = export_seo_and_agent_artifacts(
+                site_data, vdir, stockfish_perf_path=ROOT / "data" / "stockfish_performance.json"
+            )
+            self.assertGreaterEqual(res["models_pages"], 24)
+            for rel in (
+                "llms.txt",
+                "llms-full.txt",
+                "robots.txt",
+                "sitemap.xml",
+                "leaderboard.html",
+                "methodology.html",
+                "api/leaderboard.json",
+                "api/latest.json",
+                "api/openapi.json",
+            ):
+                self.assertTrue((vdir / rel).exists(), f"Missing generated artifact: {rel}")
+
+            ET.parse(vdir / "sitemap.xml")
+            api_lb = json.loads((vdir / "api" / "leaderboard.json").read_text(encoding="utf-8"))
+            self.assertEqual(api_lb["total_models"], res["models_pages"])
+            self.assertIn("aichessbattles.com", (vdir / "llms.txt").read_text(encoding="utf-8"))
+            self.assertIn("FAQPage", (vdir / "index.html").read_text(encoding="utf-8"))
+            self.assertIn("<noscript>", (vdir / "index.html").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from engine.models import LeagueConfig, bayesian_score_rate, compute_league_score
+from publishers.seo_export import export_seo_and_agent_artifacts
 
 
 def export_site_data(
@@ -92,5 +93,9 @@ def export_site_data(
     js_target = out_dir / "site_data.js"
     js_content = "window.__LLM_CHESS_DATA__ = " + json.dumps(site_data, ensure_ascii=False) + ";\n"
     js_target.write_text(js_content, encoding="utf-8")
+
+    # Regenerate all SEO & AI-agent static artifacts (llms.txt, sitemap.xml, model pages, public JSON APIs)
+    viewer_dir = out_dir.parent if out_dir.name == "data" else out_dir
+    export_seo_and_agent_artifacts(site_data, viewer_dir)
 
     return target

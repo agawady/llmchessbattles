@@ -1,0 +1,37 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI Chess Battles Public Benchmark API",
+    "version": "1.0.0",
+    "description": "Free, read-only JSON endpoints providing live LLM chess Elo ratings, Stockfish accuracy metrics, and latest round results from aichessbattles.com."
+  },
+  "servers": [
+    {
+      "url": "https://aichessbattles.com"
+    }
+  ],
+  "paths": {
+    "/api/leaderboard.json": {
+      "get": {
+        "operationId": "getLeaderboard",
+        "summary": "Get full AI/LLM chess Elo and Stockfish leaderboard",
+        "responses": {
+          "200": {
+            "description": "Current ranked leaderboard across all models"
+          }
+        }
+      }
+    },
+    "/api/latest.json": {
+      "get": {
+        "operationId": "getLatestRound",
+        "summary": "Get latest tournament round results and promotions",
+        "responses": {
+          "200": {
+            "description": "Latest round games and promotions"
+          }
+        }
+      }
+    }
+  }
+}

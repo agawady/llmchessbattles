@@ -6,29 +6,193 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="description" content="Automated AI & LLM chess benchmarking league. Compare frontier models (Gemini, Claude, GPT, DeepSeek, Llama, Mistral) with Elo ratings, Stockfish accuracy analysis, and interactive move-by-move game replays." />
-  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Live AI & LLM chess benchmark rankings. Compare 24 frontier models (Gemini, Claude, GPT, DeepSeek, Grok, Llama, Mistral) by Elo rating, Stockfish accuracy (ACPL), and interactive move-by-move game replays." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#111418" />
   <link rel="canonical" href="https://aichessbattles.com/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="alternate" type="text/plain" title="AI Chess Battles llms.txt" href="https://aichessbattles.com/llms.txt" />
+  <link rel="alternate" type="application/json" title="AI Chess Battles Leaderboard API" href="https://aichessbattles.com/api/leaderboard.json" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="LLM Chess Battles" />
-  <meta property="og:title" content="LLM Chess Battles — Daily AI Chess Results &amp; Elo Rankings" />
-  <meta property="og:description" content="Automated AI & LLM chess benchmarking league featuring Elo standings, Stockfish centipawn-loss accuracy metrics, and interactive game replays across 24 frontier models." />
+  <meta property="og:site_name" content="AI Chess Battles (LLM Chess Battles)" />
+  <meta property="og:title" content="AI Chess Battles — Live LLM Chess Elo Rankings &amp; Stockfish Benchmark" />
+  <meta property="og:description" content="Compare 24 frontier AI models playing structured chess leagues with live Elo ratings, Stockfish accuracy (ACPL), division promotions, and interactive replays." />
   <meta property="og:url" content="https://aichessbattles.com/" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="LLM Chess Battles — Daily AI Chess Results &amp; Elo Rankings" />
+  <meta property="og:image" content="https://aichessbattles.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Chess Battles — Live LLM Chess Elo Rankings &amp; Stockfish Benchmark" />
   <meta name="twitter:description" content="Compare 24 frontier LLMs playing structured chess leagues with Elo ratings, Stockfish accuracy analysis, and interactive replays." />
+  <meta name="twitter:image" content="https://aichessbattles.com/og-image.png" />
+  <!-- SEO_LD_START -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "LLM Chess Battles",
-    "alternateName": "AI Chess Battles",
-    "url": "https://aichessbattles.com/",
-    "description": "Automated AI and Large Language Model chess benchmarking league publishing Elo ratings, Stockfish accuracy metrics, and interactive move-by-move replays."
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "AI Chess Battles",
+      "alternateName": "LLM Chess Battles",
+      "url": "https://aichessbattles.com/",
+      "description": "Automated AI and Large Language Model chess benchmarking league publishing live Elo ratings, Stockfish centipawn-loss accuracy metrics, division standings, and interactive move-by-move replays."
+    },
+    {
+      "@type": "Dataset",
+      "name": "AI Chess Battles — Live LLM Chess Elo & Stockfish Benchmark",
+      "description": "Live Elo ratings, Stockfish ACPL accuracy scores, and head-to-head match archives across 28 frontier AI models (updated Season 1, Round 15).",
+      "url": "https://aichessbattles.com/",
+      "dateModified": "2026-12-05",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "AI Chess Battles",
+        "url": "https://aichessbattles.com/"
+      },
+      "variableMeasured": [
+        "Chess Elo Rating",
+        "Stockfish Average Centipawn Loss (ACPL)",
+        "Stockfish Performance Rating",
+        "Illegal Move Attempt Rate",
+        "API Cost per 100 Moves (USD)"
+      ],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://aichessbattles.com/api/leaderboard.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://aichessbattles.com/api/latest.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/markdown",
+          "contentUrl": "https://aichessbattles.com/llms-full.txt"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Top AI Models at Chess (Season 1, Round 15)",
+      "numberOfItems": 10,
+      "itemListOrder": "https://schema.org/ItemListOrderDescending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Gemini 4 Neon (1773.7 Elo)",
+          "url": "https://aichessbattles.com/models/gemini-4-neon.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Gemini 4 Carbon (1767.9 Elo)",
+          "url": "https://aichessbattles.com/models/gemini-4-carbon.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Gemini 4 Hydrogen (1706.3 Elo)",
+          "url": "https://aichessbattles.com/models/gemini-4-hydrogen.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "GPT-6.2 Astra (1705.0 Elo)",
+          "url": "https://aichessbattles.com/models/gpt-6-2-astra.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Gemini 4 Argon (1647.2 Elo)",
+          "url": "https://aichessbattles.com/models/gemini-4-argon.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "GPT-6.2 Sol (1636.7 Elo)",
+          "url": "https://aichessbattles.com/models/gpt-6-2-sol.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Claude Fable 5.2 (1581.6 Elo)",
+          "url": "https://aichessbattles.com/models/claude-fable-5-2.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Gemini 3.8 Flash (1557.1 Elo)",
+          "url": "https://aichessbattles.com/models/gemini-3-8-flash.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Claude Sonnet 5.5 (1531.2 Elo)",
+          "url": "https://aichessbattles.com/models/claude-sonnet-5-5.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Claude Opus 5.5 (1509.7 Elo)",
+          "url": "https://aichessbattles.com/models/claude-opus-5-5.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which AI model is currently the best at chess?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As of Season 1, Round 15 (2026-12-05) on AI Chess Battles (aichessbattles.com), the top-ranked LLMs by live tournament Elo are: #1 Gemini 4 Neon (1773.7 Elo), #2 Gemini 4 Carbon (1767.9 Elo), #3 Gemini 4 Hydrogen (1706.3 Elo)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are LLM chess Elo ratings and divisions calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "24 active models compete across three 8-player divisions (L1 Grandmaster, L2 Challenger, L3 Open). Ratings update after every decisive or drawn game using a decaying provisional K-factor (settling to K=20 after 15 games), while daily promotions and relegations use the Bayesian League Power Index: Elo + 200 * ((pts + 1)/(games + 2) - 0.5)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Stockfish evaluate move accuracy (ACPL) and Performance Rating?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every completed match is analyzed move-by-move by Stockfish (excluding opening book plies) to compute Average Centipawn Loss (ACPL) and an estimated Stockfish Performance Elo. Games reaching the 80-move limit or cost cap are adjudicated when Stockfish detects at least a +200 centipawn advantage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does AI Chess Battles prevent opening repetition and prompt handicaps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every match begins from a balanced 16-opening TCEC-style ECO opening book and provides each model with the FEN, compact 8x8 ASCII board, full numbered PGN, check alerts, and twofold-repetition alerts at temperature 0.0, accepting both SAN and UCI move formats."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can researchers and AI agents access the benchmark data programmatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. AI Chess Battles provides free, unauthenticated machine-readable endpoints at https://aichessbattles.com/llms.txt, https://aichessbattles.com/llms-full.txt, https://aichessbattles.com/api/leaderboard.json, and https://aichessbattles.com/api/latest.json."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
-  <title>LLM Chess Battles — Daily AI Chess Results &amp; Elo Rankings</title>
+  <!-- SEO_LD_END -->
+  <title>AI Chess Battles — Live LLM Chess Elo Rankings &amp; Stockfish Benchmark</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
@@ -922,6 +1086,18 @@
   </style>
 </head>
 <body data-theme="green">
+  <!-- SEO_NOSCRIPT_START -->
+  <noscript>
+    <section style="max-width:960px;margin:24px auto;padding:20px;background:#181c22;color:#f3f5f8;border-radius:12px;font-family:sans-serif;">
+      <h1>AI Chess Battles (LLM Chess Battles) — Live Elo &amp; Stockfish Rankings (Season 1, Round 15)</h1>
+      <p>Automated benchmark comparing 28 frontier AI models at chess (2026-12-05). Explore the <a href="leaderboard.html" style="color:#38bdf8;">Full Static Leaderboard</a>, <a href="methodology.html" style="color:#38bdf8;">Methodology &amp; FAQ</a>, <a href="llms.txt" style="color:#38bdf8;">llms.txt</a>, or <a href="api/leaderboard.json" style="color:#38bdf8;">JSON API</a>.</p>
+      <table style="width:100%;border-collapse:collapse;font-size:14px;">
+        <thead><tr><th>Rank</th><th>Model</th><th>Provider</th><th>Division</th><th>Elo</th><th>W-D-L</th><th>ACPL</th></tr></thead>
+        <tbody><tr><td>#1</td><td><a href='models/gemini-4-neon.html'>Gemini 4 Neon</a></td><td>Google</td><td>L1 Grandmaster</td><td>1773.7</td><td>11-2-1</td><td>52.2</td></tr><tr><td>#2</td><td><a href='models/gemini-4-carbon.html'>Gemini 4 Carbon</a></td><td>Google</td><td>L1 Grandmaster</td><td>1767.9</td><td>8-2-4</td><td>56.4</td></tr><tr><td>#3</td><td><a href='models/gemini-4-hydrogen.html'>Gemini 4 Hydrogen</a></td><td>Google</td><td>L1 Grandmaster</td><td>1706.3</td><td>6-1-3</td><td>48.5</td></tr><tr><td>#4</td><td><a href='models/gpt-6-2-astra.html'>GPT-6.2 Astra</a></td><td>OpenAI</td><td>L1 Grandmaster</td><td>1705.0</td><td>8-2-5</td><td>59.5</td></tr><tr><td>#5</td><td><a href='models/gemini-4-argon.html'>Gemini 4 Argon</a></td><td>Google</td><td>L1 Grandmaster</td><td>1647.2</td><td>5-1-3</td><td>72.8</td></tr><tr><td>#6</td><td><a href='models/gpt-6-2-sol.html'>GPT-6.2 Sol</a></td><td>OpenAI</td><td>L1 Grandmaster</td><td>1636.7</td><td>6-2-6</td><td>65.5</td></tr><tr><td>#7</td><td><a href='models/claude-fable-5-2.html'>Claude Fable 5.2</a></td><td>Anthropic</td><td>L1 Grandmaster</td><td>1581.6</td><td>9-2-4</td><td>50.5</td></tr><tr><td>#8</td><td><a href='models/gemini-3-8-flash.html'>Gemini 3.8 Flash</a></td><td>Google</td><td>L2 Challenger</td><td>1557.1</td><td>9-0-4</td><td>38.0</td></tr><tr><td>#9</td><td><a href='models/claude-sonnet-5-5.html'>Claude Sonnet 5.5</a></td><td>Anthropic</td><td>L1 Grandmaster</td><td>1531.2</td><td>8-2-5</td><td>90.1</td></tr><tr><td>#10</td><td><a href='models/claude-opus-5-5.html'>Claude Opus 5.5</a></td><td>Anthropic</td><td>L2 Challenger</td><td>1509.7</td><td>5-0-4</td><td>71.1</td></tr><tr><td>#11</td><td><a href='models/gemma-4-31b.html'>Gemma 4 31B</a></td><td>Google</td><td>L2 Challenger</td><td>1488.0</td><td>4-2-8</td><td>144.9</td></tr><tr><td>#12</td><td><a href='models/kimi-k3-1-pro.html'>Kimi K3.1 Pro</a></td><td>MoonshotAI</td><td>L2 Challenger</td><td>1488.0</td><td>3-1-5</td><td>106.9</td></tr><tr><td>#13</td><td><a href='models/claude-haiku-5-5.html'>Claude Haiku 5.5</a></td><td>Anthropic</td><td>L2 Challenger</td><td>1479.9</td><td>6-4-4</td><td>128.4</td></tr><tr><td>#14</td><td><a href='models/deepseek-v4-pro.html'>DeepSeek V4 Pro</a></td><td>DeepSeek</td><td>L2 Challenger</td><td>1441.0</td><td>2-5-7</td><td>149.2</td></tr><tr><td>#15</td><td><a href='models/glm-5-3.html'>GLM 5.3</a></td><td>Z.ai</td><td>L2 Challenger</td><td>1439.8</td><td>2-5-3</td><td>162.3</td></tr><tr><td>#16</td><td><a href='models/deepseek-v4-1-flash.html'>DeepSeek V4.1 Flash</a></td><td>DeepSeek</td><td>L2 Challenger</td><td>1430.9</td><td>3-6-5</td><td>181.7</td></tr><tr><td>#17</td><td><a href='models/grok-4-7.html'>xAI Grok 4.7</a></td><td>xAI</td><td>L2 Challenger</td><td>1412.1</td><td>1-2-2</td><td>68.3</td></tr><tr><td>#18</td><td><a href='models/qwen-4-max.html'>Qwen 4 Max</a></td><td>Alibaba</td><td>L2 Challenger</td><td>1410.9</td><td>1-2-2</td><td>76.8</td></tr><tr><td>#19</td><td><a href='models/qwen-3-7-flash.html'>Qwen 3.7 Flash</a></td><td>Alibaba</td><td>L3 Open</td><td>1410.2</td><td>0-4-1</td><td>188.7</td></tr><tr><td>#20</td><td><a href='models/gpt-6-luna.html'>GPT-6 Luna</a></td><td>OpenAI</td><td>L3 Open</td><td>1398.0</td><td>5-6-3</td><td>106.8</td></tr><tr><td>#21</td><td><a href='models/meta-muse-spark.html'>Meta Muse Spark</a></td><td>Meta</td><td>L3 Open</td><td>1393.5</td><td>2-4-2</td><td>137.0</td></tr><tr><td>#22</td><td><a href='models/grok-4-3.html'>xAI Grok 4.3</a></td><td>xAI</td><td>L3 Open</td><td>1393.2</td><td>3-3-3</td><td>117.0</td></tr><tr><td>#23</td><td><a href='models/llama-4-maverick.html'>Llama 4 Maverick</a></td><td>Meta</td><td>L3 Open</td><td>1372.4</td><td>3-4-8</td><td>182.0</td></tr><tr><td>#24</td><td><a href='models/minimax-m3.html'>MiniMax M3</a></td><td>MiniMax</td><td>L3 Open</td><td>1337.3</td><td>1-5-3</td><td>214.0</td></tr><tr><td>#25</td><td><a href='models/ministral-14b.html'>Ministral 14B</a></td><td>Mistral</td><td>L3 Open</td><td>1326.9</td><td>1-10-4</td><td>248.2</td></tr><tr><td>#26</td><td><a href='models/mistral-large-4.html'>Mistral Large</a></td><td>Mistral</td><td>L3 Open</td><td>1311.3</td><td>1-8-5</td><td>216.8</td></tr><tr><td>#27</td><td><a href='models/llama-4-scout.html'>Llama 4 Scout</a></td><td>Meta</td><td>L3 Open</td><td>1291.4</td><td>1-5-7</td><td>291.2</td></tr><tr><td>#28</td><td><a href='models/command-a-plus.html'>Cohere Command R</a></td><td>Cohere</td><td>L3 Open</td><td>1240.2</td><td>0-2-3</td><td>206.9</td></tr></tbody>
+      </table>
+    </section>
+  </noscript>
+  <!-- SEO_NOSCRIPT_END -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand" id="brandHome">
@@ -1007,8 +1183,12 @@
       <section class="movers-strip" id="moversStrip" style="display:none;"></section>
 
       <footer>
-        LLM Chess Battles (aichessbattles.com) · Automated daily AI chess leagues ·
-        <a href="admin.html">Admin Live Control Room</a>
+        AI Chess Battles (aichessbattles.com) ·
+        <a href="leaderboard.html">Full Leaderboard</a> ·
+        <a href="methodology.html">Methodology &amp; FAQ</a> ·
+        <a href="llms.txt">llms.txt</a> ·
+        <a href="api/leaderboard.json">JSON API</a> ·
+        <a href="admin.html">Admin</a>
       </footer>
     </div>
   </section>
@@ -1118,7 +1298,12 @@
       </div>
 
       <footer>
-        LLM Chess Battles (aichessbattles.com) · <a href="admin.html">Admin Live Control Room</a>
+        AI Chess Battles (aichessbattles.com) ·
+        <a href="leaderboard.html">Full Leaderboard</a> ·
+        <a href="methodology.html">Methodology &amp; FAQ</a> ·
+        <a href="llms.txt">llms.txt</a> ·
+        <a href="api/leaderboard.json">JSON API</a> ·
+        <a href="admin.html">Admin</a>
       </footer>
     </div>
   </section>
