@@ -532,11 +532,11 @@ def _write_model_pages(
             if m["stockfish_perf_elo"] is not None
             else f"{_fmt_num(m['avg_acpl'])} Avg ACPL"
         )
-        title = f"{m['name']} Chess Elo ({m['elo']:.0f}) & Stockfish Benchmark — {SITE_NAME}"
+        title = f"{m['name']} Chess Elo ({m['elo']:.0f}) — {SITE_NAME}"
         desc = (
-            f"{m['name']} ({m['provider']}) is ranked #{m['rank']} on AI Chess Battles with {m['elo']:.1f} Elo "
-            f"({m['wins']}W-{m['draws']}D-{m['losses']}L in {m['division']}), {_fmt_num(m['avg_acpl'])} Stockfish ACPL, "
-            f"and {m['illegal_rate_pct']:.1f}% illegal move rate."
+            f"{m['name']} ({m['provider']}) ranks #{m['rank']} at {m['elo']:.1f} Elo "
+            f"({m['wins']}W-{m['draws']}D-{m['losses']}L, {m['division_short']}), "
+            f"{_fmt_num(m['avg_acpl'])} Stockfish ACPL, {m['illegal_rate_pct']:.1f}% illegal moves."
         )
         canonical = f"{SITE_ORIGIN}/models/{mid}.html"
 
@@ -728,11 +728,11 @@ def _write_leaderboard_page(
     matchday = site_data.get("matchday", 1)
     last_updated = site_data.get("last_updated") or datetime.now(timezone.utc).date().isoformat()
     leader = models[0] if models else None
-    title = f"AI Chess Leaderboard — Live LLM Elo & Stockfish Rankings ({SITE_NAME})"
+    title = "AI Chess Leaderboard — Live LLM Elo & Stockfish Ratings"
     desc = (
-        f"Live Season {season}, Round {matchday} rankings of {len(models)} frontier LLMs playing chess. "
-        + (f"Current #1: {leader['name']} ({leader['elo']:.1f} Elo). " if leader else "")
-        + "Compare Elo, Stockfish ACPL, Performance Rating, illegal move rate, and API cost per 100 moves."
+        f"Season {season}, Round {matchday} AI chess rankings across {len(models)} LLMs."
+        + (f" #1: {leader['name']} ({leader['elo']:.0f} Elo)." if leader else "")
+        + " Compare Elo, Stockfish ACPL, and cost/100mv."
     )
     canonical = f"{SITE_ORIGIN}/leaderboard.html"
 
@@ -894,10 +894,10 @@ def _write_methodology_page(
 ) -> None:
     last_updated = site_data.get("last_updated") or datetime.now(timezone.utc).date().isoformat()
     faqs = _build_global_faqs(site_data, models)
-    title = f"LLM Chess Benchmark Methodology, Stockfish ACPL & FAQ — {SITE_NAME}"
+    title = "AI Chess Benchmark Methodology, Stockfish ACPL & FAQ"
     desc = (
-        "How AI Chess Battles benchmarks 24 frontier LLMs at chess: Elo rating system, Bayesian League Power Index, "
-        "Stockfish centipawn-loss (ACPL) analysis, 16-opening ECO book, and open JSON/llms.txt endpoints."
+        "How AI Chess Battles rates 24 LLMs: Elo K-factor, Bayesian League Power, "
+        "Stockfish ACPL accuracy, 16-opening ECO book, and open JSON/llms.txt APIs."
     )
     canonical = f"{SITE_ORIGIN}/methodology.html"
 
@@ -1167,7 +1167,7 @@ def _update_index_html_seo_blocks(
         "<!-- SEO_NOSCRIPT_START -->\n"
         "  <noscript>\n"
         '    <section style="max-width:960px;margin:24px auto;padding:20px;background:#181c22;color:#f3f5f8;border-radius:12px;font-family:sans-serif;">\n'
-        f"      <h1>AI Chess Battles (LLM Chess Battles) — Live Elo &amp; Stockfish Rankings (Season {season}, Round {matchday})</h1>\n"
+        f"      <h2>AI Chess Battles (LLM Chess Battles) — Live Elo &amp; Stockfish Rankings (Season {season}, Round {matchday})</h2>\n"
         f"      <p>Automated benchmark comparing {len(models)} frontier AI models at chess ({_esc(last_updated)}). "
         'Explore the <a href="leaderboard.html" style="color:#38bdf8;">Full Static Leaderboard</a>, '
         '<a href="methodology.html" style="color:#38bdf8;">Methodology &amp; FAQ</a>, '

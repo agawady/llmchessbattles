@@ -866,6 +866,16 @@ class TestLLMChessBattles(unittest.TestCase):
             self.assertIn("aichessbattles.com", (vdir / "llms.txt").read_text(encoding="utf-8"))
             self.assertIn("FAQPage", (vdir / "index.html").read_text(encoding="utf-8"))
             self.assertIn("<noscript>", (vdir / "index.html").read_text(encoding="utf-8"))
+            # Ensure every generated HTML page stays within Google/Bing title (<=65) and meta description (<=158) limits
+            import re
+            for html_path in [vdir / "leaderboard.html", vdir / "methodology.html", *sorted((vdir / "models").glob("*.html"))]:
+                txt = html_path.read_text(encoding="utf-8")
+                t = re.search(r"<title>(.*?)</title>", txt, re.S)
+                d = re.search(r'<meta name="description" content="(.*?)"', txt, re.S)
+                self.assertIsNotNone(t, f"Missing title in {html_path.name}")
+                self.assertIsNotNone(d, f"Missing description in {html_path.name}")
+                self.assertLessEqual(len(t.group(1)), 65, f"Title too long in {html_path.name}: {t.group(1)}")
+                self.assertTrue(70 <= len(d.group(1)) <= 158, f"Meta description out of bounds ({len(d.group(1))}) in {html_path.name}: {d.group(1)}")
 
 
 if __name__ == "__main__":
