@@ -1,0 +1,19 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.07"]
+[Round "2026-12-07_L2_04_deepseek-v4-pro_vs_deepseek-v4-1-flash"]
+[White "DeepSeek V4 Pro"]
+[Black "DeepSeek V4.1 Flash"]
+[Result "1/2-1/2"]
+[WhiteElo "1441"]
+[BlackElo "1431"]
+[Termination "threefold_repetition"]
+[Opening "E60 King's Indian Defense"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5 5. e4 Nxc3 6. bxc3 Bg7 7. Nf3 c5 8.
+Be3 O-O 9. Be2 cxd4 10. cxd4 Nc6 11. O-O Bg4 12. d5 Bxf3 13. Bxf3 Ne5 14. d6
+exd6 15. Qd5 Nxf3+ 16. gxf3 Qd7 17. Qxb7 Qxb7 18. Bxa7 Qxa7 19. Rfd1 Rfd8 20.
+Rd5 Qxf2+ 21. Kh1 Qxf3+ 22. Kg1 Qxe4 23. Rg5 Qg2+ 24. Rxg2 Rdc8 25. Rxg6 hxg6
+26. Rd1 Rc2 27. Rxd6 Rc1+ 28. Kg2 Rc2+ 29. Kg3 Rc3+ 30. Kg4 Rxa2 31. Rd8+ Kh7
+32. Rf8 Rc4+ 33. Kf3 Rc3+ 34. Kf4 Rc4+ 35. Kg5 Rc5+ 36. Kf4 Rc4+ 37. Kg3 Rc3+
+38. Kg4 Rc4+ 39. Kf3 Rc3+ 1/2-1/2

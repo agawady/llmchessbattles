@@ -1,0 +1,24 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.07"]
+[Round "2026-12-07_L3_01_gpt-6-luna_vs_meta-muse-spark"]
+[White "GPT-6 Luna"]
+[Black "Meta Muse Spark"]
+[Result "1/2-1/2"]
+[WhiteElo "1398"]
+[BlackElo "1394"]
+[Termination "insufficient_material"]
+[Opening "B20 Sicilian Defense (d6)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. Qd2
+Be7 9. O-O-O Nbd7 10. Bg5 Rc8 11. Nd5 Nxe4 12. Nf6+ gxf6 13. Bxf6 Nxd2 14. Rxd2
+Rxc2+ 15. Rxc2 Nxf6 16. Nd2 Qc7 17. Rxc7 Kd8 18. Rxb7 Ne4 19. Nxe4 Kc8 20. Rxe7
+Kd8 21. Re8+ Kxe8 22. Nf6+ Kd8 23. Bxa6 Ke7 24. Nd5+ Bxd5 25. Bb7 Bxb7 26. f3
+Rc8+ 27. Kd1 Bxf3+ 28. Kd2 Rc2+ 29. Kxc2 Be4+ 30. Kb3 Bd5+ 31. Kc3 Ke6 32. Kd3
+f6 33. h4 Be4+ 34. Kxe4 f5+ 35. Kd3 Kd5 36. Kc3 e4 37. Kb3 Kc5 38. Rc1+ Kd5 39.
+Rc5+ Kxc5 40. Kc3 e3 41. Kd3 e2 42. Kxe2 Kd5 43. Kf3 Ke5 44. Kf2 Kd4 45. Kf3
+Kd5 46. g4 fxg4+ 47. Kxg4 Ke4 48. h5 d5 49. h6 d4 50. Kg5 d3 51. Kf6 d2 52. Kf7
+d1=Q 53. Kg7 Qg4+ 54. Kf7 Qg7+ 55. Kxg7 Kf5 56. Kxh7 Kf4 57. a4 Kf5 58. Kg7 Ke4
+59. h7 Kf3 60. h8=Q Ke4 61. Qe8+ Kd4 62. Qd8+ Kc5 63. Qd5+ Kxd5 64. Kf6 Kc4 65.
+Kf5 Kb3 66. a5 Kxb2 67. a6 Kc3 68. a7 Kb4 69. a8=Q Kc3 70. Qa5+ Kd4 71. Qe5+
+Kc4 72. Qe4+ Kb3 73. Qe6+ Ka3 74. Qe3+ Kb2 75. Qc1+ Kxc1 1/2-1/2

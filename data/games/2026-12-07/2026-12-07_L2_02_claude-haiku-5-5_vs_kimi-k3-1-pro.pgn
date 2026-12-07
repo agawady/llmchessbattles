@@ -1,0 +1,20 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.07"]
+[Round "2026-12-07_L2_02_claude-haiku-5-5_vs_kimi-k3-1-pro"]
+[White "Claude Haiku 5.5"]
+[Black "Kimi K3.1 Pro"]
+[Result "1/2-1/2"]
+[WhiteElo "1480"]
+[BlackElo "1488"]
+[Termination "threefold_repetition"]
+[Opening "D02 London System"]
+
+1. d4 d5 2. Nf3 Nf6 3. c4 e6 4. Nc3 Be7 5. Bg5 h6 6. Bxf6 Bxf6 7. e3 O-O 8. Bd3
+dxc4 9. Bxc4 c5 10. Bd3 cxd4 11. exd4 Nc6 12. d5 exd5 13. O-O Bg4 14. h3 Bh5
+15. Be4 Bxc3 16. Bxd5 Bxf3 17. Qxf3 Qxd5 18. Qxd5 Rfd8 19. Qb3 Bxb2 20. Qxb2
+Rd2 21. Qxd2 Rc8 22. Qd7 Rf8 23. Qxc6 bxc6 24. Rfd1 Ra8 25. Rd8+ Rxd8 26. Kf1
+Rd1+ 27. Rxd1 Kf8 28. Ke2 Ke7 29. Rb1 Kd6 30. Rd1+ Ke5 31. Rd7 Kf6 32. Rxa7 Kg6
+33. Ra6 Kf5 34. Rxc6 Ke4 35. Rxh6 f5 36. Rh7 Kf4 37. Rxg7 Ke4 38. Rg4+ Kd5 39.
+Rg5 Ke4 40. Rg4+ Kd5 41. a4 Kc5 42. Rf4 Kd5 43. Rxf5+ Ke4 44. Rf8 Kd5 45. Rf5+
+Ke4 46. Rf7 Kd5 1/2-1/2

@@ -1,0 +1,20 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.07"]
+[Round "2026-12-07_L2_03_glm-5-3_vs_gemma-4-31b"]
+[White "GLM 5.3"]
+[Black "Gemma 4 31B"]
+[Result "1/2-1/2"]
+[WhiteElo "1440"]
+[BlackElo "1488"]
+[Termination "threefold_repetition"]
+[Opening "A30 Symmetrical English"]
+
+1. c4 c5 2. Nf3 Nf6 3. Nc3 d5 4. cxd5 Nxd5 5. e4 Nxc3 6. bxc3 e6 7. d4 cxd4 8.
+cxd4 Nc6 9. Bd3 Be7 10. O-O O-O 11. Be3 f5 12. exf5 exf5 13. Rc1 Bd6 14. d5 Ne5
+15. Nxe5 Bxe5 16. Bxf5 Bxf5 17. Bf4 Bxf4 18. Qd2 Qxd5 19. Qxd5+ Kh8 20. Qxf5
+Rxf5 21. g3 Be5 22. Rce1 Raf8 23. Rxe5 Rxe5 24. Rb1 Re1+ 25. Rxe1 Rxf2 26. Kxf2
+Kg8 27. Kf3 Kf7 28. Re7+ Kf6 29. Rxb7 a6 30. Rb6+ Kf5 31. Rb5+ Ke6 32. Rb6+ Ke5
+33. h4 g6 34. Rb5+ Kd4 35. Rb4+ Kc5 36. Rb1 h6 37. Rb5+ Kc6 38. Ke3 Kxb5 39.
+Kd4 Ka5 40. Kc5 Ka4 41. Kc4 Ka3 42. Kc3 Kxa2 43. Kc2 Ka1 44. h5 g5 45. g4 Ka2
+46. Kc3 Ka1 47. Kc2 Ka2 48. Kc3 Ka1 1/2-1/2

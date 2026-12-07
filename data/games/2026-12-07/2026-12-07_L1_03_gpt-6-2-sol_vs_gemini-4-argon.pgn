@@ -1,0 +1,20 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.07"]
+[Round "2026-12-07_L1_03_gpt-6-2-sol_vs_gemini-4-argon"]
+[White "GPT-6.2 Sol"]
+[Black "Gemini 4 Argon"]
+[Result "1-0"]
+[WhiteElo "1637"]
+[BlackElo "1647"]
+[Termination "checkmate"]
+[Opening "B01 Scandinavian Defense"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Nf3 c6 6. Bc4 Bf5 7. Ne5 e6 8. g4
+Bg6 9. h4 Nbd7 10. Nxg6 hxg6 11. Qf3 Bb4 12. Bd2 Nb6 13. Bb3 O-O-O 14. O-O-O
+Rxd4 15. Be3 Bxc3 16. Bxd4 Bxd4 17. Rxd4 Qe5 18. Rhd1 Rxh4 19. Rd8+ Kc7 20. Qg3
+Qxg3 21. fxg3 Rxg4 22. Rf8 Nfd7 23. Rxf7 Nd5 24. c4 Rxg3 25. cxd5 exd5 26. Bxd5
+cxd5 27. Rxd5 Kc6 28. Rdxd7 Rg1+ 29. Kc2 Rg2+ 30. Rd2 Rxd2+ 31. Kxd2 a6 32.
+Rxg7 b5 33. Rxg6+ Kb7 34. Kc3 a5 35. Rg5 Kb6 36. b4 a4 37. a3 Kc6 38. Kd4 Kb6
+39. Rg6+ Kc7 40. Kc5 Kd7 41. Kxb5 Kc7 42. Kxa4 Kb7 43. Kb5 Ka7 44. Rg7+ Kb8 45.
+Kc6 Ka8 46. Kb6 Kb8 47. Rg8# 1-0

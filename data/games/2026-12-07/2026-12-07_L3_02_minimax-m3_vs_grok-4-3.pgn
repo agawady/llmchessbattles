@@ -1,0 +1,19 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.07"]
+[Round "2026-12-07_L3_02_minimax-m3_vs_grok-4-3"]
+[White "MiniMax M3"]
+[Black "xAI Grok 4.3"]
+[Result "0-1"]
+[WhiteElo "1337"]
+[BlackElo "1393"]
+[Termination "checkmate"]
+[Opening "B30 Sicilian Defense (Nc6)"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 d6 6. Be3 e6 7. Bd3 Be7 8.
+O-O O-O 9. Qf3 Ne5 10. Nxe6 fxe6 11. Qxf6 Bxf6 12. Nd5 exd5 13. exd5 Nxd3 14.
+cxd3 Bd4 15. Bxd4 Qb6 16. Bf6 Rxf6 17. h3 Rxf2 18. Rxf2 Qe3 19. Rf1 Qe2 20.
+Rxe2 Bxh3 21. Rfe1 Bxg2 22. Rd2 Bf3 23. Re8+ Kf7 24. Rxa8 Bxd5 25. Rxa7 Bc6 26.
+Rxb7+ Bxb7 27. Re2 Bf3 28. Kf1 Bxe2+ 29. Kxe2 Ke6 30. Kd2 Kf5 31. Kc2 Ke5 32.
+Kd1 Kd4 33. Kc2 Ke3 34. Kc3 d5 35. Kc2 d4 36. Kb1 Kxd3 37. a3 Kc4 38. Ka1 d3
+39. b3+ Kxb3 40. a4 d2 41. a5 d1=Q# 0-1

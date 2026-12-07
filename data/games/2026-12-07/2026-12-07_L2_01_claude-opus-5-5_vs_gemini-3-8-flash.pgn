@@ -1,0 +1,17 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.07"]
+[Round "2026-12-07_L2_01_claude-opus-5-5_vs_gemini-3-8-flash"]
+[White "Claude Opus 5.5"]
+[Black "Gemini 3.8 Flash"]
+[Result "0-1"]
+[WhiteElo "1510"]
+[BlackElo "1557"]
+[Termination "checkmate"]
+[Opening "C42 Petrov's Defense"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. d4 d5 6. Bd3 Bd6 7. O-O O-O 8. c4
+c6 9. Nc3 Nxc3 10. bxc3 dxc4 11. Bxc4 Bg4 12. h3 Bh5 13. Qb3 b5 14. Bd3 Bxf3
+15. gxf3 Qh4 16. Kg2 Nd7 17. Be3 Rae8 18. Rh1 Rxe3 19. fxe3 Qg3+ 20. Kf1 Qxf3+
+21. Kg1 Qxe3+ 22. Kg2 Qg3+ 23. Kf1 Qxd3+ 24. Kg2 Qe2+ 25. Kg1 Bg3 26. Rh2 Bxh2+
+27. Kh1 Bg3 28. Qd1 Qh2# 0-1
