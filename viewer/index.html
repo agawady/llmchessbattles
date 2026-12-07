@@ -1192,19 +1192,7 @@
       <!-- Highlight of the Day (Plain-English Story + Real Final Board Preview) -->
       <article class="spotlight-card" id="spotlightCard"></article>
 
-      <!-- Section 1: Today's Results (Clean, Breathable 2-Column Scoreboard) -->
-      <section class="section-block">
-        <div class="section-head">
-          <div>
-            <h2>Today's Results</h2>
-            <p id="resultsSubtitle">Click any match to replay it move by move on the board.</p>
-          </div>
-          <div class="filter-pills" id="homeLeagueFilters"></div>
-        </div>
-        <div class="results-grid" id="resultsGrid"></div>
-      </section>
-
-      <!-- Section 2: Who's Strongest Right Now? (Calm 4-Column Elo Leaderboard) -->
+      <!-- Section 1: Who's Strongest Right Now? (Live Elo Leaderboard — Front & Center) -->
       <section class="section-block">
         <div class="section-head">
           <div>
@@ -1248,6 +1236,7 @@
             <span class="card-title">Today's Matches</span>
             <span class="mono" id="matchCount" style="font-size:0.76rem;color:var(--text-muted);"></span>
           </div>
+          <div class="filter-pills" id="arenaLeagueFilters" style="padding:8px 10px 0;gap:5px;"></div>
           <div class="match-list" id="arenaMatchList"></div>
         </aside>
 
@@ -1593,7 +1582,8 @@
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="btn-primary" id="btnSpotReplay">▶ Replay Full Game</button>
-            <button class="btn-ghost" id="btnSpotLeagues">View League Tables</button>
+            <button class="btn-ghost" id="btnSpotAllGames">All ${DATA.today_games.length} Round ${DATA.matchday} Games →</button>
+            <button class="btn-ghost" id="btnSpotLeagues">Leagues</button>
           </div>
         </div>
         <div class="spotlight-board-wrap" id="spotBoardClick" title="Click to replay this game">
@@ -1605,59 +1595,16 @@
       const openSpot = () => { switchTab("board"); selectGame(g, false, true); };
       document.getElementById("btnSpotReplay").onclick = openSpot;
       document.getElementById("spotBoardClick").onclick = openSpot;
+      document.getElementById("btnSpotAllGames").onclick = () => {
+        if (homeLeagueFilter !== "all") {
+          homeLeagueFilter = "all";
+          document.querySelectorAll("#arenaLeagueFilters .pill-tab").forEach((x, idx) => x.classList.toggle("active", idx === 0));
+          renderArenaList();
+        }
+        switchTab("board");
+        if (!currentGame) selectGame(g, true, true);
+      };
       document.getElementById("btnSpotLeagues").onclick = () => switchTab("leagues");
-    }
-
-    function renderHomeResults() {
-      const grid = document.getElementById("resultsGrid");
-      const games = DATA.today_games.filter(g =>
-        homeLeagueFilter === "all" || String(g.league_id) === String(homeLeagueFilter)
-      );
-
-      grid.innerHTML = games.map(g => {
-        const wWon = g.result === "1-0";
-        const bWon = g.result === "0-1";
-        const isVoid = g.result === "*" || g.termination === "void_api_error";
-        const wMeta = MODEL_META[g.white_id] || { provider: "" };
-        const bMeta = MODEL_META[g.black_id] || { provider: "" };
-        const wColor = LAB_COLOR[wMeta.provider] || "#94a3b8";
-        const bColor = LAB_COLOR[bMeta.provider] || "#94a3b8";
-
-        return `
-          <div class="result-card" data-gid="${g.game_id}">
-            <div class="rc-players">
-              <div class="rc-row ${bWon ? "lost" : ""}">
-                <div class="rc-left">
-                  <span class="lab-dot" style="background:${wColor}"></span>
-                  <span class="rc-name">${g.white_name}</span>
-                  <span class="rc-elo">${Math.round(g.white_elo_after)}</span>
-                </div>
-                <span class="rc-outcome ${wWon ? "won" : "draw"}">${wWon ? "✓ Won" : bWon ? "" : isVoid ? "Void" : "Draw"}</span>
-              </div>
-              <div class="rc-row ${wWon ? "lost" : ""}">
-                <div class="rc-left">
-                  <span class="lab-dot" style="background:${bColor}"></span>
-                  <span class="rc-name">${g.black_name}</span>
-                  <span class="rc-elo">${Math.round(g.black_elo_after)}</span>
-                </div>
-                <span class="rc-outcome ${bWon ? "won" : "draw"}">${bWon ? "✓ Won" : wWon ? "" : isVoid ? "Void" : "Draw"}</span>
-              </div>
-            </div>
-            <div class="rc-footer">
-              <span>${g.league_name.replace(" League", "")} · ${plainTermination(g)}</span>
-              <span class="rc-watch">Watch →</span>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const byId = Object.fromEntries(DATA.today_games.map(g => [g.game_id, g]));
-      grid.querySelectorAll(".result-card").forEach(card => {
-        card.onclick = () => {
-          switchTab("board");
-          selectGame(byId[card.dataset.gid], true, true);
-        };
-      });
     }
 
     function formatCostPer100(val) {
@@ -1779,8 +1726,13 @@
     /* ==================== TAB 2: WATCH BOARD ==================== */
     function renderArenaList() {
       const list = document.getElementById("arenaMatchList");
-      document.getElementById("matchCount").textContent = `${DATA.today_games.length} games`;
-      list.innerHTML = DATA.today_games.map(g => {
+      const games = DATA.today_games.filter(g =>
+        homeLeagueFilter === "all" || String(g.league_id) === String(homeLeagueFilter)
+      );
+      document.getElementById("matchCount").textContent = homeLeagueFilter === "all"
+        ? `${DATA.today_games.length} games`
+        : `${games.length} of ${DATA.today_games.length}`;
+      list.innerHTML = games.map(g => {
         const wWon = g.result === "1-0", bWon = g.result === "0-1", isVoid = g.result === "*";
         return `
           <div class="match-item ${currentGame && currentGame.game_id === g.game_id ? "selected" : ""}" data-gid="${g.game_id}">
@@ -2295,19 +2247,21 @@
       document.getElementById("seasonMeta").textContent = `Season ${DATA.season} · Day ${DATA.matchday} (${DATA.last_updated || ""})`;
 
       if (isInitial) {
-        const filters = document.getElementById("homeLeagueFilters");
-        const chips = [{ id: "all", label: "All Matches" }].concat(
-          DATA.leagues.map(l => ({ id: String(l.id), label: l.name.replace(" League", "") }))
+        const filters = document.getElementById("arenaLeagueFilters");
+        const chips = [{ id: "all", label: "All" }].concat(
+          DATA.leagues.map(l => ({ id: String(l.id), label: l.short_name || `L${l.id}` }))
         );
         chips.forEach(c => {
           const b = document.createElement("button");
           b.className = "pill-tab" + (c.id === "all" ? " active" : "");
+          b.style.padding = "4px 9px";
+          b.style.fontSize = "0.74rem";
           b.textContent = c.label;
           b.onclick = () => {
             homeLeagueFilter = c.id;
-            document.querySelectorAll("#homeLeagueFilters .pill-tab").forEach(x => x.classList.remove("active"));
+            document.querySelectorAll("#arenaLeagueFilters .pill-tab").forEach(x => x.classList.remove("active"));
             b.classList.add("active");
-            renderHomeResults();
+            renderArenaList();
           };
           filters.appendChild(b);
         });
@@ -2315,7 +2269,6 @@
       }
 
       renderSpotlight();
-      renderHomeResults();
       renderHomeRankings();
       renderMoversStrip();
       renderLeaguesTab();
