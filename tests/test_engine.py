@@ -625,14 +625,14 @@ class TestLLMChessBattles(unittest.TestCase):
             }
 
         checks = [
-            ("deepseek-v4-pro", {"max_tokens": 512, "exclude": True}, True, 4096),
+            ("deepseek-v4-pro", {"enabled": False}, True, 4096),
             ("deepseek-v4-1-flash", {"enabled": False}, True, 4096),
             ("claude-fable-5-2", {"max_tokens": 384, "exclude": True}, True, 4096),
             ("gemini-4-neon", {"effort": "minimal", "exclude": True}, True, 4096),
             ("gemma-4-31b", {"max_tokens": 256, "exclude": True}, True, 4096),
             ("meta-muse-spark", {"max_tokens": 384, "exclude": True}, True, 4096),
             ("grok-4-3", {"effort": "minimal", "exclude": True}, True, 4096),
-            ("minimax-m3", {"effort": "minimal", "exclude": True}, True, 4096),
+            ("minimax-m3", {"enabled": False}, False, 4096),
             ("mistral-large-4", None, True, 4096),
             ("llama-4-scout", None, False, 4096),
             ("gemini-4-carbon", {"effort": "low", "exclude": True}, True, 4096),
@@ -821,8 +821,8 @@ class TestLLMChessBattles(unittest.TestCase):
         self.assertEqual(captured[models_by_id["gemini-4-carbon"].openrouter_id]["reasoning"], {"effort": "low", "exclude": True})
         self.assertEqual(captured[models_by_id["claude-fable-5-2"].openrouter_id]["reasoning"], {"max_tokens": 384, "exclude": True})
         self.assertEqual(captured[models_by_id["gpt-6-2-astra"].openrouter_id]["reasoning"], {"effort": "low", "exclude": True})
-        # DeepSeek V4 Pro inherits base l1_reasoning (max_tokens: 1024) cleanly
-        self.assertEqual(captured[models_by_id["deepseek-v4-pro"].openrouter_id]["reasoning"], {"max_tokens": 1024, "exclude": True})
+        # DeepSeek V4 Pro inherits base l1_reasoning (enabled: false) cleanly
+        self.assertEqual(captured[models_by_id["deepseek-v4-pro"].openrouter_id]["reasoning"], {"enabled": False})
 
         # Verify budget_low sets all 3 leagues to low
         budget_cfg = load_profile("budget_low")
@@ -860,6 +860,8 @@ class TestLLMChessBattles(unittest.TestCase):
                 "leaderboard.html",
                 "insights.html",
                 "methodology.html",
+                "about.html",
+                "privacy.html",
                 "api/leaderboard.json",
                 "api/latest.json",
                 "api/openapi.json",
@@ -880,6 +882,8 @@ class TestLLMChessBattles(unittest.TestCase):
                 vdir / "leaderboard.html",
                 vdir / "insights.html",
                 vdir / "methodology.html",
+                vdir / "about.html",
+                vdir / "privacy.html",
                 *sorted((vdir / "models").glob("*.html")),
                 *sorted((vdir / "vs").glob("*.html")),
             ]

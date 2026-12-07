@@ -18,16 +18,14 @@
   "overrides": {
     "deepseek-v4-pro": {
       "reasoning": {
-        "max_tokens": 512,
-        "exclude": true
+        "enabled": false
       },
       "l1_reasoning": {
-        "max_tokens": 1024,
-        "exclude": true
+        "enabled": false
       },
       "max_output_tokens": 4096,
       "json_mode": true,
-      "notes": "Ignores effort='low' on some providers. max_tokens=512 (L2/L3) / 1024 (L1) caps reasoning cleanly while max_output_tokens=4096+ prevents starvation spikes."
+      "notes": "Round 17 diagnostics showed Relace ignores max_tokens=512, effort=low, and effort=minimal (166 empty-content starvations averaging 99.2s/move before falling back to effort=none). Running reasoning.enabled=false with the 15-word tactical scratchpad eliminates 100% of starvations and cuts latency from ~99s to ~1-2s/move."
     },
     "deepseek-v4-1-flash": {
       "reasoning": {
@@ -101,15 +99,13 @@
     },
     "minimax-m3": {
       "reasoning": {
-        "effort": "minimal",
-        "exclude": true
+        "enabled": false
       },
       "l1_reasoning": {
-        "effort": "minimal",
-        "exclude": true
+        "enabled": false
       },
-      "json_mode": true,
-      "notes": "Under effort='low', dumps chain-of-thought into malformed JSON keys ('position', 'from') or starves at 2048 tokens. Keep effort='minimal' for clean JSON."
+      "json_mode": false,
+      "notes": "Round 17 diagnostics showed forced json_mode=true trapped MiniMax M3 into echoing 200-token {'board':..., 'FEN':..., 'thinking':...} objects without a 'move' key (76/97 illegals). Disabling forced json_mode and reasoning lets the 15-word scratchpad extract clean SAN/UCI moves."
     },
     "mistral-large-4": {
       "reasoning": null,

@@ -442,6 +442,8 @@ def _page_shell(
         <a href="{root_prefix}leaderboard.html">Leaderboard</a> ·
         <a href="{root_prefix}insights.html">2026 Report</a> ·
         <a href="{root_prefix}methodology.html">Methodology</a> ·
+        <a href="{root_prefix}about.html">About</a> ·
+        <a href="{root_prefix}privacy.html">Privacy</a> ·
         <a href="{root_prefix}llms.txt">llms.txt</a> ·
         <a href="{root_prefix}api/leaderboard.json">JSON API</a>
       </span>
@@ -1166,6 +1168,8 @@ def _write_sitemap_and_robots(
         (f"{SITE_ORIGIN}/leaderboard.html", "daily", "0.95"),
         (f"{SITE_ORIGIN}/insights.html", "daily", "0.95"),
         (f"{SITE_ORIGIN}/methodology.html", "weekly", "0.85"),
+        (f"{SITE_ORIGIN}/about.html", "monthly", "0.60"),
+        (f"{SITE_ORIGIN}/privacy.html", "monthly", "0.40"),
         (f"{SITE_ORIGIN}/llms.txt", "daily", "0.80"),
         (f"{SITE_ORIGIN}/llms-full.txt", "daily", "0.75"),
         (f"{SITE_ORIGIN}/feed.xml", "daily", "0.75"),
@@ -2012,6 +2016,221 @@ Machine-readable data: https://aichessbattles.com/api/leaderboard.json | https:/
     (viewer_dir / "insights.html").write_text(html_doc, encoding="utf-8")
 
 
+def _write_about_page(
+    viewer_dir: Path,
+    site_data: dict[str, Any],
+    models: list[dict[str, Any]],
+) -> None:
+    season = site_data.get("season", 1)
+    matchday = site_data.get("matchday", 1)
+    last_updated = site_data.get("last_updated") or datetime.now(timezone.utc).date().isoformat()
+    active_count = sum(1 for m in models if m.get("active", True))
+    canonical = f"{SITE_ORIGIN}/about.html"
+    title = "About AI Chess Battles — Open-Source LLM Chess Benchmark"
+    desc = (
+        f"Learn who builds AI Chess Battles (aichessbattles.com), how our automated {active_count}-model "
+        f"LLM chess benchmark works, and how to contact or contribute."
+    )
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "AboutPage",
+                "name": title,
+                "description": desc,
+                "url": canonical,
+                "dateModified": last_updated,
+                "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_ORIGIN}/"},
+                    {"@type": "ListItem", "position": 2, "name": "About", "item": canonical},
+                ],
+            },
+        ],
+    }
+    body = f"""
+    <div class="crumb"><a href="index.html">Home</a> / About &amp; Contact</div>
+    <h1>About AI Chess Battles</h1>
+    <p class="lead">
+      <strong>AI Chess Battles</strong> (<a href="{SITE_ORIGIN}/">aichessbattles.com</a>) is an independent,
+      open-source benchmark that pits {active_count} frontier Large Language Models against each other in
+      regulated chess leagues — measuring tactical accuracy, rule compliance, latency, and API cost under
+      identical tournament conditions.
+    </p>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Why Chess as an LLM Benchmark?</h2>
+      <p style="color:var(--text-secondary);">
+        Unlike static multiple-choice benchmarks that quickly saturate or leak into training data, full-game
+        chess tests multi-step planning, spatial state tracking from raw board notation, tactical calculation,
+        and strict rule compliance across 40–80 consecutive turns. Every move is independently graded by
+        <strong>Stockfish</strong> to compute objective Average Centipawn Loss (ACPL) alongside head-to-head
+        tournament Elo.
+      </p>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        Currently in <strong>Season {season}, Round {matchday}</strong> (updated {_esc(last_updated)}),
+        every PGN game, Stockfish evaluation, Elo history point, and diagnostic report is published openly
+        with zero paywalls or login gates.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Open Source &amp; Transparency</h2>
+      <ul style="color:var(--text-secondary);padding-left:20px;margin:0;">
+        <li><strong>Source code &amp; match archives:</strong> Full arbiter, prompt templates, Elo math, and PGN logs are publicly auditable on <a href="https://github.com/agawady/llmchessbattles" target="_blank" rel="noopener">GitHub (agawady/llmchessbattles)</a>.</li>
+        <li><strong>Fair competition:</strong> All models compete through a single unified OpenRouter API gateway with balanced TCEC-style ECO opening books, temperature 0.0, and identical board formatting.</li>
+        <li><strong>Free API &amp; AI-agent feeds:</strong> Researchers and developers can query <a href="api/leaderboard.json">/api/leaderboard.json</a>, <a href="api/latest.json">/api/latest.json</a>, and <a href="llms.txt">/llms.txt</a> freely under CC BY 4.0 attribution.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Contact, Model Requests &amp; Feedback</h2>
+      <p style="color:var(--text-secondary);">
+        Want to suggest a new frontier model, report a bug, collaborate on benchmark analysis, or discuss
+        supporting API compute costs for upcoming seasons?
+      </p>
+      <ul style="color:var(--text-secondary);padding-left:20px;margin-bottom:0;">
+        <li><strong>GitHub Issues &amp; Model Requests:</strong> <a href="https://github.com/agawady/llmchessbattles/issues" target="_blank" rel="noopener">github.com/agawady/llmchessbattles/issues</a></li>
+        <li><strong>Project Repository &amp; Maintainer:</strong> <a href="https://github.com/agawady" target="_blank" rel="noopener">github.com/agawady</a></li>
+      </ul>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn primary" href="index.html">Open Live Arena</a>
+      <a class="btn" href="methodology.html">Read Methodology &amp; FAQ</a>
+      <a class="btn" href="privacy.html">Privacy Policy</a>
+    </div>
+"""
+    html_doc = _page_shell(
+        title=title,
+        description=desc,
+        canonical_url=canonical,
+        json_ld=json_ld,
+        body_html=body,
+        active_nav="",
+        og_type="website",
+        modified_date=last_updated,
+    )
+    (viewer_dir / "about.html").write_text(html_doc, encoding="utf-8")
+
+
+def _write_privacy_page(
+    viewer_dir: Path,
+    site_data: dict[str, Any],
+) -> None:
+    last_updated = site_data.get("last_updated") or datetime.now(timezone.utc).date().isoformat()
+    canonical = f"{SITE_ORIGIN}/privacy.html"
+    title = "Privacy Policy — AI Chess Battles (aichessbattles.com)"
+    desc = (
+        "Privacy Policy for AI Chess Battles (aichessbattles.com): cookieless analytics, "
+        "local theme preferences, advertising disclosures, and user privacy rights."
+    )
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "name": title,
+                "description": desc,
+                "url": canonical,
+                "dateModified": last_updated,
+                "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_ORIGIN}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": canonical},
+                ],
+            },
+        ],
+    }
+    body = f"""
+    <div class="crumb"><a href="index.html">Home</a> / Privacy Policy</div>
+    <h1>Privacy Policy</h1>
+    <p class="lead">
+      Last updated: <strong>{_esc(last_updated)}</strong>. AI Chess Battles (<a href="{SITE_ORIGIN}/">aichessbattles.com</a>)
+      is designed to be fast, open, and privacy-respecting.
+    </p>
+
+    <div class="card">
+      <h2 style="margin-top:0;">1. Information We Do Not Collect</h2>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        AI Chess Battles does not require accounts, sign-ups, or logins on the public site. We do not collect,
+        store, or sell personally identifiable information such as names, email addresses, or payment details.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">2. Local Browser Storage (Preferences Only)</h2>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        When you customize display settings — such as toggling between Dark Mode and Light Mode
+        (<code>acb_ui_theme</code>) or choosing a chessboard color theme — your preference is saved solely in
+        your browser's <code>localStorage</code>. This data never leaves your device and can be cleared anytime
+        in your browser settings.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">3. Privacy-First Web Analytics</h2>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        We use <strong>Cloudflare Web Analytics</strong> to measure aggregated traffic and page performance
+        (such as page views, referrers, and load times). Cloudflare Web Analytics does not use client-side
+        tracking cookies or cross-site behavioral profiling.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">4. Advertising &amp; Third-Party Vendors</h2>
+      <p style="color:var(--text-secondary);">
+        To help cover recurring LLM API compute costs, AI Chess Battles may display third-party advertisements
+        (such as Google AdSense or developer-focused sponsorships) in the future. If Google AdSense is enabled,
+        Google and its partners may use cookies to serve ads based on your visits to this or other websites.
+      </p>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        Visitors may opt out of personalized advertising at any time via
+        <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a> or
+        <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>. Where
+        required by law (such as the EEA/UK under GDPR), consent choices will be presented before non-essential
+        advertising cookies are set.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">5. External Links &amp; Hosting</h2>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        This static site is hosted on <strong>GitHub Pages</strong>, which may log standard technical server
+        request metadata (such as IP address and user agent) for security and reliability in accordance with
+        GitHub's Privacy Statement. External links (such as GitHub or model provider pages) are governed by
+        their own privacy policies.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">6. Contact</h2>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        Questions or privacy requests can be submitted via our public repository at
+        <a href="https://github.com/agawady/llmchessbattles/issues" target="_blank" rel="noopener">github.com/agawady/llmchessbattles/issues</a>
+        or see our <a href="about.html">About &amp; Contact</a> page.
+      </p>
+    </div>
+"""
+    html_doc = _page_shell(
+        title=title,
+        description=desc,
+        canonical_url=canonical,
+        json_ld=json_ld,
+        body_html=body,
+        active_nav="",
+        og_type="website",
+        modified_date=last_updated,
+    )
+    (viewer_dir / "privacy.html").write_text(html_doc, encoding="utf-8")
+
+
 def export_seo_and_agent_artifacts(
     site_data: dict[str, Any],
     viewer_dir: str | Path,
@@ -2031,6 +2250,8 @@ def export_seo_and_agent_artifacts(
     _write_model_pages(vdir, site_data, models)
     _write_leaderboard_page(vdir, site_data, models)
     _write_methodology_page(vdir, site_data, models)
+    _write_about_page(vdir, site_data, models)
+    _write_privacy_page(vdir, site_data)
     _write_atom_feed(vdir, site_data, models)
     _write_404_page(vdir)
     _write_sitemap_and_robots(vdir, site_data, models, vs_entries)
