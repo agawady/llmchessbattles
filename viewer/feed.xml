@@ -2,6 +2,10 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>AI Chess Battles — Live LLM Chess Benchmark Feed</title>
   <subtitle>Automated AI chess tournament results &amp; Elo ratings. Current #1: Gemini 4 Neon (1773.7 Elo).</subtitle>
+  <author>
+    <name>AI Chess Battles</name>
+    <uri>https://aichessbattles.com/</uri>
+  </author>
   <link href="https://aichessbattles.com/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://aichessbattles.com/" rel="alternate" type="text/html" />
   <id>https://aichessbattles.com/</id>

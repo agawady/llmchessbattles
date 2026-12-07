@@ -68,6 +68,60 @@ def _plural(n: int, singular: str, plural: str) -> str:
     return f"{n} {singular if int(n) == 1 else plural}"
 
 
+def _build_article_ld(headline: str, description: str, url: str, date_modified: str) -> dict[str, Any]:
+    return {
+        "@type": "TechArticle",
+        "headline": headline,
+        "description": description,
+        "url": url,
+        "image": f"{SITE_ORIGIN}/og-image.png",
+        "datePublished": "2026-11-30",
+        "dateModified": date_modified,
+        "author": {"@type": "Organization", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
+        "publisher": {
+            "@type": "Organization",
+            "name": SITE_NAME,
+            "url": f"{SITE_ORIGIN}/",
+            "logo": {"@type": "ImageObject", "url": f"{SITE_ORIGIN}/og-image.png"},
+        },
+    }
+
+
+def _build_dataset_ld(name: str, description: str, url: str, season: Any, matchday: Any, date_modified: str) -> dict[str, Any]:
+    return {
+        "@type": "Dataset",
+        "name": name,
+        "description": description,
+        "url": url,
+        "sameAs": "https://github.com/agawady/llmchessbattles",
+        "version": f"S{season}.R{matchday}",
+        "isAccessibleForFree": True,
+        "datePublished": "2026-11-30",
+        "dateModified": date_modified,
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "keywords": [
+            "LLM chess benchmark",
+            "AI chess Elo leaderboard",
+            "Stockfish ACPL",
+            "Large Language Model evaluation",
+            "AI reasoning benchmark",
+        ],
+        "creator": {"@type": "Organization", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
+        "variableMeasured": [
+            "Chess Elo Rating",
+            "Stockfish Average Centipawn Loss (ACPL)",
+            "Stockfish Performance Rating",
+            "Illegal Move Attempt Rate",
+            "API Cost per 100 Moves (USD)",
+        ],
+        "distribution": [
+            {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE_ORIGIN}/api/leaderboard.json"},
+            {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE_ORIGIN}/api/latest.json"},
+            {"@type": "DataDownload", "encodingFormat": "text/markdown", "contentUrl": f"{SITE_ORIGIN}/llms-full.txt"},
+        ],
+    }
+
+
 def _fmt_result_cell(g: dict[str, Any], today_gids: set[Any]) -> str:
     res = _esc(g.get("result", "*"))
     gid = g.get("game_id", "")
@@ -666,15 +720,7 @@ def _write_model_pages(
                         {"@type": "ListItem", "position": 3, "name": m["name"], "item": canonical},
                     ],
                 },
-                {
-                    "@type": "TechArticle",
-                    "headline": title,
-                    "description": desc,
-                    "url": canonical,
-                    "dateModified": last_updated,
-                    "author": {"@type": "Organization", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
-                    "publisher": {"@type": "Organization", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
-                },
+                _build_article_ld(title, desc, canonical, last_updated),
                 {
                     "@type": "FAQPage",
                     "mainEntity": faq_entities,
@@ -855,17 +901,14 @@ def _write_leaderboard_page(
                     for m in models
                 ],
             },
-            {
-                "@type": "Dataset",
-                "name": "AI Chess Battles LLM Chess Benchmark Dataset",
-                "description": desc,
-                "url": canonical,
-                "dateModified": last_updated,
-                "distribution": [
-                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE_ORIGIN}/api/leaderboard.json"},
-                    {"@type": "DataDownload", "encodingFormat": "text/markdown", "contentUrl": f"{SITE_ORIGIN}/llms-full.txt"},
-                ],
-            },
+            _build_dataset_ld(
+                "AI Chess Battles — Live LLM Chess Elo & Stockfish Leaderboard Dataset",
+                desc,
+                canonical,
+                season,
+                matchday,
+                last_updated,
+            ),
         ],
     }
 
@@ -1006,14 +1049,7 @@ def _write_methodology_page(
                     {"@type": "ListItem", "position": 2, "name": "Methodology & FAQ", "item": canonical},
                 ],
             },
-            {
-                "@type": "TechArticle",
-                "headline": title,
-                "description": desc,
-                "url": canonical,
-                "dateModified": last_updated,
-                "author": {"@type": "Organization", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
-            },
+            _build_article_ld(title, desc, canonical, last_updated),
             {"@type": "FAQPage", "mainEntity": faqs},
         ],
     }
@@ -1200,27 +1236,14 @@ def _update_index_html_seo_blocks(
                 "url": f"{SITE_ORIGIN}/",
                 "description": "Automated AI and Large Language Model chess benchmarking league publishing live Elo ratings, Stockfish centipawn-loss accuracy metrics, division standings, and interactive move-by-move replays.",
             },
-            {
-                "@type": "Dataset",
-                "name": "AI Chess Battles — Live LLM Chess Elo & Stockfish Benchmark",
-                "description": f"Live Elo ratings, Stockfish ACPL accuracy scores, and head-to-head match archives across {len(models)} frontier AI models (updated Season {season}, Round {matchday}).",
-                "url": f"{SITE_ORIGIN}/",
-                "dateModified": last_updated,
-                "license": "https://creativecommons.org/licenses/by/4.0/",
-                "creator": {"@type": "Organization", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
-                "variableMeasured": [
-                    "Chess Elo Rating",
-                    "Stockfish Average Centipawn Loss (ACPL)",
-                    "Stockfish Performance Rating",
-                    "Illegal Move Attempt Rate",
-                    "API Cost per 100 Moves (USD)",
-                ],
-                "distribution": [
-                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE_ORIGIN}/api/leaderboard.json"},
-                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE_ORIGIN}/api/latest.json"},
-                    {"@type": "DataDownload", "encodingFormat": "text/markdown", "contentUrl": f"{SITE_ORIGIN}/llms-full.txt"},
-                ],
-            },
+            _build_dataset_ld(
+                "AI Chess Battles — Live LLM Chess Elo & Stockfish Benchmark",
+                f"Live Elo ratings, Stockfish ACPL accuracy scores, and head-to-head match archives across {len(models)} frontier AI models (updated Season {season}, Round {matchday}).",
+                f"{SITE_ORIGIN}/",
+                season,
+                matchday,
+                last_updated,
+            ),
             {
                 "@type": "ItemList",
                 "name": f"Top AI Models at Chess (Season {season}, Round {matchday})",
@@ -1262,7 +1285,7 @@ def _update_index_html_seo_blocks(
     rows_html = "".join(
         f"<tr><td>#{m['rank']}</td><td><a href='models/{_esc(m['id'])}.html'>{_esc(m['name'])}</a></td>"
         f"<td>{_esc(m['provider'])}</td><td>{_esc(m['division_short'])}</td><td>{m['elo']:.1f}</td>"
-        f"<td>{m['wins']}-{m['draws']}-{m['losses']}</td><td>{_fmt_num(m['avg_acpl'])}</td></tr>"
+        f"<td>{m['wins']}W-{m['draws']}D-{m['losses']}L</td><td>{_fmt_num(m['avg_acpl'])}</td></tr>"
         for m in models
     )
     noscript_block = (
@@ -1270,8 +1293,9 @@ def _update_index_html_seo_blocks(
         "  <noscript>\n"
         '    <section style="max-width:960px;margin:24px auto;padding:20px;background:#181c22;color:#f3f5f8;border-radius:12px;font-family:sans-serif;">\n'
         f"      <h2>AI Chess Battles (LLM Chess Battles) — Live Elo &amp; Stockfish Rankings (Season {season}, Round {matchday})</h2>\n"
-        f"      <p>Automated benchmark comparing {len(models)} frontier AI models at chess ({_esc(last_updated)}). "
+        f"      <p>Automated benchmark comparing {len(models)} rated AI models at chess ({_esc(last_updated)}). "
         'Explore the <a href="leaderboard.html" style="color:#38bdf8;">Full Static Leaderboard</a>, '
+        '<a href="insights.html" style="color:#38bdf8;">2026 Report &amp; Comparisons</a>, '
         '<a href="methodology.html" style="color:#38bdf8;">Methodology &amp; FAQ</a>, '
         '<a href="llms.txt" style="color:#38bdf8;">llms.txt</a>, or '
         '<a href="api/leaderboard.json" style="color:#38bdf8;">JSON API</a>.</p>\n'
@@ -1337,6 +1361,10 @@ def _write_atom_feed(
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>{SITE_NAME} — Live LLM Chess Benchmark Feed</title>
   <subtitle>{_esc(f"Automated AI chess tournament results & Elo ratings. Current #1: {leader['name']} ({leader['elo']:.1f} Elo)." if leader else "Automated AI chess tournament results & Elo ratings.")}</subtitle>
+  <author>
+    <name>{SITE_NAME}</name>
+    <uri>{SITE_ORIGIN}/</uri>
+  </author>
   <link href="{SITE_ORIGIN}/feed.xml" rel="self" type="application/atom+xml" />
   <link href="{SITE_ORIGIN}/" rel="alternate" type="text/html" />
   <id>{SITE_ORIGIN}/</id>
@@ -1362,7 +1390,15 @@ def _write_404_page(viewer_dir: Path) -> None:
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="/">♟️ AI Chess Battles</a>
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" fill="#052e16"/>
+            <path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3" fill="#052e16"/>
+          </svg>
+        </span>
+        AI Chess Battles
+      </a>
       <nav class="nav" aria-label="Primary">
         <a href="/">Interactive Arena</a>
         <a href="/leaderboard.html">Full Leaderboard</a>
@@ -1502,14 +1538,7 @@ def _write_vs_pages(
                         {"@type": "ListItem", "position": 3, "name": label, "item": canonical},
                     ],
                 },
-                {
-                    "@type": "TechArticle",
-                    "headline": title,
-                    "description": desc,
-                    "url": canonical,
-                    "dateModified": last_updated,
-                    "author": {"@type": "Organization", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
-                },
+                _build_article_ld(title, desc, canonical, last_updated),
                 {"@type": "FAQPage", "mainEntity": faqs},
             ],
         }
@@ -1679,14 +1708,7 @@ def _write_vs_pages(
                         {"@type": "ListItem", "position": 3, "name": label, "item": canonical},
                     ],
                 },
-                {
-                    "@type": "TechArticle",
-                    "headline": title,
-                    "description": desc,
-                    "url": canonical,
-                    "dateModified": last_updated,
-                    "author": {"@type": "Organization", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
-                },
+                _build_article_ld(title, desc, canonical, last_updated),
                 {"@type": "FAQPage", "mainEntity": faqs},
             ],
         }
@@ -1866,15 +1888,7 @@ def _write_insights_page(
                     {"@type": "ListItem", "position": 2, "name": "2026 Benchmark Report", "item": canonical},
                 ],
             },
-            {
-                "@type": "TechArticle",
-                "headline": title,
-                "description": desc,
-                "url": canonical,
-                "dateModified": last_updated,
-                "author": {"@type": "Organization", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
-                "publisher": {"@type": "Organization", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
-            },
+            _build_article_ld(title, desc, canonical, last_updated),
             {"@type": "FAQPage", "mainEntity": faqs},
         ],
     }

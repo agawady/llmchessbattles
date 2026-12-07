@@ -227,15 +227,44 @@
     },
     {
       "@type": "Dataset",
-      "name": "AI Chess Battles LLM Chess Benchmark Dataset",
+      "name": "AI Chess Battles — Live LLM Chess Elo & Stockfish Leaderboard Dataset",
       "description": "Season 1, Round 15 AI chess rankings across 28 LLMs. #1: Gemini 4 Neon (1774 Elo). Compare Elo, Stockfish ACPL, and cost/100mv.",
       "url": "https://aichessbattles.com/leaderboard.html",
+      "sameAs": "https://github.com/agawady/llmchessbattles",
+      "version": "S1.R15",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-11-30",
       "dateModified": "2026-12-05",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "keywords": [
+        "LLM chess benchmark",
+        "AI chess Elo leaderboard",
+        "Stockfish ACPL",
+        "Large Language Model evaluation",
+        "AI reasoning benchmark"
+      ],
+      "creator": {
+        "@type": "Organization",
+        "name": "AI Chess Battles",
+        "url": "https://aichessbattles.com/"
+      },
+      "variableMeasured": [
+        "Chess Elo Rating",
+        "Stockfish Average Centipawn Loss (ACPL)",
+        "Stockfish Performance Rating",
+        "Illegal Move Attempt Rate",
+        "API Cost per 100 Moves (USD)"
+      ],
       "distribution": [
         {
           "@type": "DataDownload",
           "encodingFormat": "application/json",
           "contentUrl": "https://aichessbattles.com/api/leaderboard.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://aichessbattles.com/api/latest.json"
         },
         {
           "@type": "DataDownload",
