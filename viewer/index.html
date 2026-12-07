@@ -211,6 +211,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem("acb_ui_theme")==="light"){document.documentElement.setAttribute("data-ui-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f6f8fa");}}catch(e){}})();</script>
   <style>
     :root {
       --bg: #111418;
@@ -223,6 +224,7 @@
       --text-secondary: #a2adbd;
       --text-muted: #6e7a8c;
       --green: #22c55e;
+      --green-text: #4ade80;
       --green-soft: rgba(34, 197, 94, 0.13);
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.14);
@@ -241,6 +243,92 @@
       --coord-on-light: #769656;
       --coord-on-dark: #eeeed2;
     }
+
+    html[data-ui-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --surface-hover: #e2e8f0;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.20);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --green: #16a34a;
+      --green-text: #15803d;
+      --green-soft: rgba(22, 163, 74, 0.11);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --blue: #0284c7;
+      --blue-soft: rgba(2, 132, 199, 0.11);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.10);
+      --violet: #7c3aed;
+      --violet-soft: rgba(124, 58, 237, 0.10);
+    }
+    html[data-ui-theme="light"] .topbar { background: rgba(255, 255, 255, 0.90); }
+    html[data-ui-theme="light"] .nav-btn:hover { background: rgba(15, 23, 42, 0.05); }
+    html[data-ui-theme="light"] .live-indicator { color: #15803d; }
+    html[data-ui-theme="light"] .live-indicator.demo { color: #b45309; }
+    html[data-ui-theme="light"] .spotlight-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+    html[data-ui-theme="light"] .eyebrow { color: #15803d; }
+    html[data-ui-theme="light"] .btn-primary { background: #16a34a; color: #ffffff; }
+    html[data-ui-theme="light"] .btn-primary:hover { background: #15803d; }
+    html[data-ui-theme="light"] .pill-tab.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    html[data-ui-theme="light"] .rank-table,
+    html[data-ui-theme="light"] .league-card,
+    html[data-ui-theme="light"] .chart-card,
+    html[data-ui-theme="light"] .card,
+    html[data-ui-theme="light"] .mover-chip,
+    html[data-ui-theme="light"] .player-plate,
+    html[data-ui-theme="light"] .controls-bar { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
+    html[data-ui-theme="light"] .rank-row.head { background: #f1f5f9; }
+    html[data-ui-theme="light"] .rank-num.top1 { color: #b45309; }
+    html[data-ui-theme="light"] .rank-num.top2 { color: #475569; }
+    html[data-ui-theme="light"] .rank-num.top3 { color: #9a3412; }
+    html[data-ui-theme="light"] .cost-cell.cheap { color: #15803d; }
+    html[data-ui-theme="light"] .cost-cell.pricey { color: #b45309; }
+    html[data-ui-theme="light"] .strength-word.elite { color: #15803d; }
+    html[data-ui-theme="light"] .strength-word.strong { color: #0369a1; }
+    html[data-ui-theme="light"] .strength-word.average { color: #b45309; }
+    html[data-ui-theme="light"] .strength-track { background: rgba(15, 23, 42, 0.09); }
+    html[data-ui-theme="light"] .strength-bar.elite { background: #16a34a; }
+    html[data-ui-theme="light"] .strength-bar.strong { background: #0284c7; }
+    html[data-ui-theme="light"] .strength-bar.average { background: #d97706; }
+    html[data-ui-theme="light"] .rank-foot { background: #f8fafc; }
+    html[data-ui-theme="light"] .chessboard {
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.12);
+    }
+    html[data-ui-theme="light"] .match-item.selected { background: rgba(22, 163, 74, 0.10); }
+    html[data-ui-theme="light"] .captured-list .cap-p {
+      background: rgba(15, 23, 42, 0.08);
+      filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.18));
+    }
+    html[data-ui-theme="light"] .eval-bar { background: #334155; border-color: rgba(15, 23, 42, 0.18); }
+    html[data-ui-theme="light"] .eval-fill { background: #ffffff; }
+    html[data-ui-theme="light"] .scrubber { background: #cbd5e1; }
+    html[data-ui-theme="light"] .scrubber::-webkit-slider-thumb { border-color: #ffffff; background: #16a34a; }
+    html[data-ui-theme="light"] .icon-btn.primary { background: #16a34a; color: #ffffff; border-color: #16a34a; }
+    html[data-ui-theme="light"] .icon-btn.primary:hover { background: #15803d; }
+    html[data-ui-theme="light"] .theme-dot.active { border-color: #0f172a; }
+    html[data-ui-theme="light"] .move-row:nth-child(even) { background: rgba(15, 23, 42, 0.025); }
+    html[data-ui-theme="light"] .move-cell.active { background: #16a34a; color: #ffffff; }
+    html[data-ui-theme="light"] .tag-up { color: #15803d; }
+    html[data-ui-theme="light"] .tag-down { color: #be123c; }
+    html[data-ui-theme="light"] .tag-l1 { color: #b45309; }
+    html[data-ui-theme="light"] .tag-l2 { color: #0369a1; }
+    html[data-ui-theme="light"] .tag-l3 { color: #6d28d9; }
+    html[data-ui-theme="light"] .modal-backdrop { background: rgba(15, 23, 42, 0.45); }
+    html[data-ui-theme="light"] .modal { box-shadow: 0 24px 60px rgba(15, 23, 42, 0.20); }
+    html[data-ui-theme="light"] .rc-outcome.won { color: #15803d; }
+    html[data-ui-theme="light"] .result-card:hover .rc-watch { color: #15803d; }
+    html[data-ui-theme="light"] .brand-mark svg path { fill: #ffffff; }
+    html[data-ui-theme="light"] .brand-mark { background: #16a34a; }
+    html[data-ui-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.22); }
 
     body[data-theme="walnut"] {
       --sq-light: #f0d9b5;
@@ -1175,6 +1263,7 @@
 
       <div class="header-meta">
         <span id="seasonMeta">Season 1 · Day 1</span>
+        <button class="help-link" id="btnUiTheme" title="Switch Light / Dark theme" aria-label="Switch color theme">☀️ Light</button>
         <button class="help-link" id="btnHowItWorks">How it works</button>
       </div>
     </div>
@@ -1737,12 +1826,12 @@
         return `
           <div class="match-item ${currentGame && currentGame.game_id === g.game_id ? "selected" : ""}" data-gid="${g.game_id}">
             <div class="mi-row ${bWon ? "lost" : ""}">
-              <span>⬜ ${g.white_name}</span>
-              <span class="mono" style="color:${wWon ? '#4ade80' : 'var(--text-muted)'}">${wWon ? "1" : bWon ? "0" : isVoid ? "–" : "½"}</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;"><span class="sp-dot w"></span>${g.white_name}</span>
+              <span class="mono" style="color:${wWon ? 'var(--green-text)' : 'var(--text-muted)'}">${wWon ? "1" : bWon ? "0" : isVoid ? "–" : "½"}</span>
             </div>
             <div class="mi-row ${wWon ? "lost" : ""}">
-              <span>⬛ ${g.black_name}</span>
-              <span class="mono" style="color:${bWon ? '#4ade80' : 'var(--text-muted)'}">${bWon ? "1" : wWon ? "0" : isVoid ? "–" : "½"}</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;"><span class="sp-dot b"></span>${g.black_name}</span>
+              <span class="mono" style="color:${bWon ? 'var(--green-text)' : 'var(--text-muted)'}">${bWon ? "1" : wWon ? "0" : isVoid ? "–" : "½"}</span>
             </div>
             <div class="mi-sub">L${g.league_id} · ${plainTermination(g)}</div>
           </div>
@@ -1991,12 +2080,17 @@
       const yOf = v => padT + (1 - (v - minE) / span) * (h - padT - padB);
       const fontSz = isCompact ? 12 : 11;
 
+      const isLightUi = document.documentElement.getAttribute("data-ui-theme") === "light";
+      const gridStroke = isLightUi ? "rgba(15,23,42,0.09)" : "rgba(255,255,255,0.06)";
+      const axisFill = isLightUi ? "#475569" : "#8a96a8";
+      const dotFill = isLightUi ? "#ffffff" : "#181c22";
+
       let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;min-height:${isCompact ? 210 : 240}px;display:block;">`;
       for (let t = 0; t <= 4; t++) {
         const v = Math.round(minE + (span * t) / 4);
         const y = yOf(v);
-        svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4"/>`;
-        svg += `<text x="${padL - 8}" y="${y + 4}" fill="#8a96a8" font-size="${fontSz}" font-family="JetBrains Mono, monospace" text-anchor="end">${v}</text>`;
+        svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="${gridStroke}" stroke-dasharray="4 4"/>`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" fill="${axisFill}" font-size="${fontSz}" font-family="JetBrains Mono, monospace" text-anchor="end">${v}</text>`;
       }
       const maxTicks = isCompact ? 5 : 8;
       const tickStep = Math.max(1, Math.ceil((history.length - 1) / Math.max(1, maxTicks - 1)));
@@ -2008,7 +2102,7 @@
           ? (pt.matchday ? `R${pt.matchday}` : pt.date.slice(5))
           : (pt.matchday ? `R${pt.matchday} (${pt.date.slice(5)})` : pt.date.slice(5));
         const anchor = idx === 0 ? "start" : isLast ? "end" : "middle";
-        svg += `<text x="${xOf(idx)}" y="${h - 8}" fill="#8a96a8" font-size="${fontSz}" font-family="JetBrains Mono, monospace" text-anchor="${anchor}">${lbl}</text>`;
+        svg += `<text x="${xOf(idx)}" y="${h - 8}" fill="${axisFill}" font-size="${fontSz}" font-family="JetBrains Mono, monospace" text-anchor="${anchor}">${lbl}</text>`;
       });
 
       legend.innerHTML = "";
@@ -2019,7 +2113,7 @@
         const pts = history.map((pt, i) => pt.ratings[m.id] !== undefined ? `${xOf(i).toFixed(1)},${yOf(pt.ratings[m.id]).toFixed(1)}` : null).filter(Boolean);
         if (pts.length >= 2) svg += `<polyline fill="none" stroke="${color}" stroke-width="${focusedChartModel === m.id ? 3.4 : 2.3}" stroke-opacity="${op}" points="${pts.join(" ")}"/>`;
         history.forEach((pt, i) => {
-          if (pt.ratings[m.id] !== undefined) svg += `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(pt.ratings[m.id]).toFixed(1)}" r="4.2" fill="#181c22" stroke="${color}" stroke-opacity="${op}" stroke-width="2.2"><title>${m.name}: ${pt.ratings[m.id]} (${pt.date})</title></circle>`;
+          if (pt.ratings[m.id] !== undefined) svg += `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(pt.ratings[m.id]).toFixed(1)}" r="4.2" fill="${dotFill}" stroke="${color}" stroke-opacity="${op}" stroke-width="2.2"><title>${m.name}: ${pt.ratings[m.id]} (${pt.date})</title></circle>`;
         });
 
         const item = document.createElement("button");
@@ -2082,7 +2176,7 @@
               <div><strong>${outcome}</strong> vs ${opp}</div>
               <div style="font-size:0.75rem;color:var(--text-muted);">${g.date} · ${plainTermination(g)}</div>
             </div>
-            ${full ? `<span style="color:#4ade80;font-weight:600;font-size:0.8rem;">Replay →</span>` : ""}
+            ${full ? `<span style="color:var(--green-text);font-weight:600;font-size:0.8rem;">Replay →</span>` : ""}
           </div>
         `;
       }).join("");
@@ -2302,7 +2396,33 @@
       } catch {}
     }
 
+    function applyUiTheme(theme, persist = false) {
+      const isLight = theme === "light";
+      if (isLight) document.documentElement.setAttribute("data-ui-theme", "light");
+      else document.documentElement.removeAttribute("data-ui-theme");
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", isLight ? "#f6f8fa" : "#111418");
+      const btn = document.getElementById("btnUiTheme");
+      if (btn) {
+        btn.textContent = isLight ? "🌙 Dark" : "☀️ Light";
+        btn.setAttribute("aria-pressed", String(isLight));
+      }
+      if (persist) {
+        try { localStorage.setItem("acb_ui_theme", isLight ? "light" : "dark"); } catch {}
+      }
+      if (DATA) renderEloChart();
+    }
+
     async function boot() {
+      const initialTheme = document.documentElement.getAttribute("data-ui-theme") === "light" ? "light" : "dark";
+      applyUiTheme(initialTheme, false);
+      const themeBtn = document.getElementById("btnUiTheme");
+      if (themeBtn) {
+        themeBtn.onclick = () => {
+          const next = document.documentElement.getAttribute("data-ui-theme") === "light" ? "dark" : "light";
+          applyUiTheme(next, true);
+        };
+      }
       const initialData = await loadData();
       applyDataAndRender(initialData, true);
       checkForNewDeploy();

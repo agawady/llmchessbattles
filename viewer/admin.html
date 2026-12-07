@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem("acb_ui_theme")==="light")document.documentElement.setAttribute("data-ui-theme","light");}catch(e){}})();</script>
   <style>
     :root {
       --bg: #080c12;
@@ -38,6 +39,45 @@
       --sq-hl-light: #f6f669;
       --sq-hl-dark: #baca2b;
     }
+
+    html[data-ui-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f8fa;
+      --bg-elevated: #ffffff;
+      --bg-card: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.20);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #16a34a;
+      --accent-soft: rgba(22, 163, 74, 0.12);
+      --gold: #d97706;
+      --gold-soft: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.11);
+      --sky: #0284c7;
+      --sky-soft: rgba(2, 132, 199, 0.11);
+      --violet: #7c3aed;
+      --violet-soft: rgba(124, 58, 237, 0.11);
+    }
+    html[data-ui-theme="light"] body {
+      background: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(22, 163, 74, 0.07), transparent 60%), var(--bg);
+    }
+    html[data-ui-theme="light"] .topbar { background: rgba(255, 255, 255, 0.92); }
+    html[data-ui-theme="light"] .live-pill.running { color: #15803d; }
+    html[data-ui-theme="light"] .live-pill.halted { color: #dc2626; }
+    html[data-ui-theme="light"] .btn.primary { background: #16a34a; color: #ffffff; }
+    html[data-ui-theme="light"] .btn.primary:hover { background: #15803d; }
+    html[data-ui-theme="light"] .btn.danger { color: #dc2626; }
+    html[data-ui-theme="light"] .stat-card,
+    html[data-ui-theme="light"] .board-card,
+    html[data-ui-theme="light"] .card { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); }
+    html[data-ui-theme="light"] .budget-track { background: rgba(15, 23, 42, 0.09); }
+    html[data-ui-theme="light"] .modal-move-btn.active { background: rgba(22, 163, 74, 0.18); border-color: rgba(22, 163, 74, 0.5); color: #0f172a; }
+    html[data-ui-theme="light"] .modal-backdrop { background: rgba(15, 23, 42, 0.45); }
+    html[data-ui-theme="light"] .input, html[data-ui-theme="light"] input, html[data-ui-theme="light"] select { background: #ffffff; color: #0f172a; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -289,6 +329,7 @@
 
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span id="lastPollText" class="mono" style="font-size:0.72rem;color:var(--text-muted);">—</span>
+        <button class="btn" id="btnUiTheme" title="Switch Light / Dark theme" aria-label="Switch color theme">☀️ Light</button>
         <button class="btn" id="btnTogglePoll">Auto-Refresh: ON (10s)</button>
         <button class="btn" id="btnRefreshNow">↻ Refresh</button>
         <a class="btn" id="linkRunUrl" href="https://github.com/agawady/llmchessbattles/actions" target="_blank" rel="noopener">GitHub Actions ↗</a>
@@ -827,6 +868,22 @@
       resetPolling();
       pollOnce();
     });
+    function applyAdminUiTheme(theme, persist = false) {
+      const isLight = theme === "light";
+      if (isLight) document.documentElement.setAttribute("data-ui-theme", "light");
+      else document.documentElement.removeAttribute("data-ui-theme");
+      const btn = document.getElementById("btnUiTheme");
+      if (btn) btn.textContent = isLight ? "🌙 Dark" : "☀️ Light";
+      if (persist) {
+        try { localStorage.setItem("acb_ui_theme", isLight ? "light" : "dark"); } catch {}
+      }
+    }
+    applyAdminUiTheme(document.documentElement.getAttribute("data-ui-theme") === "light" ? "light" : "dark", false);
+    document.getElementById("btnUiTheme").onclick = () => {
+      const next = document.documentElement.getAttribute("data-ui-theme") === "light" ? "dark" : "light";
+      applyAdminUiTheme(next, true);
+    };
+
     document.getElementById("btnRefreshNow").onclick = pollOnce;
     document.getElementById("btnTogglePoll").onclick = () => {
       autoPoll = !autoPoll;

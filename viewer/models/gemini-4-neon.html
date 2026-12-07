@@ -111,6 +111,7 @@
   ]
 }
   </script>
+  <script>(function(){try{if(localStorage.getItem("acb_ui_theme")==="light"){document.documentElement.setAttribute("data-ui-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f6f8fa");}}catch(e){}})();</script>
   <style>
     :root {
       --bg: #111418;
@@ -125,6 +126,37 @@
       --blue: #38bdf8;
       --rose: #f43f5e;
     }
+    html[data-ui-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --border: rgba(15, 23, 42, 0.10);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --green: #16a34a;
+      --amber: #b45309;
+      --blue: #0284c7;
+      --rose: #be123c;
+    }
+    html[data-ui-theme="light"] .topbar { background: rgba(255, 255, 255, 0.90); }
+    html[data-ui-theme="light"] .brand-mark { background: #16a34a; }
+    html[data-ui-theme="light"] .brand-mark svg path { fill: #ffffff; }
+    html[data-ui-theme="light"] .card,
+    html[data-ui-theme="light"] .stat,
+    html[data-ui-theme="light"] .table-wrap { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
+    html[data-ui-theme="light"] .pill.l1 { color: #b45309; border-color: rgba(217, 119, 6, 0.30); background: rgba(217, 119, 6, 0.11); }
+    html[data-ui-theme="light"] .pill.l2 { color: #0369a1; border-color: rgba(2, 132, 199, 0.30); background: rgba(2, 132, 199, 0.10); }
+    html[data-ui-theme="light"] .pill.l3 { color: #15803d; border-color: rgba(22, 163, 74, 0.30); background: rgba(22, 163, 74, 0.10); }
+    html[data-ui-theme="light"] tr:hover td { background: rgba(15, 23, 42, 0.025); }
+    html[data-ui-theme="light"] .btn.primary { background: #16a34a; border-color: #16a34a; color: #ffffff; }
+    .theme-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--text-secondary);
+      padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; white-space: nowrap; transition: all 0.15s;
+    }
+    .theme-btn:hover { color: var(--text); border-color: var(--text-muted); }
     * { box-sizing: border-box; }
     body {
       margin: 0; background: var(--bg); color: var(--text);
@@ -244,6 +276,7 @@
         <a href="../insights.html">2026 Report</a>
         <a href="../methodology.html">Methodology</a>
         <a href="../llms.txt">llms.txt</a>
+        <button class="theme-btn" id="btnUiTheme" type="button" aria-label="Switch color theme">☀️ Light</button>
       </nav>
     </div>
   </header>
@@ -324,6 +357,7 @@
       </span>
     </footer>
   </main>
+  <script>(function(){var b=document.getElementById("btnUiTheme");if(!b)return;function sync(){var l=document.documentElement.getAttribute("data-ui-theme")==="light";b.textContent=l?"🌙 Dark":"☀️ Light";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",l?"#f6f8fa":"#111418");}sync();b.onclick=function(){var next=document.documentElement.getAttribute("data-ui-theme")==="light"?"dark":"light";if(next==="light")document.documentElement.setAttribute("data-ui-theme","light");else document.documentElement.removeAttribute("data-ui-theme");try{localStorage.setItem("acb_ui_theme",next);}catch(e){}sync();};})();</script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "450e0c53887b4ccd842ced996c77831a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
