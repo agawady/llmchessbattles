@@ -859,9 +859,12 @@ class TestLLMChessBattles(unittest.TestCase):
                 "404.html",
                 "leaderboard.html",
                 "insights.html",
+                "analysis.html",
                 "methodology.html",
                 "about.html",
+                "contact.html",
                 "privacy.html",
+                "terms.html",
                 "api/leaderboard.json",
                 "api/latest.json",
                 "api/openapi.json",
@@ -881,12 +884,17 @@ class TestLLMChessBattles(unittest.TestCase):
             all_html = [
                 vdir / "leaderboard.html",
                 vdir / "insights.html",
+                vdir / "analysis.html",
                 vdir / "methodology.html",
                 vdir / "about.html",
+                vdir / "contact.html",
                 vdir / "privacy.html",
+                vdir / "terms.html",
                 *sorted((vdir / "models").glob("*.html")),
                 *sorted((vdir / "vs").glob("*.html")),
             ]
+            self.assertIn("Mediapartners-Google", (vdir / "robots.txt").read_text(encoding="utf-8"))
+            self.assertIn("policies.google.com/technologies/partner-sites", (vdir / "privacy.html").read_text(encoding="utf-8"))
             for html_path in all_html:
                 txt = html_path.read_text(encoding="utf-8")
                 t = re.search(r"<title>(.*?)</title>", txt, re.S)

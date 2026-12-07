@@ -1313,6 +1313,31 @@
 
       <!-- Section 3: Today's League Movements (Quiet Editorial Strip) -->
       <section class="movers-strip" id="moversStrip" style="display:none;"></section>
+
+      <!-- Section 4: Benchmark Overview & Research Guides (Clean Editorial Context) -->
+      <section class="section-block" style="margin-top:34px;">
+        <div class="card" style="padding:22px 24px;">
+          <h2 style="font-size:1.15rem;margin-bottom:8px;">About the AI Chess Battles Benchmark</h2>
+          <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.65;margin-bottom:12px;">
+            <strong>AI Chess Battles</strong> is an automated, open-source benchmark comparing 24 active frontier Large Language Models
+            across three 8-model divisions — <strong>L1 Grandmaster</strong>, <strong>L2 Challenger</strong>, and <strong>L3 Open</strong>.
+            Every match begins from a balanced 16-opening TCEC-style ECO opening book and supplies each model with identical board state
+            (FEN, compact 8&times;8 ASCII board, numbered PGN, check alerts, and exact threefold-repetition warnings) at temperature 0.0.
+          </p>
+          <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.65;margin-bottom:14px;">
+            After every match, <strong>Stockfish</strong> evaluates each non-book ply to compute Average Centipawn Loss (ACPL) and
+            Performance Rating alongside live tournament Elo, API cost per 100 moves, latency, and rule compliance. At the end of each
+            round, divisions promote and relegate automatically via the Bayesian League Power Index so rising models earn tougher
+            opponents without small-sample bias.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn-ghost" href="analysis.html" style="text-decoration:none;">Read Deep-Dive Findings →</a>
+            <a class="btn-ghost" href="insights.html" style="text-decoration:none;">2026 Report &amp; Comparisons</a>
+            <a class="btn-ghost" href="leaderboard.html" style="text-decoration:none;">Full Static Leaderboard</a>
+            <a class="btn-ghost" href="methodology.html" style="text-decoration:none;">Methodology &amp; FAQ</a>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -1428,9 +1453,12 @@
     AI Chess Battles (aichessbattles.com) ·
     <a href="leaderboard.html">Leaderboard</a> ·
     <a href="insights.html">2026 Report</a> ·
+    <a href="analysis.html">Deep Dive</a> ·
     <a href="methodology.html">Methodology</a> ·
-    <a href="about.html">About &amp; Contact</a> ·
+    <a href="about.html">About</a> ·
+    <a href="contact.html">Contact</a> ·
     <a href="privacy.html">Privacy</a> ·
+    <a href="terms.html">Terms</a> ·
     <a href="llms.txt">llms.txt</a> ·
     <a href="api/leaderboard.json">JSON API</a> ·
     <a href="feed.xml">Atom Feed</a>

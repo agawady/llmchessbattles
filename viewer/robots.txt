@@ -5,6 +5,14 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
+User-agent: Mediapartners-Google
+Allow: /
+Disallow: /admin.html
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin.html
+
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin.html

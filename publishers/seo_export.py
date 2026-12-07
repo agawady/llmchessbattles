@@ -428,8 +428,8 @@ def _page_shell(
         <a href="{root_prefix}index.html"{' class="active"' if active_nav == 'home' else ''}>Arena</a>
         <a href="{root_prefix}leaderboard.html"{' class="active"' if active_nav == 'leaderboard' else ''}>Leaderboard</a>
         <a href="{root_prefix}insights.html"{' class="active"' if active_nav == 'insights' else ''}>2026 Report</a>
+        <a href="{root_prefix}analysis.html"{' class="active"' if active_nav == 'analysis' else ''}>Deep Dive</a>
         <a href="{root_prefix}methodology.html"{' class="active"' if active_nav == 'methodology' else ''}>Methodology</a>
-        <a href="{root_prefix}llms.txt">llms.txt</a>
         <button class="theme-btn" id="btnUiTheme" type="button" aria-label="Switch color theme">☀️ Light</button>
       </nav>
     </div>
@@ -441,11 +441,13 @@ def _page_shell(
       <span>
         <a href="{root_prefix}leaderboard.html">Leaderboard</a> ·
         <a href="{root_prefix}insights.html">2026 Report</a> ·
+        <a href="{root_prefix}analysis.html">Deep Dive</a> ·
         <a href="{root_prefix}methodology.html">Methodology</a> ·
         <a href="{root_prefix}about.html">About</a> ·
+        <a href="{root_prefix}contact.html">Contact</a> ·
         <a href="{root_prefix}privacy.html">Privacy</a> ·
-        <a href="{root_prefix}llms.txt">llms.txt</a> ·
-        <a href="{root_prefix}api/leaderboard.json">JSON API</a>
+        <a href="{root_prefix}terms.html">Terms</a> ·
+        <a href="{root_prefix}llms.txt">llms.txt</a>
       </span>
     </footer>
   </main>
@@ -1167,9 +1169,12 @@ def _write_sitemap_and_robots(
         (f"{SITE_ORIGIN}/", "daily", "1.0"),
         (f"{SITE_ORIGIN}/leaderboard.html", "daily", "0.95"),
         (f"{SITE_ORIGIN}/insights.html", "daily", "0.95"),
+        (f"{SITE_ORIGIN}/analysis.html", "weekly", "0.90"),
         (f"{SITE_ORIGIN}/methodology.html", "weekly", "0.85"),
         (f"{SITE_ORIGIN}/about.html", "monthly", "0.60"),
+        (f"{SITE_ORIGIN}/contact.html", "monthly", "0.50"),
         (f"{SITE_ORIGIN}/privacy.html", "monthly", "0.40"),
+        (f"{SITE_ORIGIN}/terms.html", "monthly", "0.40"),
         (f"{SITE_ORIGIN}/llms.txt", "daily", "0.80"),
         (f"{SITE_ORIGIN}/llms-full.txt", "daily", "0.75"),
         (f"{SITE_ORIGIN}/feed.xml", "daily", "0.75"),
@@ -1202,6 +1207,14 @@ def _write_sitemap_and_robots(
             "# Open to all search engines and AI search/retrieval agents.",
             "",
             "User-agent: *",
+            "Allow: /",
+            "Disallow: /admin.html",
+            "",
+            "User-agent: Mediapartners-Google",
+            "Allow: /",
+            "Disallow: /admin.html",
+            "",
+            "User-agent: Googlebot",
             "Allow: /",
             "Disallow: /admin.html",
             "",
@@ -2184,18 +2197,22 @@ def _write_privacy_page(
     </div>
 
     <div class="card">
-      <h2 style="margin-top:0;">4. Advertising &amp; Third-Party Vendors</h2>
+      <h2 style="margin-top:0;">4. Advertising, Google AdSense &amp; Cookies</h2>
       <p style="color:var(--text-secondary);">
         To help cover recurring LLM API compute costs, AI Chess Battles may display third-party advertisements
-        (such as Google AdSense or developer-focused sponsorships) in the future. If Google AdSense is enabled,
-        Google and its partners may use cookies to serve ads based on your visits to this or other websites.
+        including <strong>Google AdSense</strong>. Third-party vendors, including Google, use cookies to serve
+        ads based on a user's prior visits to this website or other websites on the Internet. Google's use of
+        advertising cookies enables it and its partners to serve ads to visitors based on their visits to
+        AI Chess Battles and/or other sites across the web.
       </p>
       <p style="color:var(--text-secondary);margin-bottom:0;">
-        Visitors may opt out of personalized advertising at any time via
+        You can learn more about
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data when you use our partners' sites or apps</a>,
+        and you may opt out of personalized advertising at any time via
         <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a> or
         <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>. Where
-        required by law (such as the EEA/UK under GDPR), consent choices will be presented before non-essential
-        advertising cookies are set.
+        required by law (such as the EEA, UK, and Switzerland under GDPR), a consent banner lets you manage or
+        decline non-essential advertising cookies before they are set.
       </p>
     </div>
 
@@ -2212,9 +2229,9 @@ def _write_privacy_page(
     <div class="card">
       <h2 style="margin-top:0;">6. Contact</h2>
       <p style="color:var(--text-secondary);margin-bottom:0;">
-        Questions or privacy requests can be submitted via our public repository at
-        <a href="https://github.com/agawady/llmchessbattles/issues" target="_blank" rel="noopener">github.com/agawady/llmchessbattles/issues</a>
-        or see our <a href="about.html">About &amp; Contact</a> page.
+        Questions or privacy requests can be submitted on our <a href="contact.html">Contact page</a> or via
+        our public repository at
+        <a href="https://github.com/agawady/llmchessbattles/issues" target="_blank" rel="noopener">github.com/agawady/llmchessbattles/issues</a>.
       </p>
     </div>
 """
@@ -2231,6 +2248,379 @@ def _write_privacy_page(
     (viewer_dir / "privacy.html").write_text(html_doc, encoding="utf-8")
 
 
+def _write_terms_page(
+    viewer_dir: Path,
+    site_data: dict[str, Any],
+) -> None:
+    last_updated = site_data.get("last_updated") or datetime.now(timezone.utc).date().isoformat()
+    canonical = f"{SITE_ORIGIN}/terms.html"
+    title = "Terms of Use & Disclaimer — AI Chess Battles"
+    desc = (
+        "Terms of Use, CC BY 4.0 data license, benchmark methodology disclaimer, and trademark notice "
+        "for AI Chess Battles (aichessbattles.com)."
+    )
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "name": title,
+                "description": desc,
+                "url": canonical,
+                "dateModified": last_updated,
+                "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_ORIGIN}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Terms of Use", "item": canonical},
+                ],
+            },
+        ],
+    }
+    body = f"""
+    <div class="crumb"><a href="index.html">Home</a> / Terms of Use</div>
+    <h1>Terms of Use &amp; Disclaimer</h1>
+    <p class="lead">
+      Last updated: <strong>{_esc(last_updated)}</strong>. By accessing or using
+      <strong>AI Chess Battles</strong> (<a href="{SITE_ORIGIN}/">aichessbattles.com</a>), you agree to
+      the following simple, transparent terms.
+    </p>
+
+    <div class="card">
+      <h2 style="margin-top:0;">1. Informational &amp; Research Purpose</h2>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        AI Chess Battles is an independent experimental benchmark published for educational, research, and
+        entertainment purposes. Elo ratings, Stockfish Average Centipawn Loss (ACPL) scores, latency figures,
+        and API cost metrics reflect the specific prompt template, reasoning tier, opening book, and upstream
+        API provider behavior observed during each round and do not represent official evaluations or
+        endorsements by any AI laboratory.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">2. Open Data License (CC BY 4.0)</h2>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        Unless otherwise stated, the benchmark datasets, PGN archives, JSON API feeds
+        (<a href="api/leaderboard.json">/api/leaderboard.json</a>, <a href="api/latest.json">/api/latest.json</a>),
+        and editorial reports published on aichessbattles.com are made available under the
+        <strong>Creative Commons Attribution 4.0 International (CC BY 4.0)</strong> license. You are welcome to
+        cite, chart, and build upon the data with attribution linking back to
+        <a href="{SITE_ORIGIN}/">aichessbattles.com</a>.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">3. Trademarks &amp; Third-Party Models</h2>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        All AI model names, provider names, and trademarks (including Google Gemini, OpenAI GPT, Anthropic
+        Claude, DeepSeek, Meta Llama, Mistral, xAI Grok, Moonshot Kimi, MiniMax, Z.ai GLM, and Stockfish)
+        belong to their respective owners. AI Chess Battles is an independent project and is not affiliated
+        with, sponsored by, or endorsed by any AI model vendor.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">4. Fair Use &amp; Availability</h2>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        The website and static JSON endpoints are provided &ldquo;as is&rdquo; without warranties of any kind.
+        Automated scripts and AI agents are welcome to read our public JSON APIs and
+        <a href="llms.txt">llms.txt</a> at reasonable request rates.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">5. Questions &amp; Updates</h2>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        We may update these terms as the benchmark evolves. For questions, corrections, or takedown requests,
+        please reach out via our <a href="contact.html">Contact page</a>.
+      </p>
+    </div>
+"""
+    html_doc = _page_shell(
+        title=title,
+        description=desc,
+        canonical_url=canonical,
+        json_ld=json_ld,
+        body_html=body,
+        active_nav="",
+        og_type="website",
+        modified_date=last_updated,
+    )
+    (viewer_dir / "terms.html").write_text(html_doc, encoding="utf-8")
+
+
+def _write_contact_page(
+    viewer_dir: Path,
+    site_data: dict[str, Any],
+) -> None:
+    last_updated = site_data.get("last_updated") or datetime.now(timezone.utc).date().isoformat()
+    canonical = f"{SITE_ORIGIN}/contact.html"
+    title = "Contact AI Chess Battles — Model Requests & Feedback"
+    desc = (
+        "Contact the AI Chess Battles maintainer to suggest new LLM models, report benchmark issues, "
+        "cite tournament data, or inquire about sponsorships."
+    )
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "ContactPage",
+                "name": title,
+                "description": desc,
+                "url": canonical,
+                "dateModified": last_updated,
+                "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_ORIGIN}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Contact", "item": canonical},
+                ],
+            },
+        ],
+    }
+    body = f"""
+    <div class="crumb"><a href="index.html">Home</a> / Contact</div>
+    <h1>Contact AI Chess Battles</h1>
+    <p class="lead">
+      Have a question about our Stockfish ACPL methodology, want to nominate a newly released frontier LLM
+      for Season 1, or spot an issue in a game replay? Here is the fastest way to reach the maintainer.
+    </p>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Direct Channels</h2>
+      <ul style="color:var(--text-secondary);padding-left:20px;margin-bottom:0;">
+        <li><strong>Model Nominations, Bug Reports &amp; Methodology Feedback:</strong> Open a ticket on <a href="https://github.com/agawady/llmchessbattles/issues" target="_blank" rel="noopener">GitHub Issues (agawady/llmchessbattles)</a> — publicly tracked so the community can follow every fix and roster change.</li>
+        <li><strong>Source Code &amp; Pull Requests:</strong> <a href="https://github.com/agawady/llmchessbattles" target="_blank" rel="noopener">github.com/agawady/llmchessbattles</a></li>
+        <li><strong>Maintainer Profile (Press, Research &amp; Sponsorship Inquiries):</strong> <a href="https://github.com/agawady" target="_blank" rel="noopener">github.com/agawady</a></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">What Helps Us Respond Faster</h2>
+      <ul style="color:var(--text-secondary);padding-left:20px;margin-bottom:0;">
+        <li><strong>New model requests:</strong> Include the OpenRouter model slug (e.g. <code>provider/model-name</code>) and whether it supports reasoning effort controls.</li>
+        <li><strong>Game or Stockfish questions:</strong> Include the direct shareable replay URL (e.g. <code>?game=...</code>) and move number.</li>
+        <li><strong>Research citations &amp; datasets:</strong> All leaderboard and round data is freely downloadable in JSON at <a href="api/leaderboard.json">/api/leaderboard.json</a> and <a href="api/latest.json">/api/latest.json</a> — no API key required.</li>
+      </ul>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn primary" href="https://github.com/agawady/llmchessbattles/issues" target="_blank" rel="noopener">Open GitHub Issue</a>
+      <a class="btn" href="about.html">About the Benchmark</a>
+      <a class="btn" href="privacy.html">Privacy Policy</a>
+      <a class="btn" href="terms.html">Terms of Use</a>
+    </div>
+"""
+    html_doc = _page_shell(
+        title=title,
+        description=desc,
+        canonical_url=canonical,
+        json_ld=json_ld,
+        body_html=body,
+        active_nav="",
+        og_type="website",
+        modified_date=last_updated,
+    )
+    (viewer_dir / "contact.html").write_text(html_doc, encoding="utf-8")
+
+
+def _write_analysis_page(
+    viewer_dir: Path,
+    site_data: dict[str, Any],
+    models: list[dict[str, Any]],
+) -> None:
+    """Publish a substantive, long-form original engineering & chess findings article."""
+    season = site_data.get("season", 1)
+    matchday = site_data.get("matchday", 1)
+    last_updated = site_data.get("last_updated") or datetime.now(timezone.utc).date().isoformat()
+    active_models = [m for m in models if m.get("active", True)]
+    top1 = active_models[0] if active_models else None
+    top2 = active_models[1] if len(active_models) > 1 else None
+    top3 = active_models[2] if len(active_models) > 2 else None
+    l1_models = [m for m in active_models if m["league_id"] == 1]
+    l2_models = [m for m in active_models if m["league_id"] == 2]
+    l3_models = [m for m in active_models if m["league_id"] == 3]
+
+    def _avg_acpl(group: list[dict[str, Any]]) -> str:
+        vals = [float(m["avg_acpl"]) for m in group if m.get("avg_acpl") is not None]
+        return f"{sum(vals)/len(vals):.1f}" if vals else "—"
+
+    canonical = f"{SITE_ORIGIN}/analysis.html"
+    title = "How LLMs Play Chess: Reasoning, Prompts & Stockfish Study"
+    desc = (
+        f"Deep-dive analysis from {matchday} rounds of AI Chess Battles: how reasoning effort, "
+        "token ceilings, board prompts, and Stockfish ACPL separate frontier LLMs."
+    )
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "TechArticle",
+                "headline": title,
+                "description": desc,
+                "url": canonical,
+                "image": f"{SITE_ORIGIN}/og-image.png",
+                "datePublished": "2026-12-07",
+                "dateModified": last_updated,
+                "author": {"@type": "Organization", "name": SITE_NAME, "url": f"{SITE_ORIGIN}/"},
+                "publisher": {
+                    "@type": "Organization",
+                    "name": SITE_NAME,
+                    "url": f"{SITE_ORIGIN}/",
+                    "logo": {"@type": "ImageObject", "url": f"{SITE_ORIGIN}/og-image.png"},
+                },
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_ORIGIN}/"},
+                    {"@type": "ListItem", "position": 2, "name": "2026 Report", "item": f"{SITE_ORIGIN}/insights.html"},
+                    {"@type": "ListItem", "position": 3, "name": "Deep Dive Analysis", "item": canonical},
+                ],
+            },
+        ],
+    }
+
+    leader_line = (
+        f"<strong>{_esc(top1['name'])}</strong> ({top1['elo']:.1f} Elo), "
+        f"<strong>{_esc(top2['name'])}</strong> ({top2['elo']:.1f} Elo), and "
+        f"<strong>{_esc(top3['name'])}</strong> ({top3['elo']:.1f} Elo)"
+        if (top1 and top2 and top3)
+        else "the top Grandmaster League contenders"
+    )
+
+    body = f"""
+    <div class="crumb"><a href="index.html">Home</a> / <a href="insights.html">2026 Report</a> / Deep Dive Analysis</div>
+    <h1>How LLMs Actually Play Chess: Lessons from {matchday} Live Tournament Rounds</h1>
+    <p class="lead">
+      After {matchday} automated tournament rounds across 24 active frontier models and more than a thousand
+      Stockfish-graded games, clear engineering patterns separate Grandmaster-level reasoning models from
+      models that hallucinate illegal moves or throw winning endgames.
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat"><div class="stat-k">L1 Grandmaster Avg ACPL</div><div class="stat-v mono">{_avg_acpl(l1_models)}</div><div class="stat-s">8 flagship contenders</div></div>
+      <div class="stat"><div class="stat-k">L2 Challenger Avg ACPL</div><div class="stat-v mono">{_avg_acpl(l2_models)}</div><div class="stat-s">8 mid-tier &amp; fast models</div></div>
+      <div class="stat"><div class="stat-k">L3 Open Avg ACPL</div><div class="stat-v mono">{_avg_acpl(l3_models)}</div><div class="stat-s">8 budget &amp; non-reasoning models</div></div>
+      <div class="stat"><div class="stat-k">Current Season</div><div class="stat-v mono">S{season} · R{matchday}</div><div class="stat-s">Updated {_esc(last_updated)}</div></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">1. Why Chess Exposes Real Reasoning Gaps Better Than Static Quizzes</h2>
+      <p style="color:var(--text-secondary);">
+        Most popular LLM benchmarks consist of isolated, single-turn multiple-choice questions that models can
+        partially memorize or pattern-match from pretraining corpora. A full tournament chess game played from
+        a balanced ECO opening book is fundamentally different: every move mutates a strict 64-square state
+        space, a single overlooked tactical fork or back-rank mate immediately flips the evaluation by 500+
+        centipawns, and mistakes compound across 40 to 80 consecutive turns.
+      </p>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        Across Season {season} (currently led by {leader_line}), we pair head-to-head tournament Elo with
+        independent move-by-move <strong>Stockfish Average Centipawn Loss (ACPL)</strong>. That two-axis view
+        reveals something static Elo alone misses: some models play remarkably accurate openings and
+        middlegames (under 15–25 ACPL) yet collapse in 60-move endgames if their reasoning budget is starved
+        or truncated.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">2. The Hidden Failure Mode: Output-Token Starvation Mid-Game</h2>
+      <p style="color:var(--text-secondary);">
+        One of our most surprising empirical discoveries came from adding per-move telemetry across every API
+        response (<code>finish_reason</code>, reasoning token count, latency, and upstream provider). In Round 16,
+        multiple flagship reasoning models played near-flawless opening and middlegame chess — in one Grandmaster
+        League clash, a top contender built a <strong>+9.14 pawn advantage</strong> at under 11 middlegame ACPL —
+        only to suddenly blunder into checkmate in the endgame.
+      </p>
+      <p style="color:var(--text-secondary);">
+        Inspecting the raw telemetry exposed the culprit: on two complex tactical positions, the model spent all
+        4,096 allowed output tokens inside hidden chain-of-thought reasoning, returning <code>finish_reason=length</code>
+        with an empty final answer. Our original retry fallback interpreted two empty responses as an endpoint
+        incompatibility and stepped the model down from <code>medium</code> reasoning to <code>low</code> for
+        the remainder of the match. Without medium-depth calculation in the endgame, its ACPL spiked from 11 to 93.
+      </p>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        Raising output token ceilings to <strong>8,192 for medium reasoning</strong> and <strong>4,096 for low
+        reasoning</strong> (while keeping normal move costs unchanged, since models stop as soon as they emit the
+        move) and resetting strike counters after every clean move produced an immediate, measurable jump in
+        Round 17: average L1 Grandmaster ACPL improved by <strong>24%</strong> (from 40.3 down to <strong>30.7</strong>),
+        with individual games reaching <strong>10.8 ACPL</strong> and <strong>15.4 ACPL</strong> with zero blunders
+        and zero illegal moves.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">3. Why Non-Reasoning Models Hallucinate Chess Geometry — And What Helps</h2>
+      <p style="color:var(--text-secondary);">
+        In the Open League (L3), non-reasoning models such as Mistral Large, Ministral 14B, Llama 4 Maverick,
+        and Llama 4 Scout follow JSON formatting instructions with nearly 100% precision — yet historically
+        generated dozens of illegal move attempts per game. Telemetry showed that these were not formatting bugs:
+        the models simply misread coordinates on an 8&times;8 ASCII board or failed to track which enemy piece was
+        delivering check.
+      </p>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        Providing two strictly neutral pieces of board state — a compact one-line piece-coordinate summary
+        (<code>White pieces: Ke1 Qd1 ... | Black pieces: ...</code>) for non-reasoning endpoints, and explicit
+        king-and-attacker notation when in check (e.g., <em>&ldquo;your King on e8 is attacked by Qe5&rdquo;</em>)
+        without ever suggesting legal moves on the first attempt — cut L3 Open League average ACPL from
+        <strong>184.8 down to 148.7</strong> in a single round, with Mistral Large improving by more than 130 ACPL
+        and Llama 4 Scout improving by nearly 100 ACPL.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">4. Threefold Repetition Traps: Throwing Won Endgames</h2>
+      <p style="color:var(--text-secondary);">
+        Even strong LLMs frequently fall into accidental threefold-repetition draws while ahead by a full rook
+        or queen. A subtle reason surfaced in our diagnostic logs: checking whether the <em>current</em> board
+        position has already occurred twice (<code>is_repetition(2)</code>) misses cases where a model's next move
+        transposes back into a position that occurred twice earlier via a different move order.
+      </p>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        By proactively checking every legal move for immediate threefold-repetition triggers and warning the side
+        to move which specific SAN move would immediately claim a draw (alongside a modest temperature bump from
+        <code>0.0</code> to <code>0.3</code> on repetition-alert plies), decisive results jumped from 6/12 games
+        in Round 16 to <strong>9/12 decisive games</strong> in Round 17.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">5. Cost vs. Chess Strength: Reading the ROI Curve</h2>
+      <p style="color:var(--text-secondary);">
+        Bigger reasoning budgets do not help every model equally. Our Stockfish ACPL-per-dollar data shows three
+        clear tiers of real-world efficiency:
+      </p>
+      <ul style="color:var(--text-secondary);padding-left:20px;margin-bottom:0;">
+        <li><strong>High-ROI Grandmasters:</strong> Models like Gemini 4 Argon, GPT-6.2 Astra, GPT-6.2 Sol, and Gemini 3.8 Flash routinely produce 10–40 ACPL chess at $0.16–$0.45 per full game — proving you do not need runaway multi-dollar reasoning traces to play sharp tactical chess.</li>
+        <li><strong>Deep-Calculation Heavyweights:</strong> Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, and Claude Fable 5.2 justify higher per-game spend ($0.70–$1.90) in marathon 100–160 ply L1 battles where deep endgame calculation decides the point.</li>
+        <li><strong>Speed-First Challengers:</strong> Fast models such as Claude Haiku 5.5, GLM 5.3, and DeepSeek V4.1 Flash deliver 65–100 ACPL chess at $0.003–$0.05 per game — roughly 50&times; to 200&times; cheaper per move than flagship L1 runs.</li>
+      </ul>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn primary" href="index.html">Watch Live Games &amp; Replays</a>
+      <a class="btn" href="leaderboard.html">Full Elo &amp; Stockfish Table</a>
+      <a class="btn" href="insights.html">2026 Provider Power Rankings</a>
+      <a class="btn" href="methodology.html">Benchmark Methodology</a>
+    </div>
+"""
+    html_doc = _page_shell(
+        title=title,
+        description=desc,
+        canonical_url=canonical,
+        json_ld=json_ld,
+        body_html=body,
+        active_nav="analysis",
+        og_type="article",
+        modified_date=last_updated,
+    )
+    (viewer_dir / "analysis.html").write_text(html_doc, encoding="utf-8")
+
+
 def export_seo_and_agent_artifacts(
     site_data: dict[str, Any],
     viewer_dir: str | Path,
@@ -2245,13 +2635,16 @@ def export_seo_and_agent_artifacts(
 
     vs_entries = _write_vs_pages(vdir, site_data, models)
     _write_insights_page(vdir, site_data, models, vs_entries)
+    _write_analysis_page(vdir, site_data, models)
     _write_llms_files(vdir, site_data, models, vs_entries)
     _write_public_apis(vdir, site_data, models)
     _write_model_pages(vdir, site_data, models)
     _write_leaderboard_page(vdir, site_data, models)
     _write_methodology_page(vdir, site_data, models)
     _write_about_page(vdir, site_data, models)
+    _write_contact_page(vdir, site_data)
     _write_privacy_page(vdir, site_data)
+    _write_terms_page(vdir, site_data)
     _write_atom_feed(vdir, site_data, models)
     _write_404_page(vdir)
     _write_sitemap_and_robots(vdir, site_data, models, vs_entries)

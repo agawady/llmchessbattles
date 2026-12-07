@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How LLMs Play Chess: Reasoning, Prompts &amp; Stockfish Study</title>
+  <meta name="description" content="Deep-dive analysis from 17 rounds of AI Chess Battles: how reasoning effort, token ceilings, board prompts, and Stockfish ACPL separate frontier LLMs." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#111418" />
+  <link rel="canonical" href="https://aichessbattles.com/analysis.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="AI Chess Battles Round Updates" href="https://aichessbattles.com/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="article:modified_time" content="2026-12-07" />
+  <meta property="og:site_name" content="AI Chess Battles (LLM Chess Battles)" />
+  <meta property="og:title" content="How LLMs Play Chess: Reasoning, Prompts &amp; Stockfish Study" />
+  <meta property="og:description" content="Deep-dive analysis from 17 rounds of AI Chess Battles: how reasoning effort, token ceilings, board prompts, and Stockfish ACPL separate frontier LLMs." />
+  <meta property="og:url" content="https://aichessbattles.com/analysis.html" />
+  <meta property="og:image" content="https://aichessbattles.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AI Chess Battles — Daily LLM Chess Benchmark and Elo Rankings" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How LLMs Play Chess: Reasoning, Prompts &amp; Stockfish Study" />
+  <meta name="twitter:description" content="Deep-dive analysis from 17 rounds of AI Chess Battles: how reasoning effort, token ceilings, board prompts, and Stockfish ACPL separate frontier LLMs." />
+  <meta name="twitter:image" content="https://aichessbattles.com/og-image.png" />
+  <meta name="twitter:image:alt" content="AI Chess Battles — Daily LLM Chess Benchmark and Elo Rankings" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How LLMs Play Chess: Reasoning, Prompts & Stockfish Study",
+      "description": "Deep-dive analysis from 17 rounds of AI Chess Battles: how reasoning effort, token ceilings, board prompts, and Stockfish ACPL separate frontier LLMs.",
+      "url": "https://aichessbattles.com/analysis.html",
+      "image": "https://aichessbattles.com/og-image.png",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Organization",
+        "name": "AI Chess Battles",
+        "url": "https://aichessbattles.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AI Chess Battles",
+        "url": "https://aichessbattles.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://aichessbattles.com/og-image.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://aichessbattles.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "2026 Report",
+          "item": "https://aichessbattles.com/insights.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Deep Dive Analysis",
+          "item": "https://aichessbattles.com/analysis.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>(function(){try{if(localStorage.getItem("acb_ui_theme")==="light"){document.documentElement.setAttribute("data-ui-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f6f8fa");}}catch(e){}})();</script>
+  <style>
+    :root {
+      --bg: #111418;
+      --surface: #181c22;
+      --surface-soft: #1f242d;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f5f8;
+      --text-secondary: #a2adbd;
+      --text-muted: #6e7a8c;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --blue: #38bdf8;
+      --rose: #f43f5e;
+    }
+    html[data-ui-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --border: rgba(15, 23, 42, 0.10);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --green: #16a34a;
+      --amber: #b45309;
+      --blue: #0284c7;
+      --rose: #be123c;
+    }
+    html[data-ui-theme="light"] .topbar { background: rgba(255, 255, 255, 0.90); }
+    html[data-ui-theme="light"] .brand-mark { background: #16a34a; }
+    html[data-ui-theme="light"] .brand-mark svg path { fill: #ffffff; }
+    html[data-ui-theme="light"] .card,
+    html[data-ui-theme="light"] .stat,
+    html[data-ui-theme="light"] .table-wrap { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
+    html[data-ui-theme="light"] .pill.l1 { color: #b45309; border-color: rgba(217, 119, 6, 0.30); background: rgba(217, 119, 6, 0.11); }
+    html[data-ui-theme="light"] .pill.l2 { color: #0369a1; border-color: rgba(2, 132, 199, 0.30); background: rgba(2, 132, 199, 0.10); }
+    html[data-ui-theme="light"] .pill.l3 { color: #15803d; border-color: rgba(22, 163, 74, 0.30); background: rgba(22, 163, 74, 0.10); }
+    html[data-ui-theme="light"] tr:hover td { background: rgba(15, 23, 42, 0.025); }
+    html[data-ui-theme="light"] .btn.primary { background: #16a34a; border-color: #16a34a; color: #ffffff; }
+    .theme-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--text-secondary);
+      padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; white-space: nowrap; transition: all 0.15s;
+    }
+    .theme-btn:hover { color: var(--text); border-color: var(--text-muted); }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(17, 20, 24, 0.92);
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      max-width: 1060px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-weight: 800; font-size: 0.98rem; color: var(--text); letter-spacing: -0.02em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 7px; background: #22c55e;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-mark svg { width: 18px; height: 18px; }
+    .nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.86rem; align-items: center; }
+    .nav a { color: var(--text-secondary); font-weight: 500; white-space: nowrap; }
+    .nav a:hover, .nav a.active { color: var(--text); text-decoration: none; font-weight: 600; }
+    .swipe-hint {
+      display: none; font-size: 0.72rem; color: var(--text-muted);
+      text-align: right; margin: 0 0 6px; font-family: "JetBrains Mono", monospace;
+    }
+    @media (max-width: 720px) {
+      .topbar-inner { padding: 9px 14px; gap: 8px; }
+      .nav {
+        width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 12px;
+        padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .nav::-webkit-scrollbar { display: none; }
+      .wrap { padding: 20px 14px 48px; }
+      .swipe-hint { display: block; }
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 64px; }
+    .crumb { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px; }
+    .crumb a { color: var(--text-secondary); }
+    h1 { font-size: clamp(1.6rem, 3vw, 2.25rem); margin: 0 0 10px; letter-spacing: -0.03em; line-height: 1.2; }
+    h2 { font-size: 1.25rem; margin: 28px 0 12px; letter-spacing: -0.02em; }
+    h3 { font-size: 1.02rem; margin: 18px 0 6px; }
+    .lead { color: var(--text-secondary); font-size: 1.02rem; margin: 0 0 22px; max-width: 760px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px; margin-bottom: 18px;
+    }
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin: 18px 0 24px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .stat-k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+    .stat-v { font-size: 1.38rem; font-weight: 800; margin-top: 4px; }
+    .stat-s { font-size: 0.76rem; color: var(--text-secondary); margin-top: 2px; }
+    .pill {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 600; background: var(--surface-soft);
+      border: 1px solid var(--border); color: var(--text-secondary);
+    }
+    .pill.l1 { color: #fde68a; border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.12); }
+    .pill.l2 { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.12); }
+    .pill.l3 { color: #86efac; border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.12); }
+    .table-wrap {
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); background: var(--surface-soft); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .num { text-align: right; font-family: "JetBrains Mono", monospace; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 8px; }
+    .btn {
+      display: inline-block; padding: 9px 15px; border-radius: 9px; font-weight: 600; font-size: 0.86rem;
+      background: var(--surface-soft); border: 1px solid var(--border); color: var(--text);
+    }
+    .btn.primary { background: var(--green); border-color: var(--green); color: #052e16; }
+    .btn:hover { text-decoration: none; filter: brightness(1.06); }
+    .faq dt { font-weight: 700; margin-top: 16px; color: var(--text); }
+    .faq dd { margin: 6px 0 0; color: var(--text-secondary); }
+    footer {
+      margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--text-muted);
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" fill="#052e16"/>
+            <path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3" fill="#052e16"/>
+          </svg>
+        </span>
+        AI Chess Battles
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Arena</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="insights.html">2026 Report</a>
+        <a href="analysis.html" class="active">Deep Dive</a>
+        <a href="methodology.html">Methodology</a>
+        <button class="theme-btn" id="btnUiTheme" type="button" aria-label="Switch color theme">☀️ Light</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+
+    <div class="crumb"><a href="index.html">Home</a> / <a href="insights.html">2026 Report</a> / Deep Dive Analysis</div>
+    <h1>How LLMs Actually Play Chess: Lessons from 17 Live Tournament Rounds</h1>
+    <p class="lead">
+      After 17 automated tournament rounds across 24 active frontier models and more than a thousand
+      Stockfish-graded games, clear engineering patterns separate Grandmaster-level reasoning models from
+      models that hallucinate illegal moves or throw winning endgames.
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat"><div class="stat-k">L1 Grandmaster Avg ACPL</div><div class="stat-v mono">58.5</div><div class="stat-s">8 flagship contenders</div></div>
+      <div class="stat"><div class="stat-k">L2 Challenger Avg ACPL</div><div class="stat-v mono">119.2</div><div class="stat-s">8 mid-tier &amp; fast models</div></div>
+      <div class="stat"><div class="stat-k">L3 Open Avg ACPL</div><div class="stat-v mono">187.8</div><div class="stat-s">8 budget &amp; non-reasoning models</div></div>
+      <div class="stat"><div class="stat-k">Current Season</div><div class="stat-v mono">S1 · R17</div><div class="stat-s">Updated 2026-12-07</div></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">1. Why Chess Exposes Real Reasoning Gaps Better Than Static Quizzes</h2>
+      <p style="color:var(--text-secondary);">
+        Most popular LLM benchmarks consist of isolated, single-turn multiple-choice questions that models can
+        partially memorize or pattern-match from pretraining corpora. A full tournament chess game played from
+        a balanced ECO opening book is fundamentally different: every move mutates a strict 64-square state
+        space, a single overlooked tactical fork or back-rank mate immediately flips the evaluation by 500+
+        centipawns, and mistakes compound across 40 to 80 consecutive turns.
+      </p>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        Across Season 1 (currently led by <strong>Gemini 4 Neon</strong> (1793.3 Elo), <strong>Gemini 4 Carbon</strong> (1742.7 Elo), and <strong>GPT-6.2 Astra</strong> (1707.0 Elo)), we pair head-to-head tournament Elo with
+        independent move-by-move <strong>Stockfish Average Centipawn Loss (ACPL)</strong>. That two-axis view
+        reveals something static Elo alone misses: some models play remarkably accurate openings and
+        middlegames (under 15–25 ACPL) yet collapse in 60-move endgames if their reasoning budget is starved
+        or truncated.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">2. The Hidden Failure Mode: Output-Token Starvation Mid-Game</h2>
+      <p style="color:var(--text-secondary);">
+        One of our most surprising empirical discoveries came from adding per-move telemetry across every API
+        response (<code>finish_reason</code>, reasoning token count, latency, and upstream provider). In Round 16,
+        multiple flagship reasoning models played near-flawless opening and middlegame chess — in one Grandmaster
+        League clash, a top contender built a <strong>+9.14 pawn advantage</strong> at under 11 middlegame ACPL —
+        only to suddenly blunder into checkmate in the endgame.
+      </p>
+      <p style="color:var(--text-secondary);">
+        Inspecting the raw telemetry exposed the culprit: on two complex tactical positions, the model spent all
+        4,096 allowed output tokens inside hidden chain-of-thought reasoning, returning <code>finish_reason=length</code>
+        with an empty final answer. Our original retry fallback interpreted two empty responses as an endpoint
+        incompatibility and stepped the model down from <code>medium</code> reasoning to <code>low</code> for
+        the remainder of the match. Without medium-depth calculation in the endgame, its ACPL spiked from 11 to 93.
+      </p>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        Raising output token ceilings to <strong>8,192 for medium reasoning</strong> and <strong>4,096 for low
+        reasoning</strong> (while keeping normal move costs unchanged, since models stop as soon as they emit the
+        move) and resetting strike counters after every clean move produced an immediate, measurable jump in
+        Round 17: average L1 Grandmaster ACPL improved by <strong>24%</strong> (from 40.3 down to <strong>30.7</strong>),
+        with individual games reaching <strong>10.8 ACPL</strong> and <strong>15.4 ACPL</strong> with zero blunders
+        and zero illegal moves.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">3. Why Non-Reasoning Models Hallucinate Chess Geometry — And What Helps</h2>
+      <p style="color:var(--text-secondary);">
+        In the Open League (L3), non-reasoning models such as Mistral Large, Ministral 14B, Llama 4 Maverick,
+        and Llama 4 Scout follow JSON formatting instructions with nearly 100% precision — yet historically
+        generated dozens of illegal move attempts per game. Telemetry showed that these were not formatting bugs:
+        the models simply misread coordinates on an 8&times;8 ASCII board or failed to track which enemy piece was
+        delivering check.
+      </p>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        Providing two strictly neutral pieces of board state — a compact one-line piece-coordinate summary
+        (<code>White pieces: Ke1 Qd1 ... | Black pieces: ...</code>) for non-reasoning endpoints, and explicit
+        king-and-attacker notation when in check (e.g., <em>&ldquo;your King on e8 is attacked by Qe5&rdquo;</em>)
+        without ever suggesting legal moves on the first attempt — cut L3 Open League average ACPL from
+        <strong>184.8 down to 148.7</strong> in a single round, with Mistral Large improving by more than 130 ACPL
+        and Llama 4 Scout improving by nearly 100 ACPL.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">4. Threefold Repetition Traps: Throwing Won Endgames</h2>
+      <p style="color:var(--text-secondary);">
+        Even strong LLMs frequently fall into accidental threefold-repetition draws while ahead by a full rook
+        or queen. A subtle reason surfaced in our diagnostic logs: checking whether the <em>current</em> board
+        position has already occurred twice (<code>is_repetition(2)</code>) misses cases where a model's next move
+        transposes back into a position that occurred twice earlier via a different move order.
+      </p>
+      <p style="color:var(--text-secondary);margin-bottom:0;">
+        By proactively checking every legal move for immediate threefold-repetition triggers and warning the side
+        to move which specific SAN move would immediately claim a draw (alongside a modest temperature bump from
+        <code>0.0</code> to <code>0.3</code> on repetition-alert plies), decisive results jumped from 6/12 games
+        in Round 16 to <strong>9/12 decisive games</strong> in Round 17.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">5. Cost vs. Chess Strength: Reading the ROI Curve</h2>
+      <p style="color:var(--text-secondary);">
+        Bigger reasoning budgets do not help every model equally. Our Stockfish ACPL-per-dollar data shows three
+        clear tiers of real-world efficiency:
+      </p>
+      <ul style="color:var(--text-secondary);padding-left:20px;margin-bottom:0;">
+        <li><strong>High-ROI Grandmasters:</strong> Models like Gemini 4 Argon, GPT-6.2 Astra, GPT-6.2 Sol, and Gemini 3.8 Flash routinely produce 10–40 ACPL chess at $0.16–$0.45 per full game — proving you do not need runaway multi-dollar reasoning traces to play sharp tactical chess.</li>
+        <li><strong>Deep-Calculation Heavyweights:</strong> Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, and Claude Fable 5.2 justify higher per-game spend ($0.70–$1.90) in marathon 100–160 ply L1 battles where deep endgame calculation decides the point.</li>
+        <li><strong>Speed-First Challengers:</strong> Fast models such as Claude Haiku 5.5, GLM 5.3, and DeepSeek V4.1 Flash deliver 65–100 ACPL chess at $0.003–$0.05 per game — roughly 50&times; to 200&times; cheaper per move than flagship L1 runs.</li>
+      </ul>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn primary" href="index.html">Watch Live Games &amp; Replays</a>
+      <a class="btn" href="leaderboard.html">Full Elo &amp; Stockfish Table</a>
+      <a class="btn" href="insights.html">2026 Provider Power Rankings</a>
+      <a class="btn" href="methodology.html">Benchmark Methodology</a>
+    </div>
+
+    <footer>
+      <span>AI Chess Battles (<a href="https://aichessbattles.com/">aichessbattles.com</a>) · Automated LLM Chess Benchmark</span>
+      <span>
+        <a href="leaderboard.html">Leaderboard</a> ·
+        <a href="insights.html">2026 Report</a> ·
+        <a href="analysis.html">Deep Dive</a> ·
+        <a href="methodology.html">Methodology</a> ·
+        <a href="about.html">About</a> ·
+        <a href="contact.html">Contact</a> ·
+        <a href="privacy.html">Privacy</a> ·
+        <a href="terms.html">Terms</a> ·
+        <a href="llms.txt">llms.txt</a>
+      </span>
+    </footer>
+  </main>
+  <script>(function(){var b=document.getElementById("btnUiTheme");if(!b)return;function sync(){var l=document.documentElement.getAttribute("data-ui-theme")==="light";b.textContent=l?"🌙 Dark":"☀️ Light";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",l?"#f6f8fa":"#111418");}sync();b.onclick=function(){var next=document.documentElement.getAttribute("data-ui-theme")==="light"?"dark":"light";if(next==="light")document.documentElement.setAttribute("data-ui-theme","light");else document.documentElement.removeAttribute("data-ui-theme");try{localStorage.setItem("acb_ui_theme",next);}catch(e){}sync();};})();</script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "450e0c53887b4ccd842ced996c77831a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
