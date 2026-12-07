@@ -889,6 +889,133 @@ class TestLLMChessBattles(unittest.TestCase):
                 self.assertLessEqual(len(t.group(1)), 65, f"Title too long in {html_path.name}: {t.group(1)}")
                 self.assertTrue(70 <= len(d.group(1)) <= 158, f"Meta description out of bounds ({len(d.group(1))}) in {html_path.name}: {d.group(1)}")
 
+    def test_medium_l1_unlimited_round_cap_and_diagnostics_artifacts(self) -> None:
+        from engine.live_broadcaster import LiveTournamentBroadcaster
+
+        med_cfg = load_profile("medium_l1")
+        self.assertIsNone(med_cfg["budget"]["max_daily_budget_usd"])
+        self.assertEqual(med_cfg["budget"]["max_match_cost_usd"], 4.0)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            vdir = Path(tmp) / "viewer_data"
+            ddir = Path(tmp) / "data"
+            b = LiveTournamentBroadcaster(
+                viewer_data_dir=vdir,
+                date_str="2026-12-07",
+                season=1,
+                matchday=16,
+                mode="mock",
+                daily_budget_usd=None,
+                max_match_cost_usd=4.0,
+            )
+            self.assertIsNone(b.daily_budget_usd)
+            self.assertTrue(b.record_spend_and_check(100.0))
+            self.assertFalse(b.is_budget_halted())
+
+            mgr = TournamentManager(
+                models_config_path=ROOT / "config" / "models.json",
+                leagues_config_path=ROOT / "config" / "leagues.json",
+                data_dir=ddir,
+                connector=MockChessConnector(seed=11),
+                seed=11,
+                viewer_data_dir=vdir,
+                mode="mock",
+            )
+            res = mgr.run_daily(
+                run_date="2026-12-07",
+                max_budget_usd=0.0,
+                max_match_cost_usd=4.0,
+                enable_stockfish=False,
+                profile_name="medium_l1",
+            )
+            self.assertFalse(res["daily_summary"]["budget_halted"])
+            self.assertEqual(res["diagnostics"]["round_meta"]["daily_cap_label"], "unlimited")
+            self.assertEqual(res["diagnostics"]["round_meta"]["max_match_cost_usd"], 4.0)
+            round_dir = ddir / "games" / "2026-12-07"
+            self.assertTrue((round_dir / "diagnostics.jsonl").exists())
+            self.assertTrue((round_dir / "diagnostics_summary.json").exists())
+            self.assertTrue((round_dir / "diagnostics_report.md").exists())
+            report_md = (round_dir / "diagnostics_report.md").read_text(encoding="utf-8")
+            self.assertIn("Round 1 Diagnostic & Struggle Report (medium_l1)", report_md)
+
+    def test_diagnostics_collector_tracks_illegals_cascades_and_blunders(self) -> None:
+        from engine.diagnostics import RunDiagnosticsCollector
+        from engine.models import GameRecord, MoveRecord
+
+        with tempfile.TemporaryDirectory() as tmp:
+            col = RunDiagnosticsCollector(
+                output_dir=Path(tmp),
+                round_meta={"date": "2026-12-07", "season": 1, "matchday": 16, "profile": "medium_l1", "tiers": "L1=medium", "max_match_cost_usd": 4.0, "daily_cap_label": "unlimited"},
+                verbose_console=False,
+            )
+            col.record_event({
+                "kind": "illegal_move",
+                "league_id": 1,
+                "model_id": "m1",
+                "model_name": "Model One",
+                "ply": 9,
+                "side": "white",
+                "in_check": True,
+                "assisted": False,
+                "raw_move": "Ke2",
+                "raw_text_preview": '{"move":"Ke2"}',
+                "parse_method": "json_exact",
+                "finish_reason": "stop",
+                "completion_tokens": 120,
+            })
+            col.record_event({
+                "kind": "cascade_event",
+                "league_id": 1,
+                "model_id": "m1",
+                "model_name": "Model One",
+                "ply": 11,
+                "event_type": "empty_content_stepdown",
+                "from_cfg": '{"effort":"medium"}',
+                "to_cfg": '{"effort":"low"}',
+                "detail": "finish_reason=length",
+            })
+            col.record_event({
+                "kind": "move_ok",
+                "league_id": 1,
+                "model_id": "m1",
+                "model_name": "Model One",
+                "ply": 9,
+                "san": "Kf1",
+                "latency_ms": 25000,
+                "retries": 1,
+                "completion_tokens": 900,
+                "reasoning_tokens": 850,
+                "cost_usd": 0.12,
+                "finish_reason": "stop",
+                "parse_method": "json_exact",
+                "provider": "Google",
+                "reasoning_cfg": '{"effort":"medium"}',
+            })
+            game = GameRecord(
+                game_id="g1", date="2026-12-07", season=1, matchday=16, league_id=1, league_name="Grandmaster League",
+                white_id="m1", white_name="Model One", black_id="m2", black_name="Model Two",
+                white_elo_before=1700, black_elo_before=1700, white_elo_after=1690, black_elo_after=1710,
+                result="0-1", termination="checkmate", total_plies=2,
+                white_illegal_attempts=1, black_illegal_attempts=0,
+                white_avg_latency_ms=25000, black_avg_latency_ms=4000,
+                total_prompt_tokens=1000, total_completion_tokens=1100, total_cost_usd=0.15,
+                white_acpl=250.0, black_acpl=20.0,
+                moves=[
+                    MoveRecord(ply=1, side="white", uci="e2e4", san="e4", fen_after="fen1", eval_cp=400, latency_ms=1000, completion_tokens=100, cost_usd=0.01),
+                    MoveRecord(ply=2, side="black", uci="e7e5", san="e5", fen_after="fen2", eval_cp=390, latency_ms=1000, completion_tokens=100, cost_usd=0.01),
+                    MoveRecord(ply=3, side="white", uci="d1h5", san="Qh5", fen_after="fen3", eval_cp=-200, latency_ms=25000, retries=1, completion_tokens=900, cost_usd=0.12),
+                ],
+            )
+            col.record_game_post_analysis(game)
+            summary = col.finalize()
+            self.assertEqual(summary["totals"]["total_illegal_attempts"], 1)
+            self.assertEqual(summary["totals"]["total_illegal_in_check"], 1)
+            self.assertEqual(summary["totals"]["total_empty_content_events"], 1)
+            self.assertEqual(summary["totals"]["total_slow_moves"], 1)
+            self.assertEqual(summary["totals"]["total_expensive_moves"], 1)
+            self.assertEqual(summary["totals"]["total_blunders"], 1)
+            self.assertEqual(summary["totals"]["total_throws"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -84,6 +84,26 @@ def print_summary(result: dict) -> None:
             f"{st['wins']}W-{st['draws']}D-{st['losses']}L | Illegal: {st['illegal_rate_pct']}%"
         )
 
+    diag = result.get("diagnostics")
+    if diag and isinstance(diag, dict):
+        tot = diag.get("totals", {})
+        print("\n=== Round Struggle Diagnostics ===")
+        print(
+            f"Moves: {tot.get('total_moves', 0)} | Illegals: {tot.get('total_illegal_attempts', 0)} "
+            f"(in-check: {tot.get('total_illegal_in_check', 0)}) | Assisted recoveries: {tot.get('total_assisted_recoveries', 0)} "
+            f"| Fallbacks: {tot.get('total_random_fallbacks', 0)}"
+        )
+        print(
+            f"API errs: {tot.get('total_api_errors', 0)} | Cascade events: {tot.get('total_cascade_events', 0)} "
+            f"(empty-content: {tot.get('total_empty_content_events', 0)}) | Non-JSON: {tot.get('total_non_json_parses', 0)}"
+        )
+        print(
+            f"Slow (>=20s): {tot.get('total_slow_moves', 0)} | Expensive (>=$0.08): {tot.get('total_expensive_moves', 0)} "
+            f"| Blunders (>=300cp): {tot.get('total_blunders', 0)} | Throws: {tot.get('total_throws', 0)}"
+        )
+        if result.get("diagnostics_report_path"):
+            print(f"Full report: {result['diagnostics_report_path']}")
+
 
 def main() -> int:
     load_dotenv(ROOT_DIR / ".env")
@@ -116,7 +136,13 @@ def main() -> int:
         "--budget",
         type=float,
         default=None,
-        help="Max daily API budget in USD (overrides profile / env budget).",
+        help="Max daily API budget in USD (<= 0 disables total round cap; overrides profile / env budget).",
+    )
+    parser.add_argument(
+        "--match-cap",
+        type=float,
+        default=None,
+        help="Max per-game API cost cap in USD (overrides profile budget).",
     )
     parser.add_argument(
         "--profile",
@@ -183,17 +209,20 @@ def main() -> int:
 
     profile_budget = profile_cfg.get("budget", {})
     if args.budget is not None:
-        eff_daily_budget = float(args.budget)
+        eff_daily_budget = float(args.budget) if float(args.budget) > 0 else 0.0
     elif "max_daily_budget_usd" in profile_budget:
-        eff_daily_budget = float(profile_budget["max_daily_budget_usd"])
+        raw_daily = profile_budget["max_daily_budget_usd"]
+        eff_daily_budget = 0.0 if raw_daily is None or float(raw_daily) <= 0 else float(raw_daily)
     else:
-        eff_daily_budget = float(os.getenv("MAX_DAILY_BUDGET_USD", "10.0"))
+        env_daily = os.getenv("MAX_DAILY_BUDGET_USD", "10.0").strip().lower()
+        eff_daily_budget = 0.0 if env_daily in ("", "0", "none", "null", "unlimited") else float(env_daily)
 
-    eff_match_cap = (
-        float(profile_budget["max_match_cost_usd"])
-        if "max_match_cost_usd" in profile_budget
-        else None
-    )
+    if args.match_cap is not None:
+        eff_match_cap = float(args.match_cap)
+    elif "max_match_cost_usd" in profile_budget:
+        eff_match_cap = float(profile_budget["max_match_cost_usd"])
+    else:
+        eff_match_cap = None
     league_effort_overrides = {
         int(k): str(v) for k, v in (profile_cfg.get("league_reasoning_effort") or {}).items()
     }

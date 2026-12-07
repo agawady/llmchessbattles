@@ -65,6 +65,7 @@ class MoveResponse:
     prompt_tokens: int = 0
     completion_tokens: int = 0
     cost_usd: float = 0.0
+    diagnostics: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass

@@ -567,17 +567,18 @@
       }
 
       const spent = Number(LIVE.total_cost_usd || 0);
-      const cap = Number(LIVE.daily_budget_usd || 3);
-      const pct = Math.min(100, (spent / Math.max(0.01, cap)) * 100);
-      const fillCls = pct >= 85 ? "danger" : pct >= 55 ? "warn" : "";
+      const hasDailyCap = LIVE.daily_budget_usd !== null && LIVE.daily_budget_usd !== undefined && Number(LIVE.daily_budget_usd) > 0;
+      const cap = hasDailyCap ? Number(LIVE.daily_budget_usd) : 0;
+      const pct = hasDailyCap ? Math.min(100, (spent / Math.max(0.01, cap)) * 100) : Math.min(100, (spent / 20) * 100);
+      const fillCls = hasDailyCap ? (pct >= 85 ? "danger" : pct >= 55 ? "warn" : "") : "";
 
       const elapsedSec = LIVE.started_at ? Math.max(0, Math.round((new Date(LIVE.updated_at) - new Date(LIVE.started_at)) / 1000)) : 0;
       const mins = Math.floor(elapsedSec / 60), secs = elapsedSec % 60;
 
       document.getElementById("cmdGrid").innerHTML = `
         <div class="stat-card">
-          <div class="stat-k">Live Spend vs Daily Cap</div>
-          <div class="stat-v">$${spent.toFixed(4)} <span style="font-size:0.8rem;color:var(--text-muted);">/ $${cap.toFixed(2)}</span></div>
+          <div class="stat-k">${hasDailyCap ? "Live Spend vs Daily Cap" : "Live Spend (No Round Cap)"}</div>
+          <div class="stat-v">$${spent.toFixed(4)} <span style="font-size:0.8rem;color:var(--text-muted);">/ ${hasDailyCap ? `$${cap.toFixed(2)}` : "No cap"}</span></div>
           <div class="budget-track"><div class="budget-fill ${fillCls}" style="width:${pct.toFixed(1)}%"></div></div>
           <div class="stat-sub">Per-match cap: $${Number(LIVE.max_match_cost_usd || 0.4).toFixed(2)} • Mode: ${LIVE.mode}</div>
         </div>

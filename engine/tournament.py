@@ -15,6 +15,7 @@ from engine.analyzer import adjudicate_move_limit_game, analyze_game_with_stockf
 from engine.arbiter import BudgetExceededError, play_match
 from engine.config_loader import load_leagues_config, load_models_config
 from engine.connectors.base import BaseLLMConnector
+from engine.diagnostics import RunDiagnosticsCollector
 from engine.live_broadcaster import LiveTournamentBroadcaster
 from engine.models import (
     GameRecord,
@@ -291,10 +292,15 @@ class TournamentManager:
         k_decay_rate = float(elo_cfg.get("k_decay_rate", 0.28))
         k_provisional_games = int(elo_cfg.get("k_provisional_games", 15))
         budget_cfg = self.leagues_cfg.get("budget", {})
-        budget_cap = (
+        raw_budget_cap = (
             max_budget_usd
             if max_budget_usd is not None
-            else float(budget_cfg.get("max_daily_budget_usd", 3.0))
+            else budget_cfg.get("max_daily_budget_usd", 3.0)
+        )
+        budget_cap: Optional[float] = (
+            float(raw_budget_cap)
+            if raw_budget_cap is not None and float(raw_budget_cap) > 0
+            else None
         )
         max_match_cost = (
             float(max_match_cost_usd)
@@ -379,9 +385,25 @@ class TournamentManager:
 
         profile_tag = f", profile={profile_name}" if profile_name else ""
         tiers_tag = "/".join(f"L{lid}={eff_reasoning_by_league[lid]}" for lid in sorted(eff_reasoning_by_league))
+        daily_cap_lbl = f"${budget_cap:.2f}" if budget_cap is not None else "unlimited"
+        diagnostics = RunDiagnosticsCollector(
+            output_dir=day_games_dir,
+            round_meta={
+                "date": date_str,
+                "season": season,
+                "matchday": matchday,
+                "profile": profile_name or "default",
+                "mode": self.mode,
+                "tiers": tiers_tag,
+                "daily_budget_usd": budget_cap,
+                "daily_cap_label": daily_cap_lbl,
+                "max_match_cost_usd": max_match_cost,
+            },
+            verbose_console=(self.mode != "mock"),
+        )
         print(
             f"\n🚀 Launching {len(scheduled)} matches in parallel (workers={workers}{profile_tag}, "
-            f"tiers={tiers_tag}, daily_cap=${budget_cap:.2f}, match_cap=${max_match_cost:.2f})...",
+            f"tiers={tiers_tag}, daily_cap={daily_cap_lbl}, match_cap=${max_match_cost:.2f})...",
             flush=True,
         )
         broadcaster.start_background_sync()
@@ -427,6 +449,7 @@ class TournamentManager:
                     max_match_cost_usd=max_match_cost,
                     spend_checker=broadcaster.record_spend_and_check,
                     on_move=broadcaster.update_move,
+                    on_diagnostic=diagnostics.record_event,
                     opening_moves_uci=item.get("opening_moves_uci"),
                     opening_name=item.get("opening_name"),
                     reasoning_effort=eff_reasoning_by_league.get(league.id, league.reasoning_effort),
@@ -460,9 +483,20 @@ class TournamentManager:
                 white_acpl=game.white_acpl,
                 black_acpl=game.black_acpl,
             )
+            diagnostics.record_game_post_analysis(game)
+            acpl_tag = (
+                f", ACPL={game.white_acpl}/{game.black_acpl}"
+                if (game.white_acpl is not None or game.black_acpl is not None)
+                else ""
+            )
+            ill_tag = (
+                f", illegal={game.white_illegal_attempts}/{game.black_illegal_attempts}"
+                if (game.white_illegal_attempts or game.black_illegal_attempts)
+                else ""
+            )
             print(
                 f"  ✓ [L{league.id}] {game.white_name} vs {game.black_name} => "
-                f"{game.result} ({game.termination}, {game.total_plies} ply, "
+                f"{game.result} ({game.termination}, {game.total_plies} ply{acpl_tag}{ill_tag}, "
                 f"cost=${game.total_cost_usd:.4f} | total=${broadcaster.total_cost_usd():.4f})",
                 flush=True,
             )
@@ -616,12 +650,15 @@ class TournamentManager:
         (day_games_dir / "daily_summary.json").write_text(
             json.dumps(daily_summary, indent=2, ensure_ascii=False), encoding="utf-8"
         )
+        diagnostics_summary = diagnostics.finalize()
 
         return {
             "state": new_state,
             "daily_summary": daily_summary,
             "games": daily_games,
             "promotions": promotions_today,
+            "diagnostics": diagnostics_summary,
+            "diagnostics_report_path": str(diagnostics.report_path),
         }
 
     def _compute_global_ranks(self, standings: list[ModelStanding]) -> dict[str, int]:

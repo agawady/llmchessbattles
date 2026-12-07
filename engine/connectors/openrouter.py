@@ -69,9 +69,11 @@ def load_model_overrides(path: Optional[str | Path] = None) -> dict[str, dict[st
     return dict(overrides) if isinstance(overrides, dict) else {}
 
 
-def extract_move_and_comment(raw_text: str) -> tuple[str, str]:
-    """Robustly extract a move string and optional comment from LLM output."""
+def extract_move_and_comment_with_method(raw_text: str) -> tuple[str, str, str]:
+    """Robustly extract a move string, optional comment, and parse method from LLM output."""
     text = raw_text.strip()
+    if not text:
+        return "", "", "empty"
 
     if text.startswith("```"):
         text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.IGNORECASE)
@@ -81,7 +83,7 @@ def extract_move_and_comment(raw_text: str) -> tuple[str, str]:
     try:
         obj = json.loads(text)
         if isinstance(obj, dict) and "move" in obj:
-            return str(obj["move"]).strip(), str(obj.get("comment", "")).strip()
+            return str(obj["move"]).strip(), str(obj.get("comment", "")).strip(), "json_exact"
     except json.JSONDecodeError:
         pass
 
@@ -90,19 +92,25 @@ def extract_move_and_comment(raw_text: str) -> tuple[str, str]:
         try:
             obj = json.loads(brace_match.group(0))
             if isinstance(obj, dict) and "move" in obj:
-                return str(obj["move"]).strip(), str(obj.get("comment", "")).strip()
+                return str(obj["move"]).strip(), str(obj.get("comment", "")).strip(), "json_regex"
         except json.JSONDecodeError:
             pass
 
     uci_match = UCI_PATTERN.search(text)
     if uci_match:
-        return uci_match.group(1).lower(), ""
+        return uci_match.group(1).lower(), "", "uci_regex"
 
     san_match = SAN_PATTERN.search(text)
     if san_match:
-        return san_match.group(1), ""
+        return san_match.group(1), "", "san_regex"
 
-    return text.split()[0] if text else "", ""
+    return (text.split()[0] if text else ""), "", "raw_token"
+
+
+def extract_move_and_comment(raw_text: str) -> tuple[str, str]:
+    """Robustly extract a move string and optional comment from LLM output."""
+    move_str, comment, _ = extract_move_and_comment_with_method(raw_text)
+    return move_str, comment
 
 
 def _format_ascii_board(board: chess.Board) -> str:
@@ -325,6 +333,7 @@ class OpenRouterConnector(BaseLLMConnector):
         reasoning_cascade: Optional[list[Optional[dict[str, Any]]]] = None,
         default_json_mode: bool = True,
         timeout_seconds: Optional[float] = None,
+        diag_out: Optional[dict[str, Any]] = None,
     ) -> dict[str, Any]:
         headers = {
             "Authorization": f"Bearer {self.api_key}",
@@ -334,6 +343,7 @@ class OpenRouterConnector(BaseLLMConnector):
         }
         cascade = reasoning_cascade if reasoning_cascade is not None else list(REASONING_CASCADE)
         eff_timeout = float(timeout_seconds if timeout_seconds is not None else self.timeout_seconds)
+        cascade_events: list[dict[str, Any]] = []
 
         with self._cache_lock:
             start_idx = self._reasoning_idx_cache.get(model_id, 0)
@@ -377,17 +387,43 @@ class OpenRouterConnector(BaseLLMConnector):
                                 strikes = self._empty_content_strikes.get((model_id, idx), 0) + 1
                                 self._empty_content_strikes[(model_id, idx)] = strikes
                             should_cache_reasoning_idx = strikes >= 2
+                            fr = (choices[0].get("finish_reason") if choices else None) or "unknown"
+                            u = result.get("usage") or {}
+                            cascade_events.append(
+                                {
+                                    "event_type": "empty_content_stepdown",
+                                    "from_cfg": json.dumps(rcfg, sort_keys=True),
+                                    "to_cfg": json.dumps(cascade[idx + 1], sort_keys=True),
+                                    "detail": (
+                                        f"finish_reason={fr}, completion_tokens={u.get('completion_tokens', 0)}, "
+                                        f"strike={strikes}, provider={result.get('provider', '?')}"
+                                    ),
+                                }
+                            )
                             action = "next_reasoning"
                             break
                         with self._cache_lock:
                             if should_cache_reasoning_idx:
                                 self._reasoning_idx_cache[model_id] = idx
                             self._json_mode_cache[model_id] = jmode
+                        if diag_out is not None:
+                            diag_out["reasoning_cfg"] = json.dumps(rcfg, sort_keys=True) if rcfg is not None else "none"
+                            diag_out["json_mode"] = jmode
+                            diag_out["cascade_idx"] = idx
+                            diag_out["cascade_events"] = cascade_events
                         return result
                     except urllib.error.HTTPError as exc:
                         err_body = exc.read().decode("utf-8", errors="replace")
                         last_err = RuntimeError(f"OpenRouter HTTP {exc.code}: {err_body[:300]}")
                         if exc.code in TRANSIENT_HTTP_CODES and net_attempt < len(TRANSIENT_BACKOFF_SECONDS):
+                            cascade_events.append(
+                                {
+                                    "event_type": "transient_retry",
+                                    "from_cfg": json.dumps(rcfg, sort_keys=True),
+                                    "to_cfg": f"retry#{net_attempt + 1}",
+                                    "detail": f"HTTP {exc.code}: {err_body[:140]}",
+                                }
+                            )
                             time.sleep(TRANSIENT_BACKOFF_SECONDS[net_attempt])
                             continue
                         if exc.code in (400, 404):
@@ -397,18 +433,42 @@ class OpenRouterConnector(BaseLLMConnector):
                                 or "json_object" in err_lower
                                 or (exc.code == 404 and ("filter by parameters" in err_lower or "no endpoints found" in err_lower))
                             ):
+                                cascade_events.append(
+                                    {
+                                        "event_type": "disable_json_mode",
+                                        "from_cfg": "json_mode=true",
+                                        "to_cfg": "json_mode=false",
+                                        "detail": f"HTTP {exc.code}: {err_body[:140]}",
+                                    }
+                                )
                                 action = "disable_json_mode"
                                 break
                             if idx + 1 < len(cascade):
                                 next_is_none = cascade[idx + 1] is None
                                 if next_is_none and "mandatory" in err_lower:
                                     raise last_err from exc
+                                cascade_events.append(
+                                    {
+                                        "event_type": "http_reasoning_stepdown",
+                                        "from_cfg": json.dumps(rcfg, sort_keys=True),
+                                        "to_cfg": json.dumps(cascade[idx + 1], sort_keys=True),
+                                        "detail": f"HTTP {exc.code}: {err_body[:140]}",
+                                    }
+                                )
                                 action = "next_reasoning"
                                 break
                         raise last_err from exc
                     except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError) as exc:
                         last_err = RuntimeError(f"OpenRouter network/timeout error: {exc}")
                         if net_attempt < len(TRANSIENT_BACKOFF_SECONDS):
+                            cascade_events.append(
+                                {
+                                    "event_type": "transient_retry",
+                                    "from_cfg": json.dumps(rcfg, sort_keys=True),
+                                    "to_cfg": f"retry#{net_attempt + 1}",
+                                    "detail": f"{type(exc).__name__}: {str(exc)[:140]}",
+                                }
+                            )
                             time.sleep(TRANSIENT_BACKOFF_SECONDS[net_attempt])
                             continue
                         raise last_err from exc
@@ -473,6 +533,7 @@ class OpenRouterConnector(BaseLLMConnector):
         }
 
         cache_key = f"{model.openrouter_id}::{reasoning_effort}"
+        diag_out: dict[str, Any] = {}
         t0 = time.perf_counter()
         raw_json = self._post_chat_with_reasoning_lock(
             cache_key,
@@ -480,18 +541,31 @@ class OpenRouterConnector(BaseLLMConnector):
             reasoning_cascade=cascade,
             default_json_mode=default_json_mode,
             timeout_seconds=timeout_sec,
+            diag_out=diag_out,
         )
         latency_ms = int((time.perf_counter() - t0) * 1000)
 
         choices = raw_json.get("choices", [])
         raw_text = ""
+        finish_reason = ""
+        used_reasoning_fallback = False
         if choices:
+            finish_reason = str(choices[0].get("finish_reason") or "")
             message = choices[0].get("message", {}) or {}
-            raw_text = str(message.get("content") or message.get("reasoning") or "").strip()
+            content_val = str(message.get("content") or "").strip()
+            if content_val:
+                raw_text = content_val
+            else:
+                raw_text = str(message.get("reasoning") or "").strip()
+                used_reasoning_fallback = bool(raw_text)
 
         usage = raw_json.get("usage", {}) or {}
         prompt_tokens = int(usage.get("prompt_tokens", 0) or 0)
         completion_tokens = int(usage.get("completion_tokens", 0) or 0)
+        comp_details = usage.get("completion_tokens_details") or {}
+        reasoning_tokens = comp_details.get("reasoning_tokens", usage.get("reasoning_tokens"))
+        if reasoning_tokens is not None:
+            reasoning_tokens = int(reasoning_tokens)
 
         if "cost" in usage and usage["cost"] is not None:
             cost_usd = float(usage["cost"])
@@ -501,7 +575,18 @@ class OpenRouterConnector(BaseLLMConnector):
                 + (completion_tokens / 1_000_000.0) * model.est_output_per_1m_usd
             )
 
-        move_str, comment = extract_move_and_comment(raw_text)
+        move_str, comment, parse_method = extract_move_and_comment_with_method(raw_text)
+        diag_out.update(
+            {
+                "provider": str(raw_json.get("provider") or ""),
+                "finish_reason": finish_reason,
+                "reasoning_tokens": reasoning_tokens,
+                "parse_method": parse_method,
+                "used_reasoning_fallback": used_reasoning_fallback,
+                "max_tokens": max_tokens,
+                "temperature": eff_temperature,
+            }
+        )
         return MoveResponse(
             raw_text=raw_text,
             move_str=move_str,
@@ -510,4 +595,5 @@ class OpenRouterConnector(BaseLLMConnector):
             prompt_tokens=prompt_tokens,
             completion_tokens=completion_tokens,
             cost_usd=round(cost_usd, 6),
+            diagnostics=diag_out,
         )

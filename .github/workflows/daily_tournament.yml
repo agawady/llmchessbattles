@@ -19,6 +19,16 @@ on:
         required: false
         default: "smart_l1"
         type: string
+      match_cap:
+        description: "Optional per-game USD cost cap override (leave blank for profile default)"
+        required: false
+        default: ""
+        type: string
+      daily_budget:
+        description: "Optional round USD budget cap override (0 for unlimited, blank for profile default)"
+        required: false
+        default: ""
+        type: string
       reset_season:
         description: "Reset tournament state and start fresh Season 1"
         required: false
@@ -63,11 +73,17 @@ jobs:
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
           GOOGLE_SHEETS_SPREADSHEET_ID: ${{ secrets.GOOGLE_SHEETS_SPREADSHEET_ID }}
         run: |
-          RESET_FLAG=""
+          EXTRA_FLAGS=""
           if [ "${{ github.event.inputs.reset_season }}" = "true" ]; then
-            RESET_FLAG="--reset"
+            EXTRA_FLAGS="$EXTRA_FLAGS --reset"
           fi
-          python -u scripts/run_daily.py --mode "$LLM_MODE" --profile "$TOURNAMENT_PROFILE" --publish-google $RESET_FLAG
+          if [ -n "${{ github.event.inputs.match_cap }}" ]; then
+            EXTRA_FLAGS="$EXTRA_FLAGS --match-cap ${{ github.event.inputs.match_cap }}"
+          fi
+          if [ -n "${{ github.event.inputs.daily_budget }}" ]; then
+            EXTRA_FLAGS="$EXTRA_FLAGS --budget ${{ github.event.inputs.daily_budget }}"
+          fi
+          python -u scripts/run_daily.py --mode "$LLM_MODE" --profile "$TOURNAMENT_PROFILE" --publish-google $EXTRA_FLAGS
 
       - name: Commit updated standings, games, and viewer data
         run: |

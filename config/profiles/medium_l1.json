@@ -9,8 +9,8 @@
     "max_output_tokens": 2048
   },
   "budget": {
-    "max_daily_budget_usd": 15.0,
-    "max_match_cost_usd": 3.0
+    "max_daily_budget_usd": null,
+    "max_match_cost_usd": 4.0
   },
   "league_reasoning_effort": {
     "1": "medium",

@@ -25,7 +25,7 @@ class LiveTournamentBroadcaster:
         season: int,
         matchday: int,
         mode: str,
-        daily_budget_usd: float,
+        daily_budget_usd: Optional[float],
         max_match_cost_usd: float,
         sync_branch: Optional[str] = None,
         sync_interval_sec: float = 10.0,
@@ -39,7 +39,11 @@ class LiveTournamentBroadcaster:
         self.season = season
         self.matchday = matchday
         self.mode = mode
-        self.daily_budget_usd = float(daily_budget_usd)
+        self.daily_budget_usd: Optional[float] = (
+            float(daily_budget_usd)
+            if daily_budget_usd is not None and float(daily_budget_usd) > 0
+            else None
+        )
         self.max_match_cost_usd = float(max_match_cost_usd)
         self.started_at = datetime.now(timezone.utc).isoformat()
         self.run_url = self._detect_run_url()
@@ -123,10 +127,10 @@ class LiveTournamentBroadcaster:
             self._write_local_locked()
 
     def record_spend_and_check(self, cost_delta: float) -> bool:
-        """Add cost atomically; returns True if still within daily budget, False if cap exceeded."""
+        """Add cost atomically; returns True if still within daily budget (or unlimited), False if cap exceeded."""
         with self._lock:
             self._total_cost_usd = round(self._total_cost_usd + max(0.0, cost_delta), 6)
-            if self._total_cost_usd >= self.daily_budget_usd:
+            if self.daily_budget_usd is not None and self._total_cost_usd >= self.daily_budget_usd:
                 if not self._budget_halted:
                     self._budget_halted = True
                     self._push_event(

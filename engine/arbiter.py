@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import random
-from typing import Callable, Optional
+from typing import Any, Callable, Optional
 
 import chess
 import chess.pgn
@@ -101,6 +101,7 @@ def play_match(
     max_match_cost_usd: Optional[float] = 0.80,
     spend_checker: Optional[Callable[[float], bool]] = None,
     on_move: Optional[Callable[..., None]] = None,
+    on_diagnostic: Optional[Callable[[dict[str, Any]], None]] = None,
     opening_moves_uci: Optional[list[str]] = None,
     opening_name: Optional[str] = None,
     reasoning_effort: str = "low",
@@ -181,6 +182,19 @@ def play_match(
         if max_match_cost_usd is not None and total_cost >= max_match_cost_usd:
             result = "1/2-1/2"
             termination = "cost_cap"
+            if on_diagnostic is not None:
+                on_diagnostic(
+                    {
+                        "kind": "cost_cap_hit",
+                        "game_id": game_id,
+                        "league_id": league_id,
+                        "ply": len(move_records) + 1,
+                        "white_name": white_model.name,
+                        "black_name": black_model.name,
+                        "game_cost_usd": round(total_cost, 6),
+                        "max_match_cost_usd": max_match_cost_usd,
+                    }
+                )
             break
 
         if remaining_budget_usd is not None and total_cost >= remaining_budget_usd:
@@ -191,6 +205,9 @@ def play_match(
         is_white = board.turn == chess.WHITE
         side = "white" if is_white else "black"
         active_model = white_model if is_white else black_model
+        ply_next = len(move_records) + 1
+        in_check_before = board.is_check()
+        is_twofold_before = board.is_repetition(2)
 
         chosen_move: Optional[chess.Move] = None
         retry_error: Optional[str] = None
@@ -201,6 +218,8 @@ def play_match(
         move_cost = 0.0
         move_comment = ""
         api_failures = 0
+        last_diag: dict[str, Any] = {}
+        used_assisted_on_success = False
 
         for attempt in range(total_attempts):
             if spend_checker is not None and not spend_checker(0.0):
@@ -230,7 +249,40 @@ def play_match(
                 retry_error = f"API error: {exc}"
                 retries_used += 1
                 api_failures += 1
+                if on_diagnostic is not None:
+                    on_diagnostic(
+                        {
+                            "kind": "api_error",
+                            "game_id": game_id,
+                            "league_id": league_id,
+                            "ply": ply_next,
+                            "side": side,
+                            "model_id": active_model.id,
+                            "model_name": active_model.name,
+                            "attempt": attempt,
+                            "assisted": use_legal_list,
+                            "error": str(exc)[:300],
+                        }
+                    )
                 continue
+
+            resp_diag = getattr(resp, "diagnostics", None) or {}
+            last_diag = resp_diag
+            if on_diagnostic is not None and resp_diag.get("cascade_events"):
+                for cev in resp_diag["cascade_events"]:
+                    on_diagnostic(
+                        {
+                            "kind": "cascade_event",
+                            "game_id": game_id,
+                            "league_id": league_id,
+                            "ply": ply_next,
+                            "side": side,
+                            "model_id": active_model.id,
+                            "model_name": active_model.name,
+                            "attempt": attempt,
+                            **cev,
+                        }
+                    )
 
             move_latency += resp.latency_ms
             move_prompt_tokens += resp.prompt_tokens
@@ -247,6 +299,7 @@ def play_match(
             if parsed is not None:
                 chosen_move = parsed
                 move_comment = resp.comment
+                used_assisted_on_success = use_legal_list
                 break
 
             retries_used += 1
@@ -254,6 +307,31 @@ def play_match(
                 white_illegal += 1
             else:
                 black_illegal += 1
+            if on_diagnostic is not None:
+                on_diagnostic(
+                    {
+                        "kind": "illegal_move",
+                        "game_id": game_id,
+                        "league_id": league_id,
+                        "ply": ply_next,
+                        "side": side,
+                        "model_id": active_model.id,
+                        "model_name": active_model.name,
+                        "attempt": attempt,
+                        "assisted": use_legal_list,
+                        "in_check": in_check_before,
+                        "is_twofold": is_twofold_before,
+                        "raw_move": resp.move_str[:60],
+                        "raw_text_preview": resp.raw_text[:220],
+                        "latency_ms": resp.latency_ms,
+                        "completion_tokens": resp.completion_tokens,
+                        "reasoning_tokens": resp_diag.get("reasoning_tokens"),
+                        "finish_reason": resp_diag.get("finish_reason", ""),
+                        "parse_method": resp_diag.get("parse_method", ""),
+                        "provider": resp_diag.get("provider", ""),
+                        "reasoning_cfg": resp_diag.get("reasoning_cfg", ""),
+                    }
+                )
             if attempt >= max_illegal_retries:
                 retry_error = (
                     f"Illegal or unparseable move '{resp.move_str}'. "
@@ -266,6 +344,18 @@ def play_match(
             if api_failures >= total_attempts:
                 result = "*"
                 termination = "void_api_error"
+                if on_diagnostic is not None:
+                    on_diagnostic(
+                        {
+                            "kind": "void_api_error",
+                            "game_id": game_id,
+                            "league_id": league_id,
+                            "ply": ply_next,
+                            "side": side,
+                            "model_id": active_model.id,
+                            "model_name": active_model.name,
+                        }
+                    )
                 break
             # Emergency fallback: keep the game alive with a random legal move while illegal count stays recorded
             legal_pool = list(board.legal_moves)
@@ -273,10 +363,56 @@ def play_match(
                 break
             chosen_move = rng.choice(legal_pool)
             move_comment = "fallback_random_legal_move"
+            if on_diagnostic is not None:
+                on_diagnostic(
+                    {
+                        "kind": "random_fallback",
+                        "game_id": game_id,
+                        "league_id": league_id,
+                        "ply": ply_next,
+                        "side": side,
+                        "model_id": active_model.id,
+                        "model_name": active_model.name,
+                        "in_check": in_check_before,
+                        "san": board.san(chosen_move),
+                        "uci": chosen_move.uci(),
+                    }
+                )
 
         san = board.san(chosen_move)
         uci = chosen_move.uci()
         board.push(chosen_move)
+        claimed_threefold = board.can_claim_threefold_repetition()
+
+        if on_diagnostic is not None and move_comment != "fallback_random_legal_move":
+            on_diagnostic(
+                {
+                    "kind": "move_ok",
+                    "game_id": game_id,
+                    "league_id": league_id,
+                    "ply": ply_next,
+                    "side": side,
+                    "model_id": active_model.id,
+                    "model_name": active_model.name,
+                    "san": san,
+                    "uci": uci,
+                    "latency_ms": move_latency,
+                    "retries": retries_used,
+                    "assisted": used_assisted_on_success,
+                    "in_check": in_check_before,
+                    "is_twofold": is_twofold_before,
+                    "claimed_threefold": claimed_threefold,
+                    "prompt_tokens": move_prompt_tokens,
+                    "completion_tokens": move_completion_tokens,
+                    "reasoning_tokens": last_diag.get("reasoning_tokens"),
+                    "cost_usd": round(move_cost, 6),
+                    "finish_reason": last_diag.get("finish_reason", ""),
+                    "parse_method": last_diag.get("parse_method", ""),
+                    "provider": last_diag.get("provider", ""),
+                    "reasoning_cfg": last_diag.get("reasoning_cfg", ""),
+                    "json_mode": last_diag.get("json_mode"),
+                }
+            )
 
         san_history.append(san)
         uci_history.append(uci)
