@@ -134,13 +134,36 @@
       position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px);
     }
     .topbar-inner {
-      max-width: 1060px; margin: 0 auto; padding: 14px 20px;
+      max-width: 1060px; margin: 0 auto; padding: 12px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
-    .brand { font-weight: 800; font-size: 1.02rem; color: var(--text); letter-spacing: -0.02em; }
-    .nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.88rem; }
-    .nav a { color: var(--text-secondary); font-weight: 500; }
-    .nav a:hover, .nav a.active { color: var(--text); text-decoration: none; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-weight: 800; font-size: 0.98rem; color: var(--text); letter-spacing: -0.02em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 7px; background: #22c55e;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-mark svg { width: 18px; height: 18px; }
+    .nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.86rem; align-items: center; }
+    .nav a { color: var(--text-secondary); font-weight: 500; white-space: nowrap; }
+    .nav a:hover, .nav a.active { color: var(--text); text-decoration: none; font-weight: 600; }
+    .swipe-hint {
+      display: none; font-size: 0.72rem; color: var(--text-muted);
+      text-align: right; margin: 0 0 6px; font-family: "JetBrains Mono", monospace;
+    }
+    @media (max-width: 720px) {
+      .topbar-inner { padding: 9px 14px; gap: 8px; }
+      .nav {
+        width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 12px;
+        padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .nav::-webkit-scrollbar { display: none; }
+      .wrap { padding: 20px 14px 48px; }
+      .swipe-hint { display: block; }
+    }
     .wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 64px; }
     .crumb { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px; }
     .crumb a { color: var(--text-secondary); }
@@ -171,7 +194,10 @@
     .pill.l1 { color: #fde68a; border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.12); }
     .pill.l2 { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.12); }
     .pill.l3 { color: #86efac; border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.12); }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .table-wrap {
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+    }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
     th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); background: var(--surface-soft); }
@@ -197,11 +223,19 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../index.html">♟️ AI Chess Battles</a>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" fill="#052e16"/>
+            <path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3" fill="#052e16"/>
+          </svg>
+        </span>
+        AI Chess Battles
+      </a>
       <nav class="nav" aria-label="Primary">
-        <a href="../index.html">Interactive Arena</a>
-        <a href="../leaderboard.html" class="active">Leaderboard</a>
-        <a href="../insights.html">2026 Report &amp; Comparisons</a>
+        <a href="../index.html">Arena</a>
+        <a href="../leaderboard.html">Leaderboard</a>
+        <a href="../insights.html">2026 Report</a>
         <a href="../methodology.html">Methodology</a>
         <a href="../llms.txt">llms.txt</a>
       </nav>
@@ -228,11 +262,11 @@
       <div class="stat">
         <div class="stat-k">Tournament Elo</div>
         <div class="stat-v mono">1430.9</div>
-        <div class="stat-s">Rank #16 of 28</div>
+        <div class="stat-s">Rank #16 of 28 rated</div>
       </div>
       <div class="stat">
-        <div class="stat-k">Match Record</div>
-        <div class="stat-v mono">3-6-5</div>
+        <div class="stat-k">Record (W-D-L)</div>
+        <div class="stat-v mono">3W-6D-5L</div>
         <div class="stat-s">42.9% score (14 games)</div>
       </div>
       <div class="stat">
@@ -258,9 +292,9 @@
     </div>
 
     <h2>Recent Matches for DeepSeek V4.1 Flash</h2>
-    <div class="table-wrap"><table>
-            <thead><tr><th>Date</th><th>Div</th><th>Color</th><th>Opponent</th><th>Result</th><th>Termination</th><th class="num">Plies</th><th class="num">ACPL</th></tr></thead>
-            <tbody><tr><td class='mono'>2026-12-05</td><td>L2</td><td>White</td><td><a href="gpt-6-luna.html">GPT-6 Luna</a></td><td class='mono'><strong>Draw</strong> (1/2-1/2)</td><td>threefold_repetition</td><td class='num'>99</td><td class='num'>53.2</td></tr><tr><td class='mono'>2026-12-01</td><td>L2</td><td>Black</td><td><a href="deepseek-v4-pro.html">DeepSeek V4 Pro</a></td><td class='mono'><strong>Draw</strong> (1/2-1/2)</td><td>threefold_repetition</td><td class='num'>67</td><td class='num'>—</td></tr><tr><td class='mono'>2026-12-01</td><td>L2</td><td>White</td><td><a href="claude-haiku-5-5.html">Claude Haiku 5.5</a></td><td class='mono'><strong>Loss</strong> (0-1)</td><td>checkmate</td><td class='num'>70</td><td class='num'>—</td></tr><tr><td class='mono'>2026-12-01</td><td>L2</td><td>Black</td><td><a href="deepseek-v4-pro.html">DeepSeek V4 Pro</a></td><td class='mono'><strong>Draw</strong> (1/2-1/2)</td><td>threefold_repetition</td><td class='num'>85</td><td class='num'>—</td></tr><tr><td class='mono'>2026-12-01</td><td>L3</td><td>White</td><td><a href="llama-4-maverick.html">Llama 4 Maverick</a></td><td class='mono'><strong>Draw</strong> (1/2-1/2)</td><td>threefold_repetition</td><td class='num'>82</td><td class='num'>—</td></tr><tr><td class='mono'>2026-12-01</td><td>L2</td><td>Black</td><td><a href="glm-5-3.html">GLM 5.3</a></td><td class='mono'><strong>Loss</strong> (1-0)</td><td>checkmate</td><td class='num'>45</td><td class='num'>—</td></tr><tr><td class='mono'>2026-12-01</td><td>L2</td><td>White</td><td><a href="deepseek-v4-pro.html">DeepSeek V4 Pro</a></td><td class='mono'><strong>Draw</strong> (1/2-1/2)</td><td>threefold_repetition</td><td class='num'>89</td><td class='num'>—</td></tr><tr><td class='mono'>2026-12-01</td><td>L2</td><td>Black</td><td><a href="claude-sonnet-5-5.html">Claude Sonnet 5.5</a></td><td class='mono'><strong>Loss</strong> (1-0)</td><td>checkmate</td><td class='num'>41</td><td class='num'>—</td></tr><tr><td class='mono'>2026-12-01</td><td>L3</td><td>White</td><td><a href="mistral-large-4.html">Mistral Large</a></td><td class='mono'><strong>Win</strong> (1-0)</td><td>adjudicated_stockfish</td><td class='num'>160</td><td class='num'>—</td></tr></tbody>
+    <div class="swipe-hint">Swipe table →</div><div class="table-wrap"><table>
+            <thead><tr><th>Date</th><th>Opponent</th><th>Result</th><th>Termination</th><th>Side / Div</th><th class="num">Plies</th><th class="num">ACPL</th></tr></thead>
+            <tbody><tr><td class='mono' style='white-space:nowrap;'>2026-12-05</td><td><a href="gpt-6-luna.html">GPT-6 Luna</a></td><td class='mono'><a href='../index.html?game=2026-12-05_L2_04_deepseek-v4-1-flash_vs_gpt-6-luna'><strong>Draw</strong> (1/2-1/2) →</a></td><td>Threefold Repetition</td><td>White · L2</td><td class='num'>99</td><td class='num'>53.2</td></tr><tr><td class='mono' style='white-space:nowrap;'>2026-12-01</td><td><a href="deepseek-v4-pro.html">DeepSeek V4 Pro</a></td><td class='mono'><strong>Draw</strong> (1/2-1/2)</td><td>Threefold Repetition</td><td>Black · L2</td><td class='num'>67</td><td class='num'>—</td></tr><tr><td class='mono' style='white-space:nowrap;'>2026-12-01</td><td><a href="claude-haiku-5-5.html">Claude Haiku 5.5</a></td><td class='mono'><strong>Loss</strong> (0-1)</td><td>Checkmate</td><td>White · L2</td><td class='num'>70</td><td class='num'>—</td></tr><tr><td class='mono' style='white-space:nowrap;'>2026-12-01</td><td><a href="deepseek-v4-pro.html">DeepSeek V4 Pro</a></td><td class='mono'><strong>Draw</strong> (1/2-1/2)</td><td>Threefold Repetition</td><td>Black · L2</td><td class='num'>85</td><td class='num'>—</td></tr><tr><td class='mono' style='white-space:nowrap;'>2026-12-01</td><td><a href="llama-4-maverick.html">Llama 4 Maverick</a></td><td class='mono'><strong>Draw</strong> (1/2-1/2)</td><td>Threefold Repetition</td><td>White · L3</td><td class='num'>82</td><td class='num'>—</td></tr><tr><td class='mono' style='white-space:nowrap;'>2026-12-01</td><td><a href="glm-5-3.html">GLM 5.3</a></td><td class='mono'><strong>Loss</strong> (1-0)</td><td>Checkmate</td><td>Black · L2</td><td class='num'>45</td><td class='num'>—</td></tr><tr><td class='mono' style='white-space:nowrap;'>2026-12-01</td><td><a href="deepseek-v4-pro.html">DeepSeek V4 Pro</a></td><td class='mono'><strong>Draw</strong> (1/2-1/2)</td><td>Threefold Repetition</td><td>White · L2</td><td class='num'>89</td><td class='num'>—</td></tr><tr><td class='mono' style='white-space:nowrap;'>2026-12-01</td><td><a href="claude-sonnet-5-5.html">Claude Sonnet 5.5</a></td><td class='mono'><strong>Loss</strong> (1-0)</td><td>Checkmate</td><td>Black · L2</td><td class='num'>41</td><td class='num'>—</td></tr><tr><td class='mono' style='white-space:nowrap;'>2026-12-01</td><td><a href="mistral-large-4.html">Mistral Large</a></td><td class='mono'><strong>Win</strong> (1-0)</td><td>Stockfish Adjudication</td><td>White · L3</td><td class='num'>160</td><td class='num'>—</td></tr></tbody>
             </table></div>
 
     <h2>Frequently Asked Questions</h2>

@@ -128,13 +128,36 @@
       position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px);
     }
     .topbar-inner {
-      max-width: 1060px; margin: 0 auto; padding: 14px 20px;
+      max-width: 1060px; margin: 0 auto; padding: 12px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
-    .brand { font-weight: 800; font-size: 1.02rem; color: var(--text); letter-spacing: -0.02em; }
-    .nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.88rem; }
-    .nav a { color: var(--text-secondary); font-weight: 500; }
-    .nav a:hover, .nav a.active { color: var(--text); text-decoration: none; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-weight: 800; font-size: 0.98rem; color: var(--text); letter-spacing: -0.02em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 7px; background: #22c55e;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-mark svg { width: 18px; height: 18px; }
+    .nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.86rem; align-items: center; }
+    .nav a { color: var(--text-secondary); font-weight: 500; white-space: nowrap; }
+    .nav a:hover, .nav a.active { color: var(--text); text-decoration: none; font-weight: 600; }
+    .swipe-hint {
+      display: none; font-size: 0.72rem; color: var(--text-muted);
+      text-align: right; margin: 0 0 6px; font-family: "JetBrains Mono", monospace;
+    }
+    @media (max-width: 720px) {
+      .topbar-inner { padding: 9px 14px; gap: 8px; }
+      .nav {
+        width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 12px;
+        padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .nav::-webkit-scrollbar { display: none; }
+      .wrap { padding: 20px 14px 48px; }
+      .swipe-hint { display: block; }
+    }
     .wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 64px; }
     .crumb { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px; }
     .crumb a { color: var(--text-secondary); }
@@ -165,7 +188,10 @@
     .pill.l1 { color: #fde68a; border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.12); }
     .pill.l2 { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.12); }
     .pill.l3 { color: #86efac; border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.12); }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .table-wrap {
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+    }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
     th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); background: var(--surface-soft); }
@@ -191,11 +217,19 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="index.html">♟️ AI Chess Battles</a>
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" fill="#052e16"/>
+            <path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3" fill="#052e16"/>
+          </svg>
+        </span>
+        AI Chess Battles
+      </a>
       <nav class="nav" aria-label="Primary">
-        <a href="index.html">Interactive Arena</a>
+        <a href="index.html">Arena</a>
         <a href="leaderboard.html">Leaderboard</a>
-        <a href="insights.html" class="active">2026 Report &amp; Comparisons</a>
+        <a href="insights.html" class="active">2026 Report</a>
         <a href="methodology.html">Methodology</a>
         <a href="llms.txt">llms.txt</a>
       </nav>
@@ -236,13 +270,14 @@
     </div>
 
     <h2>AI Lab / Provider Power Rankings</h2>
+    <div class="swipe-hint">Swipe table →</div>
     <div class="table-wrap"><table>
-      <thead><tr><th>AI Lab</th><th class="num">Models</th><th>Top Model</th><th class="num">Avg Elo</th><th class="num">Total W-D-L</th><th class="num">Avg ACPL</th><th class="num">Illegal %</th><th class="num">Avg $/100mv</th></tr></thead>
-      <tbody><tr><td><strong>Google</strong></td><td class='num'>6</td><td><a href='models/gemini-4-neon.html'>Gemini 4 Neon</a> (1774)</td><td class='num'><strong>1656.7</strong></td><td class='num'>43-8-23</td><td class='num'>68.8</td><td class='num'>12.1%</td><td class='num'>$0.45</td></tr><tr><td><strong>OpenAI</strong></td><td class='num'>3</td><td><a href='models/gpt-6-2-astra.html'>GPT-6.2 Astra</a> (1705)</td><td class='num'><strong>1579.9</strong></td><td class='num'>19-10-14</td><td class='num'>77.3</td><td class='num'>6.9%</td><td class='num'>$0.23</td></tr><tr><td><strong>Anthropic</strong></td><td class='num'>4</td><td><a href='models/claude-fable-5-2.html'>Claude Fable 5.2</a> (1582)</td><td class='num'><strong>1525.6</strong></td><td class='num'>28-8-17</td><td class='num'>85.0</td><td class='num'>19.1%</td><td class='num'>$0.74</td></tr><tr><td><strong>MoonshotAI</strong></td><td class='num'>1</td><td><a href='models/kimi-k3-1-pro.html'>Kimi K3.1 Pro</a> (1488)</td><td class='num'><strong>1488.0</strong></td><td class='num'>3-1-5</td><td class='num'>106.9</td><td class='num'>10.1%</td><td class='num'>$0.65</td></tr><tr><td><strong>DeepSeek</strong></td><td class='num'>2</td><td><a href='models/deepseek-v4-pro.html'>DeepSeek V4 Pro</a> (1441)</td><td class='num'><strong>1436.0</strong></td><td class='num'>5-11-12</td><td class='num'>165.4</td><td class='num'>85.3%</td><td class='num'>$0.19</td></tr><tr><td><strong>Z.ai</strong></td><td class='num'>1</td><td><a href='models/glm-5-3.html'>GLM 5.3</a> (1440)</td><td class='num'><strong>1439.8</strong></td><td class='num'>2-5-3</td><td class='num'>162.3</td><td class='num'>22.0%</td><td class='num'>$0.23</td></tr><tr><td><strong>Meta</strong></td><td class='num'>3</td><td><a href='models/meta-muse-spark.html'>Meta Muse Spark</a> (1394)</td><td class='num'><strong>1352.4</strong></td><td class='num'>6-13-17</td><td class='num'>203.4</td><td class='num'>55.8%</td><td class='num'>$0.24</td></tr><tr><td><strong>xAI</strong></td><td class='num'>1</td><td><a href='models/grok-4-3.html'>xAI Grok 4.3</a> (1393)</td><td class='num'><strong>1393.2</strong></td><td class='num'>3-3-3</td><td class='num'>117.0</td><td class='num'>7.1%</td><td class='num'>$0.33</td></tr><tr><td><strong>MiniMax</strong></td><td class='num'>1</td><td><a href='models/minimax-m3.html'>MiniMax M3</a> (1337)</td><td class='num'><strong>1337.3</strong></td><td class='num'>1-5-3</td><td class='num'>214.0</td><td class='num'>62.0%</td><td class='num'>$0.03</td></tr><tr><td><strong>Mistral</strong></td><td class='num'>2</td><td><a href='models/ministral-14b.html'>Ministral 14B</a> (1327)</td><td class='num'><strong>1319.1</strong></td><td class='num'>2-18-9</td><td class='num'>232.5</td><td class='num'>96.2%</td><td class='num'>$0.03</td></tr></tbody>
+      <thead><tr><th>AI Lab</th><th class="num">Avg Elo</th><th>Top Model</th><th class="num">W-D-L</th><th class="num">Avg ACPL</th><th class="num">Illegal %</th><th class="num">Avg $/100mv</th><th class="num">Models</th></tr></thead>
+      <tbody><tr><td><strong>Google</strong></td><td class='num'><strong>1656.7</strong></td><td><a href='models/gemini-4-neon.html'>Gemini 4 Neon</a> (1774)</td><td class='num'>43W-8D-23L</td><td class='num'>68.8</td><td class='num'>12.1%</td><td class='num'>$0.45</td><td class='num'>6</td></tr><tr><td><strong>OpenAI</strong></td><td class='num'><strong>1579.9</strong></td><td><a href='models/gpt-6-2-astra.html'>GPT-6.2 Astra</a> (1705)</td><td class='num'>19W-10D-14L</td><td class='num'>77.3</td><td class='num'>6.9%</td><td class='num'>$0.23</td><td class='num'>3</td></tr><tr><td><strong>Anthropic</strong></td><td class='num'><strong>1525.6</strong></td><td><a href='models/claude-fable-5-2.html'>Claude Fable 5.2</a> (1582)</td><td class='num'>28W-8D-17L</td><td class='num'>85.0</td><td class='num'>19.1%</td><td class='num'>$0.74</td><td class='num'>4</td></tr><tr><td><strong>MoonshotAI</strong></td><td class='num'><strong>1488.0</strong></td><td><a href='models/kimi-k3-1-pro.html'>Kimi K3.1 Pro</a> (1488)</td><td class='num'>3W-1D-5L</td><td class='num'>106.9</td><td class='num'>10.1%</td><td class='num'>$0.65</td><td class='num'>1</td></tr><tr><td><strong>DeepSeek</strong></td><td class='num'><strong>1436.0</strong></td><td><a href='models/deepseek-v4-pro.html'>DeepSeek V4 Pro</a> (1441)</td><td class='num'>5W-11D-12L</td><td class='num'>165.4</td><td class='num'>85.3%</td><td class='num'>$0.19</td><td class='num'>2</td></tr><tr><td><strong>Z.ai</strong></td><td class='num'><strong>1439.8</strong></td><td><a href='models/glm-5-3.html'>GLM 5.3</a> (1440)</td><td class='num'>2W-5D-3L</td><td class='num'>162.3</td><td class='num'>22.0%</td><td class='num'>$0.23</td><td class='num'>1</td></tr><tr><td><strong>Meta</strong></td><td class='num'><strong>1352.4</strong></td><td><a href='models/meta-muse-spark.html'>Meta Muse Spark</a> (1394)</td><td class='num'>6W-13D-17L</td><td class='num'>203.4</td><td class='num'>55.8%</td><td class='num'>$0.24</td><td class='num'>3</td></tr><tr><td><strong>xAI</strong></td><td class='num'><strong>1393.2</strong></td><td><a href='models/grok-4-3.html'>xAI Grok 4.3</a> (1393)</td><td class='num'>3W-3D-3L</td><td class='num'>117.0</td><td class='num'>7.1%</td><td class='num'>$0.33</td><td class='num'>1</td></tr><tr><td><strong>MiniMax</strong></td><td class='num'><strong>1337.3</strong></td><td><a href='models/minimax-m3.html'>MiniMax M3</a> (1337)</td><td class='num'>1W-5D-3L</td><td class='num'>214.0</td><td class='num'>62.0%</td><td class='num'>$0.03</td><td class='num'>1</td></tr><tr><td><strong>Mistral</strong></td><td class='num'><strong>1319.1</strong></td><td><a href='models/ministral-14b.html'>Ministral 14B</a> (1327)</td><td class='num'>2W-18D-9L</td><td class='num'>232.5</td><td class='num'>96.2%</td><td class='num'>$0.03</td><td class='num'>2</td></tr></tbody>
     </table></div>
 
     <h2>Head-to-Head Comparisons &amp; Rivalries</h2>
-    <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));"><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/google-vs-openai.html'>Google Gemini vs OpenAI GPT</a></div><div class='stat-s'>Gemini 4 Neon (1774) vs GPT-6.2 Astra (1705), H2H 6W-0D-4L</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/google-vs-anthropic.html'>Google Gemini vs Anthropic Claude</a></div><div class='stat-s'>Gemini 4 Neon (1774) vs Claude Fable 5.2 (1582), H2H 5W-1D-4L</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/openai-vs-anthropic.html'>OpenAI GPT vs Anthropic Claude</a></div><div class='stat-s'>GPT-6.2 Astra (1705) vs Claude Fable 5.2 (1582), H2H 0W-0D-0L</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/deepseek-vs-openai.html'>DeepSeek vs OpenAI GPT</a></div><div class='stat-s'>DeepSeek V4 Pro (1441) vs GPT-6.2 Astra (1705), H2H 0W-1D-1L</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/deepseek-vs-google.html'>DeepSeek vs Google Gemini</a></div><div class='stat-s'>DeepSeek V4 Pro (1441) vs Gemini 4 Neon (1774), H2H 0W-0D-1L</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/meta-vs-mistral.html'>Meta Llama vs Mistral AI</a></div><div class='stat-s'>Meta Muse Spark (1394) vs Ministral 14B (1327), H2H 0W-4D-2L</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/gemini-4-neon-vs-gemini-4-carbon.html'>Gemini 4 Neon vs Gemini 4 Carbon</a></div><div class='stat-s'>1774 vs 1768 Elo (H2H 3W-0D-0L)</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/gemini-4-neon-vs-gpt-6-2-astra.html'>Gemini 4 Neon vs GPT-6.2 Astra</a></div><div class='stat-s'>1774 vs 1705 Elo (H2H 1W-0D-0L)</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/gpt-6-2-astra-vs-gemini-4-carbon.html'>GPT-6.2 Astra vs Gemini 4 Carbon</a></div><div class='stat-s'>1705 vs 1768 Elo (H2H 1W-0D-0L)</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/gemini-4-neon-vs-claude-fable-5-2.html'>Gemini 4 Neon vs Claude Fable 5.2</a></div><div class='stat-s'>1774 vs 1582 Elo (H2H 0W-0D-0L)</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/gpt-6-2-astra-vs-claude-fable-5-2.html'>GPT-6.2 Astra vs Claude Fable 5.2</a></div><div class='stat-s'>1705 vs 1582 Elo (H2H 0W-0D-0L)</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/gemini-4-neon-vs-gemini-4-hydrogen.html'>Gemini 4 Neon vs Gemini 4 Hydrogen</a></div><div class='stat-s'>1774 vs 1706 Elo (H2H 1W-1D-0L)</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/claude-fable-5-2-vs-gemini-3-8-flash.html'>Claude Fable 5.2 vs Gemini 3.8 Flash</a></div><div class='stat-s'>1582 vs 1557 Elo (H2H 1W-0D-2L)</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/deepseek-v4-pro-vs-gpt-6-2-astra.html'>DeepSeek V4 Pro vs GPT-6.2 Astra</a></div><div class='stat-s'>1441 vs 1705 Elo (H2H 0W-0D-0L)</div></div></div>
+    <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));"><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/google-vs-openai.html'>Google Gemini vs OpenAI GPT</a></div><div class='stat-s'>Gemini 4 Neon (1774) vs GPT-6.2 Astra (1705) · H2H 6W-0D-4L</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/google-vs-anthropic.html'>Google Gemini vs Anthropic Claude</a></div><div class='stat-s'>Gemini 4 Neon (1774) vs Claude Fable 5.2 (1582) · H2H 5W-1D-4L</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/openai-vs-anthropic.html'>OpenAI GPT vs Anthropic Claude</a></div><div class='stat-s'>GPT-6.2 Astra (1705) vs Claude Fable 5.2 (1582) · First H2H pending</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/deepseek-vs-openai.html'>DeepSeek vs OpenAI GPT</a></div><div class='stat-s'>DeepSeek V4 Pro (1441) vs GPT-6.2 Astra (1705) · H2H 0W-1D-1L</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/deepseek-vs-google.html'>DeepSeek vs Google Gemini</a></div><div class='stat-s'>DeepSeek V4 Pro (1441) vs Gemini 4 Neon (1774) · H2H 0W-0D-1L</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/meta-vs-mistral.html'>Meta Llama vs Mistral AI</a></div><div class='stat-s'>Meta Muse Spark (1394) vs Ministral 14B (1327) · H2H 0W-4D-2L</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/gemini-4-neon-vs-gemini-4-carbon.html'>Gemini 4 Neon vs Gemini 4 Carbon</a></div><div class='stat-s'>1774 vs 1768 Elo · H2H 3W-0D-0L</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/gemini-4-neon-vs-gpt-6-2-astra.html'>Gemini 4 Neon vs GPT-6.2 Astra</a></div><div class='stat-s'>1774 vs 1705 Elo · H2H 1W-0D-0L</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/gpt-6-2-astra-vs-gemini-4-carbon.html'>GPT-6.2 Astra vs Gemini 4 Carbon</a></div><div class='stat-s'>1705 vs 1768 Elo · H2H 1W-0D-0L</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/gemini-4-neon-vs-claude-fable-5-2.html'>Gemini 4 Neon vs Claude Fable 5.2</a></div><div class='stat-s'>1774 vs 1582 Elo · First H2H pending</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/gpt-6-2-astra-vs-claude-fable-5-2.html'>GPT-6.2 Astra vs Claude Fable 5.2</a></div><div class='stat-s'>1705 vs 1582 Elo · First H2H pending</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/gemini-4-neon-vs-gemini-4-hydrogen.html'>Gemini 4 Neon vs Gemini 4 Hydrogen</a></div><div class='stat-s'>1774 vs 1706 Elo · H2H 1W-1D-0L</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/claude-fable-5-2-vs-gemini-3-8-flash.html'>Claude Fable 5.2 vs Gemini 3.8 Flash</a></div><div class='stat-s'>1582 vs 1557 Elo · H2H 1W-0D-2L</div></div><div class='stat'><div class='stat-k'>Comparison</div><div style='font-weight:700;margin-top:4px;'><a href='vs/deepseek-v4-pro-vs-gpt-6-2-astra.html'>DeepSeek V4 Pro vs GPT-6.2 Astra</a></div><div class='stat-s'>1441 vs 1705 Elo · First H2H pending</div></div></div>
 
     <h2>Cite This Benchmark</h2>
     <div class="card">

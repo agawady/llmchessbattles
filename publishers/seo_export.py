@@ -64,6 +64,37 @@ def _division_short(league_id: int) -> str:
     return {1: "L1 Grandmaster", 2: "L2 Challenger", 3: "L3 Open"}.get(int(league_id), f"L{league_id}")
 
 
+def _plural(n: int, singular: str, plural: str) -> str:
+    return f"{n} {singular if int(n) == 1 else plural}"
+
+
+def _fmt_result_cell(g: dict[str, Any], today_gids: set[Any]) -> str:
+    res = _esc(g.get("result", "*"))
+    gid = g.get("game_id", "")
+    if gid and gid in today_gids:
+        return f'<a href="../index.html?game={_esc(gid)}"><strong>{res}</strong> →</a>'
+    return f"<strong>{res}</strong>"
+
+
+def _fmt_termination(term: Any) -> str:
+    t = str(term or "").strip()
+    mapping = {
+        "checkmate": "Checkmate",
+        "threefold_repetition": "Threefold Repetition",
+        "adjudicated_stockfish": "Stockfish Adjudication",
+        "void_api_error": "No Contest (API Error)",
+        "forfeit_illegal_move": "Forfeit (Illegal Move)",
+        "forfeit_timeout": "Forfeit (Timeout)",
+        "forfeit_api_error": "Forfeit (API Error)",
+        "stalemate": "Stalemate",
+        "insufficient_material": "Insufficient Material",
+        "move_limit": "Move Limit Draw",
+        "cost_cap": "Cost Cap Draw",
+        "fifty_move_rule": "50-Move Draw",
+    }
+    return mapping.get(t, t.replace("_", " ").title() if t else "—")
+
+
 def _load_stockfish_perf(sf_perf_path: Optional[Path]) -> dict[str, Any]:
     if not sf_perf_path or not sf_perf_path.exists():
         return {}
@@ -155,13 +186,36 @@ def _shared_css() -> str:
       position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px);
     }
     .topbar-inner {
-      max-width: 1060px; margin: 0 auto; padding: 14px 20px;
+      max-width: 1060px; margin: 0 auto; padding: 12px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
-    .brand { font-weight: 800; font-size: 1.02rem; color: var(--text); letter-spacing: -0.02em; }
-    .nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.88rem; }
-    .nav a { color: var(--text-secondary); font-weight: 500; }
-    .nav a:hover, .nav a.active { color: var(--text); text-decoration: none; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-weight: 800; font-size: 0.98rem; color: var(--text); letter-spacing: -0.02em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 7px; background: #22c55e;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-mark svg { width: 18px; height: 18px; }
+    .nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.86rem; align-items: center; }
+    .nav a { color: var(--text-secondary); font-weight: 500; white-space: nowrap; }
+    .nav a:hover, .nav a.active { color: var(--text); text-decoration: none; font-weight: 600; }
+    .swipe-hint {
+      display: none; font-size: 0.72rem; color: var(--text-muted);
+      text-align: right; margin: 0 0 6px; font-family: "JetBrains Mono", monospace;
+    }
+    @media (max-width: 720px) {
+      .topbar-inner { padding: 9px 14px; gap: 8px; }
+      .nav {
+        width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 12px;
+        padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .nav::-webkit-scrollbar { display: none; }
+      .wrap { padding: 20px 14px 48px; }
+      .swipe-hint { display: block; }
+    }
     .wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 64px; }
     .crumb { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px; }
     .crumb a { color: var(--text-secondary); }
@@ -192,7 +246,10 @@ def _shared_css() -> str:
     .pill.l1 { color: #fde68a; border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.12); }
     .pill.l2 { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.12); }
     .pill.l3 { color: #86efac; border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.12); }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .table-wrap {
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+    }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
     th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); background: var(--surface-soft); }
@@ -272,11 +329,19 @@ def _page_shell(
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="{root_prefix}index.html">♟️ AI Chess Battles</a>
+      <a class="brand" href="{root_prefix}index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" fill="#052e16"/>
+            <path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3" fill="#052e16"/>
+          </svg>
+        </span>
+        AI Chess Battles
+      </a>
       <nav class="nav" aria-label="Primary">
-        <a href="{root_prefix}index.html"{' class="active"' if active_nav == 'home' else ''}>Interactive Arena</a>
+        <a href="{root_prefix}index.html"{' class="active"' if active_nav == 'home' else ''}>Arena</a>
         <a href="{root_prefix}leaderboard.html"{' class="active"' if active_nav == 'leaderboard' else ''}>Leaderboard</a>
-        <a href="{root_prefix}insights.html"{' class="active"' if active_nav == 'insights' else ''}>2026 Report &amp; Comparisons</a>
+        <a href="{root_prefix}insights.html"{' class="active"' if active_nav == 'insights' else ''}>2026 Report</a>
         <a href="{root_prefix}methodology.html"{' class="active"' if active_nav == 'methodology' else ''}>Methodology</a>
         <a href="{root_prefix}llms.txt">llms.txt</a>
       </nav>
@@ -569,7 +634,7 @@ def _write_model_pages(
                 "name": f"What is {m['name']}'s chess Elo rating?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": f"As of Season {season}, Round {matchday} ({last_updated}), {m['name']} ({m['provider']}) holds a {m['elo']:.1f} Elo rating on AI Chess Battles, ranking #{m['rank']} overall with a record of {m['wins']} wins, {m['draws']} draws, and {m['losses']} losses.",
+                    "text": f"As of Season {season}, Round {matchday} ({last_updated}), {m['name']} ({m['provider']}) holds a {m['elo']:.1f} Elo rating on AI Chess Battles, ranking #{m['rank']} overall with a record of {_plural(m['wins'], 'win', 'wins')}, {_plural(m['draws'], 'draw', 'draws')}, and {_plural(m['losses'], 'loss', 'losses')}.",
                 },
             },
             {
@@ -639,22 +704,26 @@ def _write_model_pages(
                 if opp_id in by_id
                 else _esc(opp_name)
             )
+            replay_cell = (
+                f"<a href='../index.html?game={_esc(g.get('game_id', ''))}'><strong>{outcome}</strong> ({_esc(res)}) →</a>"
+                if g.get("game_id") in today_by_id
+                else f"<strong>{outcome}</strong> ({_esc(res)})"
+            )
             rows_html.append(
                 f"<tr>"
-                f"<td class='mono'>{_esc(g.get('date', ''))}</td>"
-                f"<td>L{_esc(g.get('league_id', ''))}</td>"
-                f"<td>{color_lbl}</td>"
+                f"<td class='mono' style='white-space:nowrap;'>{_esc(g.get('date', ''))}</td>"
                 f"<td>{opp_link}</td>"
-                f"<td class='mono'><strong>{outcome}</strong> ({_esc(res)})</td>"
-                f"<td>{_esc(g.get('termination', ''))}</td>"
+                f"<td class='mono'>{replay_cell}</td>"
+                f"<td>{_esc(_fmt_termination(g.get('termination', '')))}</td>"
+                f"<td>{color_lbl} · L{_esc(g.get('league_id', ''))}</td>"
                 f"<td class='num'>{_esc(g.get('total_plies', 0))}</td>"
                 f"<td class='num'>{_fmt_num(acpl)}</td>"
                 f"</tr>"
             )
 
         matches_section = (
-            f"""<div class="table-wrap"><table>
-            <thead><tr><th>Date</th><th>Div</th><th>Color</th><th>Opponent</th><th>Result</th><th>Termination</th><th class="num">Plies</th><th class="num">ACPL</th></tr></thead>
+            f"""<div class="swipe-hint">Swipe table →</div><div class="table-wrap"><table>
+            <thead><tr><th>Date</th><th>Opponent</th><th>Result</th><th>Termination</th><th>Side / Div</th><th class="num">Plies</th><th class="num">ACPL</th></tr></thead>
             <tbody>{''.join(rows_html)}</tbody>
             </table></div>"""
             if rows_html
@@ -688,11 +757,11 @@ def _write_model_pages(
       <div class="stat">
         <div class="stat-k">Tournament Elo</div>
         <div class="stat-v mono">{m['elo']:.1f}</div>
-        <div class="stat-s">Rank #{m['rank']} of {len(models)}</div>
+        <div class="stat-s">Rank #{m['rank']} of {len(models)} rated</div>
       </div>
       <div class="stat">
-        <div class="stat-k">Match Record</div>
-        <div class="stat-v mono">{m['wins']}-{m['draws']}-{m['losses']}</div>
+        <div class="stat-k">Record (W-D-L)</div>
+        <div class="stat-v mono">{m['wins']}W-{m['draws']}D-{m['losses']}L</div>
         <div class="stat-s">{m['score_rate_pct']:.1f}% score ({m['games_played']} games)</div>
       </div>
       <div class="stat">
@@ -736,7 +805,7 @@ def _write_model_pages(
             canonical_url=canonical,
             json_ld=json_ld,
             body_html=body,
-            active_nav="leaderboard",
+            active_nav="model",
             root_prefix="../",
             og_type="article",
             modified_date=last_updated,
@@ -806,10 +875,10 @@ def _write_leaderboard_page(
             f"<tr>"
             f"<td class='num'><strong>#{m['rank']}</strong></td>"
             f"<td><a href='models/{_esc(m['id'])}.html'><strong>{_esc(m['name'])}</strong></a></td>"
-            f"<td>{_esc(m['provider'])}</td>"
-            f"<td><span class='pill l{m['league_id']}'>{_esc(m['division_short'])}</span></td>"
             f"<td class='num'><strong>{m['elo']:.1f}</strong></td>"
-            f"<td class='num'>{m['wins']}-{m['draws']}-{m['losses']}</td>"
+            f"<td class='num'>{m['wins']}W-{m['draws']}D-{m['losses']}L</td>"
+            f"<td><span class='pill l{m['league_id']}'>{_esc(m['division_short'])}</span></td>"
+            f"<td>{_esc(m['provider'])}</td>"
             f"<td class='num'>{m['score_rate_pct']:.1f}%</td>"
             f"<td class='num'>{_fmt_num(m['avg_acpl'])}</td>"
             f"<td class='num'>{_fmt_num(m['stockfish_perf_elo'], 0)}</td>"
@@ -822,25 +891,26 @@ def _write_leaderboard_page(
     <div class="crumb"><a href="index.html">Home</a> / Full Leaderboard</div>
     <h1>AI Chess Elo &amp; Stockfish Leaderboard</h1>
     <p class="lead">
-      Complete live standings across {len(models)} frontier AI models through <strong>Season {season}, Round {matchday}</strong> ({_esc(last_updated)}).
+      Complete live standings across {len(models)} rated AI models through <strong>Season {season}, Round {matchday}</strong> (<span style="white-space:nowrap;">{_esc(last_updated)}</span>).
       Click any model for detailed Stockfish metrics and match history.
     </p>
     <div class="cta-row">
       <a class="btn primary" href="index.html">▶ Open Interactive Chess Arena</a>
-      <a class="btn" href="methodology.html">Benchmark Methodology</a>
-      <a class="btn" href="api/leaderboard.json">Download JSON</a>
-      <a class="btn" href="llms-full.txt">Markdown Report (llms-full.txt)</a>
+      <a class="btn" href="insights.html">2026 Report</a>
+      <a class="btn" href="methodology.html">Methodology</a>
+      <a class="btn" href="api/leaderboard.json">JSON API</a>
     </div>
-    <div class="table-wrap" style="margin-top:16px;">
+    <div class="swipe-hint" style="margin-top:14px;">Swipe table →</div>
+    <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th class="num">Rank</th>
             <th>Model</th>
-            <th>Provider</th>
-            <th>Division</th>
             <th class="num">Elo</th>
             <th class="num">W-D-L</th>
+            <th>Division</th>
+            <th>Provider</th>
             <th class="num">Score</th>
             <th class="num">Avg ACPL</th>
             <th class="num">SF Perf</th>
@@ -1446,20 +1516,23 @@ def _write_vs_pages(
 
         roster_rows = "".join(
             f"<tr><td><a href='../models/{_esc(m['id'])}.html'><strong>{_esc(m['name'])}</strong></a></td>"
-            f"<td>{_esc(m['provider'])}</td><td><span class='pill l{m['league_id']}'>{_esc(m['division_short'])}</span></td>"
             f"<td class='num'><strong>{m['elo']:.1f}</strong></td>"
-            f"<td class='num'>{m['wins']}-{m['draws']}-{m['losses']}</td>"
+            f"<td class='num'>{m['wins']}W-{m['draws']}D-{m['losses']}L</td>"
+            f"<td>{_esc(m['provider'])}</td><td><span class='pill l{m['league_id']}'>{_esc(m['division_short'])}</span></td>"
             f"<td class='num'>{_fmt_num(m['avg_acpl'])}</td>"
             f"<td class='num'>{m['illegal_rate_pct']:.1f}%</td>"
             f"<td class='num'>${m['cost_per_100_moves_usd']:.2f}</td></tr>"
             for m in sorted(mods_a + mods_b, key=lambda x: x["elo"], reverse=True)
         )
+        today_gids = {g.get("game_id") for g in site_data.get("today_games", [])}
+        voided_cnt = max(0, len(h2h_games) - (a_wins + draws + b_wins))
+        h2h_heading_note = f"{len(h2h_games)} recorded" + (f" · {voided_cnt} no contest" if voided_cnt else "")
         h2h_rows = "".join(
-            f"<tr><td class='mono'>{_esc(g.get('date', ''))}</td><td>L{_esc(g.get('league_id', ''))}</td>"
+            f"<tr><td class='mono' style='white-space:nowrap;'>{_esc(g.get('date', ''))}</td>"
             f"<td><a href='../models/{_esc(g.get('white_id', ''))}.html'>{_esc(g.get('white_name', ''))}</a></td>"
             f"<td><a href='../models/{_esc(g.get('black_id', ''))}.html'>{_esc(g.get('black_name', ''))}</a></td>"
-            f"<td class='mono'><strong>{_esc(g.get('result', '*'))}</strong></td>"
-            f"<td>{_esc(g.get('termination', ''))}</td><td class='num'>{_esc(g.get('total_plies', 0))}</td></tr>"
+            f"<td class='mono'>{_fmt_result_cell(g, today_gids)}</td>"
+            f"<td>{_esc(_fmt_termination(g.get('termination', '')))}</td><td class='num'>{_esc(g.get('total_plies', 0))}</td></tr>"
             for g in h2h_games[:20]
         )
 
@@ -1470,7 +1543,7 @@ def _write_vs_pages(
     <h1 style="margin-top:10px;">{_esc(label)} — AI Chess Elo &amp; Stockfish Comparison</h1>
     <p class="lead">
       Live head-to-head chess benchmark between <strong>{_esc(prov_a)}</strong> ({len(mods_a)} active models) and
-      <strong>{_esc(prov_b)}</strong> ({len(mods_b)} active models), updated {_esc(last_updated)}.
+      <strong>{_esc(prov_b)}</strong> ({len(mods_b)} active models), updated <span style="white-space:nowrap;">{_esc(last_updated)}</span>.
     </p>
 
     <div class="stat-grid">
@@ -1485,9 +1558,9 @@ def _write_vs_pages(
         <div class="stat-s"><a href="../models/{_esc(top_b['id'])}.html">{_esc(top_b['name'])}</a></div>
       </div>
       <div class="stat">
-        <div class="stat-k">Head-to-Head Record</div>
-        <div class="stat-v mono">{a_wins}-{draws}-{b_wins}</div>
-        <div class="stat-s">{_esc(prov_a)} W-D-L vs {_esc(prov_b)}</div>
+        <div class="stat-k">Head-to-Head (W-D-L)</div>
+        <div class="stat-v mono">{a_wins}W-{draws}D-{b_wins}L</div>
+        <div class="stat-s">{_esc(prov_a)} vs {_esc(prov_b)}{f' ({voided_cnt} void)' if voided_cnt else ''}</div>
       </div>
       <div class="stat">
         <div class="stat-k">Avg Lab Elo / ACPL</div>
@@ -1497,13 +1570,14 @@ def _write_vs_pages(
     </div>
 
     <h2>Combined Model Standings ({_esc(prov_a)} vs {_esc(prov_b)})</h2>
+    <div class="swipe-hint">Swipe table →</div>
     <div class="table-wrap"><table>
-      <thead><tr><th>Model</th><th>Lab</th><th>Division</th><th class="num">Elo</th><th class="num">W-D-L</th><th class="num">ACPL</th><th class="num">Illegal %</th><th class="num">$/100mv</th></tr></thead>
+      <thead><tr><th>Model</th><th class="num">Elo</th><th class="num">W-D-L</th><th>Lab</th><th>Division</th><th class="num">ACPL</th><th class="num">Illegal %</th><th class="num">$/100mv</th></tr></thead>
       <tbody>{roster_rows}</tbody>
     </table></div>
 
-    <h2>Direct Head-to-Head Matches ({len(h2h_games)} recorded)</h2>
-    {f'<div class="table-wrap"><table><thead><tr><th>Date</th><th>Div</th><th>White</th><th>Black</th><th>Result</th><th>Termination</th><th class="num">Plies</th></tr></thead><tbody>{h2h_rows}</tbody></table></div>' if h2h_rows else '<div class="card">No direct head-to-head games archived between these two labs yet — check back after upcoming rounds!</div>'}
+    <h2>Direct Head-to-Head Matches ({h2h_heading_note})</h2>
+    {f'<div class="swipe-hint">Swipe table →</div><div class="table-wrap"><table><thead><tr><th>Date</th><th>White</th><th>Black</th><th>Result</th><th>Termination</th><th class="num">Plies</th></tr></thead><tbody>{h2h_rows}</tbody></table></div>' if h2h_rows else '<div class="card">No direct head-to-head games archived between these two labs yet — check back after upcoming rounds!</div>'}
 
     <h2>Frequently Asked Questions</h2>
     <div class="card"><dl class="faq">{''.join(f"<dt>{_esc(q['name'])}</dt><dd>{_esc(q['acceptedAnswer']['text'])}</dd>" for q in faqs)}</dl></div>
@@ -1520,12 +1594,13 @@ def _write_vs_pages(
             modified_date=last_updated,
         )
         (vs_dir / f"{slug}.html").write_text(html_doc, encoding="utf-8")
+        h2h_lbl = f"H2H {a_wins}W-{draws}D-{b_wins}L" if (a_wins + draws + b_wins) > 0 else "First H2H pending"
         vs_entries.append(
             {
                 "slug": slug,
                 "label": label,
                 "url": canonical,
-                "summary": f"{top_a['name']} ({top_a['elo']:.0f}) vs {top_b['name']} ({top_b['elo']:.0f}), H2H {a_wins}W-{draws}D-{b_wins}L",
+                "summary": f"{top_a['name']} ({top_a['elo']:.0f}) vs {top_b['name']} ({top_b['elo']:.0f}) · {h2h_lbl}",
             }
         )
 
@@ -1616,11 +1691,12 @@ def _write_vs_pages(
             ],
         }
 
+        today_gids = {g.get("game_id") for g in site_data.get("today_games", [])}
         h2h_rows = "".join(
-            f"<tr><td class='mono'>{_esc(g.get('date', ''))}</td>"
+            f"<tr><td class='mono' style='white-space:nowrap;'>{_esc(g.get('date', ''))}</td>"
             f"<td>{_esc(g.get('white_name', ''))}</td><td>{_esc(g.get('black_name', ''))}</td>"
-            f"<td class='mono'><strong>{_esc(g.get('result', '*'))}</strong></td>"
-            f"<td>{_esc(g.get('termination', ''))}</td><td class='num'>{_esc(g.get('total_plies', 0))}</td></tr>"
+            f"<td class='mono'>{_fmt_result_cell(g, today_gids)}</td>"
+            f"<td>{_esc(_fmt_termination(g.get('termination', '')))}</td><td class='num'>{_esc(g.get('total_plies', 0))}</td></tr>"
             for g in h2h[:15]
         )
 
@@ -1632,7 +1708,7 @@ def _write_vs_pages(
     <p class="lead">
       Side-by-side Elo, Stockfish accuracy, illegal-move rate, and cost comparison between
       <a href="../models/{_esc(id_a)}.html"><strong>{_esc(ma['name'])}</strong></a> and
-      <a href="../models/{_esc(id_b)}.html"><strong>{_esc(mb['name'])}</strong></a> ({_esc(last_updated)}).
+      <a href="../models/{_esc(id_b)}.html"><strong>{_esc(mb['name'])}</strong></a> (<span style="white-space:nowrap;">{_esc(last_updated)}</span>).
     </p>
     <div class="cta-row">
       <a class="btn primary" href="../index.html?model={_esc(id_a)}">▶ Inspect {_esc(ma['name'])}</a>
@@ -1640,23 +1716,24 @@ def _write_vs_pages(
       <a class="btn" href="../leaderboard.html">Full Leaderboard</a>
     </div>
 
-    <div class="table-wrap" style="margin-top:18px;"><table>
+    <div class="swipe-hint" style="margin-top:16px;">Swipe table →</div>
+    <div class="table-wrap"><table>
       <thead><tr><th>Metric</th><th class="num">{_esc(ma['name'])} ({_esc(ma['provider'])})</th><th class="num">{_esc(mb['name'])} ({_esc(mb['provider'])})</th></tr></thead>
       <tbody>
         <tr><td>Tournament Elo</td><td class="num"><strong>{ma['elo']:.1f}</strong> (#{ma['rank']})</td><td class="num"><strong>{mb['elo']:.1f}</strong> (#{mb['rank']})</td></tr>
         <tr><td>Division</td><td class="num">{_esc(ma['division_short'])}</td><td class="num">{_esc(mb['division_short'])}</td></tr>
-        <tr><td>Record (W-D-L)</td><td class="num">{ma['wins']}-{ma['draws']}-{ma['losses']} ({ma['score_rate_pct']:.1f}%)</td><td class="num">{mb['wins']}-{mb['draws']}-{mb['losses']} ({mb['score_rate_pct']:.1f}%)</td></tr>
+        <tr><td>Record (W-D-L)</td><td class="num">{ma['wins']}W-{ma['draws']}D-{ma['losses']}L ({ma['score_rate_pct']:.1f}%)</td><td class="num">{mb['wins']}W-{mb['draws']}D-{mb['losses']}L ({mb['score_rate_pct']:.1f}%)</td></tr>
         <tr><td>Stockfish ACPL (lower = better)</td><td class="num">{_fmt_num(ma['avg_acpl'])}</td><td class="num">{_fmt_num(mb['avg_acpl'])}</td></tr>
         <tr><td>Stockfish Perf Elo</td><td class="num">{_fmt_num(ma['stockfish_perf_elo'], 0)}</td><td class="num">{_fmt_num(mb['stockfish_perf_elo'], 0)}</td></tr>
         <tr><td>Illegal Move Rate</td><td class="num">{ma['illegal_rate_pct']:.1f}%</td><td class="num">{mb['illegal_rate_pct']:.1f}%</td></tr>
         <tr><td>Cost / 100 Moves</td><td class="num">${ma['cost_per_100_moves_usd']:.2f}</td><td class="num">${mb['cost_per_100_moves_usd']:.2f}</td></tr>
         <tr><td>Avg Latency / Move</td><td class="num">{_fmt_num(ma['avg_time_per_move_sec'])}s</td><td class="num">{_fmt_num(mb['avg_time_per_move_sec'])}s</td></tr>
-        <tr><td>Direct Head-to-Head</td><td class="num" colspan="2" style="text-align:center;"><strong>{_esc(ma['name'])} {a_w}W - {dr}D - {b_w}L {_esc(mb['name'])}</strong> ({len(h2h)} games)</td></tr>
+        <tr><td>Direct Head-to-Head</td><td class="num" colspan="2" style="text-align:center;"><strong>{f"{_esc(ma['name'])} {a_w}W - {dr}D - {b_w}L {_esc(mb['name'])} ({len(h2h)} games)" if h2h else "First direct match pending"}</strong></td></tr>
       </tbody>
     </table></div>
 
     <h2>Head-to-Head Games ({len(h2h)})</h2>
-    {f'<div class="table-wrap"><table><thead><tr><th>Date</th><th>White</th><th>Black</th><th>Result</th><th>Termination</th><th class="num">Plies</th></tr></thead><tbody>{h2h_rows}</tbody></table></div>' if h2h_rows else '<div class="card">No direct archived games between these two models yet — watch upcoming L1 rounds!</div>'}
+    {f'<div class="swipe-hint">Swipe table →</div><div class="table-wrap"><table><thead><tr><th>Date</th><th>White</th><th>Black</th><th>Result</th><th>Termination</th><th class="num">Plies</th></tr></thead><tbody>{h2h_rows}</tbody></table></div>' if h2h_rows else '<div class="card">No direct archived games between these two models yet — watch upcoming L1 rounds!</div>'}
 
     <h2>Frequently Asked Questions</h2>
     <div class="card"><dl class="faq">{''.join(f"<dt>{_esc(q['name'])}</dt><dd>{_esc(q['acceptedAnswer']['text'])}</dd>" for q in faqs)}</dl></div>
@@ -1673,12 +1750,13 @@ def _write_vs_pages(
             modified_date=last_updated,
         )
         (vs_dir / f"{slug}.html").write_text(html_doc, encoding="utf-8")
+        h2h_note = f"H2H {a_w}W-{dr}D-{b_w}L" if h2h else "First H2H pending"
         vs_entries.append(
             {
                 "slug": slug,
                 "label": label,
                 "url": canonical,
-                "summary": f"{ma['elo']:.0f} vs {mb['elo']:.0f} Elo (H2H {a_w}W-{dr}D-{b_w}L)",
+                "summary": f"{ma['elo']:.0f} vs {mb['elo']:.0f} Elo · {h2h_note}",
             }
         )
 
@@ -1803,13 +1881,13 @@ def _write_insights_page(
 
     prov_rows = "".join(
         f"<tr><td><strong>{_esc(p['provider'])}</strong></td>"
-        f"<td class='num'>{p['count']}</td>"
-        f"<td><a href='models/{_esc(p['top_model']['id'])}.html'>{_esc(p['top_model']['name'])}</a> ({p['top_model']['elo']:.0f})</td>"
         f"<td class='num'><strong>{p['avg_elo']:.1f}</strong></td>"
-        f"<td class='num'>{p['wins']}-{p['draws']}-{p['losses']}</td>"
+        f"<td><a href='models/{_esc(p['top_model']['id'])}.html'>{_esc(p['top_model']['name'])}</a> ({p['top_model']['elo']:.0f})</td>"
+        f"<td class='num'>{p['wins']}W-{p['draws']}D-{p['losses']}L</td>"
         f"<td class='num'>{_fmt_num(p['avg_acpl'])}</td>"
         f"<td class='num'>{p['avg_illegal']:.1f}%</td>"
-        f"<td class='num'>${p['avg_cost']:.2f}</td></tr>"
+        f"<td class='num'>${p['avg_cost']:.2f}</td>"
+        f"<td class='num'>{p['count']}</td></tr>"
         for p in prov_stats
     )
     vs_links_html = "".join(
@@ -1853,8 +1931,9 @@ def _write_insights_page(
     </div>
 
     <h2>AI Lab / Provider Power Rankings</h2>
+    <div class="swipe-hint">Swipe table →</div>
     <div class="table-wrap"><table>
-      <thead><tr><th>AI Lab</th><th class="num">Models</th><th>Top Model</th><th class="num">Avg Elo</th><th class="num">Total W-D-L</th><th class="num">Avg ACPL</th><th class="num">Illegal %</th><th class="num">Avg $/100mv</th></tr></thead>
+      <thead><tr><th>AI Lab</th><th class="num">Avg Elo</th><th>Top Model</th><th class="num">W-D-L</th><th class="num">Avg ACPL</th><th class="num">Illegal %</th><th class="num">Avg $/100mv</th><th class="num">Models</th></tr></thead>
       <tbody>{prov_rows}</tbody>
     </table></div>
 
