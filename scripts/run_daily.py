@@ -48,7 +48,7 @@ def build_connector(
                 "base_url", "https://openrouter.ai/api/v1/chat/completions"
             ),
             timeout_seconds=int(gateway_cfg.get("timeout_seconds", 60)),
-            max_output_tokens=int(gateway_cfg.get("max_output_tokens", 2048)),
+            max_output_tokens=int(gateway_cfg.get("max_output_tokens", 4096)),
             temperature=float(gateway_cfg.get("temperature", 0.0)),
             model_overrides=model_overrides,
         )

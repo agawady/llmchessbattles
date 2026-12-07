@@ -21,7 +21,7 @@ SYSTEM_PROMPT_CONCISE = (
     "You are a strong chess player playing a serious tournament game. "
     "Think carefully about tactics, hanging pieces, checks, and opponent threats before choosing your move, "
     "then output ONLY raw JSON {\"move\":\"<SAN or UCI>\"} (e.g. {\"move\":\"Nf3\"} or {\"move\":\"g1f3\"}). "
-    "No markdown or extra text outside the JSON."
+    "Do NOT include board, fen, or moves keys. No markdown or extra text outside the JSON."
 )
 
 SYSTEM_PROMPT_SCRATCHPAD = (
@@ -55,7 +55,7 @@ REASONING_CASCADE: list[Optional[dict[str, Any]]] = [
 ]
 
 TRANSIENT_HTTP_CODES = {408, 429, 500, 502, 503, 504}
-TRANSIENT_BACKOFF_SECONDS = (3.0, 8.0, 15.0)
+TRANSIENT_BACKOFF_SECONDS = (2.0, 5.0, 10.0, 18.0)
 DEFAULT_OVERRIDES_PATH = Path(__file__).resolve().parent.parent.parent / "config" / "model_overrides.json"
 
 
@@ -67,6 +67,23 @@ def load_model_overrides(path: Optional[str | Path] = None) -> dict[str, dict[st
     raw = json.loads(target.read_text(encoding="utf-8"))
     overrides = raw.get("overrides", raw)
     return dict(overrides) if isinstance(overrides, dict) else {}
+
+
+def _extract_move_from_json_dict(obj: dict[str, Any]) -> Optional[tuple[str, str, str]]:
+    """Extract a move from a parsed JSON object using canonical or from/to keys."""
+    comment = str(obj.get("comment", "") or "").strip()
+    for key in ("move", "best_move", "next_move", "san", "uci"):
+        val = obj.get(key)
+        if isinstance(val, str) and val.strip():
+            method = "json_exact" if key == "move" else f"json_{key}"
+            return val.strip(), comment, method
+    if isinstance(obj.get("from"), str) and isinstance(obj.get("to"), str):
+        sq_from = obj["from"].strip().lower()
+        sq_to = obj["to"].strip().lower()
+        promo = str(obj.get("promotion", "") or "").strip().lower()
+        if len(sq_from) == 2 and len(sq_to) == 2:
+            return f"{sq_from}{sq_to}{promo}", comment, "json_from_to"
+    return None
 
 
 def extract_move_and_comment_with_method(raw_text: str) -> tuple[str, str, str]:
@@ -82,19 +99,30 @@ def extract_move_and_comment_with_method(raw_text: str) -> tuple[str, str, str]:
 
     try:
         obj = json.loads(text)
-        if isinstance(obj, dict) and "move" in obj:
-            return str(obj["move"]).strip(), str(obj.get("comment", "")).strip(), "json_exact"
+        if isinstance(obj, dict):
+            extracted = _extract_move_from_json_dict(obj)
+            if extracted is not None:
+                return extracted
+            # Valid JSON object without any move key (e.g. echoed {"board":..., "moves_played":[...]}):
+            # never regex-scrape echoed history into a bogus move like "e4".
+            return "", "", "json_missing_move_key"
     except json.JSONDecodeError:
         pass
 
-    brace_match = re.search(r"\{[^{}]*\"move\"[^{}]*\}", text, flags=re.DOTALL)
+    brace_match = re.search(r"\{[^{}]*\"(?:move|best_move|next_move|from)\"[^{}]*\}", text, flags=re.DOTALL)
     if brace_match:
         try:
             obj = json.loads(brace_match.group(0))
-            if isinstance(obj, dict) and "move" in obj:
-                return str(obj["move"]).strip(), str(obj.get("comment", "")).strip(), "json_regex"
+            if isinstance(obj, dict):
+                extracted = _extract_move_from_json_dict(obj)
+                if extracted is not None:
+                    return extracted[0], extracted[1], "json_regex"
         except json.JSONDecodeError:
             pass
+
+    # Guard against truncated echoed-board JSON dumps (e.g. MiniMax hitting max_tokens before "move")
+    if text.startswith("{") and any(k in text[:200] for k in ('"board"', '"moves_played"', '"moves"', '"fen"')):
+        return "", "", "json_truncated_no_move"
 
     uci_match = UCI_PATTERN.search(text)
     if uci_match:
@@ -119,6 +147,58 @@ def _format_ascii_board(board: chess.Board) -> str:
     lines = [f"{8 - idx} {row}" for idx, row in enumerate(rows)]
     lines.append("  a b c d e f g h")
     return "\n".join(lines)
+
+
+def _format_piece_list(board: chess.Board) -> str:
+    """Compact piece-coordinate summary (pure board state, zero move hints) for non-reasoning models."""
+    order = (chess.KING, chess.QUEEN, chess.ROOK, chess.BISHOP, chess.KNIGHT, chess.PAWN)
+    labels = {
+        chess.KING: "K",
+        chess.QUEEN: "Q",
+        chess.ROOK: "R",
+        chess.BISHOP: "B",
+        chess.KNIGHT: "N",
+        chess.PAWN: "P",
+    }
+
+    def _side_str(color: chess.Color) -> str:
+        items: list[str] = []
+        for ptype in order:
+            for sq in sorted(board.pieces(ptype, color)):
+                items.append(f"{labels[ptype]}{chess.square_name(sq)}")
+        return " ".join(items)
+
+    return f"White pieces: {_side_str(chess.WHITE)} | Black pieces: {_side_str(chess.BLACK)}"
+
+
+def _format_check_detail(board: chess.Board) -> str:
+    """Describe the exact king square and checking piece(s) when in check (pure board state)."""
+    king_sq = board.king(board.turn)
+    if king_sq is None:
+        return "In check: YES (your move must resolve check)"
+    king_name = chess.square_name(king_sq)
+    attackers: list[str] = []
+    for sq in sorted(board.checkers()):
+        piece = board.piece_at(sq)
+        sym = piece.symbol().upper() if piece else "?"
+        attackers.append(f"{sym}{chess.square_name(sq)}")
+    atk_str = ", ".join(attackers) if attackers else "an enemy piece"
+    return (
+        f"In check: YES — your King on {king_name} is attacked by {atk_str} "
+        "(your move MUST capture the attacker, block the check, or move the King to a safe square)"
+    )
+
+
+def _find_threefold_trigger_moves(board: chess.Board) -> list[str]:
+    """Return SAN of any legal move from `board` that immediately allows claiming threefold repetition."""
+    triggers: list[str] = []
+    for mv in board.legal_moves:
+        san = board.san(mv)
+        board.push(mv)
+        if board.can_claim_threefold_repetition():
+            triggers.append(san)
+        board.pop()
+    return triggers
 
 
 def _format_numbered_pgn(move_history_san: list[str]) -> str:
@@ -146,7 +226,7 @@ class OpenRouterConnector(BaseLLMConnector):
         api_key: Optional[str] = None,
         base_url: str = "https://openrouter.ai/api/v1/chat/completions",
         timeout_seconds: int = 60,
-        max_output_tokens: int = 2048,
+        max_output_tokens: int = 4096,
         temperature: float = 0.0,
         site_url: Optional[str] = None,
         site_name: Optional[str] = None,
@@ -177,8 +257,10 @@ class OpenRouterConnector(BaseLLMConnector):
         # Caches the cheapest working reasoning config index & json_mode flag per model slug
         self._reasoning_idx_cache: dict[str, int] = {}
         self._json_mode_cache: dict[str, bool] = {}
-        # Tracks empty-content spikes per (model_id, cascade_idx); only permanently step down after 2 strikes
+        # Tracks CONSECUTIVE empty-content spikes per (model_id, cascade_idx); resets to 0 on any clean move
         self._empty_content_strikes: dict[tuple[str, int], int] = {}
+        # Tracks endpoints where OpenRouter reported "Reasoning is mandatory" so we never send effort=none/None
+        self._mandatory_reasoning_models: set[str] = set()
 
     def _resolve_override(self, model: ModelConfig) -> dict[str, Any]:
         """Look up optional per-model override by internal id or OpenRouter slug."""
@@ -225,6 +307,14 @@ class OpenRouterConnector(BaseLLMConnector):
         first = cascade[0]
         return first is None or (isinstance(first, dict) and first.get("enabled") is False)
 
+    @staticmethod
+    def _is_disable_reasoning_cfg(rcfg: Optional[dict[str, Any]]) -> bool:
+        if rcfg is None:
+            return True
+        return isinstance(rcfg, dict) and (
+            rcfg.get("effort") == "none" or rcfg.get("enabled") is False
+        )
+
     def _build_user_prompt(
         self,
         fen: str,
@@ -232,10 +322,12 @@ class OpenRouterConnector(BaseLLMConnector):
         move_history_san: list[str],
         legal_moves_uci: Optional[list[str]],
         retry_error: Optional[str],
+        include_piece_list: bool = False,
     ) -> str:
-        # Reconstruct board from full SAN history when consistent with FEN so we also know twofold repetitions
+        # Reconstruct board from full SAN history when consistent with FEN so we detect threefold triggers
         board = chess.Board(fen)
         is_twofold = False
+        threefold_triggers: list[str] = []
         if move_history_san:
             try:
                 replay = chess.Board()
@@ -244,6 +336,7 @@ class OpenRouterConnector(BaseLLMConnector):
                 if replay.board_fen() == board.board_fen() and replay.turn == board.turn:
                     board = replay
                     is_twofold = replay.is_repetition(2)
+                    threefold_triggers = _find_threefold_trigger_moves(replay)
             except ValueError:
                 pass
 
@@ -251,16 +344,30 @@ class OpenRouterConnector(BaseLLMConnector):
             f"Side to move: {side_to_move}",
             "Board:",
             _format_ascii_board(board),
-            f"FEN: {fen}",
-            f"Moves (PGN): {_format_numbered_pgn(move_history_san)}",
         ]
+        if include_piece_list:
+            lines.append(_format_piece_list(board))
+        lines.extend(
+            [
+                f"FEN: {fen}",
+                f"Moves (PGN): {_format_numbered_pgn(move_history_san)}",
+            ]
+        )
         if board.is_check():
-            lines.append("In check: YES (your move must resolve check)")
-        if is_twofold:
+            lines.append(_format_check_detail(board))
+        if threefold_triggers:
+            trig_str = ", ".join(threefold_triggers[:5])
+            lines.append(
+                f"Repetition alert: Playing {trig_str} will IMMEDIATELY trigger a draw by threefold repetition. "
+                "Avoid those moves if you are playing for a win!"
+            )
+        elif is_twofold:
             lines.append(
                 "Repetition alert: This exact position has already occurred twice; "
                 "repeating it again will claim a draw by threefold repetition."
             )
+        if retry_error:
+            lines.append(f"ERROR: {retry_error}. Return a valid legal move in JSON.")
         if legal_moves_uci is not None:
             legal_san: list[str] = []
             for u in legal_moves_uci:
@@ -270,10 +377,8 @@ class OpenRouterConnector(BaseLLMConnector):
                 except ValueError:
                     legal_san.append(u)
             lines.append(
-                f"You MUST choose ONE exact legal move from this shuffled list (SAN): {' '.join(legal_san)}"
+                f"You MUST choose ONE exact legal move verbatim from this shuffled list (SAN): {' '.join(legal_san)}"
             )
-        if retry_error:
-            lines.append(f"ERROR: {retry_error}. Return a valid legal move in JSON.")
         return "\n".join(lines)
 
     def _urlopen_json_with_hard_timeout(
@@ -350,14 +455,18 @@ class OpenRouterConnector(BaseLLMConnector):
             if start_idx >= len(cascade):
                 start_idx = 0
             use_json_mode = self._json_mode_cache.get(model_id, default_json_mode)
+            is_mandatory_reasoning = model_id in self._mandatory_reasoning_models
 
         json_modes = [True, False] if use_json_mode else [False]
         last_err: Optional[Exception] = None
         should_cache_reasoning_idx = True
+        stepped_from_empty = False
 
         for jmode in json_modes:
             for idx in range(start_idx, len(cascade)):
                 rcfg = cascade[idx]
+                if is_mandatory_reasoning and self._is_disable_reasoning_cfg(rcfg):
+                    continue
                 body_dict = dict(base_payload)
                 if jmode:
                     body_dict["response_format"] = {"type": "json_object"}
@@ -380,30 +489,46 @@ class OpenRouterConnector(BaseLLMConnector):
                         choices = result.get("choices") or []
                         msg = (choices[0].get("message") or {}) if choices else {}
                         raw_content = str(msg.get("content") or msg.get("reasoning") or "").strip()
-                        if not raw_content and idx + 1 < len(cascade):
-                            # Model exhausted max_tokens in hidden reasoning (e.g. finish_reason=length,
-                            # content=null) — step down for this move, and only lock in permanently after 2 strikes.
+                        has_next_valid = any(
+                            not (is_mandatory_reasoning and self._is_disable_reasoning_cfg(cascade[j]))
+                            for j in range(idx + 1, len(cascade))
+                        )
+                        if not raw_content and has_next_valid:
+                            # Model exhausted max_tokens in hidden reasoning (finish_reason=length,
+                            # content=null) — step down for this move only; only cache after 3 CONSECUTIVE
+                            # strikes, and NEVER permanently cache disabling reasoning (effort=none/None).
                             with self._cache_lock:
                                 strikes = self._empty_content_strikes.get((model_id, idx), 0) + 1
                                 self._empty_content_strikes[(model_id, idx)] = strikes
-                            should_cache_reasoning_idx = strikes >= 2
+                            should_cache_reasoning_idx = strikes >= 3
+                            stepped_from_empty = True
                             fr = (choices[0].get("finish_reason") if choices else None) or "unknown"
                             u = result.get("usage") or {}
+                            next_cfg = next(
+                                cascade[j]
+                                for j in range(idx + 1, len(cascade))
+                                if not (is_mandatory_reasoning and self._is_disable_reasoning_cfg(cascade[j]))
+                            )
                             cascade_events.append(
                                 {
                                     "event_type": "empty_content_stepdown",
                                     "from_cfg": json.dumps(rcfg, sort_keys=True),
-                                    "to_cfg": json.dumps(cascade[idx + 1], sort_keys=True),
+                                    "to_cfg": json.dumps(next_cfg, sort_keys=True),
                                     "detail": (
                                         f"finish_reason={fr}, completion_tokens={u.get('completion_tokens', 0)}, "
-                                        f"strike={strikes}, provider={result.get('provider', '?')}"
+                                        f"consecutive_strike={strikes}, provider={result.get('provider', '?')}"
                                     ),
                                 }
                             )
                             action = "next_reasoning"
                             break
                         with self._cache_lock:
-                            if should_cache_reasoning_idx:
+                            # Clean response resets consecutive-failure counter for this tier
+                            self._empty_content_strikes[(model_id, idx)] = 0
+                            allow_cache = should_cache_reasoning_idx and not (
+                                stepped_from_empty and self._is_disable_reasoning_cfg(rcfg)
+                            )
+                            if allow_cache:
                                 self._reasoning_idx_cache[model_id] = idx
                             self._json_mode_cache[model_id] = jmode
                         if diag_out is not None:
@@ -443,10 +568,26 @@ class OpenRouterConnector(BaseLLMConnector):
                                 )
                                 action = "disable_json_mode"
                                 break
+                            if "mandatory" in err_lower or "cannot be disabled" in err_lower:
+                                with self._cache_lock:
+                                    self._mandatory_reasoning_models.add(model_id)
+                                is_mandatory_reasoning = True
+                                cascade_events.append(
+                                    {
+                                        "event_type": "mandatory_reasoning_guard",
+                                        "from_cfg": json.dumps(rcfg, sort_keys=True),
+                                        "to_cfg": "skip_disable_configs",
+                                        "detail": f"HTTP {exc.code}: {err_body[:140]}",
+                                    }
+                                )
+                                if any(
+                                    not self._is_disable_reasoning_cfg(cascade[j])
+                                    for j in range(idx + 1, len(cascade))
+                                ):
+                                    action = "next_reasoning"
+                                    break
+                                raise last_err from exc
                             if idx + 1 < len(cascade):
-                                next_is_none = cascade[idx + 1] is None
-                                if next_is_none and "mandatory" in err_lower:
-                                    raise last_err from exc
                                 cascade_events.append(
                                     {
                                         "event_type": "http_reasoning_stepdown",
@@ -492,18 +633,19 @@ class OpenRouterConnector(BaseLLMConnector):
         request_comment: bool = False,
         reasoning_effort: str = "low",
     ) -> MoveResponse:
+        override = self._resolve_override(model)
+        cascade = self._build_reasoning_cascade(override, reasoning_effort=reasoning_effort)
+        is_non_reasoning = self._is_non_reasoning_cascade(cascade)
+        default_json_mode = bool(override.get("json_mode", True))
+
         user_prompt = self._build_user_prompt(
             fen=fen,
             side_to_move=side_to_move,
             move_history_san=move_history_san,
             legal_moves_uci=legal_moves_uci,
             retry_error=retry_error,
+            include_piece_list=is_non_reasoning,
         )
-
-        override = self._resolve_override(model)
-        cascade = self._build_reasoning_cascade(override, reasoning_effort=reasoning_effort)
-        is_non_reasoning = self._is_non_reasoning_cascade(cascade)
-        default_json_mode = bool(override.get("json_mode", True))
 
         if request_comment:
             system_prompt = SYSTEM_PROMPT_WITH_COMMENT
@@ -514,7 +656,7 @@ class OpenRouterConnector(BaseLLMConnector):
 
         is_medium = str(reasoning_effort or "low").lower() == "medium" and not is_non_reasoning
         base_max_tokens = int(override.get("max_output_tokens", self.max_output_tokens))
-        max_tokens = max(4096, base_max_tokens) if is_medium else base_max_tokens
+        max_tokens = max(8192, base_max_tokens) if is_medium else base_max_tokens
         base_timeout = float(override.get("timeout_seconds", self.timeout_seconds))
         timeout_sec = max(75.0, base_timeout) if is_medium else base_timeout
 

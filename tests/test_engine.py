@@ -581,16 +581,19 @@ class TestLLMChessBattles(unittest.TestCase):
             r1 = conn.request_move(model, chess.STARTING_FEN, "white", [])
             r2 = conn.request_move(model, chess.STARTING_FEN, "white", ["e4"])
             r3 = conn.request_move(model, chess.STARTING_FEN, "white", ["e4", "e5"])
+            r4 = conn.request_move(model, chess.STARTING_FEN, "white", ["e4", "e5", "Nf3"])
 
         self.assertEqual(r1.move_str, "c8g4")
         self.assertEqual(r2.move_str, "c8g4")
         self.assertEqual(r3.move_str, "c8g4")
-        # Strike 1 (r1): tries effort:low -> falls back to max_tokens:512 for that move (doesn't permanently lock out)
-        # Strike 2 (r2): tries effort:low -> falls back AND permanently caches max_tokens:512
-        # Call 3 (r3): uses cached max_tokens:512 directly in 1 call!
+        self.assertEqual(r4.move_str, "c8g4")
+        # Strikes 1, 2, 3 (r1..r3): steps down per-move only; after 3 consecutive strikes caches max_tokens:512
+        # Call 4 (r4): uses cached max_tokens:512 directly in 1 call!
         self.assertEqual(
             seen_reasoning,
             [
+                {"effort": "low", "exclude": True},
+                {"max_tokens": 512, "exclude": True},
                 {"effort": "low", "exclude": True},
                 {"max_tokens": 512, "exclude": True},
                 {"effort": "low", "exclude": True},
@@ -622,17 +625,17 @@ class TestLLMChessBattles(unittest.TestCase):
             }
 
         checks = [
-            ("deepseek-v4-pro", {"max_tokens": 512, "exclude": True}, True, 3072),
-            ("deepseek-v4-1-flash", {"enabled": False}, True, 2048),
-            ("claude-fable-5-2", {"max_tokens": 384, "exclude": True}, True, 2048),
-            ("gemini-4-neon", {"effort": "minimal", "exclude": True}, True, 2048),
-            ("gemma-4-31b", {"max_tokens": 256, "exclude": True}, True, 2048),
-            ("meta-muse-spark", {"max_tokens": 384, "exclude": True}, True, 2048),
-            ("grok-4-3", {"effort": "minimal", "exclude": True}, True, 2048),
-            ("minimax-m3", {"effort": "minimal", "exclude": True}, True, 2048),
-            ("mistral-large-4", None, True, 2048),
-            ("llama-4-scout", None, False, 2048),
-            ("gemini-4-carbon", {"effort": "low", "exclude": True}, True, 2048),
+            ("deepseek-v4-pro", {"max_tokens": 512, "exclude": True}, True, 4096),
+            ("deepseek-v4-1-flash", {"enabled": False}, True, 4096),
+            ("claude-fable-5-2", {"max_tokens": 384, "exclude": True}, True, 4096),
+            ("gemini-4-neon", {"effort": "minimal", "exclude": True}, True, 4096),
+            ("gemma-4-31b", {"max_tokens": 256, "exclude": True}, True, 4096),
+            ("meta-muse-spark", {"max_tokens": 384, "exclude": True}, True, 4096),
+            ("grok-4-3", {"effort": "minimal", "exclude": True}, True, 4096),
+            ("minimax-m3", {"effort": "minimal", "exclude": True}, True, 4096),
+            ("mistral-large-4", None, True, 4096),
+            ("llama-4-scout", None, False, 4096),
+            ("gemini-4-carbon", {"effort": "low", "exclude": True}, True, 4096),
         ]
         with patch.object(conn, "_urlopen_json_with_hard_timeout", side_effect=fake_urlopen):
             for mid, exp_reasoning, exp_jmode, exp_max_tok in checks:
@@ -734,11 +737,11 @@ class TestLLMChessBattles(unittest.TestCase):
             }
 
         with patch.object(conn, "_urlopen_json_with_hard_timeout", side_effect=fake_urlopen):
-            # 1. L1 medium for standard frontier model -> effort:medium, max_tokens:4096, temp=0.0, timeout>=75
+            # 1. L1 medium for standard frontier model -> effort:medium, max_tokens:8192, temp=0.0, timeout>=75
             conn.request_move(models_by_id["gemini-4-carbon"], chess.STARTING_FEN, "white", [], reasoning_effort="medium")
             b1 = seen[-1]["body"]
             self.assertEqual(b1["reasoning"], {"effort": "medium", "exclude": True})
-            self.assertEqual(b1["max_tokens"], 4096)
+            self.assertEqual(b1["max_tokens"], 8192)
             self.assertEqual(b1["temperature"], 0.0)
             self.assertGreaterEqual(seen[-1]["timeout"], 75.0)
             self.assertIn("Think carefully", b1["messages"][0]["content"])
@@ -1015,6 +1018,124 @@ class TestLLMChessBattles(unittest.TestCase):
             self.assertEqual(summary["totals"]["total_expensive_moves"], 1)
             self.assertEqual(summary["totals"]["total_blunders"], 1)
             self.assertEqual(summary["totals"]["total_throws"], 1)
+
+    def test_round16_diagnostic_fixes_parser_repetition_cascade_and_check_prompt(self) -> None:
+        from unittest.mock import patch
+        from engine.connectors.openrouter import extract_move_and_comment_with_method
+
+        # 1. MiniMax M3 parser fixes: accept from/to JSON, never scrape echoed moves_played/board JSON
+        self.assertEqual(
+            extract_move_and_comment_with_method('{"from": "d4", "to": "e5"}'),
+            ("d4e5", "", "json_from_to"),
+        )
+        self.assertEqual(
+            extract_move_and_comment_with_method(
+                '{"board": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1", "moves_played": ["e4", "c5"]}'
+            ),
+            ("", "", "json_missing_move_key"),
+        )
+        self.assertEqual(
+            extract_move_and_comment_with_method('{\n  "board": [\n    ["r", ".", "b"], "moves_played": ["e4"'),
+            ("", "", "json_truncated_no_move"),
+        )
+
+        # 2. Exact threefold-trigger warning even when is_repetition(2) is False BEFORE the move
+        conn = OpenRouterConnector(api_key="test-key", timeout_seconds=5, model_overrides={})
+        b = chess.Board()
+        # Different Black knight (Nc6) makes current pos brand new (is_repetition(2) == False),
+        # yet playing Nb8 reaches startpos for the 3rd time!
+        hist = ["Nf3", "Nf6", "Ng1", "Ng8", "Nf3", "Nc6", "Ng1"]
+        for san in hist:
+            b.push_san(san)
+        self.assertFalse(b.is_repetition(2))
+        prompt_trig = conn._build_user_prompt(b.fen(), "black", hist, None, None)
+        self.assertIn("Repetition alert: Playing Nb8 will IMMEDIATELY trigger a draw", prompt_trig)
+
+        # 3. Non-reasoning piece-list + check attacker details
+        b_chk = chess.Board()
+        chk_hist = ["e4", "e5", "Qh5", "g6", "Qxe5+"]
+        for san in chk_hist:
+            b_chk.push_san(san)
+        prompt_nr = conn._build_user_prompt(b_chk.fen(), "black", chk_hist, None, None, include_piece_list=True)
+        self.assertIn("White pieces:", prompt_nr)
+        self.assertIn("Black pieces:", prompt_nr)
+        self.assertIn("your King on e8 is attacked by Qe5", prompt_nr)
+
+        # 4. Consecutive-strike reset prevents permanent mid-game downgrade (Carbon/Hydrogen bug)
+        model = ModelConfig(
+            id="gemini-4-carbon",
+            name="Gemini 4 Carbon",
+            provider="Google",
+            openrouter_id="google/gemini-4-carbon",
+            initial_league=1,
+        )
+        seen_cfgs: list[object] = []
+        call_no = 0
+
+        def fake_intermittent(req, timeout_seconds):
+            nonlocal call_no
+            call_no += 1
+            body = json.loads(req.data.decode("utf-8"))
+            rcfg = body.get("reasoning")
+            seen_cfgs.append(rcfg)
+            # Fail medium on calls 1 and 4 only; succeed on call 3 -> resets consecutive strike to 0!
+            if rcfg == {"effort": "medium", "exclude": True} and call_no in (1, 4):
+                return {"choices": [{"finish_reason": "length", "message": {"role": "assistant", "content": None}}], "usage": {"completion_tokens": 8192}}
+            return {"choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": '{"move":"Nf3"}'}}], "usage": {"completion_tokens": 20}}
+
+        with patch.object(conn, "_urlopen_json_with_hard_timeout", side_effect=fake_intermittent):
+            conn.request_move(model, chess.STARTING_FEN, "white", [], reasoning_effort="medium")  # strike 1 -> falls back to low
+            conn.request_move(model, chess.STARTING_FEN, "white", ["e4"], reasoning_effort="medium")  # succeeds on medium -> resets strike!
+            conn.request_move(model, chess.STARTING_FEN, "white", ["e4", "e5"], reasoning_effort="medium")  # strike 1 again -> falls back to low
+            conn.request_move(model, chess.STARTING_FEN, "white", ["e4", "e5", "Nf3"], reasoning_effort="medium")  # MUST still try medium!
+
+        self.assertEqual(seen_cfgs[-1], {"effort": "medium", "exclude": True})
+
+        # 5. Mandatory-reasoning guard prevents repeated HTTP 400 crashes on effort=none/None
+        import io
+        import urllib.error
+
+        spark = ModelConfig(
+            id="meta-muse-spark",
+            name="Meta Muse Spark",
+            provider="Meta",
+            openrouter_id="meta/muse-spark",
+            initial_league=3,
+        )
+        conn2 = OpenRouterConnector(api_key="test-key", timeout_seconds=5, model_overrides={})
+        tried_spark: list[object] = []
+
+        def fake_mandatory(req, timeout_seconds):
+            body = json.loads(req.data.decode("utf-8"))
+            rcfg = body.get("reasoning")
+            tried_spark.append(rcfg)
+            if rcfg in ({"effort": "none", "exclude": True}, None):
+                raise urllib.error.HTTPError(
+                    req.full_url,
+                    400,
+                    "Bad Request",
+                    {},
+                    io.BytesIO(b'{"error":{"message":"Reasoning is mandatory for this endpoint and cannot be disabled.","code":400}}'),
+                )
+            if rcfg == {"effort": "minimal", "exclude": True}:
+                return {"choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": '{"move":"Nf3"}'}}], "usage": {"completion_tokens": 12}}
+            return {"choices": [{"finish_reason": "length", "message": {"role": "assistant", "content": None}}], "usage": {"completion_tokens": 4096}}
+
+        # Force cascade starting at effort=none to confirm mandatory flag is learned & skips disabled tiers
+        with patch.object(conn2, "_urlopen_json_with_hard_timeout", side_effect=fake_mandatory):
+            with self.assertRaises(RuntimeError):
+                conn2._post_chat_with_reasoning_lock(
+                    "meta/muse-spark::low",
+                    {"model": "meta/muse-spark", "messages": [], "max_tokens": 4096},
+                    reasoning_cascade=[{"effort": "none", "exclude": True}, None],
+                )
+            self.assertIn("meta/muse-spark::low", conn2._mandatory_reasoning_models)
+            # Subsequent call with full cascade skips effort=none/None completely
+            tried_spark.clear()
+            res_ok = conn2.request_move(spark, chess.STARTING_FEN, "white", [], reasoning_effort="low")
+            self.assertEqual(res_ok.move_str, "Nf3")
+            self.assertNotIn({"effort": "none", "exclude": True}, tried_spark)
+            self.assertNotIn(None, tried_spark)
 
 
 if __name__ == "__main__":

@@ -332,10 +332,16 @@ def play_match(
                         "reasoning_cfg": resp_diag.get("reasoning_cfg", ""),
                     }
                 )
-            if attempt >= max_illegal_retries:
+            parse_method = resp_diag.get("parse_method", "")
+            if parse_method in ("json_missing_move_key", "json_truncated_no_move"):
+                retry_error = (
+                    'Your JSON omitted the required "move" key (do NOT include "board", "fen", or "moves" keys). '
+                    'Output ONLY {"move":"<exact SAN from the legal list>"}.'
+                )
+            elif attempt >= max_illegal_retries:
                 retry_error = (
                     f"Illegal or unparseable move '{resp.move_str}'. "
-                    "Pick ONE exact move from the shuffled legal moves list."
+                    "Pick ONE exact move verbatim from the shuffled legal moves list."
                 )
             else:
                 retry_error = f"Illegal move '{resp.move_str}' for {side}. Try a different legal UCI move."

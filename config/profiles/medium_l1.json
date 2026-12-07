@@ -6,7 +6,7 @@
   "gateway": {
     "temperature": 0.0,
     "timeout_seconds": 60,
-    "max_output_tokens": 2048
+    "max_output_tokens": 4096
   },
   "budget": {
     "max_daily_budget_usd": null,

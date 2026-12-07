@@ -10,8 +10,8 @@
       "exclude": true
     },
     "default_json_mode": true,
-    "default_max_output_tokens": 2048,
-    "default_l1_max_output_tokens": 4096,
+    "default_max_output_tokens": 4096,
+    "default_l1_max_output_tokens": 8192,
     "default_timeout_seconds": 60,
     "default_l1_timeout_seconds": 75
   },
@@ -25,9 +25,9 @@
         "max_tokens": 1024,
         "exclude": true
       },
-      "max_output_tokens": 3072,
+      "max_output_tokens": 4096,
       "json_mode": true,
-      "notes": "Ignores effort='low' (burns 2048 tokens -> content=null). max_tokens=512 (L2/L3) / 1024 (L1) caps reasoning cleanly while max_output_tokens=3072+ prevents 2048 starvation spikes."
+      "notes": "Ignores effort='low' on some providers. max_tokens=512 (L2/L3) / 1024 (L1) caps reasoning cleanly while max_output_tokens=4096+ prevents starvation spikes."
     },
     "deepseek-v4-1-flash": {
       "reasoning": {
