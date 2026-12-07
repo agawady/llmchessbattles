@@ -1,0 +1,23 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.07"]
+[Round "2026-12-07_r17_L2_02_kimi-k3-1-pro_vs_claude-opus-5-5"]
+[White "Kimi K3.1 Pro"]
+[Black "Claude Opus 5.5"]
+[Result "0-1"]
+[WhiteElo "1487"]
+[BlackElo "1489"]
+[Termination "checkmate"]
+[Opening "D02 London System"]
+
+1. d4 d5 2. Nf3 Nf6 3. c4 e6 4. Nc3 Be7 5. Bg5 O-O 6. e3 h6 7. Bh4 b6 8. cxd5
+exd5 9. Bd3 Bb7 10. Qc2 Nbd7 11. O-O c5 12. Rfd1 Rc8 13. dxc5 Nxc5 14. Rac1
+Nxd3 15. Qxd3 Re8 16. Bxf6 Bxf6 17. Nd4 Qd7 18. Qb5 Qxb5 19. Ncxb5 Rxc1 20.
+Rxc1 Bxd4 21. exd4 Re7 22. Rc7 Rxc7 23. Nxc7 Kf8 24. Ne6+ fxe6 25. Kf1 Ke7 26.
+Ke2 Kd6 27. Kd3 Ba6+ 28. Kc3 Kc6 29. a4 Bf1 30. g3 Bg2 31. h4 Be4 32. Kb4 a5+
+33. Kc3 Kd6 34. b4 axb4+ 35. Kxb4 Kc6 36. a5 bxa5+ 37. Kxa5 Kd6 38. h5 Bf3 39.
+Kb6 Bg4 40. f3 Bxf3 41. Kb5 Be4 42. g4 Bf3 43. Kb4 Bxg4 44. Kc3 Bxh5 45. Kd3 g5
+46. Ke3 g4 47. Kf4 Ke7 48. Ke5 g3 49. Kf4 g2 50. Kg3 g1=Q+ 51. Kf4 Qf2+ 52. Ke5
+Qf4+ 53. Kxf4 Bg6 54. Ke5 h5 55. Kf4 Kf6 56. Kg3 Kf5 57. Kf3 h4 58. Kg2 Ke4 59.
+Kf2 Kxd4 60. Kf3 e5 61. Kg4 e4 62. Kxh4 e3 63. Kg3 e2 64. Kf2 Kd3 65. Ke1 Bh5
+66. Kf2 Kd2 67. Kg2 e1=Q 68. Kh3 Qg1 69. Kh4 Qg4# 0-1

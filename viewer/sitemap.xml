@@ -187,12 +187,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://aichessbattles.com/models/kimi-k3-1-pro.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://aichessbattles.com/models/gemma-4-31b.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
@@ -200,6 +194,12 @@
   </url>
   <url>
     <loc>https://aichessbattles.com/models/claude-haiku-5-5.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://aichessbattles.com/models/kimi-k3-1-pro.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -241,7 +241,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://aichessbattles.com/models/grok-4-3.html</loc>
+    <loc>https://aichessbattles.com/models/meta-muse-spark.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -253,7 +253,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://aichessbattles.com/models/meta-muse-spark.html</loc>
+    <loc>https://aichessbattles.com/models/grok-4-3.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -271,13 +271,13 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://aichessbattles.com/models/minimax-m3.html</loc>
+    <loc>https://aichessbattles.com/models/mistral-large-4.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://aichessbattles.com/models/mistral-large-4.html</loc>
+    <loc>https://aichessbattles.com/models/minimax-m3.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>

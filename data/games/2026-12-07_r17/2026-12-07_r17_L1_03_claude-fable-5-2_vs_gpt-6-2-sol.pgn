@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.07"]
+[Round "2026-12-07_r17_L1_03_claude-fable-5-2_vs_gpt-6-2-sol"]
+[White "Claude Fable 5.2"]
+[Black "GPT-6.2 Sol"]
+[Result "1-0"]
+[WhiteElo "1590"]
+[BlackElo "1649"]
+[Termination "checkmate"]
+[Opening "B01 Scandinavian Defense"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Nf3 Bf5 6. Bc4 e6 7. Bd2 c6 8.
+Nd5 Qd8 9. Nxf6+ Qxf6 10. Qe2 Bd6 11. O-O-O Nd7 12. Bg5 Qg6 13. d5 cxd5 14.
+Bxd5 Bxc2 15. Qxc2 Bf4+ 16. Bxf4 Qxc2+ 17. Kxc2 exd5 18. Rhe1+ Kf8 19. Rxd5
+Rc8+ 20. Kb1 Nf6 21. Bd6+ Kg8 22. Rc5 Rd8 23. Be7 Re8 24. Bxf6 Rxe1+ 25. Nxe1
+gxf6 26. Rc8+ Kg7 27. Rxh8 Kxh8 28. Kc2 Kg7 29. Kd3 Kg6 30. Ke4 f5+ 31. Ke5 f6+
+32. Kd6 f4 33. Kc7 b5 34. Kb7 Kf5 35. Kxa7 Ke4 36. Kb6 b4 37. Kb5 f3 38. Nxf3
+Kd3 39. Kxb4 Ke2 40. a4 Kxf2 41. a5 Kxg2 42. Nd4 h5 43. a6 Kxh2 44. a7 h4 45.
+a8=Q h3 46. Ne2 f5 47. Qg8 f4 48. Qg4 f3 49. Qg3+ Kh1 50. Nf4 f2 51. Qxf2 h2
+52. Qf1# 1-0

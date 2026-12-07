@@ -1,0 +1,25 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.07"]
+[Round "2026-12-07_r17_L1_02_gemini-4-hydrogen_vs_gemini-4-carbon"]
+[White "Gemini 4 Hydrogen"]
+[Black "Gemini 4 Carbon"]
+[Result "1-0"]
+[WhiteElo "1686"]
+[BlackElo "1755"]
+[Termination "adjudicated_stockfish"]
+[Opening "E20 Nimzo/Queen's Indian"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 Be7 5. Bg5 O-O 6. e3 h6 7. Bh4 b6 8. cxd5
+Nxd5 9. Bxe7 Qxe7 10. Nxd5 exd5 11. Rc1 Be6 12. Be2 c5 13. O-O Nd7 14. dxc5
+bxc5 15. Qa4 Rfb8 16. b3 Rb4 17. Qc6 Rab8 18. Rfd1 R4b6 19. Qc7 R8b7 20. Qc8+
+Qf8 21. Qxf8+ Kxf8 22. Kf1 Ke7 23. Ne1 a5 24. Nd3 Rc7 25. Nf4 Nf6 26. Bf3 Rd6
+27. Nd3 c4 28. Nf4 Rc5 29. bxc4 dxc4 30. Nxe6 Kxe6 31. Ke2 Nd5 32. Rd4 Nb6 33.
+Kd2 c3+ 34. Rxc3 Rxd4+ 35. exd4 Rb5 36. Rc6+ Kd7 37. Rc5 Rb2+ 38. Rc2 Rb4 39.
+Kd3 Kd6 40. Rc6+ Kd7 41. Rc5 a4 42. a3 Rb3+ 43. Rc3 Rb2 44. Ke3 Rb3 45. Rxb3
+axb3 46. Kd3 Na4 47. Bd1 Nb2+ 48. Kd2 Nc4+ 49. Kc3 b2 50. Kc2 Kd6 51. Be2 Kd5
+52. Bxc4+ Kxc4 53. Kxb2 Kxd4 54. Kb3 Kc5 55. a4 Kd5 56. Kb4 Kc6 57. a5 Kb7 58.
+Kb5 Ka7 59. Kc5 Ka6 60. Kd6 Kxa5 61. Ke7 f5 62. Kf7 g5 63. Kg6 f4 64. Kxh6 g4
+65. Kg5 f3 66. gxf3 gxf3 67. h4 Kb4 68. h5 Kc3 69. h6 Kd2 70. h7 Ke2 71. h8=Q
+Kxf2 72. Kg4 Ke2 73. Qe5+ Kf2 74. Qg3+ Ke3 75. Qxf3+ Kd4 76. Kf4 Kc5 77. Qd3
+Kc6 78. Qd4 Kc7 79. Qc5+ Kd7 80. Ke5 Ke8 1-0

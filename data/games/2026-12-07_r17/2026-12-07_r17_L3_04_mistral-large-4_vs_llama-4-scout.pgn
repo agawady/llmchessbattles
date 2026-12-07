@@ -1,0 +1,19 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.07"]
+[Round "2026-12-07_r17_L3_04_mistral-large-4_vs_llama-4-scout"]
+[White "Mistral Large"]
+[Black "Llama 4 Scout"]
+[Result "1/2-1/2"]
+[WhiteElo "1310"]
+[BlackElo "1292"]
+[Termination "threefold_repetition"]
+[Opening "B07 Pirc Defense"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 a5 4. a3 b6 5. Bf4 Bb7 6. Qd2 Nbd7 7. e5 Nc5 8. Nd5
+Nxd5 9. exd6 exd6 10. Be3 Qg5 11. f3 Nb3 12. Bxg5 Ne3 13. Qc3 Nc4 14. Qxc4 h6
+15. Qxb3 Be7 16. Bf6 c6 17. O-O-O Rf8 18. Bxe7 Kd7 19. Bd8 Re8 20. Qxb6 Kc8 21.
+Qxb7+ Kxd8 22. Qxa8+ Kd7 23. Qxa5 f5 24. Qc7+ Kxc7 25. Rd3 Kd8 26. Rc3 Kd7 27.
+Rxc6 Kd8 28. Rc8+ Kxc8 29. Bd3 Kb8 30. Bxf5 Rf8 31. Kb1 Rc8 32. Bxc8 Kc7 33.
+Bf5 Kd8 34. f4 Ke7 35. g4 g5 36. fxg5 hxg5 37. h4 Kf6 38. hxg5+ Kxg5 39. Rh8
+Kf6 40. Rh6+ Kg7 41. Rh7+ Kf6 42. Rh6+ Kg7 43. Rh5 Kf7 44. Rh7+ Kf6 1/2-1/2

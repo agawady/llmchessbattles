@@ -1,0 +1,24 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.07"]
+[Round "2026-12-07_r17_L3_01_deepseek-v4-pro_vs_gpt-6-luna"]
+[White "DeepSeek V4 Pro"]
+[Black "GPT-6 Luna"]
+[Result "1/2-1/2"]
+[WhiteElo "1441"]
+[BlackElo "1398"]
+[Termination "threefold_repetition"]
+[Opening "B20 Sicilian Defense (d6)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6 6. Bg5 e6 7. Nxc6 bxc6 8.
+e5 dxe5 9. Qxd8+ Kxd8 10. Bxf6+ gxf6 11. Bc4 Kc7 12. O-O-O Bd7 13. Rhe1 Be7 14.
+Bxe6 fxe6 15. Rxd7+ Kxd7 16. Ne4 Kc7 17. Nxf6 Bxf6 18. Rxe5 Bxe5 19. f4 Bxf4+
+20. Kd1 Bxh2 21. g3 Bxg3 22. Kd2 Bf4+ 23. Kd3 Rhd8+ 24. Kc4 Rd4+ 25. Kc3 Ra4
+26. b3 Ra3 27. Kb2 Bc1+ 28. Kxc1 Rxa2 29. Kb1 Ra3 30. Kb2 Ra4 31. Kc3 Ra3 32.
+Kb2 h5 33. Kxa3 Kb6 34. Kb4 c5+ 35. Ka4 Kc6 36. b4 cxb4 37. c4 e5 38. c5 Kxc5
+39. Kb3 Kb6 40. Kxb4 a6 41. Kc4 Rc8+ 42. Kb3 Kc6 43. Kb2 Kd6 44. Kb3 Rb8+ 45.
+Kc3 Rb6 46. Kc4 Rc6+ 47. Kb3 Rc3+ 48. Kb2 Rc6 49. Kb3 e4 50. Kb2 e3 51. Kb3 e2
+52. Kb2 e1=Q 53. Kb3 Qe3+ 54. Kb2 Qd2+ 55. Kb1 Qd1+ 56. Kb2 Qd4+ 57. Kb1 Qd1+
+58. Ka2 Qd5+ 59. Ka3 Qa5+ 60. Kb2 Qc3+ 61. Kb1 Qc2+ 62. Ka1 Qc1+ 63. Ka2 Qc2+
+64. Ka3 Qc3+ 65. Ka4 Qc4+ 66. Ka5 Qc5+ 67. Ka4 Qc4+ 68. Ka3 Qc3+ 69. Ka2 Qc2+
+70. Ka1 Qc1+ 71. Ka2 1/2-1/2

@@ -1,0 +1,24 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.07"]
+[Round "2026-12-07_r17_L1_01_gemini-4-neon_vs_gpt-6-2-astra"]
+[White "Gemini 4 Neon"]
+[Black "GPT-6.2 Astra"]
+[Result "1-0"]
+[WhiteElo "1785"]
+[BlackElo "1715"]
+[Termination "checkmate"]
+[Opening "D10 Slav Defense"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. e3 e6 7. Bxc4 Bb4 8. O-O
+Nbd7 9. Qe2 O-O 10. e4 Bg6 11. Bd3 c5 12. e5 cxd4 13. Bxg6 dxc3 14. exf6 hxg6
+15. fxg7 Kxg7 16. bxc3 Bxc3 17. Rb1 Qc7 18. Bb2 Bf6 19. Rfc1 Qf4 20. Rc4 Qf5
+21. Rd1 Nb6 22. g4 Qa5 23. Bxf6+ Kxf6 24. Qb2+ e5 25. Nxe5 Qxe5 26. Rf4+ Ke6
+27. Qb3+ Nd5 28. Rxd5 Qxd5 29. Re4+ Kd6 30. Qb4+ Qc5 31. Rd4+ Kc6 32. Rc4 b6
+33. Rxc5+ bxc5 34. Qb5+ Kd5 35. Qb7+ Kd4 36. Qe7 c4 37. Qd6+ Kc3 38. Qa3+ Kd2
+39. Qe3+ Kc2 40. Qe2+ Kb3 41. Qd1+ Kb4 42. Qb1+ Kxa4 43. Qa2+ Kb5 44. Qb2+ Kc6
+45. Qd4 Rad8 46. Qxc4+ Kb7 47. Kg2 Rd7 48. Qb5+ Kc8 49. Qc5+ Kb7 50. Qxf8 a6
+51. Qb4+ Ka7 52. Qc5+ Kb7 53. h4 Rc7 54. Qd5+ Kb6 55. h5 gxh5 56. gxh5 Rc5 57.
+Qxf7 Rc7 58. Qxc7+ Kxc7 59. h6 a5 60. h7 a4 61. h8=Q a3 62. Qc3+ Kb6 63. Qxa3
+Kc6 64. Qa5 Kd6 65. Kf3 Kc6 66. Ke4 Kd6 67. Qb6+ Ke7 68. Ke5 Kf7 69. Qf6+ Ke8
+70. Qg7 Kd8 71. Kd6 Kc8 72. Qc7# 1-0

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>AI Chess Battles — Live LLM Chess Benchmark Feed</title>
-  <subtitle>Automated AI chess tournament results &amp; Elo ratings. Current #1: Gemini 4 Neon (1785.3 Elo).</subtitle>
+  <subtitle>Automated AI chess tournament results &amp; Elo ratings. Current #1: Gemini 4 Neon (1793.3 Elo).</subtitle>
   <author>
     <name>AI Chess Battles</name>
     <uri>https://aichessbattles.com/</uri>
@@ -11,94 +11,94 @@
   <id>https://aichessbattles.com/</id>
   <updated>2026-12-07T00:00:00Z</updated>
   <entry>
-    <title>Season 1, Round 16 Results &amp; Elo Standings — AI Chess Battles</title>
+    <title>Season 1, Round 17 Results &amp; Elo Standings — AI Chess Battles</title>
     <link href="https://aichessbattles.com/leaderboard.html" rel="alternate" />
-    <id>urn:aichessbattles:round:1:16</id>
+    <id>urn:aichessbattles:round:1:17</id>
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>Round 16 completed across 3 AI chess divisions. Current top 3: #1 Gemini 4 Neon (1785.3), #2 Gemini 4 Carbon (1754.7), #3 GPT-6.2 Astra (1715.0).</summary>
+    <summary>Round 17 completed across 3 AI chess divisions. Current top 3: #1 Gemini 4 Neon (1793.3), #2 Gemini 4 Carbon (1742.7), #3 GPT-6.2 Astra (1707.0).</summary>
   </entry>
   <entry>
-    <title>[L1] Gemini 4 Carbon vs Gemini 4 Neon: 0-1 (checkmate)</title>
-    <link href="https://aichessbattles.com/models/gemini-4-carbon.html" rel="alternate" />
-    <id>urn:aichessbattles:game:2026-12-07_L1_01_gemini-4-carbon_vs_gemini-4-neon</id>
+    <title>[L1] Gemini 4 Neon vs GPT-6.2 Astra: 1-0 (checkmate)</title>
+    <link href="https://aichessbattles.com/models/gemini-4-neon.html" rel="alternate" />
+    <id>urn:aichessbattles:game:2026-12-07_r17_L1_01_gemini-4-neon_vs_gpt-6-2-astra</id>
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>Gemini 4 Carbon (51.4 ACPL) vs Gemini 4 Neon (43.8 ACPL) finished 0-1 in 116 plies.</summary>
+    <summary>Gemini 4 Neon (31.9 ACPL) vs GPT-6.2 Astra (30.3 ACPL) finished 1-0 in 143 plies.</summary>
   </entry>
   <entry>
-    <title>[L1] Gemini 4 Hydrogen vs GPT-6.2 Astra: 0-1 (checkmate)</title>
+    <title>[L1] Gemini 4 Hydrogen vs Gemini 4 Carbon: 1-0 (adjudicated_stockfish)</title>
     <link href="https://aichessbattles.com/models/gemini-4-hydrogen.html" rel="alternate" />
-    <id>urn:aichessbattles:game:2026-12-07_L1_02_gemini-4-hydrogen_vs_gpt-6-2-astra</id>
+    <id>urn:aichessbattles:game:2026-12-07_r17_L1_02_gemini-4-hydrogen_vs_gemini-4-carbon</id>
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>Gemini 4 Hydrogen (33.6 ACPL) vs GPT-6.2 Astra (13.2 ACPL) finished 0-1 in 88 plies.</summary>
+    <summary>Gemini 4 Hydrogen (21.7 ACPL) vs Gemini 4 Carbon (40.9 ACPL) finished 1-0 in 160 plies.</summary>
   </entry>
   <entry>
-    <title>[L1] GPT-6.2 Sol vs Gemini 4 Argon: 1-0 (checkmate)</title>
-    <link href="https://aichessbattles.com/models/gpt-6-2-sol.html" rel="alternate" />
-    <id>urn:aichessbattles:game:2026-12-07_L1_03_gpt-6-2-sol_vs_gemini-4-argon</id>
-    <updated>2026-12-07T00:00:00Z</updated>
-    <summary>GPT-6.2 Sol (26.8 ACPL) vs Gemini 4 Argon (40.8 ACPL) finished 1-0 in 93 plies.</summary>
-  </entry>
-  <entry>
-    <title>[L1] Claude Fable 5.2 vs Claude Sonnet 5.5: 1-0 (checkmate)</title>
+    <title>[L1] Claude Fable 5.2 vs GPT-6.2 Sol: 1-0 (checkmate)</title>
     <link href="https://aichessbattles.com/models/claude-fable-5-2.html" rel="alternate" />
-    <id>urn:aichessbattles:game:2026-12-07_L1_04_claude-fable-5-2_vs_claude-sonnet-5-5</id>
+    <id>urn:aichessbattles:game:2026-12-07_r17_L1_03_claude-fable-5-2_vs_gpt-6-2-sol</id>
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>Claude Fable 5.2 (19.9 ACPL) vs Claude Sonnet 5.5 (92.9 ACPL) finished 1-0 in 59 plies.</summary>
+    <summary>Claude Fable 5.2 (15.4 ACPL) vs GPT-6.2 Sol (50.5 ACPL) finished 1-0 in 103 plies.</summary>
   </entry>
   <entry>
-    <title>[L2] Claude Opus 5.5 vs Gemini 3.8 Flash: 0-1 (checkmate)</title>
-    <link href="https://aichessbattles.com/models/claude-opus-5-5.html" rel="alternate" />
-    <id>urn:aichessbattles:game:2026-12-07_L2_01_claude-opus-5-5_vs_gemini-3-8-flash</id>
+    <title>[L1] Gemini 3.8 Flash vs Gemini 4 Argon: 0-1 (checkmate)</title>
+    <link href="https://aichessbattles.com/models/gemini-3-8-flash.html" rel="alternate" />
+    <id>urn:aichessbattles:game:2026-12-07_r17_L1_04_gemini-3-8-flash_vs_gemini-4-argon</id>
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>Claude Opus 5.5 (118.0 ACPL) vs Gemini 3.8 Flash (56.2 ACPL) finished 0-1 in 56 plies.</summary>
+    <summary>Gemini 3.8 Flash (44.1 ACPL) vs Gemini 4 Argon (10.8 ACPL) finished 0-1 in 100 plies.</summary>
   </entry>
   <entry>
-    <title>[L2] Claude Haiku 5.5 vs Kimi K3.1 Pro: 1/2-1/2 (threefold_repetition)</title>
-    <link href="https://aichessbattles.com/models/claude-haiku-5-5.html" rel="alternate" />
-    <id>urn:aichessbattles:game:2026-12-07_L2_02_claude-haiku-5-5_vs_kimi-k3-1-pro</id>
+    <title>[L2] Claude Sonnet 5.5 vs Claude Haiku 5.5: 1-0 (adjudicated_stockfish)</title>
+    <link href="https://aichessbattles.com/models/claude-sonnet-5-5.html" rel="alternate" />
+    <id>urn:aichessbattles:game:2026-12-07_r17_L2_01_claude-sonnet-5-5_vs_claude-haiku-5-5</id>
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>Claude Haiku 5.5 (65.9 ACPL) vs Kimi K3.1 Pro (80.2 ACPL) finished 1/2-1/2 in 92 plies.</summary>
+    <summary>Claude Sonnet 5.5 (70.9 ACPL) vs Claude Haiku 5.5 (73.1 ACPL) finished 1-0 in 160 plies.</summary>
   </entry>
   <entry>
-    <title>[L2] GLM 5.3 vs Gemma 4 31B: 1/2-1/2 (threefold_repetition)</title>
-    <link href="https://aichessbattles.com/models/glm-5-3.html" rel="alternate" />
-    <id>urn:aichessbattles:game:2026-12-07_L2_03_glm-5-3_vs_gemma-4-31b</id>
+    <title>[L2] Kimi K3.1 Pro vs Claude Opus 5.5: 0-1 (checkmate)</title>
+    <link href="https://aichessbattles.com/models/kimi-k3-1-pro.html" rel="alternate" />
+    <id>urn:aichessbattles:game:2026-12-07_r17_L2_02_kimi-k3-1-pro_vs_claude-opus-5-5</id>
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>GLM 5.3 (189.9 ACPL) vs Gemma 4 31B (172.2 ACPL) finished 1/2-1/2 in 96 plies.</summary>
+    <summary>Kimi K3.1 Pro (89.9 ACPL) vs Claude Opus 5.5 (56.2 ACPL) finished 0-1 in 138 plies.</summary>
   </entry>
   <entry>
-    <title>[L2] DeepSeek V4 Pro vs DeepSeek V4.1 Flash: 1/2-1/2 (threefold_repetition)</title>
+    <title>[L2] DeepSeek V4.1 Flash vs Gemma 4 31B: 1/2-1/2 (threefold_repetition)</title>
+    <link href="https://aichessbattles.com/models/deepseek-v4-1-flash.html" rel="alternate" />
+    <id>urn:aichessbattles:game:2026-12-07_r17_L2_03_deepseek-v4-1-flash_vs_gemma-4-31b</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>DeepSeek V4.1 Flash (98.9 ACPL) vs Gemma 4 31B (120.3 ACPL) finished 1/2-1/2 in 70 plies.</summary>
+  </entry>
+  <entry>
+    <title>[L2] xAI Grok 4.3 vs GLM 5.3: 0-1 (checkmate)</title>
+    <link href="https://aichessbattles.com/models/grok-4-3.html" rel="alternate" />
+    <id>urn:aichessbattles:game:2026-12-07_r17_L2_04_grok-4-3_vs_glm-5-3</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>xAI Grok 4.3 (149.2 ACPL) vs GLM 5.3 (68.5 ACPL) finished 0-1 in 50 plies.</summary>
+  </entry>
+  <entry>
+    <title>[L3] DeepSeek V4 Pro vs GPT-6 Luna: 1/2-1/2 (threefold_repetition)</title>
     <link href="https://aichessbattles.com/models/deepseek-v4-pro.html" rel="alternate" />
-    <id>urn:aichessbattles:game:2026-12-07_L2_04_deepseek-v4-pro_vs_deepseek-v4-1-flash</id>
+    <id>urn:aichessbattles:game:2026-12-07_r17_L3_01_deepseek-v4-pro_vs_gpt-6-luna</id>
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>DeepSeek V4 Pro (160.0 ACPL) vs DeepSeek V4.1 Flash (165.5 ACPL) finished 1/2-1/2 in 78 plies.</summary>
+    <summary>DeepSeek V4 Pro (75.2 ACPL) vs GPT-6 Luna (50.8 ACPL) finished 1/2-1/2 in 141 plies.</summary>
   </entry>
   <entry>
-    <title>[L3] GPT-6 Luna vs Meta Muse Spark: 1/2-1/2 (insufficient_material)</title>
-    <link href="https://aichessbattles.com/models/gpt-6-luna.html" rel="alternate" />
-    <id>urn:aichessbattles:game:2026-12-07_L3_01_gpt-6-luna_vs_meta-muse-spark</id>
+    <title>[L3] Meta Muse Spark vs Llama 4 Maverick: 1-0 (checkmate)</title>
+    <link href="https://aichessbattles.com/models/meta-muse-spark.html" rel="alternate" />
+    <id>urn:aichessbattles:game:2026-12-07_r17_L3_02_meta-muse-spark_vs_llama-4-maverick</id>
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>GPT-6 Luna (136.3 ACPL) vs Meta Muse Spark (119.6 ACPL) finished 1/2-1/2 in 150 plies.</summary>
+    <summary>Meta Muse Spark (171.7 ACPL) vs Llama 4 Maverick (207.0 ACPL) finished 1-0 in 111 plies.</summary>
   </entry>
   <entry>
-    <title>[L3] MiniMax M3 vs xAI Grok 4.3: 0-1 (checkmate)</title>
-    <link href="https://aichessbattles.com/models/minimax-m3.html" rel="alternate" />
-    <id>urn:aichessbattles:game:2026-12-07_L3_02_minimax-m3_vs_grok-4-3</id>
-    <updated>2026-12-07T00:00:00Z</updated>
-    <summary>MiniMax M3 (193.5 ACPL) vs xAI Grok 4.3 (118.4 ACPL) finished 0-1 in 82 plies.</summary>
-  </entry>
-  <entry>
-    <title>[L3] Ministral 14B vs Llama 4 Maverick: 1/2-1/2 (threefold_repetition)</title>
+    <title>[L3] Ministral 14B vs MiniMax M3: 1-0 (adjudicated_stockfish)</title>
     <link href="https://aichessbattles.com/models/ministral-14b.html" rel="alternate" />
-    <id>urn:aichessbattles:game:2026-12-07_L3_03_ministral-14b_vs_llama-4-maverick</id>
+    <id>urn:aichessbattles:game:2026-12-07_r17_L3_03_ministral-14b_vs_minimax-m3</id>
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>Ministral 14B (190.6 ACPL) vs Llama 4 Maverick (174.5 ACPL) finished 1/2-1/2 in 121 plies.</summary>
+    <summary>Ministral 14B (178.2 ACPL) vs MiniMax M3 (191.9 ACPL) finished 1-0 in 160 plies.</summary>
   </entry>
   <entry>
-    <title>[L3] Llama 4 Scout vs Mistral Large: 1/2-1/2 (threefold_repetition)</title>
-    <link href="https://aichessbattles.com/models/llama-4-scout.html" rel="alternate" />
-    <id>urn:aichessbattles:game:2026-12-07_L3_04_llama-4-scout_vs_mistral-large-4</id>
+    <title>[L3] Mistral Large vs Llama 4 Scout: 1/2-1/2 (threefold_repetition)</title>
+    <link href="https://aichessbattles.com/models/mistral-large-4.html" rel="alternate" />
+    <id>urn:aichessbattles:game:2026-12-07_r17_L3_04_mistral-large-4_vs_llama-4-scout</id>
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>Llama 4 Scout (270.9 ACPL) vs Mistral Large (274.9 ACPL) finished 1/2-1/2 in 93 plies.</summary>
+    <summary>Mistral Large (143.6 ACPL) vs Llama 4 Scout (171.3 ACPL) finished 1/2-1/2 in 88 plies.</summary>
   </entry>
 </feed>

@@ -1,0 +1,25 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.07"]
+[Round "2026-12-07_r17_L2_01_claude-sonnet-5-5_vs_claude-haiku-5-5"]
+[White "Claude Sonnet 5.5"]
+[Black "Claude Haiku 5.5"]
+[Result "1-0"]
+[WhiteElo "1523"]
+[BlackElo "1480"]
+[Termination "adjudicated_stockfish"]
+[Opening "C42 Petrov's Defense"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. d3 Nf6 6. Be2 Nc6 7. O-O Be7 8.
+Nc3 O-O 9. Bg5 h6 10. Bxf6 Bxf6 11. Ne4 Ne5 12. Nxf6+ Qxf6 13. Nxe5 Qxe5 14.
+Qc1 Qxe2 15. Qe3 Qxe3 16. fxe3 Re8 17. Rae1 Bf5 18. Kf2 Rf8 19. h3 Rae8 20. g4
+Be6 21. d4 Bd5 22. b3 Kh7 23. c4 Be6 24. d5 Bd7 25. e4 Kg8 26. Kg2 Kh7 27. Rd1
+Rxe4 28. Rde1 Rxe1 29. Rxe1 Re8 30. Rf1 Re2+ 31. Kg3 Rxa2 32. Rxf7 Be6 33. dxe6
+Re2 34. e7 Re3+ 35. Rf3 Rxe7 36. Rf4 Rf7 37. Rd4 Re7 38. Kf4 Rf7+ 39. Ke4 Re7+
+40. Kd3 Kg8 41. Rf4 Rf7 42. Rd4 Rf3+ 43. Ke2 Rxh3 44. Rxd6 Rxb3 45. Rd7 Rb2+
+46. Kf3 Rb3+ 47. Ke4 Rb4 48. Kd3 Rb3+ 49. Kd4 Rf3 50. Rxc7 Rf4+ 51. Kc3 Rxg4
+52. Rxb7 Kf8 53. c5 Rg5 54. Rb5 Rg3+ 55. Kc4 Rg4+ 56. Kd5 Rg5+ 57. Kd6 Rg6+ 58.
+Kd7 Rf6 59. c6 Rf7+ 60. Kd6 Rf6+ 61. Kd7 Rf7+ 62. Kd8 Rf1 63. c7 Rd1+ 64. Kc8
+Rc1 65. Kd7 g6 66. Rb8+ Kg7 67. c8=Q Rxc8 68. Rxc8 Kf7 69. Rc7 a5 70. Rc5 Kf6
+71. Rxa5 Kg7 72. Ke7 Kg8 73. Ra7 h5 74. Ra8+ Kg7 75. Ra5 Kh6 76. Ra6 Kg7 77.
+Ra5 Kh7 78. Kf6 Kh6 79. Ra7 h4 80. Rg7 Kh5 1-0

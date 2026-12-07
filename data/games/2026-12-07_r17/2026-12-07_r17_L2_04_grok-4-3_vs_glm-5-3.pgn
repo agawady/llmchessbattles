@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.07"]
+[Round "2026-12-07_r17_L2_04_grok-4-3_vs_glm-5-3"]
+[White "xAI Grok 4.3"]
+[Black "GLM 5.3"]
+[Result "0-1"]
+[WhiteElo "1408"]
+[BlackElo "1442"]
+[Termination "checkmate"]
+[Opening "E60 King's Indian Defense"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5 5. e4 Nxc3 6. bxc3 Bg7 7. Nf3 c5 8.
+Be3 Qa5 9. Bd2 Qb6 10. Rb1 cxd4 11. cxd4 Qc7 12. Rc1 Qb6 13. Bb5+ Nc6 14. Bxc6+
+bxc6 15. Ba5 Qxa5+ 16. Qd2 Qb6 17. O-O e5 18. d5 cxd5 19. Rxc8+ Rxc8 20. Qxd5
+Qb2 21. Qxf7+ Kxf7 22. Ng5+ Kf8 23. Ne6+ Kg8 24. Nxg7 Kxg7 25. Rc1 Qxc1# 0-1
