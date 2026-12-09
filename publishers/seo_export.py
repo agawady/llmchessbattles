@@ -2438,6 +2438,7 @@ def _write_analysis_page(
     matchday = site_data.get("matchday", 1)
     last_updated = site_data.get("last_updated") or datetime.now(timezone.utc).date().isoformat()
     active_models = [m for m in models if m.get("active", True)]
+    total_games = sum(int(m.get("games_played", 0)) for m in models) // 2
     top1 = active_models[0] if active_models else None
     top2 = active_models[1] if len(active_models) > 1 else None
     top3 = active_models[2] if len(active_models) > 2 else None
@@ -2497,9 +2498,9 @@ def _write_analysis_page(
     <div class="crumb"><a href="index.html">Home</a> / <a href="insights.html">2026 Report</a> / Deep Dive Analysis</div>
     <h1>How LLMs Actually Play Chess: Lessons from {matchday} Live Tournament Rounds</h1>
     <p class="lead">
-      After {matchday} automated tournament rounds across 24 active frontier models and more than a thousand
-      Stockfish-graded games, clear engineering patterns separate Grandmaster-level reasoning models from
-      models that hallucinate illegal moves or throw winning endgames.
+      After {matchday} automated tournament rounds across {len(active_models)} active frontier models
+      ({total_games} Stockfish-graded Season {season} games), clear engineering patterns separate
+      Grandmaster-level reasoning models from models that hallucinate illegal moves or throw winning endgames.
     </p>
 
     <div class="stat-grid">
