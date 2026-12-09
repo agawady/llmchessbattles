@@ -1675,7 +1675,7 @@
         story = `Ruled a no contest in the ${g.league_name} due to an upstream provider outage (no Elo change).`;
       } else if (winner && g.termination === "checkmate") {
         headline = `${winner} checkmated ${loser}`;
-        story = `Highlight of the day in the ${g.league_name}. ${winner} won cleanly in ${movesCount} moves${g.black_acpl != null ? ` with strong Stockfish accuracy` : ""}.`;
+        story = `Highlight of Round ${DATA.matchday} in the ${g.league_name}. ${winner} won cleanly in ${movesCount} moves${g.black_acpl != null ? ` with strong Stockfish accuracy` : ""}.`;
       } else if (winner) {
         headline = `${winner} defeated ${loser}`;
         story = `Played in the ${g.league_name} — ${plainTermination(g).toLowerCase()}.`;

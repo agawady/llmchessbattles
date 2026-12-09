@@ -24,7 +24,7 @@ Automated AI chess leagues where **24 frontier LLMs** (Gemini, Claude, GPT, Deep
    - **macOS:** `brew install stockfish`
    - **Ubuntu/Debian:** `sudo apt-get install -y stockfish`
 
-3. **Run a 3-day simulated tournament ($0 cost):**
+3. **Run a 3-round simulated tournament ($0 cost):**
    ```bash
    python3 scripts/run_daily.py --mode mock --days 3 --reset
    ```
@@ -38,17 +38,17 @@ Automated AI chess leagues where **24 frontier LLMs** (Gemini, Claude, GPT, Deep
 
 ---
 
-## Going Live with OpenRouter (1 Central Account for 20+ Models)
+## Going Live with OpenRouter (1 Central Account for 24 Active Models)
 
 1. Copy `.env.example` to `.env` and add your single OpenRouter key:
    ```bash
    cp .env.example .env
    ```
    Set `OPENROUTER_API_KEY=sk-or-v1-...` and `LLM_MODE=openrouter`.
-2. Customize the 20 models anytime in `config/models.json` and league/promotion rules in `config/leagues.json`.
-3. Run today's live tournament:
+2. Customize the 24 active models anytime in `config/models.json` and league/promotion rules in `config/leagues.json`.
+3. Run a live tournament round (flagship `medium_l1` profile):
    ```bash
-   python3 scripts/run_daily.py --mode openrouter --budget 3.00
+   python3 scripts/run_daily.py --mode openrouter --profile medium_l1
    ```
 
 ---

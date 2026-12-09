@@ -362,7 +362,7 @@
           <p>Optional: paste a GitHub Personal Access Token (<code>actions:write</code>) to trigger or emergency-stop runs right here. Stored <strong>only in your browser's localStorage</strong>.</p>
           <input type="password" id="ghPatInput" class="input-field" placeholder="ghp_... (optional, stored locally in browser)" />
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn primary" id="btnStartLive">▶ Trigger Live Day</button>
+            <button class="btn primary" id="btnStartLive">▶ Trigger Live Round</button>
             <button class="btn" id="btnStartReset">↻ Trigger Fresh Season 1</button>
             <button class="btn danger" id="btnEmergencyStop">⛔ Emergency Stop Active Run</button>
           </div>
@@ -618,7 +618,7 @@
 
       document.getElementById("cmdGrid").innerHTML = `
         <div class="stat-card">
-          <div class="stat-k">${hasDailyCap ? "Live Spend vs Daily Cap" : "Live Spend (No Round Cap)"}</div>
+          <div class="stat-k">${hasDailyCap ? "Live Spend vs Round Cap" : "Live Spend (No Round Cap)"}</div>
           <div class="stat-v">$${spent.toFixed(4)} <span style="font-size:0.8rem;color:var(--text-muted);">/ ${hasDailyCap ? `$${cap.toFixed(2)}` : "No cap"}</span></div>
           <div class="budget-track"><div class="budget-fill ${fillCls}" style="width:${pct.toFixed(1)}%"></div></div>
           <div class="stat-sub">Per-match cap: $${Number(LIVE.max_match_cost_usd || 0.4).toFixed(2)} • Mode: ${LIVE.mode}</div>
@@ -634,8 +634,8 @@
           <div class="stat-sub">Avg ${c.total ? Math.round(c.total_plies / c.total) : 0} plies/game</div>
         </div>
         <div class="stat-card">
-          <div class="stat-k">Season / Matchday</div>
-          <div class="stat-v">S${LIVE.season} • D${LIVE.matchday}</div>
+          <div class="stat-k">Season / Round</div>
+          <div class="stat-v">S${LIVE.season} • R${LIVE.matchday}</div>
           <div class="stat-sub">${LIVE.date || "—"}</div>
         </div>
         <div class="stat-card">
@@ -833,7 +833,7 @@
       const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/daily_tournament.yml/dispatches`, {
         method: "POST",
         headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
-        body: JSON.stringify({ ref: "main", inputs: { mode: "openrouter", reset_season: String(resetSeason) } })
+        body: JSON.stringify({ ref: "main", inputs: { mode: "openrouter", profile: "medium_l1", reset_season: String(resetSeason) } })
       });
       fb.textContent = res.ok ? "✓ Live tournament triggered! Boards will start updating within ~20s." : `Error ${res.status}: check PAT permissions.`;
     }
