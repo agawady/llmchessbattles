@@ -1,0 +1,20 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.09"]
+[Round "2026-12-09_L1_04_gpt-6-2-sol_vs_claude-sonnet-5-5"]
+[White "GPT-6.2 Sol"]
+[Black "Claude Sonnet 5.5"]
+[Result "1-0"]
+[WhiteElo "1637"]
+[BlackElo "1531"]
+[Termination "checkmate"]
+[Opening "D06 Queen's Gambit Declined"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 Be7 6. e3 O-O 7. Bd3 Nbd7 8.
+Qc2 Re8 9. Nge2 c6 10. O-O h6 11. Bh4 Nf8 12. f3 Ne6 13. Rad1 Bd6 14. e4 dxe4
+15. Bxe4 Nxe4 16. Bxd8 Nxc3 17. Nxc3 Rxd8 18. d5 cxd5 19. Nxd5 Be5 20. Ne7+ Kf8
+21. Rxd8+ Nxd8 22. Nxc8 Ne6 23. Rd1 Bd4+ 24. Rxd4 Nxd4 25. Qc5+ Kg8 26. Qxd4
+Rxc8 27. Qxa7 b5 28. Qb7 Rc5 29. Qb8+ Kh7 30. Qa7 Rc1+ 31. Kf2 f6 32. Qd4 Rc6
+33. Qe4+ f5 34. Qxc6 b4 35. Qb5 g6 36. Qxb4 Kg7 37. Qe7+ Kg8 38. Qf6 Kh7 39.
+Qf7+ Kh8 40. Qxg6 h5 41. Qxf5 Kg8 42. Qxh5 Kg7 43. Qf5 Kg8 44. Qf6 Kh7 45. Qg5
+Kh8 46. h4 Kh7 47. h5 Kh8 48. h6 Kh7 49. Qg7# 1-0

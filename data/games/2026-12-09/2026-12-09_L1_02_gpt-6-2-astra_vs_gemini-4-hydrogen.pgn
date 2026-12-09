@@ -1,0 +1,19 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.09"]
+[Round "2026-12-09_L1_02_gpt-6-2-astra_vs_gemini-4-hydrogen"]
+[White "GPT-6.2 Astra"]
+[Black "Gemini 4 Hydrogen"]
+[Result "1-0"]
+[WhiteElo "1707"]
+[BlackElo "1703"]
+[Termination "checkmate"]
+[Opening "E20 Nimzo/Queen's Indian"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 Be7 5. Bg5 O-O 6. e3 h6 7. Bh4 b6 8. Be2
+Bb7 9. O-O Nbd7 10. Rc1 c5 11. dxc5 Nxc5 12. cxd5 Nxd5 13. Bxe7 Qxe7 14. Nxd5
+Bxd5 15. b4 Ne4 16. Qd4 Bxa2 17. Qxe4 Bd5 18. Qf4 Rac8 19. Ba6 Rxc1 20. Rxc1
+Bxf3 21. gxf3 Rd8 22. Rc7 Rd1+ 23. Kg2 Rd7 24. Rxd7 Qxd7 25. Qb8+ Kh7 26. Qb7
+Qa4 27. b5 Kg8 28. Qxa7 Qa5 29. Qd7 g6 30. Qd8+ Kg7 31. Qd4+ Kg8 32. Qd6 h5 33.
+Qc7 Kg7 34. Qe5+ Kg8 35. Bb7 Qa2 36. Qc7 Qa5 37. Bc6 Kg7 38. Be8 Kh6 39. Qxf7
+Kg5 40. Qf4# 1-0

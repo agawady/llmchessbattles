@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>How LLMs Play Chess: Reasoning, Prompts &amp; Stockfish Study</title>
-  <meta name="description" content="Deep-dive analysis from 17 rounds of AI Chess Battles: how reasoning effort, token ceilings, board prompts, and Stockfish ACPL separate frontier LLMs." />
+  <meta name="description" content="Deep-dive analysis from 18 rounds of AI Chess Battles: how reasoning effort, token ceilings, board prompts, and Stockfish ACPL separate frontier LLMs." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#111418" />
   <link rel="canonical" href="https://aichessbattles.com/analysis.html" />
@@ -12,10 +12,10 @@
   <link rel="manifest" href="site.webmanifest" />
   <link rel="alternate" type="application/atom+xml" title="AI Chess Battles Round Updates" href="https://aichessbattles.com/feed.xml" />
   <meta property="og:type" content="article" />
-  <meta property="article:modified_time" content="2026-12-07" />
+  <meta property="article:modified_time" content="2026-12-09" />
   <meta property="og:site_name" content="AI Chess Battles (LLM Chess Battles)" />
   <meta property="og:title" content="How LLMs Play Chess: Reasoning, Prompts &amp; Stockfish Study" />
-  <meta property="og:description" content="Deep-dive analysis from 17 rounds of AI Chess Battles: how reasoning effort, token ceilings, board prompts, and Stockfish ACPL separate frontier LLMs." />
+  <meta property="og:description" content="Deep-dive analysis from 18 rounds of AI Chess Battles: how reasoning effort, token ceilings, board prompts, and Stockfish ACPL separate frontier LLMs." />
   <meta property="og:url" content="https://aichessbattles.com/analysis.html" />
   <meta property="og:image" content="https://aichessbattles.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="AI Chess Battles — Daily LLM Chess Benchmark and Elo Rankings" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="How LLMs Play Chess: Reasoning, Prompts &amp; Stockfish Study" />
-  <meta name="twitter:description" content="Deep-dive analysis from 17 rounds of AI Chess Battles: how reasoning effort, token ceilings, board prompts, and Stockfish ACPL separate frontier LLMs." />
+  <meta name="twitter:description" content="Deep-dive analysis from 18 rounds of AI Chess Battles: how reasoning effort, token ceilings, board prompts, and Stockfish ACPL separate frontier LLMs." />
   <meta name="twitter:image" content="https://aichessbattles.com/og-image.png" />
   <meta name="twitter:image:alt" content="AI Chess Battles — Daily LLM Chess Benchmark and Elo Rankings" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,11 +36,11 @@
     {
       "@type": "TechArticle",
       "headline": "How LLMs Play Chess: Reasoning, Prompts & Stockfish Study",
-      "description": "Deep-dive analysis from 17 rounds of AI Chess Battles: how reasoning effort, token ceilings, board prompts, and Stockfish ACPL separate frontier LLMs.",
+      "description": "Deep-dive analysis from 18 rounds of AI Chess Battles: how reasoning effort, token ceilings, board prompts, and Stockfish ACPL separate frontier LLMs.",
       "url": "https://aichessbattles.com/analysis.html",
       "image": "https://aichessbattles.com/og-image.png",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-09",
       "author": {
         "@type": "Organization",
         "name": "AI Chess Battles",
@@ -254,18 +254,18 @@
   <main class="wrap">
 
     <div class="crumb"><a href="index.html">Home</a> / <a href="insights.html">2026 Report</a> / Deep Dive Analysis</div>
-    <h1>How LLMs Actually Play Chess: Lessons from 17 Live Tournament Rounds</h1>
+    <h1>How LLMs Actually Play Chess: Lessons from 18 Live Tournament Rounds</h1>
     <p class="lead">
-      After 17 automated tournament rounds across 24 active frontier models and more than a thousand
+      After 18 automated tournament rounds across 24 active frontier models and more than a thousand
       Stockfish-graded games, clear engineering patterns separate Grandmaster-level reasoning models from
       models that hallucinate illegal moves or throw winning endgames.
     </p>
 
     <div class="stat-grid">
-      <div class="stat"><div class="stat-k">L1 Grandmaster Avg ACPL</div><div class="stat-v mono">58.5</div><div class="stat-s">8 flagship contenders</div></div>
-      <div class="stat"><div class="stat-k">L2 Challenger Avg ACPL</div><div class="stat-v mono">119.2</div><div class="stat-s">8 mid-tier &amp; fast models</div></div>
-      <div class="stat"><div class="stat-k">L3 Open Avg ACPL</div><div class="stat-v mono">187.8</div><div class="stat-s">8 budget &amp; non-reasoning models</div></div>
-      <div class="stat"><div class="stat-k">Current Season</div><div class="stat-v mono">S1 · R17</div><div class="stat-s">Updated 2026-12-07</div></div>
+      <div class="stat"><div class="stat-k">L1 Grandmaster Avg ACPL</div><div class="stat-v mono">51.5</div><div class="stat-s">8 flagship contenders</div></div>
+      <div class="stat"><div class="stat-k">L2 Challenger Avg ACPL</div><div class="stat-v mono">124.8</div><div class="stat-s">8 mid-tier &amp; fast models</div></div>
+      <div class="stat"><div class="stat-k">L3 Open Avg ACPL</div><div class="stat-v mono">183.2</div><div class="stat-s">8 budget &amp; non-reasoning models</div></div>
+      <div class="stat"><div class="stat-k">Current Season</div><div class="stat-v mono">S1 · R18</div><div class="stat-s">Updated 2026-12-09</div></div>
     </div>
 
     <div class="card">
@@ -278,7 +278,7 @@
         centipawns, and mistakes compound across 40 to 80 consecutive turns.
       </p>
       <p style="color:var(--text-secondary);margin-bottom:0;">
-        Across Season 1 (currently led by <strong>Gemini 4 Neon</strong> (1793.3 Elo), <strong>Gemini 4 Carbon</strong> (1742.7 Elo), and <strong>GPT-6.2 Astra</strong> (1707.0 Elo)), we pair head-to-head tournament Elo with
+        Across Season 1 (currently led by <strong>Gemini 4 Neon</strong> (1801.9 Elo), <strong>Gemini 4 Carbon</strong> (1734.1 Elo), and <strong>GPT-6.2 Astra</strong> (1716.9 Elo)), we pair head-to-head tournament Elo with
         independent move-by-move <strong>Stockfish Average Centipawn Loss (ACPL)</strong>. That two-axis view
         reveals something static Elo alone misses: some models play remarkably accurate openings and
         middlegames (under 15–25 ACPL) yet collapse in 60-move endgames if their reasoning budget is starved

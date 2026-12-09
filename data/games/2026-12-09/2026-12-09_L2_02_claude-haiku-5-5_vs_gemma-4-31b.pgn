@@ -1,0 +1,16 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.09"]
+[Round "2026-12-09_L2_02_claude-haiku-5-5_vs_gemma-4-31b"]
+[White "Claude Haiku 5.5"]
+[Black "Gemma 4 31B"]
+[Result "1-0"]
+[WhiteElo "1471"]
+[BlackElo "1485"]
+[Termination "checkmate"]
+[Opening "D02 London System"]
+
+1. d4 d5 2. Nf3 Nf6 3. c4 e6 4. Nc3 c6 5. Bf4 Be7 6. cxd5 exd5 7. Qb3 c5 8.
+dxc5 Bxc5 9. Be5 O-O 10. Nxd5 Nxd5 11. Bxb8 Rxb8 12. e3 Nb4 13. Be2 Nd3+ 14.
+Bxd3 Qxd3 15. Qxd3 Bb4+ 16. Nd2 Rd8 17. Qxd8+ Bf8 18. Qc7 Be7 19. Qxb8 a6 20.
+Qxc8+ Bf8 21. Rd1 b5 22. Nf3 h6 23. Rd8 Kh7 24. Rxf8 g6 25. Rxf7# 1-0

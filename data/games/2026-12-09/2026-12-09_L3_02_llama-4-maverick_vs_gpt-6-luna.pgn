@@ -1,0 +1,22 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.09"]
+[Round "2026-12-09_L3_02_llama-4-maverick_vs_gpt-6-luna"]
+[White "Llama 4 Maverick"]
+[Black "GPT-6 Luna"]
+[Result "1/2-1/2"]
+[WhiteElo "1362"]
+[BlackElo "1399"]
+[Termination "threefold_repetition"]
+[Opening "B30 Sicilian Defense (Nc6)"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nxc6 bxc6 6. Bc4 d5 7. exd5 cxd5
+8. Bb3 Be6 9. Qxd5 Bxd5 10. Nc3 Bxb3 11. axb3 e6 12. b4 Bxb4 13. Be3 Bxc3+ 14.
+bxc3 Qd4 15. Bxd4 O-O 16. O-O-O Nd5 17. f4 Nxf4 18. g3 Nd5 19. h4 Rfd8 20. g4
+Nxc3 21. Rh3 Nxd1 22. Kxd1 Rxd4+ 23. Kc1 Rxg4 24. h5 Rg1+ 25. Kb2 Rg2 26. Kc1
+Rxc2+ 27. Kxc2 Rb8 28. Kc1 Rb1+ 29. Kxb1 g6 30. hxg6 hxg6 31. Rg3 Kf8 32. Kb2
+Kg7 33. Rxg6+ Kxg6 34. Kb3 Kf5 35. Kc4 Ke4 36. Kc5 Kf5 37. Kd6 Kf6 38. Kc7 Kf5
+39. Kd7 Ke5 40. Kd8 Kf5 41. Kd7 a5 42. Kd8 e5 43. Kd7 Kf6 44. Kd8 Kf5 45. Kd7
+a4 46. Kd8 a3 47. Kd7 a2 48. Kc7 a1=Q 49. Kb8 f6 50. Kc7 Qc3+ 51. Kb7 Qb4+ 52.
+Kc8 Qc5+ 53. Kb7 Qd5+ 54. Kc8 Qc6+ 55. Kd8 Qb6+ 56. Kc8 Qc6+ 57. Kd8 Qd6+ 58.
+Kc8 1/2-1/2

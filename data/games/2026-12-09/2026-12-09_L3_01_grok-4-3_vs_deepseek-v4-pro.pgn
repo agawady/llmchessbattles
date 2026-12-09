@@ -1,0 +1,23 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.09"]
+[Round "2026-12-09_L3_01_grok-4-3_vs_deepseek-v4-pro"]
+[White "xAI Grok 4.3"]
+[Black "DeepSeek V4 Pro"]
+[Result "1/2-1/2"]
+[WhiteElo "1389"]
+[BlackElo "1439"]
+[Termination "insufficient_material"]
+[Opening "B20 Sicilian Defense (d6)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nxe4 6. Nxe4 d5 7. Nf6+ gxf6
+8. Bb5+ Bd7 9. Bxd7+ Qxd7 10. c4 e6 11. Nb5 Qd8 12. Nc7+ Qxc7 13. Qa4+ Qd7 14.
+Qxd7+ Kxd7 15. O-O Nc6 16. cxd5 exd5 17. Rd1 Bc5 18. Rxd5+ Ke7 19. Rxc5 Kd7 20.
+Rd5+ Kc7 21. Bf4+ Kb6 22. Rd6 Kc7 23. Rd7+ Kc8 24. Rd8+ Kxd8 25. Rd1+ Ke7 26.
+Bd6+ Ke8 27. Re1+ Kd8 28. Be7+ Kc7 29. Rc1 Kb8 30. Bd6+ Kc8 31. Rxc6+ bxc6 32.
+Be5 fxe5 33. f4 exf4 34. g3 fxg3 35. hxg3 Rg8 36. Kg2 Rg7 37. a4 Kd7 38. b4
+Rxg3+ 39. Kxg3 a5 40. b5 cxb5 41. axb5 Ra7 42. b6 Kc6 43. bxa7 Kb7 44. a8=Q+
+Kc7 45. Qa7+ Kd8 46. Qa8+ Ke7 47. Qa7+ Kd8 48. Qb8+ Ke7 49. Qe5+ Kd7 50. Qd5+
+Ke7 51. Qb7+ Kd8 52. Qd7+ Kxd7 53. Kf4 a4 54. Ke3 a3 55. Kd2 a2 56. Kc3 Kc6 57.
+Kb2 Kb5 58. Kxa2 f5 59. Kb3 Kc5 60. Kc3 f4 61. Kd3 f3 62. Ke4 Kd6 63. Kxf3 Ke5
+64. Kg4 h5+ 65. Kxh5 1/2-1/2

@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.09"]
+[Round "2026-12-09_L2_01_claude-opus-5-5_vs_gemini-3-8-flash"]
+[White "Claude Opus 5.5"]
+[Black "Gemini 3.8 Flash"]
+[Result "0-1"]
+[WhiteElo "1505"]
+[BlackElo "1556"]
+[Termination "checkmate"]
+[Opening "C42 Petrov's Defense"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. d4 d5 6. Bd3 Bd6 7. O-O O-O 8. c4
+c6 9. Nc3 Nxc3 10. bxc3 dxc4 11. Bxc4 Bg4 12. h3 Bh5 13. Rb1 b5 14. Bd3 Nd7 15.
+Re1 Re8 16. Rxe8+ Qxe8 17. Bd2 Nb6 18. Be2 Bg6 19. Rc1 Ba3 20. Ra1 Bb2 21. Rb1
+Bxb1 22. Qxb1 Qxe2 23. Qxb2 Nc4 24. Qc1 Re8 25. Bf4 Qxa2 26. Ng5 Re2 27. Qf1 h6
+28. Ne4 Rxe4 29. Be3 Nxe3 30. fxe3 Rxe3 31. Kh2 Re2 32. Qf3 Rxg2+ 33. Qxg2
+Qxg2+ 34. Kxg2 a5 35. Kf3 a4 36. Ke2 a3 37. Kd2 a2 38. Kc2 a1=Q 39. Kd2 Qb2+
+40. Kd3 f5 41. h4 f4 42. Ke4 Qxc3 43. Kxf4 Qxd4+ 44. Kf5 Kf7 45. h5 Qd5+ 46.
+Kg4 Qg5+ 47. Kf3 Qxh5+ 48. Kg2 Qe2+ 49. Kg3 g5 50. Kh3 Qf3+ 51. Kh2 h5 52. Kg1
+h4 53. Kh2 h3 54. Kg1 Qg2# 0-1

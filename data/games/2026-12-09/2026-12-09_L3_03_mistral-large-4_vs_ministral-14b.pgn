@@ -1,0 +1,25 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.09"]
+[Round "2026-12-09_L3_03_mistral-large-4_vs_ministral-14b"]
+[White "Mistral Large"]
+[Black "Ministral 14B"]
+[Result "1-0"]
+[WhiteElo "1310"]
+[BlackElo "1338"]
+[Termination "adjudicated_stockfish"]
+[Opening "A09 Reti Opening"]
+
+1. Nf3 d5 2. c4 e6 3. cxd5 Nf6 4. e4 Nbd7 5. dxe6 Bc5 6. Be2 Nxe4 7. Nc3 Nd6 8.
+Ne4 Nxe4 9. O-O Qf6 10. d4 Qd8 11. Bf4 Nd6 12. exf7+ Kxf7 13. Bxd6 Bb6 14. Rc1
+Bc5 15. Bxc5 Nxc5 16. Qc2 Bf5 17. Rfd1 Qd6 18. Rd2 Qd7 19. Bd3 Qe6 20. Bxf5
+Qxf5 21. Qxc5 Rae8 22. Qxf5+ Ke7 23. Qxh7 Kf7 24. Qxg7+ Kxg7 25. Rc5 Kf7 26.
+Rc4 Kg6 27. Rd3 Rhg8 28. Ne5+ Rxe5 29. dxe5 Rf8 30. Rc6+ Rf6 31. Rd7 Rd6 32.
+Rdxd6+ Kg5 33. Rc5 Kf4 34. Rc4+ Kg5 35. Rc5 Kf4 36. Rd4+ Kf5 37. Rd7 b6 38.
+Rcd5 Ke6 39. R7d6+ Kf5 40. g4+ Kg5 41. Rg6+ Kxg6 42. Rd6+ Kg7 43. Rxb6 axb6 44.
+a4 c5 45. b4 Kg8 46. bxc5 bxc5 47. g5 Kf7 48. a5 Kg6 49. a6 Kf7 50. a7 c4 51.
+a8=Q Ke7 52. Qb7+ Kf8 53. Qf7+ Kxf7 54. g6+ Kg7 55. e6 Kf6 56. g7 Kg6 57. g8=Q+
+Kf6 58. Qf8+ Kg6 59. Qf6+ Kxf6 60. e7 Kg7 61. e8=Q Kh7 62. Qh5+ Kg8 63. Qg6+
+Kf8 64. Qf7+ Kxf7 65. Kf1 c3 66. Ke2 Kg8 67. Kd3 c2 68. Kxc2 Kf7 69. f4 Kf8 70.
+f5 Kg8 71. f6 Kf7 72. Kd3 Kg8 73. f7+ Kxf7 74. h4 Kf8 75. h5 Kg7 76. h6+ Kh7
+77. Ke3 Kg8 78. Kf4 Kh8 79. h7 Kg7 80. h8=Q+ Kg6 1-0

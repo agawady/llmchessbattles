@@ -1,0 +1,24 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.09"]
+[Round "2026-12-09_L1_03_gemini-4-argon_vs_claude-fable-5-2"]
+[White "Gemini 4 Argon"]
+[Black "Claude Fable 5.2"]
+[Result "1/2-1/2"]
+[WhiteElo "1636"]
+[BlackElo "1602"]
+[Termination "insufficient_material"]
+[Opening "B01 Scandinavian Defense"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Nf3 c6 6. Bc4 Bf5 7. Bd2 e6 8.
+Qe2 Bb4 9. O-O-O Nbd7 10. Ne5 Nxe5 11. dxe5 Nd5 12. Ne4 Bxe4 13. Qxe4 Bxd2+ 14.
+Rxd2 O-O-O 15. Rhd1 Kb8 16. Kb1 Rd7 17. Rd4 Rhd8 18. Bb3 h6 19. c4 Nb6 20. Rd6
+Rxd6 21. exd6 Nd7 22. Qh7 Qg5 23. Qe4 Nc5 24. Qf3 Qf6 25. Qxf6 gxf6 26. Bc2 Nd7
+27. b4 Ne5 28. Rd4 c5 29. bxc5 Nd7 30. c6 bxc6 31. Ba4 c5 32. Rd3 Ne5 33. Rb3+
+Kc8 34. d7+ Nxd7 35. Bxd7+ Rxd7 36. Kc2 Rd4 37. Kc3 Kc7 38. Ra3 Kb6 39. Ra4 Rd1
+40. Ra3 Rf1 41. Rb3+ Kc6 42. Rb2 f5 43. Rd2 e5 44. f3 e4 45. fxe4 fxe4 46. Re2
+f5 47. g4 fxg4 48. Rxe4 h5 49. Re6+ Kd7 50. Re5 Kd6 51. Rxh5 Rf2 52. Rd5+ Kc6
+53. Rd2 Rf3+ 54. Rd3 Rh3 55. Rxh3 gxh3 56. Kd3 Kd6 57. Ke4 Ke6 58. Kf4 Kf6 59.
+Kg4 Ke5 60. Kxh3 Kd4 61. Kg4 Kxc4 62. h4 Kd3 63. h5 c4 64. h6 c3 65. h7 c2 66.
+h8=Q c1=Q 67. Qh7+ Kc3 68. Qxa7 Kb2 69. Qb6+ Kxa2 70. Qa6+ Kb2 71. Qb5+ Ka1 72.
+Qa4+ Kb2 73. Qb4+ Kc2 74. Qc4+ Kb2 75. Qxc1+ Kxc1 1/2-1/2

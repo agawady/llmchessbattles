@@ -1,0 +1,21 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.09"]
+[Round "2026-12-09_L2_04_meta-muse-spark_vs_deepseek-v4-1-flash"]
+[White "Meta Muse Spark"]
+[Black "DeepSeek V4.1 Flash"]
+[Result "1/2-1/2"]
+[WhiteElo "1410"]
+[BlackElo "1433"]
+[Termination "stalemate"]
+[Opening "E60 King's Indian Defense"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f3 O-O 6. Be3 e5 7. d5 Nxe4 8. fxe4
+f5 9. exf5 gxf5 10. Qh5 Qe7 11. Qh6 Bf6 12. Qxh7+ Qxh7 13. Bg5 Bxg5 14. Nf3 Bh6
+15. Nxe5 dxe5 16. Ne4 fxe4 17. Be2 Bf5 18. d6 cxd6 19. O-O Bg4 20. Bf3 Bxf3 21.
+gxf3 Rxf3 22. Rxf3 exf3 23. Kf2 Qc2+ 24. Kxf3 Qxc4 25. Rg1+ Kh8 26. Rg8+ Kxg8
+27. Kg3 Bg5 28. h4 Qxh4+ 29. Kg2 Qh3+ 30. Kxh3 Bf4 31. Kg2 Nd7 32. Kf3 Bd2 33.
+Ke4 Be3 34. Kd5 Bf2 35. Kxd6 Nc5 36. Kxe5 Bd4+ 37. Kxd4 Rc8 38. Kd5 Nd7 39. Kd6
+Rc6+ 40. Kxd7 Rc7+ 41. Kxc7 Kf7 42. Kxb7 a5 43. Ka6 Ke6 44. Kxa5 Kd6 45. Kb6
+Kd7 46. a4 Kc8 47. a5 Kb8 48. a6 Ka8 49. b4 Kb8 50. b5 Ka8 51. Kc6 Kb8 52. a7+
+Kxa7 53. Kc7 Ka8 54. b6 1/2-1/2
