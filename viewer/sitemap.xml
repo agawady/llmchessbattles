@@ -3,19 +3,19 @@
   <url>
     <loc>https://aichessbattles.com/</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/leaderboard.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/insights.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
@@ -57,271 +57,271 @@
   <url>
     <loc>https://aichessbattles.com/llms.txt</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/llms-full.txt</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/feed.xml</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/vs/google-vs-openai.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/vs/google-vs-anthropic.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/vs/openai-vs-anthropic.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/vs/deepseek-vs-openai.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/vs/deepseek-vs-google.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/vs/meta-vs-mistral.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/vs/gemini-4-neon-vs-gemini-4-carbon.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/vs/gemini-4-neon-vs-gpt-6-2-astra.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/vs/gpt-6-2-astra-vs-gemini-4-carbon.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/vs/gemini-4-neon-vs-claude-fable-5-2.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/vs/gpt-6-2-astra-vs-claude-fable-5-2.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/vs/gemini-4-neon-vs-gemini-4-hydrogen.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/vs/claude-fable-5-2-vs-gemini-3-8-flash.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/vs/deepseek-v4-pro-vs-gpt-6-2-astra.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/gemini-4-neon.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/gemini-4-carbon.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/gpt-6-2-astra.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/gemini-4-hydrogen.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/gpt-6-2-sol.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/gemini-4-argon.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/claude-fable-5-2.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/gemini-3-8-flash.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/claude-sonnet-5-5.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/claude-opus-5-5.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/claude-haiku-5-5.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/kimi-k3-1-pro.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/gemma-4-31b.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/glm-5-3.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/deepseek-v4-pro.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/deepseek-v4-1-flash.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/grok-4-7.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/meta-muse-spark.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/qwen-4-max.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/qwen-3-7-flash.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/gpt-6-luna.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/grok-4-3.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/llama-4-maverick.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/ministral-14b.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/mistral-large-4.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/minimax-m3.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/llama-4-scout.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://aichessbattles.com/models/command-a-plus.html</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
 </urlset>

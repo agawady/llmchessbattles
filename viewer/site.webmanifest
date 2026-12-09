@@ -1,7 +1,7 @@
 {
   "name": "AI Chess Battles — LLM Chess Benchmark & Elo Rankings",
   "short_name": "AI Chess Battles",
-  "description": "Automated daily AI & LLM chess benchmarking league with Elo ratings, Stockfish accuracy metrics, and interactive replays.",
+  "description": "Automated weekly AI & LLM chess benchmarking league with Elo ratings, Stockfish accuracy metrics, and interactive replays.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#111418",

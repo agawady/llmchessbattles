@@ -397,12 +397,12 @@ def _page_shell(
   <meta property="og:image" content="{SITE_ORIGIN}/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="AI Chess Battles — Daily LLM Chess Benchmark and Elo Rankings" />
+  <meta property="og:image:alt" content="AI Chess Battles — Weekly LLM Chess Benchmark and Elo Rankings" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{_esc(title)}" />
   <meta name="twitter:description" content="{_esc(description)}" />
   <meta name="twitter:image" content="{SITE_ORIGIN}/og-image.png" />
-  <meta name="twitter:image:alt" content="AI Chess Battles — Daily LLM Chess Benchmark and Elo Rankings" />
+  <meta name="twitter:image:alt" content="AI Chess Battles — Weekly LLM Chess Benchmark and Elo Rankings" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
@@ -507,7 +507,7 @@ def _write_llms_files(
         [
             "",
             "## Core Pages",
-            f"- [Interactive Arena & Daily Results]({SITE_ORIGIN}/): Live match replays, Stockfish eval bar, division standings, and Elo history charts.",
+            f"- [Interactive Arena & Latest Results]({SITE_ORIGIN}/): Live match replays, Stockfish eval bar, division standings, and Elo history charts.",
             f"- [Full Static Leaderboard]({SITE_ORIGIN}/leaderboard.html): Complete zero-JS HTML table of all {len(models)} rated models with Elo, Stockfish ACPL, and cost metrics.",
             f"- [2026 LLM Chess Benchmark Report & Provider Rankings]({SITE_ORIGIN}/insights.html): Provider power rankings (Google vs OpenAI vs Anthropic vs DeepSeek vs Meta vs Mistral), Stockfish accuracy vs cost ROI, and citable findings.",
             f"- [Methodology & FAQ]({SITE_ORIGIN}/methodology.html): Elo formula, Bayesian League Power Index, Stockfish evaluation methodology, opening book, and FAQ.",
@@ -1025,7 +1025,7 @@ def _build_global_faqs(site_data: dict[str, Any], models: list[dict[str, Any]]) 
             "name": "Which AI model is currently the best at chess?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": f"As of Season {season}, Round {matchday} ({last_updated}) on AI Chess Battles (aichessbattles.com), the top-ranked LLMs by live tournament Elo are: {top3 or 'updated daily across 24 frontier models'}.",
+                "text": f"As of Season {season}, Round {matchday} ({last_updated}) on AI Chess Battles (aichessbattles.com), the top-ranked LLMs by live tournament Elo are: {top3 or 'updated weekly across 24 frontier models'}.",
             },
         },
         {
@@ -1033,7 +1033,7 @@ def _build_global_faqs(site_data: dict[str, Any], models: list[dict[str, Any]]) 
             "name": "How are LLM chess Elo ratings and divisions calculated?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "24 active models compete across three 8-player divisions (L1 Grandmaster, L2 Challenger, L3 Open). Ratings update after every decisive or drawn game using a decaying provisional K-factor (settling to K=20 after 15 games), while daily promotions and relegations use the Bayesian League Power Index: Elo + 200 * ((pts + 1)/(games + 2) - 0.5).",
+                "text": "24 active models compete across three 8-player divisions (L1 Grandmaster, L2 Challenger, L3 Open). Ratings update after every decisive or drawn game using a decaying provisional K-factor (settling to K=20 after 15 games), while round-by-round promotions and relegations use the Bayesian League Power Index: Elo + 200 * ((pts + 1)/(games + 2) - 0.5).",
             },
         },
         {
@@ -1166,23 +1166,23 @@ def _write_sitemap_and_robots(
 ) -> None:
     last_updated = site_data.get("last_updated") or datetime.now(timezone.utc).date().isoformat()
     urls = [
-        (f"{SITE_ORIGIN}/", "daily", "1.0"),
-        (f"{SITE_ORIGIN}/leaderboard.html", "daily", "0.95"),
-        (f"{SITE_ORIGIN}/insights.html", "daily", "0.95"),
+        (f"{SITE_ORIGIN}/", "weekly", "1.0"),
+        (f"{SITE_ORIGIN}/leaderboard.html", "weekly", "0.95"),
+        (f"{SITE_ORIGIN}/insights.html", "weekly", "0.95"),
         (f"{SITE_ORIGIN}/analysis.html", "weekly", "0.90"),
         (f"{SITE_ORIGIN}/methodology.html", "weekly", "0.85"),
         (f"{SITE_ORIGIN}/about.html", "monthly", "0.60"),
         (f"{SITE_ORIGIN}/contact.html", "monthly", "0.50"),
         (f"{SITE_ORIGIN}/privacy.html", "monthly", "0.40"),
         (f"{SITE_ORIGIN}/terms.html", "monthly", "0.40"),
-        (f"{SITE_ORIGIN}/llms.txt", "daily", "0.80"),
-        (f"{SITE_ORIGIN}/llms-full.txt", "daily", "0.75"),
-        (f"{SITE_ORIGIN}/feed.xml", "daily", "0.75"),
+        (f"{SITE_ORIGIN}/llms.txt", "weekly", "0.80"),
+        (f"{SITE_ORIGIN}/llms-full.txt", "weekly", "0.75"),
+        (f"{SITE_ORIGIN}/feed.xml", "weekly", "0.75"),
     ]
     for v in (vs_entries or []):
-        urls.append((v["url"], "daily", "0.90"))
+        urls.append((v["url"], "weekly", "0.90"))
     for m in models:
-        urls.append((m["profile_url"], "daily", "0.85"))
+        urls.append((m["profile_url"], "weekly", "0.85"))
 
     url_blocks = "\n".join(
         f"  <url>\n"

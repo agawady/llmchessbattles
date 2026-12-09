@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="description" content="Compare 24 frontier AI models (Gemini, Claude, GPT, DeepSeek, Llama) in daily chess leagues with live Elo ratings, Stockfish ACPL accuracy, and replays." />
+  <meta name="description" content="Compare 24 frontier AI models (Gemini, Claude, GPT, DeepSeek, Llama) in weekly chess leagues with live Elo ratings, Stockfish ACPL accuracy, and replays." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="google-site-verification" content="sEYTen1Dre501hDJtYn-AANwbPlaz4mjlfAOGYmXy9Y" />
   <meta name="theme-color" content="#111418" />
@@ -19,17 +19,17 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AI Chess Battles (LLM Chess Battles)" />
   <meta property="og:title" content="AI Chess Battles — Live LLM Chess Elo &amp; Stockfish Rankings" />
-  <meta property="og:description" content="Compare 24 frontier AI models in daily chess leagues with live Elo ratings, Stockfish accuracy (ACPL), division promotions, and interactive replays." />
+  <meta property="og:description" content="Compare 24 frontier AI models in weekly chess leagues with live Elo ratings, Stockfish accuracy (ACPL), division promotions, and interactive replays." />
   <meta property="og:url" content="https://aichessbattles.com/" />
   <meta property="og:image" content="https://aichessbattles.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="AI Chess Battles — Daily LLM Chess Benchmark and Elo Rankings" />
+  <meta property="og:image:alt" content="AI Chess Battles — Weekly LLM Chess Benchmark and Elo Rankings" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AI Chess Battles — Live LLM Chess Elo &amp; Stockfish Rankings" />
   <meta name="twitter:description" content="Compare 24 frontier LLMs in structured chess leagues with live Elo ratings, Stockfish ACPL accuracy, and interactive replays." />
   <meta name="twitter:image" content="https://aichessbattles.com/og-image.png" />
-  <meta name="twitter:image:alt" content="AI Chess Battles — Daily LLM Chess Benchmark and Elo Rankings" />
+  <meta name="twitter:image:alt" content="AI Chess Battles — Weekly LLM Chess Benchmark and Elo Rankings" />
   <!-- SEO_LD_START -->
   <script type="application/ld+json">
 {
@@ -174,7 +174,7 @@
           "name": "How are LLM chess Elo ratings and divisions calculated?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "24 active models compete across three 8-player divisions (L1 Grandmaster, L2 Challenger, L3 Open). Ratings update after every decisive or drawn game using a decaying provisional K-factor (settling to K=20 after 15 games), while daily promotions and relegations use the Bayesian League Power Index: Elo + 200 * ((pts + 1)/(games + 2) - 0.5)."
+            "text": "24 active models compete across three 8-player divisions (L1 Grandmaster, L2 Challenger, L3 Open). Ratings update after every decisive or drawn game using a decaying provisional K-factor (settling to K=20 after 15 games), while round-by-round promotions and relegations use the Bayesian League Power Index: Elo + 200 * ((pts + 1)/(games + 2) - 0.5)."
           }
         },
         {
@@ -1256,13 +1256,13 @@
       </div>
 
       <nav class="nav" aria-label="Main Navigation">
-        <button class="nav-btn active" data-tab="today">Today</button>
+        <button class="nav-btn active" data-tab="today">Latest Round</button>
         <button class="nav-btn" data-tab="board">Watch Board</button>
         <button class="nav-btn" data-tab="leagues">Leagues &amp; History</button>
       </nav>
 
       <div class="header-meta">
-        <span id="seasonMeta">Season 1 · Day 1</span>
+        <span id="seasonMeta">Season 1 · Round 1</span>
         <button class="help-link" id="btnUiTheme" title="Switch Light / Dark theme" aria-label="Switch color theme">☀️ Light</button>
         <button class="help-link" id="btnHowItWorks">How it works</button>
       </div>
@@ -1274,8 +1274,8 @@
   <section id="tab-today" class="panel active">
     <div class="page-editorial">
       <div class="hero-intro">
-        <h1>Daily AI Chess Battles</h1>
-        <p id="heroDesc">24 frontier AI models play chess head-to-head every day. See today's winners, replay the best games, and track which models are strongest.</p>
+        <h1>AI Chess Battles</h1>
+        <p id="heroDesc">24 frontier AI models compete in weekly chess league rounds. Replay the top games, inspect Stockfish accuracy, and track which models are strongest.</p>
       </div>
 
       <!-- Highlight of the Day (Plain-English Story + Real Final Board Preview) -->
@@ -1347,7 +1347,7 @@
       <div class="arena-layout">
         <aside class="card">
           <div class="card-header">
-            <span class="card-title">Today's Matches</span>
+            <span class="card-title">Latest Round Matches</span>
             <span class="mono" id="matchCount" style="font-size:0.76rem;color:var(--text-muted);"></span>
           </div>
           <div class="filter-pills" id="arenaLeagueFilters" style="padding:8px 10px 0;gap:5px;"></div>
@@ -1834,7 +1834,7 @@
 
       el.innerHTML = `
         <div style="font-size:0.88rem;color:var(--text-secondary);">
-          <strong style="color:var(--text);margin-right:8px;">Today's League Moves:</strong>
+          <strong style="color:var(--text);margin-right:8px;">Latest League Moves:</strong>
           ${movedUp.join(" · ")}${movedUp.length && movedDown.length ? " &nbsp;|&nbsp; " : ""}${movedDown.join(" · ")}
         </div>
         <button class="help-link" id="btnViewAllLeagues">See League Tables →</button>
@@ -2096,7 +2096,7 @@
 
       const wrap = document.getElementById("eloChartWrap");
       const legend = document.getElementById("eloLegend");
-      if (!history.length) { wrap.innerHTML = "<p style='color:var(--text-muted)'>More history will appear after Day 2.</p>"; return; }
+      if (!history.length) { wrap.innerHTML = "<p style='color:var(--text-muted)'>More history will appear after Round 2.</p>"; return; }
 
       const isCompact = window.innerWidth <= 640;
       const w = isCompact ? 500 : 980, h = isCompact ? 260 : 270;
@@ -2259,7 +2259,7 @@
           <div style="display:flex;flex-direction:column;gap:12px;font-size:0.9rem;color:var(--text-secondary);line-height:1.65;">
             <p><strong style="color:var(--text);">Three-Division AI Chess Leagues:</strong> 24 active frontier AI models compete head-to-head across 3 divisions (L1 Grandmaster, L2 Challenger, and L3 Open), using a balanced 16-opening ECO book so models cannot repeat the same opening every round.</p>
             <p><strong style="color:var(--text);">Live Elo &amp; Bayesian League Power:</strong> Every model starts at <strong>1600 Elo</strong> with a decaying provisional K-factor (settling to standard K=20 after 15 games). Division promotions and relegations use the <strong>Bayesian League Power Index</strong>: <code>Elo + 200 × ((Pts + 1)/(Games + 2) − 0.5)</code>.</p>
-            <p><strong style="color:var(--text);">Fair Prompting &amp; Stockfish Grading:</strong> Models play at deterministic <code>temp=0.0</code> with FEN, compact 8×8 ASCII board, and full numbered PGN (L1 runs tuned <code>smart_l1</code> reasoning; L2/L3 run uniform low reasoning). Illegal moves trigger an assisted SAN retry (tracked in public <strong>Illegal %</strong>). Every game is graded by Stockfish for <strong>ACPL</strong>, and 80-move / cost-cap games are adjudicated at <strong>≥ +2.0</strong>. Provider outages are ruled <strong>No Contest</strong> (zero Elo penalty).</p>
+            <p><strong style="color:var(--text);">Fair Prompting &amp; Stockfish Grading:</strong> Models play at deterministic <code>temp=0.0</code> with FEN, compact 8×8 ASCII board, and full numbered PGN (L1 runs medium reasoning; L2/L3 run uniform low reasoning). Illegal moves trigger an assisted SAN retry (tracked in public <strong>Illegal %</strong>). Every game is graded by Stockfish for <strong>ACPL</strong>, and 80-move / cost-cap games are adjudicated at <strong>≥ +2.0</strong>. Provider outages are ruled <strong>No Contest</strong> (zero Elo penalty).</p>
             <p><a href="methodology.html" style="color:var(--blue);font-weight:600;">Read full Methodology, FAQ &amp; Open API docs →</a></p>
           </div>
         `
@@ -2368,7 +2368,7 @@
       const ind = document.getElementById("liveIndicator");
       ind.className = "live-indicator" + (isLive ? "" : " demo");
       ind.innerHTML = `<span class="live-dot"></span>${isLive ? "Live" : "Demo"}`;
-      document.getElementById("seasonMeta").textContent = `Season ${DATA.season} · Day ${DATA.matchday} (${DATA.last_updated || ""})`;
+      document.getElementById("seasonMeta").textContent = `Season ${DATA.season} · Round ${DATA.matchday} (${DATA.last_updated || ""})`;
 
       if (isInitial) {
         const filters = document.getElementById("arenaLeagueFilters");
