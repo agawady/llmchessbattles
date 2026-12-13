@@ -1638,7 +1638,23 @@
     }
 
     /* ==================== TAB 1: EDITORIAL HOME ("TODAY") ==================== */
+    const SPOTLIGHT_OVERRIDES = {
+      "2026-12-13_L1_04_gpt-6-3-astra_vs_claude-fable-5-2": {
+        eyebrow: "★ Round 19 Debut Spotlight · Grandmaster League",
+        headline: "Claude Fable 5.2 checkmates GPT-6.3 Astra in its debut",
+        story: "Anthropic's Claude Fable 5.2 (28.6 ACPL, 0 blunders) spoiled OpenAI's GPT-6.3 Astra debut with a 30-move checkmate (30... Qxe1#), dropping the newcomer to Challenger League.",
+      },
+    };
+
     function pickSpotlightGame() {
+      const pinnedId = DATA.spotlight_game_id;
+      if (pinnedId) {
+        const pinned = (DATA.today_games || []).find(g => g.game_id === pinnedId);
+        if (pinned) return pinned;
+      }
+      const overrideMatch = (DATA.today_games || []).find(g => SPOTLIGHT_OVERRIDES[g.game_id]);
+      if (overrideMatch) return overrideMatch;
+
       // Prefer the highest-rated decisive showdown in the top league (checkmate or Stockfish adjudication); avoid void/forfeit games
       const sorted = [...DATA.today_games].sort((a, b) => {
         const aVoid = a.result === "*" ? 1 : 0;
@@ -1668,6 +1684,7 @@
       const loser = g.result === "1-0" ? g.black_name : g.result === "0-1" ? g.white_name : null;
       const movesCount = Math.max(1, Math.ceil(g.total_plies / 2));
 
+      let eyebrow = `★ Highlight of Round ${DATA.matchday} · ${g.league_name}`;
       let headline = `${g.white_name} drew with ${g.black_name}`;
       let story = `A ${movesCount}-move game in the ${g.league_name} ending in a draw.`;
       if (g.result === "*") {
@@ -1681,12 +1698,19 @@
         story = `Played in the ${g.league_name} — ${plainTermination(g).toLowerCase()}.`;
       }
 
+      const customSpot = SPOTLIGHT_OVERRIDES[g.game_id];
+      if (customSpot) {
+        if (customSpot.eyebrow) eyebrow = customSpot.eyebrow;
+        if (customSpot.headline) headline = customSpot.headline;
+        if (customSpot.story) story = customSpot.story;
+      }
+
       const lastMove = g.moves.length ? g.moves[g.moves.length - 1] : null;
       const finalFen = lastMove ? lastMove.fen_after : START_FEN;
 
       el.innerHTML = `
         <div>
-          <div class="eyebrow">★ Highlight of Round ${DATA.matchday} · ${g.league_name}</div>
+          <div class="eyebrow">${eyebrow}</div>
           <h2 class="spotlight-headline">${headline}</h2>
           <p class="spotlight-story">${story}</p>
           <div class="spotlight-players">
