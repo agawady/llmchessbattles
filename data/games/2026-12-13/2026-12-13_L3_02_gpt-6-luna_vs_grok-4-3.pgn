@@ -1,0 +1,23 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.13"]
+[Round "2026-12-13_L3_02_gpt-6-luna_vs_grok-4-3"]
+[White "GPT-6 Luna"]
+[Black "xAI Grok 4.3"]
+[Result "1/2-1/2"]
+[WhiteElo "1398"]
+[BlackElo "1391"]
+[Termination "stalemate"]
+[Opening "B30 Sicilian Defense (Nc6)"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e6 6. Ndb5 d6 7. Bg5 a6 8.
+Nd4 Be7 9. Qd2 O-O 10. O-O-O Nxd4 11. Qxd4 h6 12. Be3 e5 13. Qd2 Ng4 14. h3
+Nxe3 15. Qxe3 Bg5 16. Kb1 Bxe3 17. fxe3 Be6 18. Nd5 Bxd5 19. exd5 Qa5 20. a3
+Qb6 21. Rd3 Qb3 22. Rd2 Qxe3 23. Rd1 Qc5 24. Re1 Qxd5 25. Rg1 Qd2 26. Re2 Qd1+
+27. Ka2 Qxe2 28. Bxe2 Rfe8 29. Rd1 Red8 30. Bf3 Rd7 31. Bxb7 Rxb7 32. Rxd6
+Rxb2+ 33. Kxb2 Rb8+ 34. Kc1 Rb3 35. Rxa6 Rb1+ 36. Kxb1 e4 37. Rxh6 gxh6 38. Kc1
+e3 39. Kd1 e2+ 40. Kxe2 Kg7 41. Kd3 Kf6 42. Ke4 Ke6 43. g4 f5+ 44. Kd3 f4 45.
+Kd4 f3 46. Ke3 f2 47. Kxf2 h5 48. Kf3 hxg4+ 49. Kxg4 Kf6 50. h4 Kg6 51. c4 Kf6
+52. Kf4 Kg6 53. c5 Kh5 54. c6 Kxh4 55. c7 Kh5 56. c8=Q Kh6 57. Qh8+ Kg6 58.
+Qg7+ Kxg7 59. Ke5 Kf7 60. Kd5 Ke7 61. Kc6 Kd8 62. Kb6 Kd7 63. a4 Kc8 64. a5 Kb8
+65. a6 Ka8 66. Kc5 Ka7 67. Kb5 Kb8 68. Kb6 Ka8 69. a7 1/2-1/2

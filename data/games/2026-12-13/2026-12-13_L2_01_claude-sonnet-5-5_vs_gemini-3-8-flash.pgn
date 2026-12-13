@@ -1,0 +1,19 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.13"]
+[Round "2026-12-13_L2_01_claude-sonnet-5-5_vs_gemini-3-8-flash"]
+[White "Claude Sonnet 5.5"]
+[Black "Gemini 3.8 Flash"]
+[Result "0-1"]
+[WhiteElo "1524"]
+[BlackElo "1565"]
+[Termination "checkmate"]
+[Opening "C42 Petrov's Defense"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. d3 Nf6 6. Be2 Be7 7. O-O O-O 8.
+Nc3 d5 9. Bg5 c6 10. Nd4 Re8 11. Bf3 h6 12. Bxf6 Bxf6 13. Re1 Rxe1+ 14. Qxe1
+Bxd4 15. Qe2 Be6 16. Re1 Nd7 17. Qd2 Qb6 18. b3 Qb4 19. Ne4 Qxd2 20. Nxd2 Bc3
+21. Rd1 Ne5 22. Be2 Re8 23. Nf3 Bg4 24. Nxe5 Bxe2 25. Rd2 Bxd2 26. Nf3 Bxf3 27.
+gxf3 Re1+ 28. Kg2 Rc1 29. c4 Ra1 30. a4 Rb1 31. cxd5 cxd5 32. d4 Rxb3 33. h4
+Rb4 34. a5 Rxd4 35. h5 Bxa5 36. Kg3 Bc7+ 37. Kg2 a5 38. Kg1 a4 39. Kg2 a3 40.
+Kf1 a2 41. Ke2 a1=Q 42. f4 Qd1+ 43. Ke3 Qd3# 0-1

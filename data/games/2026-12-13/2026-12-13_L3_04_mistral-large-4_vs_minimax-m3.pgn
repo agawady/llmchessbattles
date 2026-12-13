@@ -1,0 +1,17 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.13"]
+[Round "2026-12-13_L3_04_mistral-large-4_vs_minimax-m3"]
+[White "Mistral Large"]
+[Black "MiniMax M3"]
+[Result "1/2-1/2"]
+[WhiteElo "1321"]
+[BlackElo "1297"]
+[Termination "threefold_repetition"]
+[Opening "B07 Pirc Defense"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 Nxe4 4. Nxe4 d5 5. Nc3 Nc6 6. Bf4 e5 7. dxe5 d4 8.
+Qxd4 Nxe5 9. Qxe5+ Kd7 10. Qd5+ Ke7 11. Qxb7 Bxb7 12. Nd5+ Bxd5 13. Be5 Qd6 14.
+Bf6+ Kxf6 15. Kd2 Qb4+ 16. Kc1 Qxb2+ 17. Kxb2 Bxa2 18. Rxa2 Rd8 19. Ra1 Rd1 20.
+Rxd1 Bd6 21. Rxd6+ Kf5 22. Rd5+ Ke6 23. Nf3 Kxd5 24. Nd4 Ke5 25. Nf3+ Kd5 26.
+Nd4 Ke5 27. Nf3+ 1/2-1/2

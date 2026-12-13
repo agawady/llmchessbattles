@@ -1,0 +1,17 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.13"]
+[Round "2026-12-13_L2_02_claude-opus-5-5_vs_claude-haiku-5-5"]
+[White "Claude Opus 5.5"]
+[Black "Claude Haiku 5.5"]
+[Result "1-0"]
+[WhiteElo "1489"]
+[BlackElo "1482"]
+[Termination "checkmate"]
+[Opening "D02 London System"]
+
+1. d4 d5 2. Nf3 Nf6 3. c4 e6 4. Nc3 Be7 5. Bg5 O-O 6. e3 Nbd7 7. Rc1 h6 8. Bh4
+g5 9. Bg3 dxc4 10. Bxc4 Nb6 11. Bd3 Bd6 12. O-O Bxg3 13. hxg3 Qe7 14. e4 Nfd7
+15. e5 f6 16. Qc2 fxe5 17. Nxe5 Nxe5 18. dxe5 Nc4 19. Bxc4 Qb4 20. Qg6+ Kh8 21.
+Qxh6+ Kg8 22. Bxe6+ Rf7 23. Qg6+ Kh8 24. Qxf7 Bxe6 25. Qxe6 Qxb2 26. Ne4 Qe2
+27. Qf6+ Kg8 28. Nxg5 Rf8 29. Qg6+ Kh8 30. Qh7# 1-0

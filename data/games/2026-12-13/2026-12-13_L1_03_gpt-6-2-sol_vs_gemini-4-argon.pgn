@@ -1,0 +1,25 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.13"]
+[Round "2026-12-13_L1_03_gpt-6-2-sol_vs_gemini-4-argon"]
+[White "GPT-6.2 Sol"]
+[Black "Gemini 4 Argon"]
+[Result "1-0"]
+[WhiteElo "1644"]
+[BlackElo "1634"]
+[Termination "adjudicated_stockfish"]
+[Opening "B01 Scandinavian Defense"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Nf3 Bf5 6. Bc4 e6 7. Bd2 Bb4 8.
+a3 Bxc3 9. Bxc3 Qb6 10. O-O O-O 11. Re1 Nbd7 12. d5 exd5 13. Bxd5 Nxd5 14. Qxd5
+Be6 15. Qg5 f6 16. Qg3 Rfe8 17. Nd4 Bf7 18. Nf5 Bg6 19. Ne7+ Kf7 20. Nd5 Qc6
+21. Nxc7 Rxe1+ 22. Rxe1 Rc8 23. Ne6 Re8 24. Nd4 Rxe1+ 25. Bxe1 Qe4 26. Qb3+ Kf8
+27. Qb4+ Qe7 28. Qxe7+ Kxe7 29. Bb4+ Kf7 30. c4 Ne5 31. b3 a6 32. Bd6 Nd3 33.
+c5 Be4 34. f3 Bd5 35. b4 Nb2 36. b5 axb5 37. Nxb5 Nc4 38. Bf4 Bc6 39. a4 Ke6
+40. Nc3 Nb2 41. a5 Nd3 42. Bd6 Nb2 43. Kf2 Nc4 44. Bc7 Kd7 45. Bb6 Nxb6 46.
+axb6 Ke6 47. Ke3 Ke5 48. Ne4 Kd5 49. Kd3 Bb5+ 50. Kc3 Bc6 51. Kb4 Kd4 52. Nd6
+Kd5 53. Nb5 Bd7 54. Nc7+ Kd4 55. Na6 Bc8 56. c6 bxc6 57. Nc5 Kd5 58. b7 Bxb7
+59. Nxb7 Kd4 60. Nc5 Ke3 61. Ne4 Ke2 62. Kc5 Kf1 63. g4 Kg2 64. f4 Kxh2 65.
+Kxc6 Kh3 66. g5 f5 67. Nf6 Kg3 68. Nd5 Kf3 69. Kd6 Ke4 70. Ke6 g6 71. Nf6+ Kxf4
+72. Nxh7 Kg4 73. Kf6 f4 74. Kxg6 f3 75. Nf6+ Kf4 76. Nd5+ Ke5 77. Ne3 Ke6 78.
+Ng4 f2 79. Nxf2 Ke7 80. Kh7 Kf8 1-0

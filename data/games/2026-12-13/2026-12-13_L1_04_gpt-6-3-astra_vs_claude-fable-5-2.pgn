@@ -1,0 +1,17 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.13"]
+[Round "2026-12-13_L1_04_gpt-6-3-astra_vs_claude-fable-5-2"]
+[White "GPT-6.3 Astra"]
+[Black "Claude Fable 5.2"]
+[Result "0-1"]
+[WhiteElo "1600"]
+[BlackElo "1603"]
+[Termination "checkmate"]
+[Opening "D06 Queen's Gambit Declined"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 Be7 6. e3 c6 7. Qc2 Nbd7 8.
+Bd3 O-O 9. Nge2 Re8 10. O-O Nf8 11. f3 Be6 12. Rae1 Rc8 13. e4 dxe4 14. fxe4
+Ng4 15. Bxe7 Qxe7 16. Ng3 Qh4 17. h3 Qxg3 18. hxg4 Qxg4 19. Qf2 Rcd8 20. d5
+cxd5 21. Bb5 Bd7 22. Qxf7+ Kh8 23. Bxd7 Nxd7 24. Qxd5 Ne5 25. Qxb7 Rd2 26. Rf2
+Rxf2 27. Kxf2 Qf4+ 28. Kg1 Ng4 29. Qd7 Qf2+ 30. Kh1 Qxe1# 0-1

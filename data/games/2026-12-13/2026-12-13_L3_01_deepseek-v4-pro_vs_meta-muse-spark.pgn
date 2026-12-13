@@ -1,0 +1,18 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://aichessbattles.com"]
+[Date "2026.12.13"]
+[Round "2026-12-13_L3_01_deepseek-v4-pro_vs_meta-muse-spark"]
+[White "DeepSeek V4 Pro"]
+[Black "Meta Muse Spark"]
+[Result "1/2-1/2"]
+[WhiteElo "1438"]
+[BlackElo "1411"]
+[Termination "threefold_repetition"]
+[Opening "B20 Sicilian Defense (d6)"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Nf3 e5 7. Bc4 Be7 8. O-O
+O-O 9. Bg5 Be6 10. Bxf6 Bxf6 11. Bxe6 fxe6 12. Qe2 d5 13. Nxe5 dxe4 14. Nc4 Qd4
+15. Nxe4 Qxe4 16. Qxe4 Nc6 17. Rad1 b5 18. Nd6 Bxb2 19. Nf7 Rxf7 20. Qxh7+ Kxh7
+21. Rd7 Rxd7 22. Kh1 Rd2 23. Rg1 Rxc2 24. f3 Rd2 25. f4 Rd4 26. Rf1 Rd1 27.
+Rxd1 Nb4 28. Rd8 Rxd8 29. g4 Rd1+ 30. Kg2 Rd2+ 31. Kh3 Rd3+ 32. Kg2 Rd2+ 33.
+Kh1 Rd1+ 34. Kg2 1/2-1/2
