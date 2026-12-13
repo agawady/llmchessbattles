@@ -19,6 +19,17 @@
       "est_output_per_1m_usd": 40.0
     },
     {
+      "id": "gpt-6-3-astra",
+      "name": "GPT-6.3 Astra",
+      "provider": "OpenAI",
+      "openrouter_id": "openai/gpt-6.3-astra",
+      "initial_league": 1,
+      "initial_elo": 1600,
+      "mock_skill": 0.94,
+      "est_input_per_1m_usd": 8.0,
+      "est_output_per_1m_usd": 40.0
+    },
+    {
       "id": "gpt-6-2-astra",
       "name": "GPT-6.2 Astra",
       "provider": "OpenAI",
@@ -45,7 +56,7 @@
       "name": "Claude Sonnet 5.5",
       "provider": "Anthropic",
       "openrouter_id": "anthropic/claude-sonnet-5.5",
-      "initial_league": 1,
+      "initial_league": 2,
       "initial_elo": 1600,
       "mock_skill": 0.89,
       "est_input_per_1m_usd": 2.0,
@@ -177,7 +188,7 @@
       "name": "Mistral Large",
       "provider": "Mistral",
       "openrouter_id": "mistralai/mistral-large-2512",
-      "initial_league": 2,
+      "initial_league": 3,
       "initial_elo": 1600,
       "mock_skill": 0.78,
       "est_input_per_1m_usd": 0.5,
@@ -247,7 +258,8 @@
       "initial_elo": 1600,
       "mock_skill": 0.65,
       "est_input_per_1m_usd": 0.1,
-      "est_output_per_1m_usd": 0.3
+      "est_output_per_1m_usd": 0.3,
+      "active": false
     },
     {
       "id": "ministral-14b",

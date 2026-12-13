@@ -1686,6 +1686,9 @@ def _write_vs_pages(
 
     # B. Top Model-vs-Model Showdowns (flagship rivalries across top Elo models)
     candidate_pairs = [
+        ("gemini-4-neon", "gpt-6-3-astra"),
+        ("gpt-6-3-astra", "gpt-6-2-astra"),
+        ("gpt-6-3-astra", "claude-fable-5-2"),
         ("gemini-4-neon", "gemini-4-carbon"),
         ("gemini-4-neon", "gpt-6-2-astra"),
         ("gpt-6-2-astra", "gemini-4-carbon"),

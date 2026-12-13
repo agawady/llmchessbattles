@@ -46,6 +46,13 @@
       },
       "notes": "Already ~2453 Perf (39 ACPL) at 384 tokens; doubling to 768 cost $3.10/100mv with minimal ACPL gain."
     },
+    "gpt-6-3-astra": {
+      "l1_reasoning": {
+        "effort": "low",
+        "exclude": true
+      },
+      "notes": "Priced at $8/$40 per 1M like GPT-6.2 Astra; uses effort='low' in smart_l1 and uncapped medium in medium_l1."
+    },
     "gpt-6-2-astra": {
       "l1_reasoning": {
         "effort": "low",
