@@ -81,8 +81,8 @@
       "initial_league": 1,
       "initial_elo": 1600,
       "mock_skill": 0.88,
-      "est_input_per_1m_usd": 2.0,
-      "est_output_per_1m_usd": 10.0
+      "est_input_per_1m_usd": 4.0,
+      "est_output_per_1m_usd": 20.0
     },
     {
       "id": "gemini-4-argon",
@@ -92,8 +92,8 @@
       "initial_league": 1,
       "initial_elo": 1600,
       "mock_skill": 0.91,
-      "est_input_per_1m_usd": 2.0,
-      "est_output_per_1m_usd": 10.0
+      "est_input_per_1m_usd": 4.0,
+      "est_output_per_1m_usd": 20.0
     },
     {
       "id": "claude-opus-5-5",
@@ -280,8 +280,8 @@
       "initial_league": 3,
       "initial_elo": 1600,
       "mock_skill": 0.6,
-      "est_input_per_1m_usd": 0.2,
-      "est_output_per_1m_usd": 0.4
+      "est_input_per_1m_usd": 0.14,
+      "est_output_per_1m_usd": 0.35
     },
     {
       "id": "grok-4-7",

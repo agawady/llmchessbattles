@@ -43,7 +43,7 @@ def build_connector(
     if mode == "mock":
         return MockChessConnector(seed=seed)
     if mode == "openrouter":
-        return OpenRouterConnector(
+        conn = OpenRouterConnector(
             base_url=gateway_cfg.get(
                 "base_url", "https://openrouter.ai/api/v1/chat/completions"
             ),
@@ -52,6 +52,9 @@ def build_connector(
             temperature=float(gateway_cfg.get("temperature", 0.0)),
             model_overrides=model_overrides,
         )
+        if conn.gemini_api_key:
+            print("⚡ Direct Gemini API routing enabled for Google models (auto-fallback: OpenRouter)", flush=True)
+        return conn
     raise ValueError(f"Unknown mode '{mode}'. Use 'mock' or 'openrouter'.")
 
 

@@ -1167,6 +1167,137 @@ class TestLLMChessBattles(unittest.TestCase):
             self.assertNotIn({"effort": "none", "exclude": True}, tried_spark)
             self.assertNotIn(None, tried_spark)
 
+    def test_direct_gemini_routing_and_openrouter_fallback(self) -> None:
+        import io
+        import urllib.error
+        from unittest.mock import patch
+        from engine.connectors.openrouter import GEMINI_OPENAI_BASE_URL
+
+        neon = ModelConfig(
+            id="gemini-4-neon",
+            name="Gemini 4 Neon",
+            provider="Google",
+            openrouter_id="google/gemini-4-neon",
+            initial_league=1,
+            est_input_per_1m_usd=3.0,
+            est_output_per_1m_usd=15.0,
+        )
+        gemma = ModelConfig(
+            id="gemma-4-31b",
+            name="Gemma 4 31B",
+            provider="Google",
+            openrouter_id="google/gemma-4-31b-it",
+            initial_league=3,
+            est_input_per_1m_usd=0.14,
+            est_output_per_1m_usd=0.35,
+        )
+        gpt = ModelConfig(
+            id="gpt-6-2-astra",
+            name="GPT-6.2 Astra",
+            provider="OpenAI",
+            openrouter_id="openai/gpt-6.2-astra",
+            initial_league=1,
+            est_input_per_1m_usd=8.0,
+            est_output_per_1m_usd=40.0,
+        )
+
+        # 1. With GEMINI_API_KEY set: Google models hit Gemini OpenAI-compat endpoint; non-Google models still hit OpenRouter
+        conn = OpenRouterConnector(
+            api_key="or-key",
+            gemini_api_key="gem-key",
+            timeout_seconds=5,
+            model_overrides={
+                "gemini-4-neon": {"l1_reasoning": {"effort": "low", "exclude": True}, "json_mode": True},
+            },
+        )
+        seen_reqs: list[tuple[str, dict, dict]] = []
+
+        def fake_direct(req, timeout_seconds):
+            body = json.loads(req.data.decode("utf-8"))
+            hdrs = {k.lower(): v for k, v in req.header_items()}
+            seen_reqs.append((req.full_url, body, hdrs))
+            if req.full_url == GEMINI_OPENAI_BASE_URL:
+                # Simulate Gemini OpenAI-compat response where total_tokens includes 400 hidden thinking tokens
+                return {
+                    "choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": '{"move":"Nf3"}'}}],
+                    "usage": {"prompt_tokens": 1000, "completion_tokens": 20, "total_tokens": 1420},
+                }
+            return {
+                "provider": "OpenAI",
+                "choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": '{"move":"e4"}'}}],
+                "usage": {"prompt_tokens": 1000, "completion_tokens": 20, "total_tokens": 1020, "cost": 0.012},
+            }
+
+        with patch.object(conn, "_urlopen_json_with_hard_timeout", side_effect=fake_direct):
+            r_gem = conn.request_move(neon, chess.STARTING_FEN, "white", [], reasoning_effort="medium")
+            r_gpt = conn.request_move(gpt, chess.STARTING_FEN, "white", [], reasoning_effort="medium")
+
+        self.assertEqual(r_gem.move_str, "Nf3")
+        self.assertEqual(seen_reqs[0][0], GEMINI_OPENAI_BASE_URL)
+        self.assertEqual(seen_reqs[0][1]["model"], "gemini-4-neon")
+        self.assertEqual(seen_reqs[0][1]["reasoning_effort"], "low")
+        self.assertNotIn("reasoning", seen_reqs[0][1])
+        self.assertEqual(seen_reqs[0][1]["temperature"], 0.0)
+        self.assertEqual(seen_reqs[0][1]["response_format"], {"type": "json_object"})
+        self.assertEqual(seen_reqs[0][2]["authorization"], "Bearer gem-key")
+        self.assertNotIn("http-referer", seen_reqs[0][2])
+        # Billed completion tokens must capture thinking tokens (1420 - 1000 = 420)
+        self.assertEqual(r_gem.completion_tokens, 420)
+        self.assertEqual(r_gem.diagnostics["reasoning_tokens"], 400)
+        self.assertEqual(r_gem.diagnostics["provider"], "Google Direct (AI Studio)")
+        expected_cost = round((1000 / 1_000_000) * 3.0 + (420 / 1_000_000) * 15.0, 6)
+        self.assertAlmostEqual(r_gem.cost_usd, expected_cost, places=6)
+
+        # Non-Google model still routes to OpenRouter with OpenRouter headers
+        self.assertEqual(r_gpt.move_str, "e4")
+        self.assertEqual(seen_reqs[1][0], conn.base_url)
+        self.assertEqual(seen_reqs[1][1]["model"], "openai/gpt-6.2-astra")
+        self.assertEqual(seen_reqs[1][2]["authorization"], "Bearer or-key")
+
+        # 2. HTTP 404 on Gemini Direct falls back seamlessly to OpenRouter & caches fallback for subsequent moves
+        fallback_urls: list[str] = []
+
+        def fake_404_fallback(req, timeout_seconds):
+            fallback_urls.append(req.full_url)
+            if req.full_url == GEMINI_OPENAI_BASE_URL:
+                raise urllib.error.HTTPError(
+                    req.full_url,
+                    404,
+                    "Not Found",
+                    {},
+                    io.BytesIO(b'{"error":{"message":"Model gemma-4-31b-it not found"}}'),
+                )
+            return {
+                "provider": "Google",
+                "choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": '{"move":"d4"}'}}],
+                "usage": {"prompt_tokens": 500, "completion_tokens": 10, "cost": 0.001},
+            }
+
+        with patch.object(conn, "_urlopen_json_with_hard_timeout", side_effect=fake_404_fallback):
+            r1 = conn.request_move(gemma, chess.STARTING_FEN, "white", [], reasoning_effort="low")
+            r2 = conn.request_move(gemma, chess.STARTING_FEN, "white", ["d4"], reasoning_effort="low")
+
+        self.assertEqual(r1.move_str, "d4")
+        self.assertEqual(r2.move_str, "d4")
+        self.assertEqual(fallback_urls, [GEMINI_OPENAI_BASE_URL, conn.base_url, conn.base_url])
+        self.assertIn("gemma-4-31b", conn._gemini_fallback_models)
+
+        # 3. With empty GEMINI_API_KEY, Google models go straight to OpenRouter
+        conn_or_only = OpenRouterConnector(api_key="or-key", gemini_api_key="", timeout_seconds=5, model_overrides={})
+        or_only_urls: list[str] = []
+
+        def fake_or_only(req, timeout_seconds):
+            or_only_urls.append(req.full_url)
+            return {
+                "choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": '{"move":"c4"}'}}],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 10, "cost": 0.001},
+            }
+
+        with patch.object(conn_or_only, "_urlopen_json_with_hard_timeout", side_effect=fake_or_only):
+            r_or = conn_or_only.request_move(neon, chess.STARTING_FEN, "white", [], reasoning_effort="low")
+        self.assertEqual(r_or.move_str, "c4")
+        self.assertEqual(or_only_urls, [conn_or_only.base_url])
+
 
 if __name__ == "__main__":
     unittest.main()

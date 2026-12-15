@@ -65,6 +65,7 @@ jobs:
           LLM_MODE: ${{ github.event.inputs.mode || 'openrouter' }}
           TOURNAMENT_PROFILE: ${{ github.event.inputs.profile || 'medium_l1' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MAX_DAILY_BUDGET_USD: "10.00"
           LIVE_SYNC_BRANCH: "live-state"
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

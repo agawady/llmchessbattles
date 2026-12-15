@@ -216,8 +216,11 @@ def _format_numbered_pgn(move_history_san: list[str]) -> str:
     return " ".join(parts)
 
 
+GEMINI_OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+
+
 class OpenRouterConnector(BaseLLMConnector):
-    """Connects to 200+ LLMs through a single OpenRouter API key with strict cost & reasoning locks."""
+    """Connects to 200+ LLMs through OpenRouter, with optional direct Gemini API routing for Google models."""
 
     supports_reasoning_effort = True
 
@@ -232,6 +235,8 @@ class OpenRouterConnector(BaseLLMConnector):
         site_name: Optional[str] = None,
         overrides_path: Optional[str | Path] = None,
         model_overrides: Optional[dict[str, dict[str, Any]]] = None,
+        gemini_api_key: Optional[str] = None,
+        gemini_base_url: str = GEMINI_OPENAI_BASE_URL,
     ) -> None:
         self.api_key = api_key or os.getenv("OPENROUTER_API_KEY", "")
         if not self.api_key:
@@ -239,6 +244,12 @@ class OpenRouterConnector(BaseLLMConnector):
                 "OPENROUTER_API_KEY is required when running in 'openrouter' mode."
             )
         self.base_url = base_url
+        self.gemini_api_key = (
+            gemini_api_key.strip()
+            if gemini_api_key is not None
+            else os.getenv("GEMINI_API_KEY", "").strip()
+        )
+        self.gemini_base_url = gemini_base_url
         self.timeout_seconds = timeout_seconds
         self.max_output_tokens = max_output_tokens
         self.temperature = temperature
@@ -261,6 +272,46 @@ class OpenRouterConnector(BaseLLMConnector):
         self._empty_content_strikes: dict[tuple[str, int], int] = {}
         # Tracks endpoints where OpenRouter reported "Reasoning is mandatory" so we never send effort=none/None
         self._mandatory_reasoning_models: set[str] = set()
+        # Tracks Google models that failed unrecoverably on Gemini Direct (401/403/404/billing) -> fall back to OpenRouter
+        self._gemini_fallback_models: set[str] = set()
+
+    def _should_use_gemini_direct(self, model: ModelConfig, override: dict[str, Any]) -> bool:
+        """Route Google models directly to Google's OpenAI-compatible Gemini API when GEMINI_API_KEY is set."""
+        if not self.gemini_api_key:
+            return False
+        if override.get("use_gemini_direct") is False:
+            return False
+        if (model.provider or "").strip().lower() != "google":
+            return False
+        if not model.openrouter_id.startswith("google/"):
+            return False
+        with self._cache_lock:
+            return model.id not in self._gemini_fallback_models
+
+    @staticmethod
+    def _resolve_gemini_model_id(model: ModelConfig, override: dict[str, Any]) -> str:
+        custom = override.get("gemini_model_id")
+        if custom:
+            return str(custom).strip()
+        return model.openrouter_id.split("/", 1)[1] if "/" in model.openrouter_id else model.openrouter_id
+
+    @staticmethod
+    def _apply_gemini_reasoning_cfg(body_dict: dict[str, Any], rcfg: Optional[dict[str, Any]]) -> None:
+        """Translate OpenRouter reasoning config into Gemini OpenAI-compatible reasoning parameters."""
+        if rcfg is None:
+            return
+        if "effort" in rcfg and rcfg["effort"] is not None:
+            effort = str(rcfg["effort"]).strip().lower()
+            if effort in ("minimal", "low", "medium", "high", "xhigh", "none"):
+                body_dict["reasoning_effort"] = effort
+        elif "max_tokens" in rcfg and rcfg["max_tokens"] is not None:
+            body_dict["google"] = {
+                "thinking_config": {
+                    "thinking_budget": int(rcfg["max_tokens"]),
+                }
+            }
+        elif rcfg.get("enabled") is False:
+            body_dict["reasoning_effort"] = "none"
 
     def _resolve_override(self, model: ModelConfig) -> dict[str, Any]:
         """Look up optional per-model override by internal id or OpenRouter slug."""
@@ -439,13 +490,25 @@ class OpenRouterConnector(BaseLLMConnector):
         default_json_mode: bool = True,
         timeout_seconds: Optional[float] = None,
         diag_out: Optional[dict[str, Any]] = None,
+        use_gemini_direct: bool = False,
+        gemini_model_id: Optional[str] = None,
     ) -> dict[str, Any]:
-        headers = {
-            "Authorization": f"Bearer {self.api_key}",
-            "Content-Type": "application/json",
-            "HTTP-Referer": self.site_url,
-            "X-Title": self.site_name,
-        }
+        if use_gemini_direct:
+            endpoint_url = self.gemini_base_url
+            provider_label = "Gemini Direct"
+            headers = {
+                "Authorization": f"Bearer {self.gemini_api_key}",
+                "Content-Type": "application/json",
+            }
+        else:
+            endpoint_url = self.base_url
+            provider_label = "OpenRouter"
+            headers = {
+                "Authorization": f"Bearer {self.api_key}",
+                "Content-Type": "application/json",
+                "HTTP-Referer": self.site_url,
+                "X-Title": self.site_name,
+            }
         cascade = reasoning_cascade if reasoning_cascade is not None else list(REASONING_CASCADE)
         eff_timeout = float(timeout_seconds if timeout_seconds is not None else self.timeout_seconds)
         cascade_events: list[dict[str, Any]] = []
@@ -468,13 +531,18 @@ class OpenRouterConnector(BaseLLMConnector):
                 if is_mandatory_reasoning and self._is_disable_reasoning_cfg(rcfg):
                     continue
                 body_dict = dict(base_payload)
+                if use_gemini_direct and gemini_model_id:
+                    body_dict["model"] = gemini_model_id
                 if jmode:
                     body_dict["response_format"] = {"type": "json_object"}
                 if rcfg is not None:
-                    body_dict["reasoning"] = rcfg
+                    if use_gemini_direct:
+                        self._apply_gemini_reasoning_cfg(body_dict, rcfg)
+                    else:
+                        body_dict["reasoning"] = rcfg
 
                 req = urllib.request.Request(
-                    self.base_url,
+                    endpoint_url,
                     data=json.dumps(body_dict).encode("utf-8"),
                     headers=headers,
                     method="POST",
@@ -539,7 +607,7 @@ class OpenRouterConnector(BaseLLMConnector):
                         return result
                     except urllib.error.HTTPError as exc:
                         err_body = exc.read().decode("utf-8", errors="replace")
-                        last_err = RuntimeError(f"OpenRouter HTTP {exc.code}: {err_body[:300]}")
+                        last_err = RuntimeError(f"{provider_label} HTTP {exc.code}: {err_body[:300]}")
                         if exc.code in TRANSIENT_HTTP_CODES and net_attempt < len(TRANSIENT_BACKOFF_SECONDS):
                             cascade_events.append(
                                 {
@@ -553,6 +621,9 @@ class OpenRouterConnector(BaseLLMConnector):
                             continue
                         if exc.code in (400, 404):
                             err_lower = err_body.lower()
+                            if use_gemini_direct and exc.code == 404:
+                                # Model slug not found on Gemini Direct — fail immediately so caller falls back to OpenRouter
+                                raise last_err from exc
                             if jmode and (
                                 "response_format" in err_lower
                                 or "json_object" in err_lower
@@ -568,7 +639,7 @@ class OpenRouterConnector(BaseLLMConnector):
                                 )
                                 action = "disable_json_mode"
                                 break
-                            if "mandatory" in err_lower or "cannot be disabled" in err_lower:
+                            if "mandatory" in err_lower or "cannot be disabled" in err_lower or "thinking is required" in err_lower:
                                 with self._cache_lock:
                                     self._mandatory_reasoning_models.add(model_id)
                                 is_mandatory_reasoning = True
@@ -600,7 +671,7 @@ class OpenRouterConnector(BaseLLMConnector):
                                 break
                         raise last_err from exc
                     except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError) as exc:
-                        last_err = RuntimeError(f"OpenRouter network/timeout error: {exc}")
+                        last_err = RuntimeError(f"{provider_label} network/timeout error: {exc}")
                         if net_attempt < len(TRANSIENT_BACKOFF_SECONDS):
                             cascade_events.append(
                                 {
@@ -618,9 +689,9 @@ class OpenRouterConnector(BaseLLMConnector):
                     break
                 if action == "next_reasoning":
                     continue
-                raise last_err or RuntimeError("OpenRouter request failed")
+                raise last_err or RuntimeError(f"{provider_label} request failed")
 
-        raise last_err or RuntimeError("OpenRouter request failed")
+        raise last_err or RuntimeError(f"{provider_label} request failed")
 
     def request_move(
         self,
@@ -674,17 +745,58 @@ class OpenRouterConnector(BaseLLMConnector):
             "max_tokens": max_tokens,
         }
 
-        cache_key = f"{model.openrouter_id}::{reasoning_effort}"
+        use_gemini = self._should_use_gemini_direct(model, override)
+        gemini_mid = self._resolve_gemini_model_id(model, override) if use_gemini else None
+        served_via_gemini = False
         diag_out: dict[str, Any] = {}
+        fallback_events: list[dict[str, Any]] = []
         t0 = time.perf_counter()
-        raw_json = self._post_chat_with_reasoning_lock(
-            cache_key,
-            base_payload,
-            reasoning_cascade=cascade,
-            default_json_mode=default_json_mode,
-            timeout_seconds=timeout_sec,
-            diag_out=diag_out,
-        )
+
+        if use_gemini and gemini_mid:
+            try:
+                raw_json = self._post_chat_with_reasoning_lock(
+                    f"gemini::{gemini_mid}::{reasoning_effort}",
+                    base_payload,
+                    reasoning_cascade=cascade,
+                    default_json_mode=default_json_mode,
+                    timeout_seconds=timeout_sec,
+                    diag_out=diag_out,
+                    use_gemini_direct=True,
+                    gemini_model_id=gemini_mid,
+                )
+                served_via_gemini = True
+            except Exception as exc:
+                err_str = str(exc)
+                err_lower = err_str.lower()
+                # Permanently fall back for the rest of this round on auth/billing/missing-model errors
+                if any(
+                    tok in err_lower
+                    for tok in ("http 401", "http 403", "http 404", "api_key_invalid", "quota", "billing")
+                ):
+                    with self._cache_lock:
+                        self._gemini_fallback_models.add(model.id)
+                fallback_events.append(
+                    {
+                        "event_type": "gemini_fallback_to_openrouter",
+                        "from_cfg": f"gemini:{gemini_mid}",
+                        "to_cfg": f"openrouter:{model.openrouter_id}",
+                        "detail": err_str[:180],
+                    }
+                )
+                diag_out = {}
+
+        if not served_via_gemini:
+            cache_key = f"{model.openrouter_id}::{reasoning_effort}"
+            raw_json = self._post_chat_with_reasoning_lock(
+                cache_key,
+                base_payload,
+                reasoning_cascade=cascade,
+                default_json_mode=default_json_mode,
+                timeout_seconds=timeout_sec,
+                diag_out=diag_out,
+            )
+            if fallback_events:
+                diag_out["cascade_events"] = fallback_events + list(diag_out.get("cascade_events") or [])
         latency_ms = int((time.perf_counter() - t0) * 1000)
 
         choices = raw_json.get("choices", [])
@@ -704,23 +816,29 @@ class OpenRouterConnector(BaseLLMConnector):
         usage = raw_json.get("usage", {}) or {}
         prompt_tokens = int(usage.get("prompt_tokens", 0) or 0)
         completion_tokens = int(usage.get("completion_tokens", 0) or 0)
+        total_tokens = int(usage.get("total_tokens", 0) or 0)
+        # Gemini's OpenAI-compat layer bills thinking tokens inside total_tokens even if omitted from completion_tokens
+        billed_completion_tokens = max(completion_tokens, max(0, total_tokens - prompt_tokens))
         comp_details = usage.get("completion_tokens_details") or {}
         reasoning_tokens = comp_details.get("reasoning_tokens", usage.get("reasoning_tokens"))
         if reasoning_tokens is not None:
             reasoning_tokens = int(reasoning_tokens)
+        elif billed_completion_tokens > completion_tokens:
+            reasoning_tokens = billed_completion_tokens - completion_tokens
 
         if "cost" in usage and usage["cost"] is not None:
             cost_usd = float(usage["cost"])
         else:
             cost_usd = (
                 (prompt_tokens / 1_000_000.0) * model.est_input_per_1m_usd
-                + (completion_tokens / 1_000_000.0) * model.est_output_per_1m_usd
+                + (billed_completion_tokens / 1_000_000.0) * model.est_output_per_1m_usd
             )
 
         move_str, comment, parse_method = extract_move_and_comment_with_method(raw_text)
+        provider_name = str(raw_json.get("provider") or ("Google Direct (AI Studio)" if served_via_gemini else ""))
         diag_out.update(
             {
-                "provider": str(raw_json.get("provider") or ""),
+                "provider": provider_name,
                 "finish_reason": finish_reason,
                 "reasoning_tokens": reasoning_tokens,
                 "parse_method": parse_method,
@@ -735,7 +853,7 @@ class OpenRouterConnector(BaseLLMConnector):
             comment=comment,
             latency_ms=latency_ms,
             prompt_tokens=prompt_tokens,
-            completion_tokens=completion_tokens,
+            completion_tokens=billed_completion_tokens,
             cost_usd=round(cost_usd, 6),
             diagnostics=diag_out,
         )
