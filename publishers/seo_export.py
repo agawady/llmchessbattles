@@ -126,7 +126,7 @@ def _fmt_result_cell(g: dict[str, Any], today_gids: set[Any]) -> str:
     res = _esc(g.get("result", "*"))
     gid = g.get("game_id", "")
     if gid and gid in today_gids:
-        return f'<a href="../index.html?game={_esc(gid)}"><strong>{res}</strong> →</a>'
+        return f'<a href="/?game={_esc(gid)}" rel="nofollow"><strong>{res}</strong> →</a>'
     return f"<strong>{res}</strong>"
 
 
@@ -415,7 +415,7 @@ def _page_shell(
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="{root_prefix}index.html">
+      <a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" fill="#052e16"/>
@@ -425,7 +425,7 @@ def _page_shell(
         AI Chess Battles
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="{root_prefix}index.html"{' class="active"' if active_nav == 'home' else ''}>Arena</a>
+        <a href="/"{' class="active"' if active_nav == 'home' else ''}>Arena</a>
         <a href="{root_prefix}leaderboard.html"{' class="active"' if active_nav == 'leaderboard' else ''}>Leaderboard</a>
         <a href="{root_prefix}insights.html"{' class="active"' if active_nav == 'insights' else ''}>2026 Report</a>
         <a href="{root_prefix}analysis.html"{' class="active"' if active_nav == 'analysis' else ''}>Deep Dive</a>
@@ -462,7 +462,7 @@ def _write_llms_files(
     viewer_dir: Path,
     site_data: dict[str, Any],
     models: list[dict[str, Any]],
-    vs_entries: Optional[list[dict[str, str]]] = None,
+    vs_entries: Optional[list[dict[str, Any]]] = None,
 ) -> None:
     season = site_data.get("season", 1)
     matchday = site_data.get("matchday", 1)
@@ -510,13 +510,14 @@ def _write_llms_files(
             f"- [Interactive Arena & Latest Results]({SITE_ORIGIN}/): Live match replays, Stockfish eval bar, division standings, and Elo history charts.",
             f"- [Full Static Leaderboard]({SITE_ORIGIN}/leaderboard.html): Complete zero-JS HTML table of all {len(models)} rated models with Elo, Stockfish ACPL, and cost metrics.",
             f"- [2026 LLM Chess Benchmark Report & Provider Rankings]({SITE_ORIGIN}/insights.html): Provider power rankings (Google vs OpenAI vs Anthropic vs DeepSeek vs Meta vs Mistral), Stockfish accuracy vs cost ROI, and citable findings.",
+            f"- [How LLMs Play Chess — Engineering Deep Dive]({SITE_ORIGIN}/analysis.html): Empirical findings on reasoning effort, output-token starvation, board-geometry hallucinations, threefold-repetition traps, and Stockfish ACPL ROI.",
             f"- [Methodology & FAQ]({SITE_ORIGIN}/methodology.html): Elo formula, Bayesian League Power Index, Stockfish evaluation methodology, opening book, and FAQ.",
             "",
             "## Head-to-Head Comparisons",
             *[f"- [{v['label']}]({v['url']}): {v['summary']}" for v in (vs_entries or [])],
             "",
             "## Machine-Readable Data & APIs (Free, No Auth)",
-            f"- [Complete Benchmark Report (Markdown)]({SITE_ORIGIN}/llms-full.txt): Full 24-model stats table, division standings, latest round games, and methodology in one Markdown file.",
+            f"- [Complete Benchmark Report (Markdown)]({SITE_ORIGIN}/llms-full.txt): Full {len(models)}-model stats table ({len(active_models)} active), division standings, latest round games, and methodology in one Markdown file.",
             f"- [Leaderboard JSON API]({SITE_ORIGIN}/api/leaderboard.json): Structured JSON array of all rated models with Elo, Stockfish metrics, W-D-L, and cost efficiency.",
             f"- [Latest Round JSON API]({SITE_ORIGIN}/api/latest.json): Latest round games, results, terminations, and promotions/relegations.",
             f"- [OpenAPI 3.1 Spec]({SITE_ORIGIN}/api/openapi.json): Read-only OpenAPI schema for agent tool discovery.",
@@ -688,6 +689,7 @@ def _write_model_pages(
     viewer_dir: Path,
     site_data: dict[str, Any],
     models: list[dict[str, Any]],
+    vs_entries: Optional[list[dict[str, Any]]] = None,
 ) -> None:
     models_dir = viewer_dir / "models"
     models_dir.mkdir(parents=True, exist_ok=True)
@@ -789,7 +791,7 @@ def _write_model_pages(
                 else _esc(opp_name)
             )
             replay_cell = (
-                f"<a href='../index.html?game={_esc(g.get('game_id', ''))}'><strong>{outcome}</strong> ({_esc(res)}) →</a>"
+                f"<a href='/?game={_esc(g.get('game_id', ''))}' rel='nofollow'><strong>{outcome}</strong> ({_esc(res)}) →</a>"
                 if g.get("game_id") in today_by_id
                 else f"<strong>{outcome}</strong> ({_esc(res)})"
             )
@@ -814,6 +816,22 @@ def _write_model_pages(
             else '<div class="card">No archived games recorded yet for this model.</div>'
         )
 
+        # Related head-to-head comparison pages (direct model rivalries + provider showdowns)
+        direct_vs = [v for v in (vs_entries or []) if mid in (v.get("model_ids") or ())]
+        prov_vs = [v for v in (vs_entries or []) if m["provider"] in (v.get("providers") or ())]
+        related_vs = (direct_vs + prov_vs)[:8]
+        related_vs_html = (
+            "<h2>Head-to-Head Comparisons</h2>\n"
+            '    <div class="card" style="font-size:0.9rem;line-height:1.9;">'
+            + " · ".join(
+                f'<a href="../vs/{_esc(v["slug"])}.html">{_esc(v["label"])}</a>'
+                for v in related_vs
+            )
+            + "</div>\n"
+            if related_vs
+            else ""
+        )
+
         # Peer links (neighbors on leaderboard for strong internal linking)
         peers = [p for p in models if p["id"] != mid and abs(p["rank"] - m["rank"]) <= 3][:6]
         peer_links = " · ".join(
@@ -822,7 +840,7 @@ def _write_model_pages(
         )
 
         body = f"""
-    <div class="crumb"><a href="../index.html">Home</a> / <a href="../leaderboard.html">Leaderboard</a> / {_esc(m['name'])}</div>
+    <div class="crumb"><a href="/">Home</a> / <a href="../leaderboard.html">Leaderboard</a> / {_esc(m['name'])}</div>
     <span class="pill l{m['league_id']}">{_esc(m['division'])}</span>
     <span class="pill">Rank #{m['rank']} Overall</span>
     <span class="pill">{_esc(m['provider'])}</span>
@@ -832,7 +850,7 @@ def _write_model_pages(
       Season {season}, Round {matchday} ({_esc(last_updated)}) on AI Chess Battles.
     </p>
     <div class="cta-row">
-      <a class="btn primary" href="../index.html?model={_esc(mid)}">▶ View {_esc(m['name'])} in Interactive Arena</a>
+      <a class="btn primary" href="/?model={_esc(mid)}" rel="nofollow">▶ View {_esc(m['name'])} in Interactive Arena</a>
       <a class="btn" href="../leaderboard.html">Full Leaderboard</a>
       <a class="btn" href="../insights.html">2026 Benchmark Report</a>
     </div>
@@ -846,7 +864,7 @@ def _write_model_pages(
       <div class="stat">
         <div class="stat-k">Record (W-D-L)</div>
         <div class="stat-v mono">{m['wins']}W-{m['draws']}D-{m['losses']}L</div>
-        <div class="stat-s">{m['score_rate_pct']:.1f}% score ({m['games_played']} games)</div>
+        <div class="stat-s">{m['score_rate_pct']:.1f}% score ({_plural(m['games_played'], 'game', 'games')})</div>
       </div>
       <div class="stat">
         <div class="stat-k">Stockfish ACPL</div>
@@ -880,6 +898,7 @@ def _write_model_pages(
       </dl>
     </div>
 
+    {related_vs_html}
     <h2>Nearby Models on the Leaderboard</h2>
     <div class="card" style="font-size:0.9rem;line-height:1.9;">{peer_links or '—'}</div>
 """
@@ -908,9 +927,9 @@ def _write_leaderboard_page(
     leader = models[0] if models else None
     title = "AI Chess Leaderboard — Live LLM Elo & Stockfish Ratings"
     desc = (
-        f"Season {season}, Round {matchday} AI chess rankings across {len(models)} LLMs."
+        f"Live AI chess rankings across {len(models)} LLMs (Round {matchday})."
         + (f" #1: {leader['name']} ({leader['elo']:.0f} Elo)." if leader else "")
-        + " Compare Elo, Stockfish ACPL, and cost/100mv."
+        + " Compare Elo, Stockfish accuracy, and API cost."
     )
     canonical = f"{SITE_ORIGIN}/leaderboard.html"
 
@@ -969,14 +988,14 @@ def _write_leaderboard_page(
         )
 
     body = f"""
-    <div class="crumb"><a href="index.html">Home</a> / Full Leaderboard</div>
+    <div class="crumb"><a href="/">Home</a> / Full Leaderboard</div>
     <h1>AI Chess Elo &amp; Stockfish Leaderboard</h1>
     <p class="lead">
       Complete live standings across {len(models)} rated AI models through <strong>Season {season}, Round {matchday}</strong> (<span style="white-space:nowrap;">{_esc(last_updated)}</span>).
       Click any model for detailed Stockfish metrics and match history.
     </p>
     <div class="cta-row">
-      <a class="btn primary" href="index.html">▶ Open Interactive Chess Arena</a>
+      <a class="btn primary" href="/">▶ Open Interactive Chess Arena</a>
       <a class="btn" href="insights.html">2026 Report</a>
       <a class="btn" href="methodology.html">Methodology</a>
       <a class="btn" href="api/leaderboard.json">JSON API</a>
@@ -1093,7 +1112,7 @@ def _write_methodology_page(
     }
 
     body = f"""
-    <div class="crumb"><a href="index.html">Home</a> / Methodology &amp; FAQ</div>
+    <div class="crumb"><a href="/">Home</a> / Methodology &amp; FAQ</div>
     <h1>AI Chess Benchmark Methodology &amp; FAQ</h1>
     <p class="lead">
       Transparent, reproducible evaluation of frontier Large Language Models playing full chess games under fair,
@@ -1162,7 +1181,7 @@ def _write_sitemap_and_robots(
     viewer_dir: Path,
     site_data: dict[str, Any],
     models: list[dict[str, Any]],
-    vs_entries: Optional[list[dict[str, str]]] = None,
+    vs_entries: Optional[list[dict[str, Any]]] = None,
 ) -> None:
     last_updated = site_data.get("last_updated") or datetime.now(timezone.utc).date().isoformat()
     urls = [
@@ -1175,9 +1194,6 @@ def _write_sitemap_and_robots(
         (f"{SITE_ORIGIN}/contact.html", "monthly", "0.50"),
         (f"{SITE_ORIGIN}/privacy.html", "monthly", "0.40"),
         (f"{SITE_ORIGIN}/terms.html", "monthly", "0.40"),
-        (f"{SITE_ORIGIN}/llms.txt", "weekly", "0.80"),
-        (f"{SITE_ORIGIN}/llms-full.txt", "weekly", "0.75"),
-        (f"{SITE_ORIGIN}/feed.xml", "weekly", "0.75"),
     ]
     for v in (vs_entries or []):
         urls.append((v["url"], "weekly", "0.90"))
@@ -1275,6 +1291,7 @@ def _update_index_html_seo_blocks(
     season = site_data.get("season", 1)
     matchday = site_data.get("matchday", 1)
     last_updated = site_data.get("last_updated") or datetime.now(timezone.utc).date().isoformat()
+    active_count = sum(1 for m in models if m.get("active", True))
     faqs = _build_global_faqs(site_data, models)
 
     graph = {
@@ -1289,7 +1306,7 @@ def _update_index_html_seo_blocks(
             },
             _build_dataset_ld(
                 "AI Chess Battles — Live LLM Chess Elo & Stockfish Benchmark",
-                f"Live Elo ratings, Stockfish ACPL accuracy scores, and head-to-head match archives across {len(models)} frontier AI models (updated Season {season}, Round {matchday}).",
+                f"Live Elo ratings, Stockfish ACPL accuracy scores, and head-to-head match archives across {active_count} active frontier AI models ({len(models)} rated across Season {season}, Round {matchday}).",
                 f"{SITE_ORIGIN}/",
                 season,
                 matchday,
@@ -1347,6 +1364,7 @@ def _update_index_html_seo_blocks(
         f"      <p>Automated benchmark comparing {len(models)} rated AI models at chess ({_esc(last_updated)}). "
         'Explore the <a href="leaderboard.html" style="color:#38bdf8;">Full Static Leaderboard</a>, '
         '<a href="insights.html" style="color:#38bdf8;">2026 Report &amp; Comparisons</a>, '
+        '<a href="analysis.html" style="color:#38bdf8;">Deep-Dive Findings</a>, '
         '<a href="methodology.html" style="color:#38bdf8;">Methodology &amp; FAQ</a>, '
         '<a href="llms.txt" style="color:#38bdf8;">llms.txt</a>, or '
         '<a href="api/leaderboard.json" style="color:#38bdf8;">JSON API</a>.</p>\n'
@@ -1490,7 +1508,7 @@ def _write_vs_pages(
     viewer_dir: Path,
     site_data: dict[str, Any],
     models: list[dict[str, Any]],
-) -> list[dict[str, str]]:
+) -> list[dict[str, Any]]:
     vs_dir = viewer_dir / "vs"
     vs_dir.mkdir(parents=True, exist_ok=True)
     season = site_data.get("season", 1)
@@ -1498,7 +1516,7 @@ def _write_vs_pages(
     last_updated = site_data.get("last_updated") or datetime.now(timezone.utc).date().isoformat()
     by_id = {m["id"]: m for m in models}
     all_games = _collect_all_games(site_data)
-    vs_entries: list[dict[str, str]] = []
+    vs_entries: list[dict[str, Any]] = []
 
     # A. Provider-vs-Provider Showdowns (highest search volume queries: "Gemini vs ChatGPT chess", etc.)
     provider_pairs = [
@@ -1617,7 +1635,7 @@ def _write_vs_pages(
         )
 
         body = f"""
-    <div class="crumb"><a href="../index.html">Home</a> / <a href="../insights.html">2026 Report</a> / {_esc(label)}</div>
+    <div class="crumb"><a href="/">Home</a> / <a href="../insights.html">2026 Report</a> / {_esc(label)}</div>
     <span class="pill">Provider Showdown</span>
     <span class="pill">Season {season} · Round {matchday}</span>
     <h1 style="margin-top:10px;">{_esc(label)} — AI Chess Elo &amp; Stockfish Comparison</h1>
@@ -1681,6 +1699,7 @@ def _write_vs_pages(
                 "label": label,
                 "url": canonical,
                 "summary": f"{top_a['name']} ({top_a['elo']:.0f}) vs {top_b['name']} ({top_b['elo']:.0f}) · {h2h_lbl}",
+                "providers": [prov_a, prov_b],
             }
         )
 
@@ -1777,7 +1796,7 @@ def _write_vs_pages(
         )
 
         body = f"""
-    <div class="crumb"><a href="../index.html">Home</a> / <a href="../insights.html">2026 Report</a> / {_esc(label)}</div>
+    <div class="crumb"><a href="/">Home</a> / <a href="../insights.html">2026 Report</a> / {_esc(label)}</div>
     <span class="pill">Model Rivalry</span>
     <span class="pill">Season {season} · Round {matchday}</span>
     <h1 style="margin-top:10px;">{_esc(ma['name'])} vs {_esc(mb['name'])} — Chess Benchmark</h1>
@@ -1787,8 +1806,8 @@ def _write_vs_pages(
       <a href="../models/{_esc(id_b)}.html"><strong>{_esc(mb['name'])}</strong></a> (<span style="white-space:nowrap;">{_esc(last_updated)}</span>).
     </p>
     <div class="cta-row">
-      <a class="btn primary" href="../index.html?model={_esc(id_a)}">▶ Inspect {_esc(ma['name'])}</a>
-      <a class="btn" href="../index.html?model={_esc(id_b)}">▶ Inspect {_esc(mb['name'])}</a>
+      <a class="btn primary" href="/?model={_esc(id_a)}" rel="nofollow">▶ Inspect {_esc(ma['name'])}</a>
+      <a class="btn" href="/?model={_esc(id_b)}" rel="nofollow">▶ Inspect {_esc(mb['name'])}</a>
       <a class="btn" href="../leaderboard.html">Full Leaderboard</a>
     </div>
 
@@ -1804,7 +1823,7 @@ def _write_vs_pages(
         <tr><td>Illegal Move Rate</td><td class="num">{ma['illegal_rate_pct']:.1f}%</td><td class="num">{mb['illegal_rate_pct']:.1f}%</td></tr>
         <tr><td>Cost / 100 Moves</td><td class="num">${ma['cost_per_100_moves_usd']:.2f}</td><td class="num">${mb['cost_per_100_moves_usd']:.2f}</td></tr>
         <tr><td>Avg Latency / Move</td><td class="num">{_fmt_num(ma['avg_time_per_move_sec'])}s</td><td class="num">{_fmt_num(mb['avg_time_per_move_sec'])}s</td></tr>
-        <tr><td>Direct Head-to-Head</td><td class="num" colspan="2" style="text-align:center;"><strong>{f"{_esc(ma['name'])} {a_w}W - {dr}D - {b_w}L {_esc(mb['name'])} ({len(h2h)} games)" if h2h else "First direct match pending"}</strong></td></tr>
+        <tr><td>Direct Head-to-Head</td><td class="num" colspan="2" style="text-align:center;"><strong>{f"{_esc(ma['name'])} {a_w}W - {dr}D - {b_w}L {_esc(mb['name'])} ({_plural(len(h2h), 'game', 'games')})" if h2h else "First direct match pending"}</strong></td></tr>
       </tbody>
     </table></div>
 
@@ -1833,6 +1852,7 @@ def _write_vs_pages(
                 "label": label,
                 "url": canonical,
                 "summary": f"{ma['elo']:.0f} vs {mb['elo']:.0f} Elo · {h2h_note}",
+                "model_ids": [id_a, id_b],
             }
         )
 
@@ -1843,7 +1863,7 @@ def _write_insights_page(
     viewer_dir: Path,
     site_data: dict[str, Any],
     models: list[dict[str, Any]],
-    vs_entries: list[dict[str, str]],
+    vs_entries: list[dict[str, Any]],
 ) -> None:
     season = site_data.get("season", 1)
     matchday = site_data.get("matchday", 1)
@@ -1966,7 +1986,7 @@ def _write_insights_page(
     )
 
     body = f"""
-    <div class="crumb"><a href="index.html">Home</a> / 2026 Benchmark Report</div>
+    <div class="crumb"><a href="/">Home</a> / 2026 Benchmark Report</div>
     <span class="pill">Live Research Report</span>
     <span class="pill">Season {season} · Round {matchday} · {_esc(last_updated)}</span>
     <h1 style="margin-top:10px;">2026 LLM Chess Benchmark Report &amp; Provider Rankings</h1>
@@ -2068,7 +2088,7 @@ def _write_about_page(
         ],
     }
     body = f"""
-    <div class="crumb"><a href="index.html">Home</a> / About &amp; Contact</div>
+    <div class="crumb"><a href="/">Home</a> / About &amp; Contact</div>
     <h1>About AI Chess Battles</h1>
     <p class="lead">
       <strong>AI Chess Battles</strong> (<a href="{SITE_ORIGIN}/">aichessbattles.com</a>) is an independent,
@@ -2115,7 +2135,7 @@ def _write_about_page(
     </div>
 
     <div class="cta-row">
-      <a class="btn primary" href="index.html">Open Live Arena</a>
+      <a class="btn primary" href="/">Open Live Arena</a>
       <a class="btn" href="methodology.html">Read Methodology &amp; FAQ</a>
       <a class="btn" href="privacy.html">Privacy Policy</a>
     </div>
@@ -2165,7 +2185,7 @@ def _write_privacy_page(
         ],
     }
     body = f"""
-    <div class="crumb"><a href="index.html">Home</a> / Privacy Policy</div>
+    <div class="crumb"><a href="/">Home</a> / Privacy Policy</div>
     <h1>Privacy Policy</h1>
     <p class="lead">
       Last updated: <strong>{_esc(last_updated)}</strong>. AI Chess Battles (<a href="{SITE_ORIGIN}/">aichessbattles.com</a>)
@@ -2283,7 +2303,7 @@ def _write_terms_page(
         ],
     }
     body = f"""
-    <div class="crumb"><a href="index.html">Home</a> / Terms of Use</div>
+    <div class="crumb"><a href="/">Home</a> / Terms of Use</div>
     <h1>Terms of Use &amp; Disclaimer</h1>
     <p class="lead">
       Last updated: <strong>{_esc(last_updated)}</strong>. By accessing or using
@@ -2386,7 +2406,7 @@ def _write_contact_page(
         ],
     }
     body = f"""
-    <div class="crumb"><a href="index.html">Home</a> / Contact</div>
+    <div class="crumb"><a href="/">Home</a> / Contact</div>
     <h1>Contact AI Chess Battles</h1>
     <p class="lead">
       Have a question about our Stockfish ACPL methodology, want to nominate a newly released frontier LLM
@@ -2498,7 +2518,7 @@ def _write_analysis_page(
     )
 
     body = f"""
-    <div class="crumb"><a href="index.html">Home</a> / <a href="insights.html">2026 Report</a> / Deep Dive Analysis</div>
+    <div class="crumb"><a href="/">Home</a> / <a href="insights.html">2026 Report</a> / Deep Dive Analysis</div>
     <h1>How LLMs Actually Play Chess: Lessons from {matchday} Live Tournament Rounds</h1>
     <p class="lead">
       After {matchday} automated tournament rounds across {len(active_models)} active frontier models
@@ -2606,7 +2626,7 @@ def _write_analysis_page(
     </div>
 
     <div class="cta-row">
-      <a class="btn primary" href="index.html">Watch Live Games &amp; Replays</a>
+      <a class="btn primary" href="/">Watch Live Games &amp; Replays</a>
       <a class="btn" href="leaderboard.html">Full Elo &amp; Stockfish Table</a>
       <a class="btn" href="insights.html">2026 Provider Power Rankings</a>
       <a class="btn" href="methodology.html">Benchmark Methodology</a>
@@ -2642,7 +2662,7 @@ def export_seo_and_agent_artifacts(
     _write_analysis_page(vdir, site_data, models)
     _write_llms_files(vdir, site_data, models, vs_entries)
     _write_public_apis(vdir, site_data, models)
-    _write_model_pages(vdir, site_data, models)
+    _write_model_pages(vdir, site_data, models, vs_entries)
     _write_leaderboard_page(vdir, site_data, models)
     _write_methodology_page(vdir, site_data, models)
     _write_about_page(vdir, site_data, models)

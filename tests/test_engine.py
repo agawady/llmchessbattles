@@ -874,11 +874,18 @@ class TestLLMChessBattles(unittest.TestCase):
             self.assertGreaterEqual(res["vs_pages"], 10)
             ET.parse(vdir / "sitemap.xml")
             ET.parse(vdir / "feed.xml")
+            sm_txt = (vdir / "sitemap.xml").read_text(encoding="utf-8")
+            self.assertNotIn("llms.txt", sm_txt)
+            self.assertNotIn("llms-full.txt", sm_txt)
+            self.assertNotIn("feed.xml", sm_txt)
             api_lb = json.loads((vdir / "api" / "leaderboard.json").read_text(encoding="utf-8"))
             self.assertEqual(api_lb["total_models"], res["models_pages"])
             self.assertIn("aichessbattles.com", (vdir / "llms.txt").read_text(encoding="utf-8"))
-            self.assertIn("FAQPage", (vdir / "index.html").read_text(encoding="utf-8"))
-            self.assertIn("<noscript>", (vdir / "index.html").read_text(encoding="utf-8"))
+            self.assertIn("/analysis.html", (vdir / "llms.txt").read_text(encoding="utf-8"))
+            index_txt = (vdir / "index.html").read_text(encoding="utf-8")
+            self.assertIn("FAQPage", index_txt)
+            self.assertIn("<noscript>", index_txt)
+            self.assertIn('href="analysis.html"', index_txt)
             # Ensure every generated HTML page stays within Google/Bing title (<=65) and meta description (<=158) limits
             import re
             all_html = [
@@ -895,6 +902,11 @@ class TestLLMChessBattles(unittest.TestCase):
             ]
             self.assertIn("Mediapartners-Google", (vdir / "robots.txt").read_text(encoding="utf-8"))
             self.assertIn("policies.google.com/technologies/partner-sites", (vdir / "privacy.html").read_text(encoding="utf-8"))
+            # Verify model profile pages cross-link to head-to-head comparison pages
+            gpt63_html = (vdir / "models" / "gpt-6-3-astra.html").read_text(encoding="utf-8")
+            self.assertIn("Head-to-Head Comparisons", gpt63_html)
+            self.assertIn('../vs/gpt-6-3-astra-vs-claude-fable-5-2.html', gpt63_html)
+            self.assertIn('href="/?model=gpt-6-3-astra" rel="nofollow"', gpt63_html)
             for html_path in all_html:
                 txt = html_path.read_text(encoding="utf-8")
                 t = re.search(r"<title>(.*?)</title>", txt, re.S)
@@ -903,6 +915,12 @@ class TestLLMChessBattles(unittest.TestCase):
                 self.assertIsNotNone(d, f"Missing description in {html_path.name}")
                 self.assertLessEqual(len(t.group(1)), 65, f"Title too long in {html_path.name}: {t.group(1)}")
                 self.assertTrue(70 <= len(d.group(1)) <= 158, f"Meta description out of bounds ({len(d.group(1))}) in {html_path.name}: {d.group(1)}")
+                # Canonical root links: never link back to index.html or ../index.html
+                self.assertNotIn('href="index.html', txt, f"Non-canonical index.html link in {html_path.name}")
+                self.assertNotIn('href="../index.html', txt, f"Non-canonical ../index.html link in {html_path.name}")
+                self.assertNotIn("href='../index.html", txt, f"Non-canonical ../index.html link in {html_path.name}")
+                # Singular pluralization sanity check
+                self.assertNotIn("(1 games)", txt, f"Pluralization bug in {html_path.name}")
 
     def test_medium_l1_unlimited_round_cap_and_diagnostics_artifacts(self) -> None:
         from engine.live_broadcaster import LiveTournamentBroadcaster

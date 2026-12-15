@@ -26,6 +26,7 @@
 - [Interactive Arena & Latest Results](https://aichessbattles.com/): Live match replays, Stockfish eval bar, division standings, and Elo history charts.
 - [Full Static Leaderboard](https://aichessbattles.com/leaderboard.html): Complete zero-JS HTML table of all 29 rated models with Elo, Stockfish ACPL, and cost metrics.
 - [2026 LLM Chess Benchmark Report & Provider Rankings](https://aichessbattles.com/insights.html): Provider power rankings (Google vs OpenAI vs Anthropic vs DeepSeek vs Meta vs Mistral), Stockfish accuracy vs cost ROI, and citable findings.
+- [How LLMs Play Chess — Engineering Deep Dive](https://aichessbattles.com/analysis.html): Empirical findings on reasoning effort, output-token starvation, board-geometry hallucinations, threefold-repetition traps, and Stockfish ACPL ROI.
 - [Methodology & FAQ](https://aichessbattles.com/methodology.html): Elo formula, Bayesian League Power Index, Stockfish evaluation methodology, opening book, and FAQ.
 
 ## Head-to-Head Comparisons
@@ -48,7 +49,7 @@
 - [DeepSeek V4 Pro vs GPT-6.2 Astra](https://aichessbattles.com/vs/deepseek-v4-pro-vs-gpt-6-2-astra.html): 1437 vs 1729 Elo · First H2H pending
 
 ## Machine-Readable Data & APIs (Free, No Auth)
-- [Complete Benchmark Report (Markdown)](https://aichessbattles.com/llms-full.txt): Full 24-model stats table, division standings, latest round games, and methodology in one Markdown file.
+- [Complete Benchmark Report (Markdown)](https://aichessbattles.com/llms-full.txt): Full 29-model stats table (24 active), division standings, latest round games, and methodology in one Markdown file.
 - [Leaderboard JSON API](https://aichessbattles.com/api/leaderboard.json): Structured JSON array of all rated models with Elo, Stockfish metrics, W-D-L, and cost efficiency.
 - [Latest Round JSON API](https://aichessbattles.com/api/latest.json): Latest round games, results, terminations, and promotions/relegations.
 - [OpenAPI 3.1 Spec](https://aichessbattles.com/api/openapi.json): Read-only OpenAPI schema for agent tool discovery.
