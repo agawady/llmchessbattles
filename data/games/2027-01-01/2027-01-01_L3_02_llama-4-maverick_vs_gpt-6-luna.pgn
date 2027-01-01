@@ -1,0 +1,17 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://aichessbattles.com"]
+[Date "2027.01.01"]
+[Round "2027-01-01_L3_02_llama-4-maverick_vs_gpt-6-luna"]
+[White "Llama 4 Maverick"]
+[Black "GPT-6 Luna"]
+[Result "0-1"]
+[WhiteElo "1372"]
+[BlackElo "1398"]
+[Termination "checkmate"]
+[Opening "B30 Sicilian Defense (Nc6)"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nxc6 bxc6 6. Bc4 d5 7. exd5 cxd5
+8. Bb3 e6 9. Qf3 Be7 10. Nc3 O-O 11. Bf4 d4 12. O-O-O d3 13. Rxd3 Qe8 14. Kb1
+Bb7 15. Qg3 Ne4 16. Nxe4 Bxe4 17. Bh6 Bf6 18. Qe5 Bxe5 19. Rg1 Bf6 20. Bxg7
+Bxg7 21. Rd7 Qxd7 22. h3 Bf5 23. Ka1 Qc6 24. c4 Rfd8 25. f4 Qe4 26. Rd1 Rxd1+
+27. Bxd1 Qxc4 28. h4 Qc1# 0-1

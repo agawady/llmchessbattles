@@ -1,0 +1,22 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://aichessbattles.com"]
+[Date "2027.01.01"]
+[Round "2027-01-01_L2_01_claude-opus-5-5_vs_claude-sonnet-5-5"]
+[White "Claude Opus 5.5"]
+[Black "Claude Sonnet 5.5"]
+[Result "1-0"]
+[WhiteElo "1502"]
+[BlackElo "1516"]
+[Termination "checkmate"]
+[Opening "C42 Petrov's Defense"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. d4 d5 6. Bd3 Bd6 7. O-O O-O 8. c4
+c6 9. Nc3 Nxc3 10. bxc3 Nd7 11. cxd5 cxd5 12. Bg5 f6 13. Be3 Nb6 14. Qb3 Be6
+15. Rfe1 Qd7 16. a4 Nxa4 17. Rxa4 b5 18. Bxb5 Qd8 19. Bc6 Rb8 20. Qc2 a5 21.
+Rea1 Bc7 22. h3 Bd7 23. Bxd7 Qxd7 24. Nd2 Rb5 25. Rb1 Rxb1+ 26. Nxb1 Bb6 27.
+Qb3 Qd6 28. Nd2 Rb8 29. Nf3 Qc7 30. Qxd5+ Kh8 31. Rc4 Qd8 32. Qxd8+ Rxd8 33.
+Kf1 Kg8 34. Ke2 Kf7 35. Kd3 Re8 36. Rc6 Bd8 37. Kc4 Be7 38. Kb5 Ra8 39. Kb6
+Bd8+ 40. Kb7 Bc7 41. Kxa8 Bd8 42. Rc8 Bb6 43. Kb7 Bxd4 44. cxd4 Ke6 45. Rc5 Kd6
+46. Rxa5 Ke6 47. d5+ Kf7 48. d6 Ke6 49. Kc7 Kf7 50. d7 Ke7 51. d8=Q+ Kf7 52.
+Ra7 Ke6 53. Qd6+ Kf7 54. Qe7+ Kxe7 55. Bc5+ Kf7 56. Kd7 Kg6 57. Ke6 h6 58. Bf8
+h5 59. Rxg7+ Kh6 60. Nh4 f5 61. Nxf5# 1-0

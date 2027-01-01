@@ -1,0 +1,25 @@
+[Event "LLM Chess Battles S1 - Open League"]
+[Site "https://aichessbattles.com"]
+[Date "2027.01.01"]
+[Round "2027-01-01_L3_04_minimax-m3_vs_ministral-14b"]
+[White "MiniMax M3"]
+[Black "Ministral 14B"]
+[Result "1/2-1/2"]
+[WhiteElo "1298"]
+[BlackElo "1318"]
+[Termination "threefold_repetition"]
+[Opening "B07 Pirc Defense"]
+
+1. e4 d6 2. d4 Nf6 3. Nf3 Na6 4. c3 Nc5 5. d5 Nfxe4 6. Nbd2 Nxd2 7. Bxd2 Bd7 8.
+Nh4 Ne6 9. Nf5 Qc8 10. Be3 Qd8 11. Nh4 Qc8 12. Nf3 Qb8 13. dxe6 Bxe6 14. Bb5+
+Bd7 15. Bxd7+ Kd8 16. Be6 Qc8 17. Qxd6+ Qd7 18. Qxc7+ Qxc7 19. O-O Qxh2+ 20.
+Kxh2 Rg8 21. Rfd1+ Kc7 22. Rd7+ Kb8 23. Bxa7+ Kc8 24. Rd8+ Kxd8 25. Rd1+ Kc7
+26. Rd7+ Kc8 27. Rd8+ Kxd8 28. Kg3 f6 29. Bxg8 f5 30. Nd4 Kc7 31. Nf3 Kd6 32.
+Kh4 Kc7 33. Bb8+ Kxb8 34. Nd4 Ra5 35. Nxf5 Rxf5 36. Bb3 Rg5 37. c4 Rh5+ 38.
+Kxh5 b6 39. f4 Kc7 40. Kg4 Kb7 41. c5 Kb8 42. cxb6 h5+ 43. Kxh5 Kc8 44. b7+ Kd7
+45. b8=Q Kc6 46. Qc8+ Kb5 47. Qa6+ Kxa6 48. Kg5 Kb5 49. Kg4 Kc6 50. Kg3 Kc7 51.
+Kf3 Kd8 52. Ke4 Kc7 53. Ke5 Kb8 54. Kf5 e6+ 55. Kxe6 Bd6 56. Kf7 Bxf4 57. Ke6
+Ka7 58. a3 Bd6 59. Kf7 Bxa3 60. bxa3 Kb6 61. Kxg7 Kc7 62. Kf6 Kd7 63. Ke5 Kc8
+64. Kd6 Kb7 65. Kd7 Ka7 66. Kc8 Ka6 67. Kb8 Kb6 68. Kc8 Kc5 69. Kb7 Kd4 70. Kc6
+Kd3 71. Kc7 Kc3 72. a4 Kd2 73. Kc6 Kc1 74. Bd5 Kb2 75. Kc7 Ka3 76. Kc6 Kb2 77.
+Kc7 Kc1 78. Kc6 1/2-1/2

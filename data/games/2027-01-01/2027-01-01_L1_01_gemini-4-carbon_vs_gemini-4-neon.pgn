@@ -1,0 +1,25 @@
+[Event "LLM Chess Battles S1 - Grandmaster League"]
+[Site "https://aichessbattles.com"]
+[Date "2027.01.01"]
+[Round "2027-01-01_L1_01_gemini-4-carbon_vs_gemini-4-neon"]
+[White "Gemini 4 Carbon"]
+[Black "Gemini 4 Neon"]
+[Result "1-0"]
+[WhiteElo "1743"]
+[BlackElo "1790"]
+[Termination "adjudicated_stockfish"]
+[Opening "D10 Slav Defense"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. e3 e6 7. Bxc4 Bb4 8. O-O
+O-O 9. Qe2 Nbd7 10. e4 Bg6 11. Bd3 Bh5 12. e5 Nd5 13. Bxh7+ Kxh7 14. Ng5+ Kg8
+15. Qxh5 N7f6 16. Qh3 Re8 17. exf6 Nxf6 18. Be3 Qa5 19. Nce4 Qf5 20. Qxf5 exf5
+21. Nxf6+ gxf6 22. Nf3 Rad8 23. g3 Re4 24. Rfd1 Rd5 25. Rac1 Kg7 26. Rc4 Bd6
+27. Nh4 f4 28. Bxf4 Bxf4 29. gxf4 Rxf4 30. Ng2 Rg4 31. Kf1 Rdg5 32. Ne3 Rh4 33.
+Rc5 Rxh2 34. Rxg5+ fxg5 35. Kg1 Rh5 36. d5 cxd5 37. Rxd5 Kg6 38. Rb5 b6 39. a5
+bxa5 40. Rxa5 Rh4 41. Rxa7 Rb4 42. Ra2 f6 43. Nd5 Rd4 44. Ne3 Rb4 45. Kf1 f5
+46. Ke2 f4 47. Nd5 Rd4 48. Nc3 g4 49. Ra4 Rd8 50. Rxf4 Kg5 51. Re4 Rb8 52. b4
+Kf5 53. Rc4 Re8+ 54. Kf1 Ra8 55. b5 Ra1+ 56. Ke2 Ra8 57. b6 Rb8 58. Rb4 Ke5 59.
+Na4 Kd5 60. Rxg4 Kc6 61. Rb4 Re8+ 62. Kd3 Kb7 63. Nc5+ Kc6 64. b7 Rb8 65. Na6
+Rxb7 66. Rxb7 Kxb7 67. Nc5+ Kc6 68. Kd4 Kd6 69. f4 Ke7 70. Ke5 Kf7 71. f5 Ke7
+72. f6+ Kf7 73. Ne4 Kf8 74. Ke6 Ke8 75. f7+ Kf8 76. Nf6 Kg7 77. Ke7 Kg6 78.
+f8=Q Kg5 79. Qg7+ Kf4 80. Qg4+ Ke3 1-0

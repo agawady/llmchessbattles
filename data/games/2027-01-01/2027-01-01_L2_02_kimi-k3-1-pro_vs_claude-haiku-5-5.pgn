@@ -1,0 +1,25 @@
+[Event "LLM Chess Battles S1 - Challenger League"]
+[Site "https://aichessbattles.com"]
+[Date "2027.01.01"]
+[Round "2027-01-01_L2_02_kimi-k3-1-pro_vs_claude-haiku-5-5"]
+[White "Kimi K3.1 Pro"]
+[Black "Claude Haiku 5.5"]
+[Result "0-1"]
+[WhiteElo "1480"]
+[BlackElo "1472"]
+[Termination "adjudicated_stockfish"]
+[Opening "D02 London System"]
+
+1. d4 d5 2. Nf3 Nf6 3. c4 e6 4. Nc3 Be7 5. Bg5 O-O 6. e3 Nbd7 7. Rc1 h6 8. Bh4
+dxc4 9. Bxc4 Nb6 10. Bb3 Ng4 11. Bxe7 Qxe7 12. O-O Rd8 13. h3 Nf6 14. e4 Bd7
+15. e5 Nh5 16. d5 Nf4 17. dxe6 Nxe6 18. Nd5 Nxd5 19. Bxd5 Bc6 20. Bxc6 Rxd1 21.
+Rfxd1 Nf4 22. Rd7 Qxe5 23. Rcd1 Qe8 24. Rxf7 Qxf7 25. Rd8+ Rxd8 26. Ne5 Rd1+
+27. Kh2 Qh5 28. f3 Qxh3+ 29. gxh3 Rd2+ 30. Kh1 Nxh3 31. Nc4 Rd1+ 32. Kh2 Nf2
+33. Ne3 Rh1+ 34. Kg2 Nh3 35. Bd5+ Kf8 36. Kg3 Rg1+ 37. Kxh3 Rh1+ 38. Kg2 Re1
+39. Nf5 Rd1 40. Be6 Rd2+ 41. Kf1 Rxb2 42. Bd5 Rxa2 43. Nxh6 gxh6 44. Bxa2 Ke7
+45. Ke2 Kd6 46. Bd5 Kxd5 47. Kd3 Ke5 48. f4+ Kxf4 49. Kc4 a6 50. Kd5 Kf5 51.
+Kc5 h5 52. Kd4 c5+ 53. Kxc5 Ke5 54. Kc4 b5+ 55. Kb4 Kd4 56. Kb3 Kd3 57. Kb4 Kc2
+58. Kc5 h4 59. Kd4 h3 60. Kc5 h2 61. Kb4 h1=Q 62. Kc5 Qh5+ 63. Kb6 Qh6+ 64. Ka5
+Qd2+ 65. Kb6 Qd6+ 66. Ka5 Qa3+ 67. Kb6 Qe3+ 68. Kxa6 Qc5 69. Kb7 Qe7+ 70. Kb6
+Qd6+ 71. Kxb5 Qd5+ 72. Kb6 Qd6+ 73. Ka5 Qc5+ 74. Ka6 Qa3+ 75. Kb7 Qb3+ 76. Kc6
+Qc4+ 77. Kb6 Qb4+ 78. Kc6 Qd4 79. Kb7 Qc5 80. Ka6 Kb3 0-1
